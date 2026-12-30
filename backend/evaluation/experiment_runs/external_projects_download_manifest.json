@@ -1,0 +1,53 @@
+﻿{
+    "generated_at_utc":  "2026-12-28T12:00:23.6954858Z",
+    "download_method":  "Pinned source archives; Git not required; Python tarfile extraction; resumable",
+    "projects":  [
+                     {
+                         "name":  "pyca_cryptography",
+                         "version":  "51.0.1",
+                         "revision":  "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+                         "source_url":  "https://codeload.github.com/pyca/cryptography/tar.gz/0221b028c126b682abadbc37f56f6ca2a2a453f3",
+                         "archive_sha256":  "709dddb7dc579c7d463073e1ce10838cdb4078546bce8a3720a0069276b8ec8c",
+                         "source_root":  "independent_projects/pyca-cryptography/src/cryptography",
+                         "classification":  "public cryptographic library; fixed release commit"
+                     },
+                     {
+                         "name":  "golang_xcrypto",
+                         "version":  "v0.50.0",
+                         "revision":  "03ca0dcccbd37ba6be80adf74dde8d78a4d72817",
+                         "source_repository":  "https://github.com/golang/crypto",
+                         "canonical_repository":  "https://go.googlesource.com/crypto",
+                         "source_url":  "https://codeload.github.com/golang/crypto/tar.gz/03ca0dcccbd37ba6be80adf74dde8d78a4d72817",
+                         "archive_sha256":  [
+                                                "Extracted 493 archive entries to: Q:\\independent_projects\\_download_tmp\\golang_xcrypto_extracted",
+                                                "d461e7b365ba40e968e6d3d09aaa4832bd6ba9254e8c7e808039116b2ad8a384"
+                                            ],
+                         "source_root":  "independent_projects/golang-crypto",
+                         "classification":  "public cryptographic packages; fixed upstream commit retrieved from GitHub mirror due Gitiles CAPTCHA"
+                     },
+                     {
+                         "name":  "libsodium",
+                         "version":  "1.0.21",
+                         "revision":  null,
+                         "source_url":  "https://download.libsodium.org/libsodium/releases/libsodium-1.0.21.tar.gz",
+                         "archive_sha256":  [
+                                                "Extracted 806 archive entries to: Q:\\independent_projects\\_download_tmp\\libsodium_1_0_21_extracted",
+                                                "9e4285c7a419e82dedb0be63a72eea357d6943bc3e28e6735bf600dd4883feaf"
+                                            ],
+                         "source_root":  "independent_projects/libsodium-1.0.21/src/libsodium",
+                         "classification":  "official upstream source release archive"
+                     },
+                     {
+                         "name":  "qryptive_vulnerable_sample",
+                         "version":  "commit-snapshot",
+                         "revision":  "d4531abcb5d6a6576809edda5942831557db3eb5",
+                         "source_url":  "https://codeload.github.com/qryptive/example-vulnerable-app/tar.gz/d4531abcb5d6a6576809edda5942831557db3eb5",
+                         "archive_sha256":  [
+                                                "Extracted 13 archive entries to: Q:\\independent_projects\\_download_tmp\\qryptive_sample_extracted",
+                                                "35c12b994efc410b83467a0eb94a72ce4a58d9176006c032852525849051d255"
+                                            ],
+                         "source_root":  "independent_projects/qryptive-example-vulnerable-app/src",
+                         "classification":  "vendor-authored intentionally vulnerable challenge sample; report separately"
+                     }
+                 ]
+}

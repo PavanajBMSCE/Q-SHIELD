@@ -1,0 +1,200 @@
+{
+  "product": "Q-SHIELD",
+  "experiment": "Controlled finding matcher validation",
+  "created_at": "2026-12-28T10:44:53.435715+00:00",
+  "method": "Nine constructed before/after finding pairs exercise identity, rename, line movement, wording edits, source edits, ambiguity, algorithm replacement, removal and introduction.",
+  "expected_outcome_order": [
+    "resolved",
+    "remaining",
+    "new",
+    "review_required"
+  ],
+  "results": [
+    {
+      "case": "unchanged_same_file",
+      "expected": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "observed": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "pass": true,
+      "matched_methods": [
+        "EXACT_SOURCE_EVIDENCE"
+      ],
+      "review_methods": [],
+      "resolved_scope": null
+    },
+    {
+      "case": "unchanged_after_file_rename",
+      "expected": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "observed": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "pass": true,
+      "matched_methods": [
+        "EXACT_SOURCE_EVIDENCE"
+      ],
+      "review_methods": [],
+      "resolved_scope": null
+    },
+    {
+      "case": "line_moved_and_whitespace_changed",
+      "expected": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "observed": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "pass": true,
+      "matched_methods": [
+        "SIMILAR_SOURCE_EVIDENCE"
+      ],
+      "review_methods": [],
+      "resolved_scope": null
+    },
+    {
+      "case": "finding_description_changed",
+      "expected": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "observed": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "pass": true,
+      "matched_methods": [
+        "EXACT_SOURCE_EVIDENCE"
+      ],
+      "review_methods": [],
+      "resolved_scope": null
+    },
+    {
+      "case": "small_source_parameter_edit",
+      "expected": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "observed": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 0
+      },
+      "pass": true,
+      "matched_methods": [
+        "SIMILAR_SOURCE_EVIDENCE"
+      ],
+      "review_methods": [],
+      "resolved_scope": null
+    },
+    {
+      "case": "ambiguous_algorithm_rewrite",
+      "expected": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 1
+      },
+      "observed": {
+        "resolved": 0,
+        "remaining": 1,
+        "new": 0,
+        "review_required": 1
+      },
+      "pass": true,
+      "matched_methods": [],
+      "review_methods": [
+        "SAME_ALGORITHM_REVIEW"
+      ],
+      "resolved_scope": null
+    },
+    {
+      "case": "algorithm_replacement_rsa_to_mlkem",
+      "expected": {
+        "resolved": 1,
+        "remaining": 0,
+        "new": 1,
+        "review_required": 0
+      },
+      "observed": {
+        "resolved": 1,
+        "remaining": 0,
+        "new": 1,
+        "review_required": 0
+      },
+      "pass": true,
+      "matched_methods": [],
+      "review_methods": [],
+      "resolved_scope": "NOT_DETECTED_IN_AFTER_SOURCE"
+    },
+    {
+      "case": "source_finding_removed",
+      "expected": {
+        "resolved": 1,
+        "remaining": 0,
+        "new": 0,
+        "review_required": 0
+      },
+      "observed": {
+        "resolved": 1,
+        "remaining": 0,
+        "new": 0,
+        "review_required": 0
+      },
+      "pass": true,
+      "matched_methods": [],
+      "review_methods": [],
+      "resolved_scope": "NOT_DETECTED_IN_AFTER_SOURCE"
+    },
+    {
+      "case": "new_algorithm_finding_introduced",
+      "expected": {
+        "resolved": 0,
+        "remaining": 0,
+        "new": 1,
+        "review_required": 0
+      },
+      "observed": {
+        "resolved": 0,
+        "remaining": 0,
+        "new": 1,
+        "review_required": 0
+      },
+      "pass": true,
+      "matched_methods": [],
+      "review_methods": [],
+      "resolved_scope": null
+    }
+  ],
+  "passed_cases": 9,
+  "total_cases": 9,
+  "limitation": "Constructed matcher tests validate deterministic behavior on known cases. They do not establish real-world remediation detection accuracy or application-level vulnerability fixes."
+}

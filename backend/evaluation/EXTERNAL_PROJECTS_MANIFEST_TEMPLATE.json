@@ -1,0 +1,31 @@
+{
+  "experiment": "Independent public repository source-scan characterization",
+  "repositories": [
+    {
+      "name": "pyca_cryptography",
+      "repository": "https://github.com/pyca/cryptography",
+      "version": "51.0.1",
+      "commit": "0221b028c126b682abadbc37f56f6ca2a2a453f3",
+      "source_root": ".",
+      "language_focus": "Python (other supported extensions scanned where present)"
+    },
+    {
+      "name": "golang_xcrypto",
+      "repository": "https://go.googlesource.com/crypto",
+      "version": "v0.50.0",
+      "commit": "03ca0dcccbd37ba6be80adf74dde8d78a4d72817",
+      "source_root": ".",
+      "language_focus": "Go"
+    },
+    {
+      "name": "libsodium",
+      "repository": "https://github.com/jedisct1/libsodium",
+      "version": "1.0.21",
+      "commit": null,
+      "source_archive": "https://download.libsodium.org/libsodium/releases/libsodium-1.0.21.tar.gz",
+      "source_root": "src/libsodium",
+      "language_focus": "C",
+      "record_downloaded_archive_sha256": true
+    }
+  ]
+}

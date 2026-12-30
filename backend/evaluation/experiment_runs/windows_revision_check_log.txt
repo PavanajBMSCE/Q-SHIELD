@@ -1,0 +1,52 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261228155437
+Username: PAVANAJSLAPPY\ADMIN
+RunAs User: PAVANAJSLAPPY\ADMIN
+Configuration Name: 
+Machine: PAVANAJSLAPPY (Microsoft Windows NT 10.0.26300.0)
+Host Application: C:\Windows\System32\WindowsPowerShell\v1.0\powershell.exe -noexit -command try { . "c:\Users\ADMIN\AppData\Local\Programs\Microsoft VS Code\fd90a6deb0\resources\app\out\vs\workbench\contrib\terminal\common\scripts\shellIntegration.ps1" } catch {}
+Process ID: 28392
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is E:\CS IoT projects folder\5th sem\MPLS\Q-SHIELD\backend\evaluation\experiment_runs\windows_revision_check_log.txt
+
+=== Python and cryptography versions ===
+
+
+=== Backend regression suite ===
+
+
+=== Comparison matcher validation ===
+
+
+=== Controlled project comparisons ===
+
+
+=== Scanner controlled corpus ===
+
+
+=== Readiness sensitivity analysis ===
+
+
+=== Synthetic comparison scalability ===
+
+
+=== Q-SHIELD own-source scale test ===
+
+
+=== Python provider benchmark ===
+
+
+OpenSSL CLI not found. PQC OpenSSL verification skipped.
+**********************
+Windows PowerShell transcript end
+End time: 20261228155439
+**********************

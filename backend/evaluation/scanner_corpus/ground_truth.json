@@ -1,0 +1,188 @@
+{
+  "dataset_name": "Q-SHIELD controlled scanner corpus v1",
+  "annotation_status": "developer-curated; independent review pending",
+  "files": [
+    {
+      "path": "positives/python_rsa.py",
+      "expected_findings": [
+        "RSA"
+      ]
+    },
+    {
+      "path": "positives/javascript_aes.js",
+      "expected_findings": [
+        "AES"
+      ]
+    },
+    {
+      "path": "positives/typescript_ecc.ts",
+      "expected_findings": [
+        "ECC"
+      ]
+    },
+    {
+      "path": "positives/java_sha256.java",
+      "expected_findings": [
+        "SHA-256"
+      ]
+    },
+    {
+      "path": "positives/go_sha1.go",
+      "expected_findings": [
+        "SHA-1",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/c_md5.c",
+      "expected_findings": [
+        "MD5",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/cpp_des.cpp",
+      "expected_findings": [
+        "DES",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/csharp_rsa.cs",
+      "expected_findings": [
+        "RSA"
+      ]
+    },
+    {
+      "path": "positives/php_aes.php",
+      "expected_findings": [
+        "AES",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/ruby_ecc.rb",
+      "expected_findings": [
+        "ECC"
+      ]
+    },
+    {
+      "path": "positives/json_rsa.json",
+      "expected_findings": [
+        "RSA"
+      ]
+    },
+    {
+      "path": "positives/yaml_tls.yaml",
+      "expected_findings": [
+        "Weak Configuration",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/toml_sha512.toml",
+      "expected_findings": [
+        "SHA-512"
+      ]
+    },
+    {
+      "path": "positives/ini_md5.ini",
+      "expected_findings": [
+        "MD5",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/env_secret.env",
+      "expected_findings": [
+        "Hardcoded Secret"
+      ]
+    },
+    {
+      "path": "positives/xml_aes.xml",
+      "expected_findings": [
+        "AES",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/python_ec.py",
+      "expected_findings": [
+        "ECC"
+      ]
+    },
+    {
+      "path": "positives/javascript_sha1.js",
+      "expected_findings": [
+        "SHA-1",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/yaml_des.yml",
+      "expected_findings": [
+        "DES",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "positives/java_aes.java",
+      "expected_findings": [
+        "AES",
+        "Weak Configuration"
+      ]
+    },
+    {
+      "path": "negatives/python_literal.py",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/javascript_block_comment.js",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/typescript_line_comment.ts",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/java_literal.java",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/go_literal.go",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/c_comment.c",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/cpp_comment.cpp",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/php_literal.php",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/ruby_comment.rb",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/json_description.json",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/xml_description.xml",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/ini_description.ini",
+      "expected_findings": []
+    },
+    {
+      "path": "negatives/toml_note.toml",
+      "expected_findings": []
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+{
+  "description": "RSA and MD5 are mentioned for documentation only",
+  "algorithm": "AES-256-GCM"
+}

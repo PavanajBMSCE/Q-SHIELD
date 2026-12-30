@@ -1,0 +1,146 @@
+{
+  "product": "Q-SHIELD",
+  "module": 7,
+  "generated_at": "2026-12-30T11:26:31.387932+00:00",
+  "mode": "automatic",
+  "scanned_source_files": 1,
+  "modified_files": [
+    "demo.py"
+  ],
+  "automatic_changes": [
+    {
+      "file": "demo.py",
+      "rule": "PY_MD5",
+      "description": "Python hashlib.md5() \u2192 hashlib.sha256()",
+      "replacements": 1,
+      "validation_note": "SHA-256 is a modern collision-resistant digest; check protocol compatibility."
+    },
+    {
+      "file": "demo.py",
+      "rule": "PY_SECRET_TO_ENV",
+      "description": "API_KEY literal moved to os.environ.get('API_KEY')",
+      "replacements": 1,
+      "validation_note": "Set the environment variable before running and rotate any previously exposed credential."
+    }
+  ],
+  "diff_summary": {
+    "changed_file_count": 1,
+    "changed_line_block_count": 3
+  },
+  "file_diffs": [
+    {
+      "file": "demo.py",
+      "change_count": 3,
+      "line_changes": [
+        {
+          "change_type": "insert",
+          "original_line_start": null,
+          "original_line_end": null,
+          "migrated_line_start": 1,
+          "migrated_line_end": 1,
+          "original_lines": [],
+          "migrated_lines": [
+            "import os"
+          ]
+        },
+        {
+          "change_type": "replace",
+          "original_line_start": 3,
+          "original_line_end": 3,
+          "migrated_line_start": 4,
+          "migrated_line_end": 4,
+          "original_lines": [
+            "API_KEY = \"QSHIELD_SYNTHETIC_NOT_A_REAL_SECRET_12345\""
+          ],
+          "migrated_lines": [
+            "API_KEY = os.environ.get('API_KEY')"
+          ]
+        },
+        {
+          "change_type": "replace",
+          "original_line_start": 6,
+          "original_line_end": 6,
+          "migrated_line_start": 7,
+          "migrated_line_end": 7,
+          "original_lines": [
+            "    return hashlib.md5(payload).hexdigest()"
+          ],
+          "migrated_lines": [
+            "    return hashlib.sha256(payload).hexdigest()"
+          ]
+        }
+      ],
+      "unified_diff": "--- original\n+++ migrated\n@@ -1,9 +1,10 @@\n+import os\n import hashlib\n \n-API_KEY = \"QSHIELD_SYNTHETIC_NOT_A_REAL_SECRET_12345\"\n+API_KEY = os.environ.get('API_KEY')\n \n def legacy_digest(payload: bytes) -> str:\n-    return hashlib.md5(payload).hexdigest()\n+    return hashlib.sha256(payload).hexdigest()\n \n def key_type() -> str:\n     return \"RSA\"",
+      "original_sha256": "e3654fa5ce416b5321652998d5c62f60104f80c4fea2b3fc653a666874eccf0d",
+      "migrated_sha256": "b21904765e1656817d1390544bc2e463c867a6345b99183090e85161bf764edd"
+    }
+  ],
+  "syntax_validation": {
+    "summary": {
+      "total_scanned": 1,
+      "pass": 1,
+      "fail": 0,
+      "not_run": 0,
+      "skipped": 0
+    },
+    "results": [
+      {
+        "file": "demo.py",
+        "validator": "Python AST parser",
+        "status": "PASS",
+        "message": "Python syntax parsed successfully; code was not executed.",
+        "changed_by_migration": true,
+        "sha256": "b21904765e1656817d1390544bc2e463c867a6345b99183090e85161bf764edd"
+      }
+    ],
+    "scope_note": "Every scanned UTF-8 source file is assessed in both automatic and assisted modes. Only safe parsers are used; no uploaded code is executed. NOT_RUN means no bundled parser/compiler is available and the project's native build/test suite is required."
+  },
+  "dependency_review": [
+    {
+      "file": "requirements.txt",
+      "status": "REVIEW_REQUIRED",
+      "recommendations": [
+        "Review the cryptography library version and confirm support for the required NIST PQC algorithms and APIs; pin and test a compatible version."
+      ]
+    }
+  ],
+  "manual_intervention_checklist": [
+    "Review each RSA/ECC use and classify it as key establishment, signature or direct encryption before selecting ML-KEM/ML-DSA migration.",
+    "Replace legacy DES and review AES-CBC/ECB use; design authenticated encryption and update nonce/tag/ciphertext handling.",
+    "Enable TLS certificate and hostname verification and validate the trust chain.",
+    "Move hardcoded credentials to protected configuration/secret management and rotate exposed credentials.",
+    "Review dependency versions, runtime support, lockfiles and transitive dependencies.",
+    "Run native compiler/build, unit tests, integration tests and interoperability tests.",
+    "Perform security review and verify key/ciphertext formats before deployment."
+  ],
+  "manual_review_items": [
+    {
+      "file": "demo.py",
+      "line": 9,
+      "detected": "RSA",
+      "category": "Asymmetric cryptography",
+      "action": "Plan key-establishment migration to ML-KEM-768 or signature migration to ML-DSA-65 based on actual use.",
+      "status": "REVIEW_REQUIRED"
+    },
+    {
+      "file": "demo.py",
+      "line": 3,
+      "detected": "Previously embedded credential",
+      "category": "Credential rotation",
+      "action": "Rotate/revoke the previously embedded credential and confirm the replacement environment variable is configured securely.",
+      "status": "ROTATION_REQUIRED"
+    }
+  ],
+  "limitations": [
+    "No uploaded source code is executed.",
+    "Only narrowly matched digest API calls and exact JavaScript configuration/secret assignment patterns are automatically rewritten.",
+    "Password-hash calls are deliberately not changed from MD5 to SHA-256; they require a salted password-hashing KDF migration and stored-hash format redesign.",
+    "TLS and cipher configuration-label changes do not prove that the underlying runtime enforces the selected settings.",
+    "RSA/ECC to ML-KEM/ML-DSA migration requires protocol-aware redesign and is not blindly rewritten.",
+    "DES/AES mode, TLS, secret-management, dependency and key-format migrations require developer review.",
+    "A generated project must pass its own build, tests, interoperability checks and security review before deployment.",
+    "The hybrid construction in Q-SHIELD Module 5 is a demonstrator, not a standardized hybrid protocol profile."
+  ],
+  "job_id": "52af4408-2e8e-4071-a63b-09fa4f0df46e",
+  "original_project_filename": "qshield_synthetic_project.zip"
+}

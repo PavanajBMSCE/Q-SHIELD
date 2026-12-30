@@ -1,0 +1,1320 @@
+{
+  "product": "Q-SHIELD",
+  "experiment_suite": "Controlled project-version comparison examples",
+  "created_at": "2026-12-29T11:09:56.786775+00:00",
+  "environment": {
+    "python_version": "3.15.2",
+    "python_implementation": "CPython",
+    "operating_system": "Windows",
+    "os_release": "11",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine_architecture": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_cpu_count": 4,
+    "total_memory_bytes": 16901767168,
+    "cryptography_version": "51.0.1",
+    "openssl_version": "OpenSSL 4.1.1 1 Dec 2026",
+    "provider": "cryptography"
+  },
+  "method": {
+    "warmups_excluded": 3,
+    "measured_repetitions": 10,
+    "clock": "time.perf_counter_ns",
+    "analysis": "The same backend _analyse and _compare functions used by Module 8 are called directly.",
+    "uploaded_application_execution": false,
+    "dataset_scope": "Small Q-SHIELD demonstration archives; not independent or representative real-world repositories.",
+    "benchmark_scope": "Single local execution environment. These timings are controlled repeat measurements, not a cross-hardware performance comparison."
+  },
+  "results": [
+    {
+      "experiment": "same_project_control",
+      "before": {
+        "archive": "test_sample.zip",
+        "archive_bytes": 1396,
+        "archive_sha256": "fd93df665a42daf3d2d8219393a6bc173876b368cc5257ad205dffc6f0c6f6ec",
+        "validated_archive_sha256": "fd93df665a42daf3d2d8219393a6bc173876b368cc5257ad205dffc6f0c6f6ec",
+        "source_file_count": 4,
+        "source_bytes": 1560,
+        "raw_findings": 23,
+        "readiness": {
+          "readiness_score": 5,
+          "score": 5,
+          "risk_level": "CRITICAL",
+          "overall_risk_level": "CRITICAL",
+          "score_band_risk_level": "CRITICAL",
+          "score_band_label": "Critical score band (heuristic only)",
+          "readiness_label": "Critical score band (heuristic only)",
+          "risk_level_basis": "The score-derived CRITICAL classification is retained; residual RSA/ECC inventory exposure is also present and requires migration or documented exception review.",
+          "risk_floor": {
+            "minimum_risk_level": "HIGH",
+            "applied": false,
+            "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+          },
+          "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+          "base_score": 100,
+          "total_risk_points": 95,
+          "risk_breakdown": {
+            "quantum_vulnerable": {
+              "count": 2,
+              "points_per_record": 20,
+              "uncapped_deduction": 40,
+              "deduction_cap": 40,
+              "deduction": 40,
+              "cap_reached": true,
+              "records_beyond_cap": 0
+            },
+            "deprecated_algorithms": {
+              "count": 4,
+              "points_per_record": 10,
+              "uncapped_deduction": 40,
+              "deduction_cap": 30,
+              "deduction": 30,
+              "cap_reached": true,
+              "records_beyond_cap": 1
+            },
+            "critical_findings": {
+              "count": 2,
+              "points_per_record": 5,
+              "uncapped_deduction": 10,
+              "deduction_cap": 15,
+              "deduction": 10,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "weak_configurations": {
+              "count": 7,
+              "points_per_record": 5,
+              "uncapped_deduction": 35,
+              "deduction_cap": 15,
+              "deduction": 15,
+              "cap_reached": true,
+              "records_beyond_cap": 4
+            }
+          },
+          "reasons": [
+            {
+              "category": "Quantum-vulnerable cryptography",
+              "count": 2,
+              "deduction": 40,
+              "details": "2 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+            },
+            {
+              "category": "Deprecated algorithms",
+              "count": 4,
+              "deduction": 30,
+              "details": "4 MD5, SHA-1 or DES inventory records detected."
+            },
+            {
+              "category": "Critical security findings",
+              "count": 2,
+              "deduction": 10,
+              "details": "2 distinct critical findings detected. These require immediate security review."
+            },
+            {
+              "category": "Weak configurations",
+              "count": 7,
+              "deduction": 15,
+              "details": "7 distinct weak configuration findings detected."
+            }
+          ],
+          "quantum_vulnerable_present": true,
+          "quantum_vulnerable_records": 2,
+          "quantum_risk_warning": "2 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+          "saturated_categories": [
+            "quantum_vulnerable",
+            "deprecated_algorithms",
+            "weak_configurations"
+          ],
+          "cap_warning": "One or more deduction caps were reached. Additional records in those categories do not lower the score further. Review the reported counts and residual findings; the score may not distinguish projects with different exposure counts.",
+          "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+          "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+        },
+        "algorithms": {
+          "AES": 2,
+          "MD5": 2,
+          "ECC": 1,
+          "RSA": 1,
+          "DES": 1,
+          "SHA-1": 1
+        }
+      },
+      "after": {
+        "archive": "test_sample_migration.zip",
+        "archive_bytes": 1396,
+        "archive_sha256": "fd93df665a42daf3d2d8219393a6bc173876b368cc5257ad205dffc6f0c6f6ec",
+        "validated_archive_sha256": "fd93df665a42daf3d2d8219393a6bc173876b368cc5257ad205dffc6f0c6f6ec",
+        "source_file_count": 4,
+        "source_bytes": 1560,
+        "raw_findings": 23,
+        "readiness": {
+          "readiness_score": 5,
+          "score": 5,
+          "risk_level": "CRITICAL",
+          "overall_risk_level": "CRITICAL",
+          "score_band_risk_level": "CRITICAL",
+          "score_band_label": "Critical score band (heuristic only)",
+          "readiness_label": "Critical score band (heuristic only)",
+          "risk_level_basis": "The score-derived CRITICAL classification is retained; residual RSA/ECC inventory exposure is also present and requires migration or documented exception review.",
+          "risk_floor": {
+            "minimum_risk_level": "HIGH",
+            "applied": false,
+            "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+          },
+          "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+          "base_score": 100,
+          "total_risk_points": 95,
+          "risk_breakdown": {
+            "quantum_vulnerable": {
+              "count": 2,
+              "points_per_record": 20,
+              "uncapped_deduction": 40,
+              "deduction_cap": 40,
+              "deduction": 40,
+              "cap_reached": true,
+              "records_beyond_cap": 0
+            },
+            "deprecated_algorithms": {
+              "count": 4,
+              "points_per_record": 10,
+              "uncapped_deduction": 40,
+              "deduction_cap": 30,
+              "deduction": 30,
+              "cap_reached": true,
+              "records_beyond_cap": 1
+            },
+            "critical_findings": {
+              "count": 2,
+              "points_per_record": 5,
+              "uncapped_deduction": 10,
+              "deduction_cap": 15,
+              "deduction": 10,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "weak_configurations": {
+              "count": 7,
+              "points_per_record": 5,
+              "uncapped_deduction": 35,
+              "deduction_cap": 15,
+              "deduction": 15,
+              "cap_reached": true,
+              "records_beyond_cap": 4
+            }
+          },
+          "reasons": [
+            {
+              "category": "Quantum-vulnerable cryptography",
+              "count": 2,
+              "deduction": 40,
+              "details": "2 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+            },
+            {
+              "category": "Deprecated algorithms",
+              "count": 4,
+              "deduction": 30,
+              "details": "4 MD5, SHA-1 or DES inventory records detected."
+            },
+            {
+              "category": "Critical security findings",
+              "count": 2,
+              "deduction": 10,
+              "details": "2 distinct critical findings detected. These require immediate security review."
+            },
+            {
+              "category": "Weak configurations",
+              "count": 7,
+              "deduction": 15,
+              "details": "7 distinct weak configuration findings detected."
+            }
+          ],
+          "quantum_vulnerable_present": true,
+          "quantum_vulnerable_records": 2,
+          "quantum_risk_warning": "2 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+          "saturated_categories": [
+            "quantum_vulnerable",
+            "deprecated_algorithms",
+            "weak_configurations"
+          ],
+          "cap_warning": "One or more deduction caps were reached. Additional records in those categories do not lower the score further. Review the reported counts and residual findings; the score may not distinguish projects with different exposure counts.",
+          "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+          "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+        },
+        "algorithms": {
+          "AES": 2,
+          "MD5": 2,
+          "ECC": 1,
+          "RSA": 1,
+          "DES": 1,
+          "SHA-1": 1
+        }
+      },
+      "finding_transition": {
+        "counts": {
+          "before": 19,
+          "after": 19,
+          "resolved": 0,
+          "remaining": 19,
+          "new": 0,
+          "review_required": 0,
+          "source_file_removed_review": 0,
+          "source_path_unverified_review": 0,
+          "reliable_matches": 19,
+          "raw_scanner_before": 23,
+          "raw_scanner_after": 23,
+          "informational_before": 4,
+          "informational_after": 4
+        },
+        "resolution_rate_percent": 0.0,
+        "net_actionable_finding_reduction_percent": 0.0,
+        "net_actionable_finding_change": 0,
+        "matching_method": "exact source-evidence indexing followed by one-to-one fuzzy matching and conservative ambiguity handling",
+        "limitations": null
+      },
+      "pqc_source_verification": {
+        "verification_level": "NO_SOURCE_EVIDENCE",
+        "verification_scope": "STATIC_SOURCE_PATTERN_ANALYSIS_ONLY",
+        "uploaded_application_executed": false,
+        "application_runtime_verification": "NOT_PERFORMED",
+        "source_checks": {
+          "mlkem_key_generation": false,
+          "mlkem_public_key": true,
+          "mlkem_encapsulation": false,
+          "mlkem_decapsulation": false,
+          "shared_secret_equality_assertion": false,
+          "hkdf_key_derivation": false,
+          "aes_gcm_encryption": false,
+          "aes_gcm_decryption": false
+        },
+        "source_checks_by_file": {
+          "config.js": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          },
+          "ecc_test.py": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": true,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          },
+          "main.py": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          },
+          "security.py": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          }
+        },
+        "source_checks_passed": 1,
+        "source_checks_total": 8,
+        "source_evidence": [],
+        "runtime_self_test": {
+          "status": "NOT_RUN",
+          "detail": "Provider self-test was not run during static comparison; use the explicit verification action to run it."
+        },
+        "classical_residuals": {
+          "RSA": true,
+          "ECC_ECDH_ECDSA": true
+        },
+        "limitations": [
+          "Uploaded source is statically inspected and never executed.",
+          "Checks are evaluated within each source file, but do not establish data flow or that all operations belong to one callable application path.",
+          "Runtime self-test independently exercises Q-SHIELD's installed cryptography provider, not uploaded application code.",
+          "Source pattern checks are evidence, not a formal code audit or proof of protocol interoperability.",
+          "A passing provider self-test does not imply that the uploaded project uses the provider or is fully migrated.",
+          "Production migration still requires protocol design, key lifecycle, authentication, error handling, dependency and deployment review."
+        ]
+      },
+      "timing": {
+        "before_analysis_ms": {
+          "samples": 10,
+          "mean_ms": 16.361,
+          "median_ms": 15.7899,
+          "stdev_ms": 2.5072,
+          "p95_ms": 20.276,
+          "min_ms": 13.2462,
+          "max_ms": 20.4241
+        },
+        "after_analysis_ms": {
+          "samples": 10,
+          "mean_ms": 19.2463,
+          "median_ms": 16.2605,
+          "stdev_ms": 7.1742,
+          "p95_ms": 32.1544,
+          "min_ms": 13.3372,
+          "max_ms": 35.1364
+        },
+        "comparison_ms": {
+          "samples": 10,
+          "mean_ms": 1.9389,
+          "median_ms": 1.8929,
+          "stdev_ms": 0.4679,
+          "p95_ms": 2.6334,
+          "min_ms": 1.4158,
+          "max_ms": 2.8904
+        },
+        "pair_total_ms": {
+          "samples": 10,
+          "mean_ms": 37.769,
+          "median_ms": 34.2858,
+          "stdev_ms": 9.1035,
+          "p95_ms": 53.3513,
+          "min_ms": 28.8998,
+          "max_ms": 55.1992
+        },
+        "before_scanner_ms": {
+          "samples": 10,
+          "mean_ms": 14.065,
+          "median_ms": 13.3626,
+          "stdev_ms": 2.4008,
+          "p95_ms": 18.1665,
+          "min_ms": 11.4044,
+          "max_ms": 18.2978
+        },
+        "after_scanner_ms": {
+          "samples": 10,
+          "mean_ms": 16.836,
+          "median_ms": 14.2837,
+          "stdev_ms": 6.4731,
+          "p95_ms": 28.4834,
+          "min_ms": 11.4864,
+          "max_ms": 31.297
+        },
+        "before_inventory_ms": {
+          "samples": 10,
+          "mean_ms": 1.7898,
+          "median_ms": 1.5669,
+          "stdev_ms": 0.5428,
+          "p95_ms": 2.7972,
+          "min_ms": 1.4567,
+          "max_ms": 3.1053
+        },
+        "after_inventory_ms": {
+          "samples": 10,
+          "mean_ms": 1.9404,
+          "median_ms": 1.6637,
+          "stdev_ms": 0.6492,
+          "p95_ms": 3.0559,
+          "min_ms": 1.4274,
+          "max_ms": 3.1544
+        },
+        "before_readiness_ms": {
+          "samples": 10,
+          "mean_ms": 0.3261,
+          "median_ms": 0.2715,
+          "stdev_ms": 0.1294,
+          "p95_ms": 0.5586,
+          "min_ms": 0.2274,
+          "max_ms": 0.5642
+        },
+        "after_readiness_ms": {
+          "samples": 10,
+          "mean_ms": 0.3059,
+          "median_ms": 0.2747,
+          "stdev_ms": 0.0657,
+          "p95_ms": 0.4171,
+          "min_ms": 0.2517,
+          "max_ms": 0.433
+        }
+      },
+      "python_heap_peak_bytes": {
+        "samples": 10,
+        "mean_bytes": 138202.0,
+        "median_bytes": 136853.0,
+        "stdev_bytes": 4646.5,
+        "p95_bytes": 145562.15,
+        "min_bytes": 134919,
+        "max_bytes": 151040
+      },
+      "warmups_excluded": 3,
+      "measured_repetitions": 10
+    },
+    {
+      "experiment": "limited_pqc_migration_demo",
+      "before": {
+        "archive": "test_sample.zip",
+        "archive_bytes": 1396,
+        "archive_sha256": "fd93df665a42daf3d2d8219393a6bc173876b368cc5257ad205dffc6f0c6f6ec",
+        "validated_archive_sha256": "fd93df665a42daf3d2d8219393a6bc173876b368cc5257ad205dffc6f0c6f6ec",
+        "source_file_count": 4,
+        "source_bytes": 1560,
+        "raw_findings": 23,
+        "readiness": {
+          "readiness_score": 5,
+          "score": 5,
+          "risk_level": "CRITICAL",
+          "overall_risk_level": "CRITICAL",
+          "score_band_risk_level": "CRITICAL",
+          "score_band_label": "Critical score band (heuristic only)",
+          "readiness_label": "Critical score band (heuristic only)",
+          "risk_level_basis": "The score-derived CRITICAL classification is retained; residual RSA/ECC inventory exposure is also present and requires migration or documented exception review.",
+          "risk_floor": {
+            "minimum_risk_level": "HIGH",
+            "applied": false,
+            "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+          },
+          "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+          "base_score": 100,
+          "total_risk_points": 95,
+          "risk_breakdown": {
+            "quantum_vulnerable": {
+              "count": 2,
+              "points_per_record": 20,
+              "uncapped_deduction": 40,
+              "deduction_cap": 40,
+              "deduction": 40,
+              "cap_reached": true,
+              "records_beyond_cap": 0
+            },
+            "deprecated_algorithms": {
+              "count": 4,
+              "points_per_record": 10,
+              "uncapped_deduction": 40,
+              "deduction_cap": 30,
+              "deduction": 30,
+              "cap_reached": true,
+              "records_beyond_cap": 1
+            },
+            "critical_findings": {
+              "count": 2,
+              "points_per_record": 5,
+              "uncapped_deduction": 10,
+              "deduction_cap": 15,
+              "deduction": 10,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "weak_configurations": {
+              "count": 7,
+              "points_per_record": 5,
+              "uncapped_deduction": 35,
+              "deduction_cap": 15,
+              "deduction": 15,
+              "cap_reached": true,
+              "records_beyond_cap": 4
+            }
+          },
+          "reasons": [
+            {
+              "category": "Quantum-vulnerable cryptography",
+              "count": 2,
+              "deduction": 40,
+              "details": "2 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+            },
+            {
+              "category": "Deprecated algorithms",
+              "count": 4,
+              "deduction": 30,
+              "details": "4 MD5, SHA-1 or DES inventory records detected."
+            },
+            {
+              "category": "Critical security findings",
+              "count": 2,
+              "deduction": 10,
+              "details": "2 distinct critical findings detected. These require immediate security review."
+            },
+            {
+              "category": "Weak configurations",
+              "count": 7,
+              "deduction": 15,
+              "details": "7 distinct weak configuration findings detected."
+            }
+          ],
+          "quantum_vulnerable_present": true,
+          "quantum_vulnerable_records": 2,
+          "quantum_risk_warning": "2 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+          "saturated_categories": [
+            "quantum_vulnerable",
+            "deprecated_algorithms",
+            "weak_configurations"
+          ],
+          "cap_warning": "One or more deduction caps were reached. Additional records in those categories do not lower the score further. Review the reported counts and residual findings; the score may not distinguish projects with different exposure counts.",
+          "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+          "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+        },
+        "algorithms": {
+          "AES": 2,
+          "MD5": 2,
+          "ECC": 1,
+          "RSA": 1,
+          "DES": 1,
+          "SHA-1": 1
+        }
+      },
+      "after": {
+        "archive": "QSHIELD_PQC_Migrated_Project.zip",
+        "archive_bytes": 3005,
+        "archive_sha256": "6616197020fe14bc29721786d3fb28bdc791ad9d1112de927eccc30cc820d207",
+        "validated_archive_sha256": "6616197020fe14bc29721786d3fb28bdc791ad9d1112de927eccc30cc820d207",
+        "source_file_count": 4,
+        "source_bytes": 2165,
+        "raw_findings": 19,
+        "readiness": {
+          "readiness_score": 25,
+          "score": 25,
+          "risk_level": "CRITICAL",
+          "overall_risk_level": "CRITICAL",
+          "score_band_risk_level": "CRITICAL",
+          "score_band_label": "Critical score band (heuristic only)",
+          "readiness_label": "Critical score band (heuristic only)",
+          "risk_level_basis": "The score-derived CRITICAL classification is retained; residual RSA/ECC inventory exposure is also present and requires migration or documented exception review.",
+          "risk_floor": {
+            "minimum_risk_level": "HIGH",
+            "applied": false,
+            "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+          },
+          "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+          "base_score": 100,
+          "total_risk_points": 75,
+          "risk_breakdown": {
+            "quantum_vulnerable": {
+              "count": 1,
+              "points_per_record": 20,
+              "uncapped_deduction": 20,
+              "deduction_cap": 40,
+              "deduction": 20,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "deprecated_algorithms": {
+              "count": 4,
+              "points_per_record": 10,
+              "uncapped_deduction": 40,
+              "deduction_cap": 30,
+              "deduction": 30,
+              "cap_reached": true,
+              "records_beyond_cap": 1
+            },
+            "critical_findings": {
+              "count": 2,
+              "points_per_record": 5,
+              "uncapped_deduction": 10,
+              "deduction_cap": 15,
+              "deduction": 10,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "weak_configurations": {
+              "count": 7,
+              "points_per_record": 5,
+              "uncapped_deduction": 35,
+              "deduction_cap": 15,
+              "deduction": 15,
+              "cap_reached": true,
+              "records_beyond_cap": 4
+            }
+          },
+          "reasons": [
+            {
+              "category": "Quantum-vulnerable cryptography",
+              "count": 1,
+              "deduction": 20,
+              "details": "1 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+            },
+            {
+              "category": "Deprecated algorithms",
+              "count": 4,
+              "deduction": 30,
+              "details": "4 MD5, SHA-1 or DES inventory records detected."
+            },
+            {
+              "category": "Critical security findings",
+              "count": 2,
+              "deduction": 10,
+              "details": "2 distinct critical findings detected. These require immediate security review."
+            },
+            {
+              "category": "Weak configurations",
+              "count": 7,
+              "deduction": 15,
+              "details": "7 distinct weak configuration findings detected."
+            }
+          ],
+          "quantum_vulnerable_present": true,
+          "quantum_vulnerable_records": 1,
+          "quantum_risk_warning": "1 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+          "saturated_categories": [
+            "deprecated_algorithms",
+            "weak_configurations"
+          ],
+          "cap_warning": "One or more deduction caps were reached. Additional records in those categories do not lower the score further. Review the reported counts and residual findings; the score may not distinguish projects with different exposure counts.",
+          "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+          "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+        },
+        "algorithms": {
+          "AES": 2,
+          "MD5": 2,
+          "RSA": 1,
+          "DES": 1,
+          "SHA-1": 1
+        }
+      },
+      "finding_transition": {
+        "counts": {
+          "before": 19,
+          "after": 16,
+          "resolved": 3,
+          "remaining": 16,
+          "new": 0,
+          "review_required": 0,
+          "source_file_removed_review": 0,
+          "source_path_unverified_review": 0,
+          "reliable_matches": 16,
+          "raw_scanner_before": 23,
+          "raw_scanner_after": 19,
+          "informational_before": 4,
+          "informational_after": 3
+        },
+        "resolution_rate_percent": 15.79,
+        "net_actionable_finding_reduction_percent": 15.79,
+        "net_actionable_finding_change": 3,
+        "matching_method": "exact source-evidence indexing followed by one-to-one fuzzy matching and conservative ambiguity handling",
+        "limitations": null
+      },
+      "pqc_source_verification": {
+        "verification_level": "STATIC_KEM_OPERATION_PATTERN_PRESENT",
+        "verification_scope": "STATIC_SOURCE_PATTERN_ANALYSIS_ONLY",
+        "uploaded_application_executed": false,
+        "application_runtime_verification": "NOT_PERFORMED",
+        "source_checks": {
+          "mlkem_key_generation": true,
+          "mlkem_public_key": true,
+          "mlkem_encapsulation": true,
+          "mlkem_decapsulation": true,
+          "shared_secret_equality_assertion": true,
+          "hkdf_key_derivation": false,
+          "aes_gcm_encryption": false,
+          "aes_gcm_decryption": false
+        },
+        "source_checks_by_file": {
+          "config.js": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          },
+          "ecc_test.py": {
+            "mlkem_key_generation": true,
+            "mlkem_public_key": true,
+            "mlkem_encapsulation": true,
+            "mlkem_decapsulation": true,
+            "shared_secret_equality_assertion": true,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          },
+          "main.py": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          },
+          "security.py": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          }
+        },
+        "source_checks_passed": 5,
+        "source_checks_total": 8,
+        "source_evidence": [
+          {
+            "file": "ecc_test.py",
+            "line": 7,
+            "evidence": "from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey"
+          },
+          {
+            "file": "ecc_test.py",
+            "line": 10,
+            "evidence": "recipient_private_key = MLKEM768PrivateKey.generate()"
+          },
+          {
+            "file": "ecc_test.py",
+            "line": 14,
+            "evidence": "shared_secret_sender, kem_ciphertext = recipient_public_key.encapsulate()"
+          },
+          {
+            "file": "ecc_test.py",
+            "line": 17,
+            "evidence": "shared_secret_recipient = recipient_private_key.decapsulate(kem_ciphertext)"
+          }
+        ],
+        "runtime_self_test": {
+          "status": "NOT_RUN",
+          "detail": "Provider self-test was not run during static comparison; use the explicit verification action to run it."
+        },
+        "classical_residuals": {
+          "RSA": true,
+          "ECC_ECDH_ECDSA": false
+        },
+        "limitations": [
+          "Uploaded source is statically inspected and never executed.",
+          "Checks are evaluated within each source file, but do not establish data flow or that all operations belong to one callable application path.",
+          "Runtime self-test independently exercises Q-SHIELD's installed cryptography provider, not uploaded application code.",
+          "Source pattern checks are evidence, not a formal code audit or proof of protocol interoperability.",
+          "A passing provider self-test does not imply that the uploaded project uses the provider or is fully migrated.",
+          "Production migration still requires protocol design, key lifecycle, authentication, error handling, dependency and deployment review."
+        ]
+      },
+      "timing": {
+        "before_analysis_ms": {
+          "samples": 10,
+          "mean_ms": 17.9736,
+          "median_ms": 16.5966,
+          "stdev_ms": 4.3777,
+          "p95_ms": 24.4905,
+          "min_ms": 13.2649,
+          "max_ms": 24.8574
+        },
+        "after_analysis_ms": {
+          "samples": 10,
+          "mean_ms": 22.6739,
+          "median_ms": 22.3105,
+          "stdev_ms": 4.2671,
+          "p95_ms": 28.3945,
+          "min_ms": 16.0833,
+          "max_ms": 28.4892
+        },
+        "comparison_ms": {
+          "samples": 10,
+          "mean_ms": 2.3224,
+          "median_ms": 1.8528,
+          "stdev_ms": 1.2465,
+          "p95_ms": 4.2034,
+          "min_ms": 1.8036,
+          "max_ms": 5.8462
+        },
+        "pair_total_ms": {
+          "samples": 10,
+          "mean_ms": 43.1556,
+          "median_ms": 40.2164,
+          "stdev_ms": 8.6747,
+          "p95_ms": 56.7392,
+          "min_ms": 31.3033,
+          "max_ms": 57.732
+        },
+        "before_scanner_ms": {
+          "samples": 10,
+          "mean_ms": 15.4793,
+          "median_ms": 14.4971,
+          "stdev_ms": 3.6451,
+          "p95_ms": 20.8906,
+          "min_ms": 11.476,
+          "max_ms": 21.2315
+        },
+        "after_scanner_ms": {
+          "samples": 10,
+          "mean_ms": 20.1466,
+          "median_ms": 20.0139,
+          "stdev_ms": 4.1052,
+          "p95_ms": 25.8939,
+          "min_ms": 14.0022,
+          "max_ms": 26.0665
+        },
+        "before_inventory_ms": {
+          "samples": 10,
+          "mean_ms": 2.0355,
+          "median_ms": 1.5982,
+          "stdev_ms": 0.7045,
+          "p95_ms": 3.0404,
+          "min_ms": 1.4414,
+          "max_ms": 3.1483
+        },
+        "after_inventory_ms": {
+          "samples": 10,
+          "mean_ms": 2.121,
+          "median_ms": 2.0735,
+          "stdev_ms": 0.3501,
+          "p95_ms": 2.6734,
+          "min_ms": 1.7385,
+          "max_ms": 2.9706
+        },
+        "before_readiness_ms": {
+          "samples": 10,
+          "mean_ms": 0.3025,
+          "median_ms": 0.2565,
+          "stdev_ms": 0.102,
+          "p95_ms": 0.4696,
+          "min_ms": 0.2289,
+          "max_ms": 0.5335
+        },
+        "after_readiness_ms": {
+          "samples": 10,
+          "mean_ms": 0.265,
+          "median_ms": 0.2562,
+          "stdev_ms": 0.0467,
+          "p95_ms": 0.3377,
+          "min_ms": 0.2258,
+          "max_ms": 0.3841
+        }
+      },
+      "python_heap_peak_bytes": {
+        "samples": 10,
+        "mean_bytes": 145394.9,
+        "median_bytes": 148175.0,
+        "stdev_bytes": 12370.92,
+        "p95_bytes": 153585.8,
+        "min_bytes": 111292,
+        "max_bytes": 157868
+      },
+      "warmups_excluded": 3,
+      "measured_repetitions": 10
+    },
+    {
+      "experiment": "remediated_sample_project",
+      "before": {
+        "archive": "test_sample.zip",
+        "archive_bytes": 1396,
+        "archive_sha256": "fd93df665a42daf3d2d8219393a6bc173876b368cc5257ad205dffc6f0c6f6ec",
+        "validated_archive_sha256": "fd93df665a42daf3d2d8219393a6bc173876b368cc5257ad205dffc6f0c6f6ec",
+        "source_file_count": 4,
+        "source_bytes": 1560,
+        "raw_findings": 23,
+        "readiness": {
+          "readiness_score": 5,
+          "score": 5,
+          "risk_level": "CRITICAL",
+          "overall_risk_level": "CRITICAL",
+          "score_band_risk_level": "CRITICAL",
+          "score_band_label": "Critical score band (heuristic only)",
+          "readiness_label": "Critical score band (heuristic only)",
+          "risk_level_basis": "The score-derived CRITICAL classification is retained; residual RSA/ECC inventory exposure is also present and requires migration or documented exception review.",
+          "risk_floor": {
+            "minimum_risk_level": "HIGH",
+            "applied": false,
+            "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+          },
+          "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+          "base_score": 100,
+          "total_risk_points": 95,
+          "risk_breakdown": {
+            "quantum_vulnerable": {
+              "count": 2,
+              "points_per_record": 20,
+              "uncapped_deduction": 40,
+              "deduction_cap": 40,
+              "deduction": 40,
+              "cap_reached": true,
+              "records_beyond_cap": 0
+            },
+            "deprecated_algorithms": {
+              "count": 4,
+              "points_per_record": 10,
+              "uncapped_deduction": 40,
+              "deduction_cap": 30,
+              "deduction": 30,
+              "cap_reached": true,
+              "records_beyond_cap": 1
+            },
+            "critical_findings": {
+              "count": 2,
+              "points_per_record": 5,
+              "uncapped_deduction": 10,
+              "deduction_cap": 15,
+              "deduction": 10,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "weak_configurations": {
+              "count": 7,
+              "points_per_record": 5,
+              "uncapped_deduction": 35,
+              "deduction_cap": 15,
+              "deduction": 15,
+              "cap_reached": true,
+              "records_beyond_cap": 4
+            }
+          },
+          "reasons": [
+            {
+              "category": "Quantum-vulnerable cryptography",
+              "count": 2,
+              "deduction": 40,
+              "details": "2 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+            },
+            {
+              "category": "Deprecated algorithms",
+              "count": 4,
+              "deduction": 30,
+              "details": "4 MD5, SHA-1 or DES inventory records detected."
+            },
+            {
+              "category": "Critical security findings",
+              "count": 2,
+              "deduction": 10,
+              "details": "2 distinct critical findings detected. These require immediate security review."
+            },
+            {
+              "category": "Weak configurations",
+              "count": 7,
+              "deduction": 15,
+              "details": "7 distinct weak configuration findings detected."
+            }
+          ],
+          "quantum_vulnerable_present": true,
+          "quantum_vulnerable_records": 2,
+          "quantum_risk_warning": "2 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+          "saturated_categories": [
+            "quantum_vulnerable",
+            "deprecated_algorithms",
+            "weak_configurations"
+          ],
+          "cap_warning": "One or more deduction caps were reached. Additional records in those categories do not lower the score further. Review the reported counts and residual findings; the score may not distinguish projects with different exposure counts.",
+          "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+          "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+        },
+        "algorithms": {
+          "AES": 2,
+          "MD5": 2,
+          "ECC": 1,
+          "RSA": 1,
+          "DES": 1,
+          "SHA-1": 1
+        }
+      },
+      "after": {
+        "archive": "QSHIELD_Remediated_Test_Project.zip",
+        "archive_bytes": 3475,
+        "archive_sha256": "b60e3f00c6515dc1a8d74b94c7a1a288de4f3fd0140c9bc97199f7e4799b7cd3",
+        "validated_archive_sha256": "b60e3f00c6515dc1a8d74b94c7a1a288de4f3fd0140c9bc97199f7e4799b7cd3",
+        "source_file_count": 4,
+        "source_bytes": 4544,
+        "raw_findings": 22,
+        "readiness": {
+          "readiness_score": 80,
+          "score": 80,
+          "risk_level": "HIGH",
+          "overall_risk_level": "HIGH",
+          "score_band_risk_level": "LOW",
+          "score_band_label": "High score band (heuristic only)",
+          "readiness_label": "High score band (heuristic only)",
+          "risk_level_basis": "Residual RSA/ECC inventory applies the minimum HIGH risk floor; the score-derived band is LOW.",
+          "risk_floor": {
+            "minimum_risk_level": "HIGH",
+            "applied": true,
+            "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+          },
+          "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+          "base_score": 100,
+          "total_risk_points": 20,
+          "risk_breakdown": {
+            "quantum_vulnerable": {
+              "count": 1,
+              "points_per_record": 20,
+              "uncapped_deduction": 20,
+              "deduction_cap": 40,
+              "deduction": 20,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "deprecated_algorithms": {
+              "count": 0,
+              "points_per_record": 10,
+              "uncapped_deduction": 0,
+              "deduction_cap": 30,
+              "deduction": 0,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "critical_findings": {
+              "count": 0,
+              "points_per_record": 5,
+              "uncapped_deduction": 0,
+              "deduction_cap": 15,
+              "deduction": 0,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            },
+            "weak_configurations": {
+              "count": 0,
+              "points_per_record": 5,
+              "uncapped_deduction": 0,
+              "deduction_cap": 15,
+              "deduction": 0,
+              "cap_reached": false,
+              "records_beyond_cap": 0
+            }
+          },
+          "reasons": [
+            {
+              "category": "Quantum-vulnerable cryptography",
+              "count": 1,
+              "deduction": 20,
+              "details": "1 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+            }
+          ],
+          "quantum_vulnerable_present": true,
+          "quantum_vulnerable_records": 1,
+          "quantum_risk_warning": "1 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+          "saturated_categories": [],
+          "cap_warning": null,
+          "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+          "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+        },
+        "algorithms": {
+          "AES": 4,
+          "SHA-256": 3,
+          "RSA": 1
+        }
+      },
+      "finding_transition": {
+        "counts": {
+          "before": 19,
+          "after": 1,
+          "resolved": 18,
+          "remaining": 1,
+          "new": 0,
+          "review_required": 0,
+          "source_file_removed_review": 0,
+          "source_path_unverified_review": 0,
+          "reliable_matches": 1,
+          "raw_scanner_before": 23,
+          "raw_scanner_after": 22,
+          "informational_before": 4,
+          "informational_after": 10
+        },
+        "resolution_rate_percent": 94.74,
+        "net_actionable_finding_reduction_percent": 94.74,
+        "net_actionable_finding_change": 18,
+        "matching_method": "exact source-evidence indexing followed by one-to-one fuzzy matching and conservative ambiguity handling",
+        "limitations": null
+      },
+      "pqc_source_verification": {
+        "verification_level": "STATIC_INTEGRATION_STRUCTURE_PRESENT",
+        "verification_scope": "STATIC_SOURCE_PATTERN_ANALYSIS_ONLY",
+        "uploaded_application_executed": false,
+        "application_runtime_verification": "NOT_PERFORMED",
+        "source_checks": {
+          "mlkem_key_generation": true,
+          "mlkem_public_key": true,
+          "mlkem_encapsulation": true,
+          "mlkem_decapsulation": true,
+          "shared_secret_equality_assertion": true,
+          "hkdf_key_derivation": true,
+          "aes_gcm_encryption": true,
+          "aes_gcm_decryption": true
+        },
+        "source_checks_by_file": {
+          "config.js": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          },
+          "ecc_test.py": {
+            "mlkem_key_generation": true,
+            "mlkem_public_key": true,
+            "mlkem_encapsulation": true,
+            "mlkem_decapsulation": true,
+            "shared_secret_equality_assertion": true,
+            "hkdf_key_derivation": true,
+            "aes_gcm_encryption": true,
+            "aes_gcm_decryption": true
+          },
+          "main.py": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": true,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": true,
+            "aes_gcm_decryption": true
+          },
+          "security.py": {
+            "mlkem_key_generation": false,
+            "mlkem_public_key": false,
+            "mlkem_encapsulation": false,
+            "mlkem_decapsulation": false,
+            "shared_secret_equality_assertion": false,
+            "hkdf_key_derivation": false,
+            "aes_gcm_encryption": false,
+            "aes_gcm_decryption": false
+          }
+        },
+        "source_checks_passed": 8,
+        "source_checks_total": 8,
+        "source_evidence": [
+          {
+            "file": "ecc_test.py",
+            "line": 10,
+            "evidence": "from cryptography.hazmat.primitives.asymmetric.mlkem import MLKEM768PrivateKey"
+          },
+          {
+            "file": "ecc_test.py",
+            "line": 15,
+            "evidence": "recipient_private_key = MLKEM768PrivateKey.generate()"
+          },
+          {
+            "file": "ecc_test.py",
+            "line": 19,
+            "evidence": "shared_secret_sender, kem_ciphertext = recipient_public_key.encapsulate()"
+          },
+          {
+            "file": "ecc_test.py",
+            "line": 22,
+            "evidence": "shared_secret_recipient = recipient_private_key.decapsulate(kem_ciphertext)"
+          }
+        ],
+        "runtime_self_test": {
+          "status": "NOT_RUN",
+          "detail": "Provider self-test was not run during static comparison; use the explicit verification action to run it."
+        },
+        "classical_residuals": {
+          "RSA": true,
+          "ECC_ECDH_ECDSA": false
+        },
+        "limitations": [
+          "Uploaded source is statically inspected and never executed.",
+          "Checks are evaluated within each source file, but do not establish data flow or that all operations belong to one callable application path.",
+          "Runtime self-test independently exercises Q-SHIELD's installed cryptography provider, not uploaded application code.",
+          "Source pattern checks are evidence, not a formal code audit or proof of protocol interoperability.",
+          "A passing provider self-test does not imply that the uploaded project uses the provider or is fully migrated.",
+          "Production migration still requires protocol design, key lifecycle, authentication, error handling, dependency and deployment review."
+        ]
+      },
+      "timing": {
+        "before_analysis_ms": {
+          "samples": 10,
+          "mean_ms": 16.2173,
+          "median_ms": 15.7631,
+          "stdev_ms": 2.7341,
+          "p95_ms": 20.8061,
+          "min_ms": 13.1041,
+          "max_ms": 21.5484
+        },
+        "after_analysis_ms": {
+          "samples": 10,
+          "mean_ms": 44.3188,
+          "median_ms": 46.0696,
+          "stdev_ms": 8.5811,
+          "p95_ms": 55.2907,
+          "min_ms": 32.6848,
+          "max_ms": 58.5951
+        },
+        "comparison_ms": {
+          "samples": 10,
+          "mean_ms": 3.9912,
+          "median_ms": 3.3225,
+          "stdev_ms": 1.3069,
+          "p95_ms": 6.4583,
+          "min_ms": 3.2573,
+          "max_ms": 6.7857
+        },
+        "pair_total_ms": {
+          "samples": 10,
+          "mean_ms": 64.727,
+          "median_ms": 65.4678,
+          "stdev_ms": 9.9861,
+          "p95_ms": 77.469,
+          "min_ms": 51.4955,
+          "max_ms": 77.9752
+        },
+        "before_scanner_ms": {
+          "samples": 10,
+          "mean_ms": 14.1691,
+          "median_ms": 13.7549,
+          "stdev_ms": 2.5166,
+          "p95_ms": 18.3537,
+          "min_ms": 11.3293,
+          "max_ms": 19.1854
+        },
+        "after_scanner_ms": {
+          "samples": 10,
+          "mean_ms": 39.1434,
+          "median_ms": 39.601,
+          "stdev_ms": 8.0334,
+          "p95_ms": 50.3513,
+          "min_ms": 29.0373,
+          "max_ms": 53.0997
+        },
+        "before_inventory_ms": {
+          "samples": 10,
+          "mean_ms": 1.6429,
+          "median_ms": 1.6286,
+          "stdev_ms": 0.2037,
+          "p95_ms": 1.9529,
+          "min_ms": 1.4285,
+          "max_ms": 1.963
+        },
+        "after_inventory_ms": {
+          "samples": 10,
+          "mean_ms": 4.7264,
+          "median_ms": 4.2502,
+          "stdev_ms": 1.69,
+          "p95_ms": 7.6741,
+          "min_ms": 3.2967,
+          "max_ms": 8.5886
+        },
+        "before_readiness_ms": {
+          "samples": 10,
+          "mean_ms": 0.2671,
+          "median_ms": 0.2556,
+          "stdev_ms": 0.0468,
+          "p95_ms": 0.3418,
+          "min_ms": 0.227,
+          "max_ms": 0.3821
+        },
+        "after_readiness_ms": {
+          "samples": 10,
+          "mean_ms": 0.2815,
+          "median_ms": 0.2448,
+          "stdev_ms": 0.0826,
+          "p95_ms": 0.4231,
+          "min_ms": 0.2248,
+          "max_ms": 0.4877
+        }
+      },
+      "python_heap_peak_bytes": {
+        "samples": 10,
+        "mean_bytes": 211950.5,
+        "median_bytes": 217660.5,
+        "stdev_bytes": 21069.67,
+        "p95_bytes": 221560.75,
+        "min_bytes": 152164,
+        "max_bytes": 222301
+      },
+      "warmups_excluded": 3,
+      "measured_repetitions": 10
+    }
+  ]
+}

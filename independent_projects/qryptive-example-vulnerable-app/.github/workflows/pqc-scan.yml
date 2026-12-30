@@ -1,0 +1,39 @@
+name: PQC Evaluation Scan
+
+# Demonstrates running the Qryptive PQC scanner in local-only mode (no API key).
+# Code never leaves your GitHub Actions runner.
+
+on:
+  workflow_dispatch:        # One-click manual trigger (Actions tab → Run workflow)
+  push:                     # Run on every push to main
+    branches: [main]
+  pull_request:             # Annotate vulnerable lines on PRs
+  schedule:
+    - cron: '0 6 * * 1'    # Weekly Monday 6am UTC for ongoing visibility
+
+permissions:
+  contents: read
+  pull-requests: write       # for PR annotations
+  security-events: write     # for SARIF upload to Security tab
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: PQC scan (local-only — no code leaves runner)
+        uses: qryptive/pqc-scanner-action@v1
+        with:
+          paths: '**/*.py **/*.java **/*.go **/*.tf **/*.yaml **/*.yml'
+          scan_scope: all
+          severity_threshold: low
+          fail_on_vulnerable: false
+          report_format: sarif
+
+      - name: Upload SARIF to Security tab
+        if: always()
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: pqc-results.sarif
+          category: pqc-scanner

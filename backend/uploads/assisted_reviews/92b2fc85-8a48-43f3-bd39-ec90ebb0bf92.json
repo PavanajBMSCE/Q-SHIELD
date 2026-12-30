@@ -1,0 +1,121 @@
+{
+  "product": "Q-SHIELD",
+  "module": 7,
+  "workflow": "HUMAN_APPROVED_ASSISTED_PATCHES",
+  "migration_mode": "AUTOMATED_SOURCE_TRANSFORMATION_WITH_HUMAN_APPROVAL",
+  "job_id": "92b2fc85-8a48-43f3-bd39-ec90ebb0bf92",
+  "original_project_filename": "assisted_synthetic_project.zip",
+  "created_at": "2026-12-30T11:47:11.394072+00:00",
+  "scanned_source_files": 1,
+  "proposal_count": 3,
+  "patchable_count": 2,
+  "guidance_only_count": 1,
+  "proposals": [
+    {
+      "proposal_id": "P001",
+      "file": "main.py",
+      "title": "Enable TLS certificate verification",
+      "category": "Transport security",
+      "rationale": "Changes the exact verify=False assignment to verify=True. The application must still use a valid CA trust store and hostname verification.",
+      "patch_available": true,
+      "patch_kind": "tls_verify",
+      "transformation_type": "AUTOMATED_SOURCE_TRANSFORMATION",
+      "status": "APPROVED",
+      "original_sha256": "c491189a45ab4dac8059b312ce3649d8ed1cf3a047b45a6fdcb4586cb4ebca76",
+      "proposed_sha256": "ad49c0a464a5fca561a8df0311777012239000bfe426429ac2630ea6f77a9c11",
+      "diff": "--- original/main.py\n+++ proposed/main.py\n@@ -2,6 +2,6 @@\n \n API_KEY = \"QSHIELD_ASSISTED_SYNTHETIC_KEY_12345\"\n \n-verify = False\n+verify = True\n \n CRYPTO_BACKEND = \"RSA\"",
+      "validation_note": "Python AST parsing is run after approval. Network trust-chain and hostname behavior require application integration tests."
+    },
+    {
+      "proposal_id": "P002",
+      "file": "main.py",
+      "title": "Externalize embedded credential",
+      "category": "Secret management",
+      "rationale": "Moves a narrowly matched API key/token assignment to an environment variable. Previously exposed credentials still require rotation.",
+      "patch_available": true,
+      "patch_kind": "secret_env",
+      "transformation_type": "AUTOMATED_SOURCE_TRANSFORMATION",
+      "status": "REJECTED",
+      "original_sha256": "c491189a45ab4dac8059b312ce3649d8ed1cf3a047b45a6fdcb4586cb4ebca76",
+      "proposed_sha256": "c94c335e0efc43edd7fa8a2b95bb7884409e34ab8157f2a9e228e251a283c898",
+      "diff": "--- original/main.py\n+++ proposed/main.py\n@@ -1,6 +1,7 @@\n+import os\n import requests\n \n-API_KEY = '<REDACTED>'\n+API_KEY = os.environ.get('API_KEY')\n \n verify = False\n ",
+      "validation_note": "Set the named environment variable securely and rotate any previously exposed credential."
+    },
+    {
+      "proposal_id": "P003",
+      "file": "main.py",
+      "title": "Redesign RSA key establishment using ML-KEM",
+      "category": "Asymmetric cryptography",
+      "rationale": "Plan key-establishment migration to ML-KEM-768 or signature migration to ML-DSA-65 based on actual use.",
+      "patch_available": false,
+      "patch_kind": null,
+      "transformation_type": "MANUAL_ENGINEERING_GUIDANCE",
+      "status": "GUIDANCE_ONLY",
+      "original_sha256": "c491189a45ab4dac8059b312ce3649d8ed1cf3a047b45a6fdcb4586cb4ebca76",
+      "proposed_sha256": null,
+      "diff": "",
+      "validation_note": "Operation-aware guidance only. No source transformation is safe without confirming usage and integration context.",
+      "module": "7.1",
+      "remediation_id": "RSA_KEY_ESTABLISHMENT",
+      "severity": "HIGH",
+      "recommended_design": "For new key establishment, use ML-KEM-768 to encapsulate a shared secret, derive an AES-256-GCM key with HKDF-SHA256, and authenticate protocol context. ML-KEM does not replace RSA signatures.",
+      "validation_requirements": [
+        "Identify whether RSA is used for encryption, key transport, or signatures.",
+        "Define versioned message formats and key identifiers.",
+        "Test interoperability, key rotation, downgrade resistance, and failure handling."
+      ]
+    }
+  ],
+  "decisions": [
+    {
+      "proposal_id": "P001",
+      "file": "main.py",
+      "transformation_type": "tls_verify",
+      "decision": "approve",
+      "decided_at": "2026-12-30T11:51:10.043212+00:00",
+      "original_sha256": "c491189a45ab4dac8059b312ce3649d8ed1cf3a047b45a6fdcb4586cb4ebca76",
+      "proposed_sha256": "ad49c0a464a5fca561a8df0311777012239000bfe426429ac2630ea6f77a9c11"
+    },
+    {
+      "proposal_id": "P002",
+      "file": "main.py",
+      "transformation_type": "secret_env",
+      "decision": "reject",
+      "decided_at": "2026-12-30T11:51:10.043237+00:00",
+      "original_sha256": "c491189a45ab4dac8059b312ce3649d8ed1cf3a047b45a6fdcb4586cb4ebca76",
+      "proposed_sha256": "c94c335e0efc43edd7fa8a2b95bb7884409e34ab8157f2a9e228e251a283c898"
+    }
+  ],
+  "applied_patches": [
+    {
+      "file": "main.py",
+      "proposal_id": "P001",
+      "transformation_type": "tls_verify",
+      "patch_kind": "tls_verify",
+      "original_sha256": "c491189a45ab4dac8059b312ce3649d8ed1cf3a047b45a6fdcb4586cb4ebca76",
+      "proposed_sha256": "ad49c0a464a5fca561a8df0311777012239000bfe426429ac2630ea6f77a9c11",
+      "validation_result": "PASS",
+      "validation": {
+        "file": "main.py",
+        "validator": "Python AST parser",
+        "status": "PASS",
+        "message": "Python syntax parsed successfully; code was not executed."
+      },
+      "operator_decision": "APPROVED",
+      "sha256": "ad49c0a464a5fca561a8df0311777012239000bfe426429ac2630ea6f77a9c11"
+    }
+  ],
+  "limitations": [
+    "Uploaded project code is never executed.",
+    "Only narrowly matched TLS verification flags and supported credential assignments receive source patches.",
+    "RSA/ECC, DES, AES mode, password hashing and protocol redesign remain guidance-only unless a future language- and operation-specific transformer is added.",
+    "Syntax validation is not a substitute for integration, interoperability or security testing."
+  ],
+  "modified_files": [
+    "main.py"
+  ],
+  "modified_file_count": 1,
+  "pending_patch_count": 0,
+  "rejected_patch_count": 1,
+  "approved_patch_count": 1
+}

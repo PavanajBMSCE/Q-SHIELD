@@ -1,0 +1,502 @@
+{
+  "audit_id": "36f1c007-5441-4e62-99b9-b1f5f4538aa9",
+  "module": "7.10",
+  "workflow": "Q-SHIELD_END_TO_END_PQC_MIGRATION_AUDIT",
+  "created_at": "2026-12-30T12:40:41.810057+00:00",
+  "status": "REVIEW_REQUIRED",
+  "source_filename": "P2_3_CANARY_PROJECT.zip",
+  "source_sha256": "37a73b95274355c476c191b8824505704567d52b6fb1d5ec286425f10f2ad34f",
+  "source_retained": false,
+  "source_modified": false,
+  "policy_profile": "TRANSITION",
+  "scanned_files": [
+    "src/crypto_sample.py"
+  ],
+  "algorithm_inventory": {
+    "MD5": 1,
+    "RSA": 1
+  },
+  "readiness": {
+    "readiness_score": 65,
+    "score": 65,
+    "risk_level": "HIGH",
+    "overall_risk_level": "HIGH",
+    "score_band_risk_level": "MODERATE",
+    "score_band_label": "Moderate score band (heuristic only)",
+    "readiness_label": "Moderate score band (heuristic only)",
+    "risk_level_basis": "Residual RSA/ECC inventory applies the minimum HIGH risk floor; the score-derived band is MODERATE.",
+    "risk_floor": {
+      "minimum_risk_level": "HIGH",
+      "applied": true,
+      "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+    },
+    "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+    "base_score": 100,
+    "total_risk_points": 35,
+    "risk_breakdown": {
+      "quantum_vulnerable": {
+        "count": 1,
+        "points_per_record": 20,
+        "uncapped_deduction": 20,
+        "deduction_cap": 40,
+        "deduction": 20,
+        "cap_reached": false,
+        "records_beyond_cap": 0
+      },
+      "deprecated_algorithms": {
+        "count": 1,
+        "points_per_record": 10,
+        "uncapped_deduction": 10,
+        "deduction_cap": 30,
+        "deduction": 10,
+        "cap_reached": false,
+        "records_beyond_cap": 0
+      },
+      "critical_findings": {
+        "count": 0,
+        "points_per_record": 5,
+        "uncapped_deduction": 0,
+        "deduction_cap": 15,
+        "deduction": 0,
+        "cap_reached": false,
+        "records_beyond_cap": 0
+      },
+      "weak_configurations": {
+        "count": 1,
+        "points_per_record": 5,
+        "uncapped_deduction": 5,
+        "deduction_cap": 15,
+        "deduction": 5,
+        "cap_reached": false,
+        "records_beyond_cap": 0
+      }
+    },
+    "reasons": [
+      {
+        "category": "Quantum-vulnerable cryptography",
+        "count": 1,
+        "deduction": 20,
+        "details": "1 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+      },
+      {
+        "category": "Deprecated algorithms",
+        "count": 1,
+        "deduction": 10,
+        "details": "1 MD5, SHA-1 or DES inventory records detected."
+      },
+      {
+        "category": "Weak configurations",
+        "count": 1,
+        "deduction": 5,
+        "details": "1 distinct weak configuration findings detected."
+      }
+    ],
+    "quantum_vulnerable_present": true,
+    "quantum_vulnerable_records": 1,
+    "quantum_risk_warning": "1 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+    "saturated_categories": [],
+    "cap_warning": null,
+    "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+    "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+  },
+  "recommendations": [
+    {
+      "policy_status": "MIGRATION_PLAN_REQUIRED",
+      "policy_action": "PLAN_PQC_MIGRATION",
+      "target_guidance": "ML-KEM for key establishment; ML-DSA for signatures",
+      "priority": "HIGH",
+      "affected_findings": 1,
+      "affected_finding_ids": [
+        "F-85107368C7"
+      ],
+      "transition_status": "MIGRATION_PLAN_REQUIRED",
+      "strict_status": "POLICY_REVIEW_REQUIRED"
+    },
+    {
+      "policy_status": "REMEDIATION_REQUIRED",
+      "policy_action": "REMEDIATE_CONFIGURATION",
+      "target_guidance": "Remove weak protocol/configuration and validate secure defaults",
+      "priority": "HIGH",
+      "affected_findings": 1,
+      "affected_finding_ids": [
+        "F-8D76619F3B"
+      ],
+      "transition_status": "REMEDIATION_REQUIRED",
+      "strict_status": "REMEDIATION_REQUIRED"
+    },
+    {
+      "policy_status": "REMEDIATION_REQUIRED",
+      "policy_action": "REVIEW_HASH_CONTEXT",
+      "target_guidance": "SHA-256/384 for general integrity; Argon2id for password storage",
+      "priority": "HIGH",
+      "affected_findings": 1,
+      "affected_finding_ids": [
+        "F-481172B3BD"
+      ],
+      "transition_status": "REMEDIATION_REQUIRED",
+      "strict_status": "POLICY_REVIEW_REQUIRED"
+    },
+    {
+      "policy_status": "MIGRATION_PLAN_REQUIRED",
+      "policy_action": "MANUAL_REVIEW",
+      "target_guidance": "Review the cryptographic API implementation",
+      "priority": "INFO",
+      "affected_findings": 2,
+      "affected_finding_ids": [
+        "F-A62514EED9",
+        "F-3E8A8C3BDA"
+      ],
+      "transition_status": "MIGRATION_PLAN_REQUIRED",
+      "strict_status": "POLICY_REVIEW_REQUIRED"
+    }
+  ],
+  "transition_roadmap": {
+    "title": "Transition migration roadmap",
+    "purpose": "A staged, source-linked plan for moving from detected classical or legacy cryptography toward quantum-resistant designs where applicable.",
+    "phases": [
+      {
+        "phase": 1,
+        "name": "Discover and classify",
+        "goal": "Confirm each detected use before changing code.",
+        "tasks": [
+          "Inspect the listed source locations and trace each cryptographic call to its protocol purpose.",
+          "Separate key establishment, digital signatures, symmetric encryption, hashing and password storage.",
+          "Record dependent peers, stored data, certificate formats, key sizes and protocol constraints."
+        ],
+        "exit_criteria": "Every finding has an owner, a confirmed use case and an approved target design."
+      },
+      {
+        "phase": 2,
+        "name": "Prepare compatibility and dependencies",
+        "goal": "Prepare libraries, interfaces and rollout controls.",
+        "tasks": [
+          "Select maintained cryptographic providers with support for the required standardized algorithms.",
+          "Check language/runtime versions, provider APIs, key and ciphertext sizes, network limits and interoperability.",
+          "Design versioned message formats and a rollback plan; do not silently change wire formats."
+        ],
+        "exit_criteria": "Provider support and peer compatibility are demonstrated in a non-production environment."
+      },
+      {
+        "phase": 3,
+        "name": "Migrate in controlled stages",
+        "goal": "Replace vulnerable public-key operations and remediate legacy primitives.",
+        "tasks": [
+          "For key establishment, prototype ML-KEM encapsulation/decapsulation and authenticated shared-secret derivation.",
+          "For signatures, evaluate ML-DSA separately; do not substitute a KEM for a signature algorithm.",
+          "For symmetric encryption, use authenticated encryption and enforce unique nonces/IVs with correct tag verification.",
+          "Replace deprecated hashes according to their actual use; do not use a general digest as a password-hashing substitute.",
+          "Use a documented hybrid transition only where protocol design and peer support explicitly permit it."
+        ],
+        "exit_criteria": "Changes pass unit, integration, interoperability and negative tests; no unreviewed cryptographic downgrade is introduced."
+      },
+      {
+        "phase": 4,
+        "name": "Verify, benchmark and deploy",
+        "goal": "Collect evidence before production rollout.",
+        "tasks": [
+          "Test key generation, encapsulation, decapsulation and shared-secret agreement for KEM workflows.",
+          "Test signature generation and verification independently for signature workflows.",
+          "Test authenticated encryption/decryption, nonce handling, tamper rejection and error paths.",
+          "Benchmark latency, throughput, memory and message sizes on target hardware.",
+          "Deploy behind feature flags or staged rollout, monitor failures and retain a rollback procedure."
+        ],
+        "exit_criteria": "Test evidence, benchmark results, compatibility approval and operational rollback readiness are recorded."
+      }
+    ],
+    "algorithm_plans": [
+      {
+        "algorithm": "MD5",
+        "priority": "HIGH",
+        "files": [
+          "src/crypto_sample.py"
+        ],
+        "finding_ids": [
+          "F-481172B3BD"
+        ],
+        "suggested_target": "SHA-256 or SHA-3 for modern digest use; HMAC for keyed authentication",
+        "implementation_guidance": "Determine whether MD5 is used for integrity, identifiers or password storage; password storage needs a dedicated password-hashing design."
+      },
+      {
+        "algorithm": "RSA",
+        "priority": "HIGH",
+        "files": [
+          "src/crypto_sample.py"
+        ],
+        "finding_ids": [
+          "F-85107368C7"
+        ],
+        "suggested_target": "ML-KEM for key establishment; ML-DSA for signatures where signing is required",
+        "implementation_guidance": "Identify whether RSA is used for key transport, encryption or signatures before selecting a replacement."
+      },
+      {
+        "algorithm": "WEAK CONFIGURATION",
+        "priority": "HIGH",
+        "files": [
+          "src/crypto_sample.py"
+        ],
+        "finding_ids": [
+          "F-8D76619F3B"
+        ],
+        "suggested_target": "Review the detected primitive and select a current, standards-aligned replacement based on its actual purpose.",
+        "implementation_guidance": "The scanner label alone does not establish the protocol role; confirm source-level usage before choosing a replacement."
+      },
+      {
+        "algorithm": "CRYPTOGRAPHIC API",
+        "priority": "INFO",
+        "files": [
+          "src/crypto_sample.py"
+        ],
+        "finding_ids": [
+          "F-A62514EED9",
+          "F-3E8A8C3BDA"
+        ],
+        "suggested_target": "Review the detected primitive and select a current, standards-aligned replacement based on its actual purpose.",
+        "implementation_guidance": "The scanner label alone does not establish the protocol role; confirm source-level usage before choosing a replacement."
+      }
+    ],
+    "governance": [
+      "Assign an owner and target date to each finding.",
+      "Require security review for protocol, key lifecycle and format changes.",
+      "Treat scanner detections as leads that require source and design confirmation."
+    ],
+    "limitations": [
+      "This roadmap is guidance, not an automatic code rewrite.",
+      "ML-KEM is for key establishment, not digital signatures; ML-DSA is a signature scheme.",
+      "AES is symmetric cryptography and is not itself a PQC algorithm.",
+      "Do not deploy hybrid or replacement protocols without peer interoperability and cryptographic design review."
+    ]
+  },
+  "policy_profile_comparison": {
+    "profiles": {
+      "TRANSITION": {
+        "total_findings": 5,
+        "status_counts": {
+          "MIGRATION_PLAN_REQUIRED": 3,
+          "REMEDIATION_REQUIRED": 2
+        }
+      },
+      "STRICT": {
+        "total_findings": 5,
+        "status_counts": {
+          "POLICY_REVIEW_REQUIRED": 4,
+          "REMEDIATION_REQUIRED": 1
+        }
+      }
+    },
+    "changed_findings_count": 4,
+    "changed_findings": [
+      {
+        "finding_id": "F-A62514EED9",
+        "algorithm": "Cryptographic API",
+        "file": "src/crypto_sample.py",
+        "line_number": 6,
+        "transition_status": "MIGRATION_PLAN_REQUIRED",
+        "strict_status": "POLICY_REVIEW_REQUIRED",
+        "policy_action": "MANUAL_REVIEW"
+      },
+      {
+        "finding_id": "F-85107368C7",
+        "algorithm": "RSA",
+        "file": "src/crypto_sample.py",
+        "line_number": 6,
+        "transition_status": "MIGRATION_PLAN_REQUIRED",
+        "strict_status": "POLICY_REVIEW_REQUIRED",
+        "policy_action": "PLAN_PQC_MIGRATION"
+      },
+      {
+        "finding_id": "F-3E8A8C3BDA",
+        "algorithm": "Cryptographic API",
+        "file": "src/crypto_sample.py",
+        "line_number": 11,
+        "transition_status": "MIGRATION_PLAN_REQUIRED",
+        "strict_status": "POLICY_REVIEW_REQUIRED",
+        "policy_action": "MANUAL_REVIEW"
+      },
+      {
+        "finding_id": "F-481172B3BD",
+        "algorithm": "MD5",
+        "file": "src/crypto_sample.py",
+        "line_number": 11,
+        "transition_status": "REMEDIATION_REQUIRED",
+        "strict_status": "POLICY_REVIEW_REQUIRED",
+        "policy_action": "REVIEW_HASH_CONTEXT"
+      }
+    ],
+    "interpretation": "Both profiles use the same scanner detections. The profile changes governance classification and required action, not the source findings or readiness heuristic."
+  },
+  "findings": [
+    {
+      "finding_id": "F-85107368C7",
+      "file": "src/crypto_sample.py",
+      "line_number": 6,
+      "algorithm": "RSA",
+      "algorithm_type": "Asymmetric",
+      "severity": "HIGH",
+      "finding": "Migration planning",
+      "recommendation": "Review and plan post-quantum migration",
+      "policy_profile": "TRANSITION",
+      "policy_action": "PLAN_PQC_MIGRATION",
+      "target_guidance": "ML-KEM for key establishment; ML-DSA for signatures",
+      "policy_priority": "HIGH",
+      "policy_rationale": "Classify the RSA operation first; do not perform a blind algorithm substitution.",
+      "policy_status": "MIGRATION_PLAN_REQUIRED",
+      "policy_status_explanation": "Transition policy permits a managed migration plan for this finding.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    },
+    {
+      "finding_id": "F-481172B3BD",
+      "file": "src/crypto_sample.py",
+      "line_number": 11,
+      "algorithm": "MD5",
+      "algorithm_type": "Hashing",
+      "severity": "HIGH",
+      "finding": "Deprecated / weak",
+      "recommendation": "Replace or redesign this cryptographic usage",
+      "policy_profile": "TRANSITION",
+      "policy_action": "REVIEW_HASH_CONTEXT",
+      "target_guidance": "SHA-256/384 for general integrity; Argon2id for password storage",
+      "policy_priority": "HIGH",
+      "policy_rationale": "Do not replace password hashing with a fast digest; determine the use case.",
+      "policy_status": "REMEDIATION_REQUIRED",
+      "policy_status_explanation": "Direct remediation is required before this finding can be closed.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    },
+    {
+      "finding_id": "F-8D76619F3B",
+      "file": "src/crypto_sample.py",
+      "line_number": 11,
+      "algorithm": "Weak Configuration",
+      "algorithm_type": "Configuration",
+      "severity": "HIGH",
+      "finding": "MD5 is unsuitable for security-sensitive hashing",
+      "recommendation": "Review and replace the weak configuration",
+      "policy_profile": "TRANSITION",
+      "policy_action": "REMEDIATE_CONFIGURATION",
+      "target_guidance": "Remove weak protocol/configuration and validate secure defaults",
+      "policy_priority": "HIGH",
+      "policy_rationale": "Weak configuration needs direct remediation and regression testing.",
+      "policy_status": "REMEDIATION_REQUIRED",
+      "policy_status_explanation": "Direct remediation is required before this finding can be closed.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    },
+    {
+      "finding_id": "F-A62514EED9",
+      "file": "src/crypto_sample.py",
+      "line_number": 6,
+      "algorithm": "Cryptographic API",
+      "algorithm_type": "Implementation",
+      "severity": "INFO",
+      "finding": "Cryptographic API usage detected through Python AST",
+      "recommendation": "Review the cryptographic API implementation",
+      "policy_profile": "TRANSITION",
+      "policy_action": "MANUAL_REVIEW",
+      "target_guidance": "Review the cryptographic API implementation",
+      "policy_priority": "INFO",
+      "policy_rationale": "No dedicated rule exists in the current Q-SHIELD policy catalog.",
+      "policy_status": "MIGRATION_PLAN_REQUIRED",
+      "policy_status_explanation": "Transition policy permits a managed migration plan for this finding.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    },
+    {
+      "finding_id": "F-3E8A8C3BDA",
+      "file": "src/crypto_sample.py",
+      "line_number": 11,
+      "algorithm": "Cryptographic API",
+      "algorithm_type": "Implementation",
+      "severity": "INFO",
+      "finding": "Cryptographic API usage detected through Python AST",
+      "recommendation": "Review the cryptographic API implementation",
+      "policy_profile": "TRANSITION",
+      "policy_action": "MANUAL_REVIEW",
+      "target_guidance": "Review the cryptographic API implementation",
+      "policy_priority": "INFO",
+      "policy_rationale": "No dedicated rule exists in the current Q-SHIELD policy catalog.",
+      "policy_status": "MIGRATION_PLAN_REQUIRED",
+      "policy_status_explanation": "Transition policy permits a managed migration plan for this finding.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    }
+  ],
+  "verification_evidence": {
+    "static_source_presence": {
+      "ML-KEM": false,
+      "ML-DSA": false,
+      "SLH-DSA": false
+    },
+    "source_evidence": [],
+    "verification_level": "NO_SOURCE_EVIDENCE",
+    "source_checks": {
+      "mlkem_provider": false,
+      "mlkem_key_generation": false,
+      "mlkem_public_key": false,
+      "mlkem_encapsulation": false,
+      "mlkem_decapsulation": false,
+      "mlkem_shared_secret_equality": false,
+      "mlkem_hkdf_derivation": false,
+      "mlkem_aead_encryption": false,
+      "mlkem_aead_decryption": false,
+      "mldsa_provider": false,
+      "mldsa_key_generation": false,
+      "mldsa_public_key": false,
+      "mldsa_signing": false,
+      "mldsa_verification": false,
+      "mldsa_negative_verification_case": false,
+      "slhdsa_provider": false,
+      "slhdsa_key_generation": false,
+      "slhdsa_public_key": false,
+      "slhdsa_signing": false,
+      "slhdsa_verification": false,
+      "slhdsa_negative_verification_case": false
+    },
+    "source_checks_passed": 0,
+    "source_checks_total": 21,
+    "provider_self_test": {
+      "status": "NOT_RUN",
+      "note": "Provider self-test is separate and does not execute or verify the uploaded application."
+    },
+    "uploaded_code_executed": false,
+    "interpretation": "Static source checks are shared with Project Comparison. They do not prove correct parameters, key lifecycle, protocol integration, interoperability or runtime behavior."
+  },
+  "summary": {
+    "total_findings": 5,
+    "status_counts": {
+      "MIGRATION_PLAN_REQUIRED": 3,
+      "REMEDIATION_REQUIRED": 2
+    },
+    "pending_decisions": 5,
+    "critical_or_high": 3,
+    "decision_counts": {
+      "PENDING": 5,
+      "APPROVED": 0,
+      "EXCEPTION": 0,
+      "DEFERRED": 0
+    },
+    "scanned_files": 1,
+    "policy_profile": "TRANSITION"
+  },
+  "audit_events": [
+    {
+      "event": "END_TO_END_AUDIT_CREATED",
+      "timestamp": "2026-12-30T12:40:41.810057+00:00",
+      "actor": "system",
+      "details": "Static scan, inventory aggregation, policy recommendations, readiness heuristic and evidence aggregation completed."
+    }
+  ],
+  "limitations": [
+    "Static analysis only; uploaded project code is never executed.",
+    "Readiness score is a heuristic and is not certification.",
+    "Findings may include false positives or false negatives.",
+    "No source files are modified; uploaded source is not retained.",
+    "Runtime provider self-tests and detailed ML-KEM/ML-DSA verification remain separate evidence sources.",
+    "Human decisions are governance records, not source remediation."
+  ]
+}

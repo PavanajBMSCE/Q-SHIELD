@@ -1,0 +1,149 @@
+{
+  "job_id": "a025b9ca-d81f-48db-8461-16f9a7c31fa1",
+  "created_at": "2026-12-28T10:44:36.517260+00:00",
+  "policy_name": "Q-SHIELD PQC Migration Governance Policy",
+  "policy_version": "1.0",
+  "policy_profile": "TRANSITION",
+  "source_filename": "policy-test.zip",
+  "source_sha256": "231022c2fd5c8f54f4e7f9e46f3c620a6ef887b341c692ee368ae8f57097e931",
+  "source_modified": false,
+  "scanned_files": [
+    "src/crypto.py"
+  ],
+  "findings": [
+    {
+      "finding_id": "F-C580A7FBDC",
+      "file": "src/crypto.py",
+      "line_number": 3,
+      "algorithm": "RSA",
+      "algorithm_type": "Asymmetric",
+      "severity": "HIGH",
+      "finding": "Migration planning",
+      "recommendation": "Review and plan post-quantum migration",
+      "policy_profile": "TRANSITION",
+      "policy_action": "PLAN_PQC_MIGRATION",
+      "target_guidance": "ML-KEM for key establishment; ML-DSA for signatures",
+      "policy_priority": "HIGH",
+      "policy_rationale": "Classify the RSA operation first; do not perform a blind algorithm substitution.",
+      "policy_status": "MIGRATION_PLAN_REQUIRED",
+      "policy_status_explanation": "Transition policy permits a managed migration plan for this finding.",
+      "decision": "APPROVE_REMEDIATION_PLAN",
+      "decision_note": "Approved for remediation planning and controlled testing.",
+      "exception_expiry": null,
+      "decision_actor": "security-reviewer",
+      "decision_timestamp": "2026-12-28T10:44:36.520001+00:00"
+    },
+    {
+      "finding_id": "F-F70BA74CD1",
+      "file": "src/crypto.py",
+      "line_number": 4,
+      "algorithm": "MD5",
+      "algorithm_type": "Hashing",
+      "severity": "HIGH",
+      "finding": "Deprecated / weak",
+      "recommendation": "Replace or redesign this cryptographic usage",
+      "policy_profile": "TRANSITION",
+      "policy_action": "REVIEW_HASH_CONTEXT",
+      "target_guidance": "SHA-256/384 for general integrity; Argon2id for password storage",
+      "policy_priority": "HIGH",
+      "policy_rationale": "Do not replace password hashing with a fast digest; determine the use case.",
+      "policy_status": "REMEDIATION_REQUIRED",
+      "policy_status_explanation": "Direct remediation is required before this finding can be closed.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    },
+    {
+      "finding_id": "F-1362FDB147",
+      "file": "src/crypto.py",
+      "line_number": 4,
+      "algorithm": "Weak Configuration",
+      "algorithm_type": "Configuration",
+      "severity": "HIGH",
+      "finding": "MD5 is unsuitable for security-sensitive hashing",
+      "recommendation": "Review and replace the weak configuration",
+      "policy_profile": "TRANSITION",
+      "policy_action": "REMEDIATE_CONFIGURATION",
+      "target_guidance": "Remove weak protocol/configuration and validate secure defaults",
+      "policy_priority": "HIGH",
+      "policy_rationale": "Weak configuration needs direct remediation and regression testing.",
+      "policy_status": "REMEDIATION_REQUIRED",
+      "policy_status_explanation": "Direct remediation is required before this finding can be closed.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    },
+    {
+      "finding_id": "F-46A6037DAD",
+      "file": "src/crypto.py",
+      "line_number": 3,
+      "algorithm": "Cryptographic API",
+      "algorithm_type": "Implementation",
+      "severity": "INFO",
+      "finding": "Cryptographic API usage detected through Python AST",
+      "recommendation": "Review the cryptographic API implementation",
+      "policy_profile": "TRANSITION",
+      "policy_action": "MANUAL_REVIEW",
+      "target_guidance": "Review the cryptographic API implementation",
+      "policy_priority": "INFO",
+      "policy_rationale": "No dedicated rule exists in the current Q-SHIELD policy catalog.",
+      "policy_status": "MIGRATION_PLAN_REQUIRED",
+      "policy_status_explanation": "Transition policy permits a managed migration plan for this finding.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    },
+    {
+      "finding_id": "F-5EC36A1A57",
+      "file": "src/crypto.py",
+      "line_number": 4,
+      "algorithm": "Cryptographic API",
+      "algorithm_type": "Implementation",
+      "severity": "INFO",
+      "finding": "Cryptographic API usage detected through Python AST",
+      "recommendation": "Review the cryptographic API implementation",
+      "policy_profile": "TRANSITION",
+      "policy_action": "MANUAL_REVIEW",
+      "target_guidance": "Review the cryptographic API implementation",
+      "policy_priority": "INFO",
+      "policy_rationale": "No dedicated rule exists in the current Q-SHIELD policy catalog.",
+      "policy_status": "MIGRATION_PLAN_REQUIRED",
+      "policy_status_explanation": "Transition policy permits a managed migration plan for this finding.",
+      "decision": "PENDING",
+      "decision_note": null,
+      "exception_expiry": null
+    }
+  ],
+  "summary": {
+    "total_findings": 5,
+    "status_counts": {
+      "MIGRATION_PLAN_REQUIRED": 3,
+      "REMEDIATION_REQUIRED": 2
+    },
+    "pending_decisions": 4,
+    "critical_or_high": 3
+  },
+  "audit_events": [
+    {
+      "event": "POLICY_EVALUATED",
+      "timestamp": "2026-12-28T10:44:36.517260+00:00",
+      "actor": "system",
+      "details": "Static findings evaluated against the selected migration policy."
+    },
+    {
+      "event": "APPROVE_REMEDIATION_PLAN",
+      "finding_id": "F-C580A7FBDC",
+      "timestamp": "2026-12-28T10:44:36.520001+00:00",
+      "actor": "security-reviewer",
+      "details": "Approved for remediation planning and controlled testing.",
+      "exception_expiry": null
+    }
+  ],
+  "limitations": [
+    "Static scanner findings are candidates and may include false positives or miss runtime behavior.",
+    "RSA/ECC findings require operation classification: key establishment, signatures and other uses have different migration targets.",
+    "No source code is changed by this policy workflow.",
+    "Exceptions require a rationale, accountable owner and future expiry date.",
+    "This workflow is not a certification or a substitute for a full cryptographic inventory and security review."
+  ]
+}

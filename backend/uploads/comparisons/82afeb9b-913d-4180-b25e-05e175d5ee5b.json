@@ -1,0 +1,1625 @@
+{
+  "product": "Q-SHIELD",
+  "module": 8,
+  "comparison_id": "82afeb9b-913d-4180-b25e-05e175d5ee5b",
+  "created_at": "2026-12-30T12:34:05.706352+00:00",
+  "before": {
+    "project_name": "P14 Synthetic Classical Project",
+    "filename": "P14_before_synthetic.zip",
+    "archive_bytes": 1294,
+    "archive_sha256": "b55e4802c10f5423ce39fe7e5795930857ccf6788e55bf71dede4929f0666cb1",
+    "analysis": {
+      "file_count": 10,
+      "total_findings": 7,
+      "severity": {
+        "CRITICAL": 0,
+        "HIGH": 3,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "INFO": 4
+      },
+      "algorithms": {
+        "AES": 3,
+        "RSA": 3,
+        "MD5": 3,
+        "ECC": 3,
+        "SHA-256": 2
+      },
+      "pqc_algorithms": {},
+      "pqc_evidence": [],
+      "legacy_pqc_names": {},
+      "legacy_pqc_evidence": [],
+      "pqc_verification_note": "Standardized algorithm identifiers and legacy aliases are reported separately. Static references are not proof of a correct implementation.",
+      "classical_algorithm_findings": 9,
+      "readiness": {
+        "readiness_score": 25,
+        "score": 25,
+        "risk_level": "CRITICAL",
+        "overall_risk_level": "CRITICAL",
+        "score_band_risk_level": "CRITICAL",
+        "score_band_label": "Critical score band (heuristic only)",
+        "readiness_label": "Critical score band (heuristic only)",
+        "risk_level_basis": "The score-derived CRITICAL classification is retained; residual RSA/ECC inventory exposure is also present and requires migration or documented exception review.",
+        "risk_floor": {
+          "minimum_risk_level": "HIGH",
+          "applied": false,
+          "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+        },
+        "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+        "base_score": 100,
+        "total_risk_points": 75,
+        "risk_breakdown": {
+          "quantum_vulnerable": {
+            "count": 6,
+            "points_per_record": 20,
+            "uncapped_deduction": 120,
+            "deduction_cap": 40,
+            "deduction": 40,
+            "cap_reached": true,
+            "records_beyond_cap": 4
+          },
+          "deprecated_algorithms": {
+            "count": 3,
+            "points_per_record": 10,
+            "uncapped_deduction": 30,
+            "deduction_cap": 30,
+            "deduction": 30,
+            "cap_reached": true,
+            "records_beyond_cap": 0
+          },
+          "critical_findings": {
+            "count": 0,
+            "points_per_record": 5,
+            "uncapped_deduction": 0,
+            "deduction_cap": 15,
+            "deduction": 0,
+            "cap_reached": false,
+            "records_beyond_cap": 0
+          },
+          "weak_configurations": {
+            "count": 1,
+            "points_per_record": 5,
+            "uncapped_deduction": 5,
+            "deduction_cap": 15,
+            "deduction": 5,
+            "cap_reached": false,
+            "records_beyond_cap": 0
+          }
+        },
+        "reasons": [
+          {
+            "category": "Quantum-vulnerable cryptography",
+            "count": 6,
+            "deduction": 40,
+            "details": "6 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+          },
+          {
+            "category": "Deprecated algorithms",
+            "count": 3,
+            "deduction": 30,
+            "details": "3 MD5, SHA-1 or DES inventory records detected."
+          },
+          {
+            "category": "Weak configurations",
+            "count": 1,
+            "deduction": 5,
+            "details": "1 distinct weak configuration findings detected."
+          }
+        ],
+        "quantum_vulnerable_present": true,
+        "quantum_vulnerable_records": 6,
+        "quantum_risk_warning": "6 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+        "saturated_categories": [
+          "quantum_vulnerable",
+          "deprecated_algorithms"
+        ],
+        "cap_warning": "One or more deduction caps were reached. Additional records in those categories do not lower the score further. Review the reported counts and residual findings; the score may not distinguish projects with different exposure counts.",
+        "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+        "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+      },
+      "findings": [
+        {
+          "file_name": "digest.py",
+          "line_number": 1,
+          "algorithm": "Cryptographic API",
+          "algorithm_type": "Implementation",
+          "detected_usage": "md5",
+          "evidence_kind": "python_ast_call",
+          "finding": "Cryptographic API usage detected through Python AST",
+          "severity": "INFO",
+          "recommendation": "Review the cryptographic API implementation"
+        },
+        {
+          "file_name": "digest.py",
+          "line_number": 1,
+          "algorithm": "MD5",
+          "algorithm_type": "Hashing",
+          "detected_usage": "digest = hashlib.md5(payload)",
+          "evidence_kind": "source_reference",
+          "finding": "Deprecated / weak",
+          "severity": "HIGH",
+          "recommendation": "Replace or redesign this cryptographic usage"
+        },
+        {
+          "file_name": "digest.py",
+          "line_number": 1,
+          "algorithm": "Weak Configuration",
+          "algorithm_type": "Configuration",
+          "detected_usage": "digest = hashlib.md5(payload)",
+          "evidence_kind": "source_code_pattern",
+          "finding": "MD5 is unsuitable for security-sensitive hashing",
+          "severity": "HIGH",
+          "recommendation": "Review and replace the weak configuration"
+        },
+        {
+          "file_name": "kem.py",
+          "line_number": 1,
+          "algorithm": "RSA",
+          "algorithm_type": "Asymmetric",
+          "detected_usage": "algorithm = \"RSA\"",
+          "evidence_kind": "configuration_value",
+          "finding": "Migration planning",
+          "severity": "HIGH",
+          "recommendation": "Review and plan post-quantum migration"
+        },
+        {
+          "file_name": "new_alg.py",
+          "line_number": 1,
+          "algorithm": "Cryptographic API",
+          "algorithm_type": "Implementation",
+          "detected_usage": "sha256",
+          "evidence_kind": "python_ast_call",
+          "finding": "Cryptographic API usage detected through Python AST",
+          "severity": "INFO",
+          "recommendation": "Review the cryptographic API implementation"
+        },
+        {
+          "file_name": "new_alg.py",
+          "line_number": 1,
+          "algorithm": "SHA-256",
+          "algorithm_type": "Hashing",
+          "detected_usage": "digest = hashlib.sha256(payload)",
+          "evidence_kind": "source_reference",
+          "finding": "Modern digest adoption",
+          "severity": "INFO",
+          "recommendation": "Modern digest detected; confirm intended use and protocol compatibility."
+        },
+        {
+          "file_name": "unchanged.py",
+          "line_number": 1,
+          "algorithm": "AES",
+          "algorithm_type": "Symmetric",
+          "detected_usage": "cipher = \"AES-256-GCM\"",
+          "evidence_kind": "configuration_value",
+          "finding": "Authenticated encryption adoption",
+          "severity": "INFO",
+          "recommendation": "AES-GCM provides authenticated encryption; verify nonce uniqueness, authentication-tag handling and associated-data consistency."
+        }
+      ],
+      "files": {
+        "cipher.py": {
+          "lines": 1,
+          "sha256": "ee0028e59a2a0521556b094f5c13038b2c98b5a95b9c4143e312da121902d103",
+          "bytes": 21
+        },
+        "comment_doc.py": {
+          "lines": 3,
+          "sha256": "aefc001a66e71aa75747d88dfa3378e2ede4a01c9098b7750e44b406f988abfd",
+          "bytes": 50
+        },
+        "digest.py": {
+          "lines": 1,
+          "sha256": "9df81c750dba2771b318f22776ba7a650fc546b0ff870a7c54af7941b8580839",
+          "bytes": 30
+        },
+        "gone_crypto.py": {
+          "lines": 1,
+          "sha256": "48fa3e78a8a6a7358422cc31856de0d5fc56c7d0a30d5fba7397de2f51f5438c",
+          "bytes": 22
+        },
+        "kem.py": {
+          "lines": 1,
+          "sha256": "b03f011ee01f1d1525c6f2ddb5c744e1dbe38daa9e24ff935fd4597052838c80",
+          "bytes": 18
+        },
+        "multi.py": {
+          "lines": 2,
+          "sha256": "64025666f1ebe6292d8994bc985d4af9d174e0f406a2f2dec8da9fdf600e5d6a",
+          "bytes": 36
+        },
+        "new_alg.py": {
+          "lines": 1,
+          "sha256": "c2ef1c87836bba72ee5e275960214b1f37cf5e229aa7f36a5fca03c1ce11f378",
+          "bytes": 33
+        },
+        "rename_old.py": {
+          "lines": 1,
+          "sha256": "9e6f119c79c6b13c533a59cf718a09bcecbc56011cd06ca4669ed7611736f5cf",
+          "bytes": 22
+        },
+        "retained.py": {
+          "lines": 2,
+          "sha256": "d87fdfcdd2e81dd23fe77c0d4c5410562790b09bfce14cbf4c5ad2fd79080c2f",
+          "bytes": 35
+        },
+        "unchanged.py": {
+          "lines": 1,
+          "sha256": "15ad0ca4cc54d2cc8f7fccaedfa7674091e969403ddf4aaf6afe575919363507",
+          "bytes": 23
+        }
+      },
+      "source_bytes": 290,
+      "performance": {
+        "scanner_detection_ms": 7.3167,
+        "inventory_generation_ms": 0.9551,
+        "readiness_scoring_ms": 0.2333,
+        "analysis_total_ms": 8.6899,
+        "files_processed": 10,
+        "source_bytes_processed": 290
+      }
+    }
+  },
+  "after": {
+    "project_name": "P14 Synthetic Migrated Project",
+    "filename": "P14_after_synthetic.zip",
+    "archive_bytes": 1340,
+    "archive_sha256": "484eb335ad020028dc4848a93796306467786085595147d38a915569ee29ece8",
+    "analysis": {
+      "file_count": 10,
+      "total_findings": 6,
+      "severity": {
+        "CRITICAL": 0,
+        "HIGH": 0,
+        "MEDIUM": 0,
+        "LOW": 0,
+        "INFO": 6
+      },
+      "algorithms": {
+        "AES": 3,
+        "RSA": 1,
+        "MD5": 1,
+        "SHA-512": 2,
+        "SHA-256": 2,
+        "SHA-384": 1,
+        "ECC": 2
+      },
+      "pqc_algorithms": {},
+      "pqc_evidence": [],
+      "legacy_pqc_names": {},
+      "legacy_pqc_evidence": [],
+      "pqc_verification_note": "Standardized algorithm identifiers and legacy aliases are reported separately. Static references are not proof of a correct implementation.",
+      "classical_algorithm_findings": 4,
+      "readiness": {
+        "readiness_score": 50,
+        "score": 50,
+        "risk_level": "HIGH",
+        "overall_risk_level": "HIGH",
+        "score_band_risk_level": "HIGH",
+        "score_band_label": "Low score band (heuristic only)",
+        "readiness_label": "Low score band (heuristic only)",
+        "risk_level_basis": "The score-derived HIGH classification is retained; residual RSA/ECC inventory exposure is also present and requires migration or documented exception review.",
+        "risk_floor": {
+          "minimum_risk_level": "HIGH",
+          "applied": false,
+          "reason": "Detected RSA/ECC inventory prevents a LOW or MODERATE overall risk label."
+        },
+        "quantum_risk_status": "RESIDUAL_EXPOSURE_DETECTED",
+        "base_score": 100,
+        "total_risk_points": 50,
+        "risk_breakdown": {
+          "quantum_vulnerable": {
+            "count": 3,
+            "points_per_record": 20,
+            "uncapped_deduction": 60,
+            "deduction_cap": 40,
+            "deduction": 40,
+            "cap_reached": true,
+            "records_beyond_cap": 1
+          },
+          "deprecated_algorithms": {
+            "count": 1,
+            "points_per_record": 10,
+            "uncapped_deduction": 10,
+            "deduction_cap": 30,
+            "deduction": 10,
+            "cap_reached": false,
+            "records_beyond_cap": 0
+          },
+          "critical_findings": {
+            "count": 0,
+            "points_per_record": 5,
+            "uncapped_deduction": 0,
+            "deduction_cap": 15,
+            "deduction": 0,
+            "cap_reached": false,
+            "records_beyond_cap": 0
+          },
+          "weak_configurations": {
+            "count": 0,
+            "points_per_record": 5,
+            "uncapped_deduction": 0,
+            "deduction_cap": 15,
+            "deduction": 0,
+            "cap_reached": false,
+            "records_beyond_cap": 0
+          }
+        },
+        "reasons": [
+          {
+            "category": "Quantum-vulnerable cryptography",
+            "count": 3,
+            "deduction": 40,
+            "details": "3 RSA/ECC inventory records detected. These public-key algorithms are vulnerable to sufficiently capable quantum computers."
+          },
+          {
+            "category": "Deprecated algorithms",
+            "count": 1,
+            "deduction": 10,
+            "details": "1 MD5, SHA-1 or DES inventory records detected."
+          }
+        ],
+        "quantum_vulnerable_present": true,
+        "quantum_vulnerable_records": 3,
+        "quantum_risk_warning": "3 RSA/ECC inventory record(s) remain. The heuristic score band does not establish quantum resistance; a minimum HIGH overall risk classification applies until these records are migrated or covered by a documented exception review.",
+        "saturated_categories": [
+          "quantum_vulnerable"
+        ],
+        "cap_warning": "One or more deduction caps were reached. Additional records in those categories do not lower the score further. Review the reported counts and residual findings; the score may not distinguish projects with different exposure counts.",
+        "scoring_method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings.",
+        "method": "Shared rule-based weighted risk deductions using inventory records and deduplicated critical/weak findings."
+      },
+      "findings": [
+        {
+          "file_name": "kem.py",
+          "line_number": 1,
+          "algorithm": "ML-KEM",
+          "algorithm_type": "Post-quantum key encapsulation",
+          "detected_usage": "algorithm = \"ML-KEM-768\"",
+          "evidence_kind": "configuration_value",
+          "finding": "Post-quantum algorithm reference",
+          "severity": "INFO",
+          "recommendation": "Static PQC family reference detected. Verify the parameter set, required operations, provider support, key lifecycle and application-level behaviour; this reference is not proof of a valid PQC implementation."
+        },
+        {
+          "file_name": "new_alg.py",
+          "line_number": 1,
+          "algorithm": "Cryptographic API",
+          "algorithm_type": "Implementation",
+          "detected_usage": "sha256",
+          "evidence_kind": "python_ast_call",
+          "finding": "Cryptographic API usage detected through Python AST",
+          "severity": "INFO",
+          "recommendation": "Review the cryptographic API implementation"
+        },
+        {
+          "file_name": "new_alg.py",
+          "line_number": 1,
+          "algorithm": "SHA-256",
+          "algorithm_type": "Hashing",
+          "detected_usage": "digest = hashlib.sha256(payload)",
+          "evidence_kind": "source_reference",
+          "finding": "Modern digest adoption",
+          "severity": "INFO",
+          "recommendation": "Modern digest detected; confirm intended use and protocol compatibility."
+        },
+        {
+          "file_name": "new_alg.py",
+          "line_number": 2,
+          "algorithm": "Cryptographic API",
+          "algorithm_type": "Implementation",
+          "detected_usage": "sha512",
+          "evidence_kind": "python_ast_call",
+          "finding": "Cryptographic API usage detected through Python AST",
+          "severity": "INFO",
+          "recommendation": "Review the cryptographic API implementation"
+        },
+        {
+          "file_name": "new_alg.py",
+          "line_number": 2,
+          "algorithm": "SHA-512",
+          "algorithm_type": "Hashing",
+          "detected_usage": "secondary = hashlib.sha512(payload)",
+          "evidence_kind": "source_reference",
+          "finding": "Modern digest adoption",
+          "severity": "INFO",
+          "recommendation": "Modern digest detected; confirm intended use and protocol compatibility."
+        },
+        {
+          "file_name": "unchanged.py",
+          "line_number": 1,
+          "algorithm": "AES",
+          "algorithm_type": "Symmetric",
+          "detected_usage": "cipher = \"AES-256-GCM\"",
+          "evidence_kind": "configuration_value",
+          "finding": "Authenticated encryption adoption",
+          "severity": "INFO",
+          "recommendation": "AES-GCM provides authenticated encryption; verify nonce uniqueness, authentication-tag handling and associated-data consistency."
+        }
+      ],
+      "files": {
+        "cipher.py": {
+          "lines": 1,
+          "sha256": "b4472174911f91b0321e0a84f05b102c04d0f198b1863c8ad0211ef3970091a5",
+          "bytes": 21
+        },
+        "comment_doc.py": {
+          "lines": 3,
+          "sha256": "aefc001a66e71aa75747d88dfa3378e2ede4a01c9098b7750e44b406f988abfd",
+          "bytes": 50
+        },
+        "digest.py": {
+          "lines": 1,
+          "sha256": "82c90619dbc02ff6f50763fd2db8534082020732e2d9858f6869abd0c30a5377",
+          "bytes": 23
+        },
+        "kem.py": {
+          "lines": 1,
+          "sha256": "5033c880f7fa0315e2e61d9096bfe17761394326673e0d940c0518b5354e011f",
+          "bytes": 25
+        },
+        "multi.py": {
+          "lines": 2,
+          "sha256": "65b03ac383ada661c4ceab9c1fcb92c2f408d55233248a2a7eb65bda7cc90f7c",
+          "bytes": 47
+        },
+        "new_alg.py": {
+          "lines": 2,
+          "sha256": "089d7f5f88e403412a06ffbcf421da8dd23a9e90ebf22f2bcfa1d0aec01b31b2",
+          "bytes": 69
+        },
+        "new_source.py": {
+          "lines": 1,
+          "sha256": "8b0705cca7bc12661aab90f47905e23c0440380b48002ec01e8799f1d4d44ecb",
+          "bytes": 19
+        },
+        "rename_new.py": {
+          "lines": 1,
+          "sha256": "9e6f119c79c6b13c533a59cf718a09bcecbc56011cd06ca4669ed7611736f5cf",
+          "bytes": 22
+        },
+        "retained.py": {
+          "lines": 3,
+          "sha256": "f766385edb6bce62559706066925e5f58a9e8320e0392c89358aa76609a4da10",
+          "bytes": 58
+        },
+        "unchanged.py": {
+          "lines": 1,
+          "sha256": "15ad0ca4cc54d2cc8f7fccaedfa7674091e969403ddf4aaf6afe575919363507",
+          "bytes": 23
+        }
+      },
+      "source_bytes": 357,
+      "performance": {
+        "scanner_detection_ms": 6.6262,
+        "inventory_generation_ms": 1.4254,
+        "readiness_scoring_ms": 0.1769,
+        "analysis_total_ms": 8.379,
+        "files_processed": 10,
+        "source_bytes_processed": 357
+      }
+    }
+  },
+  "comparison": {
+    "algorithm_transition_ledger": {
+      "method": "PER_FILE_STATIC_SOURCE_EVIDENCE; comments and Python docstrings excluded; identical-content renames paired only as file identity hints",
+      "entries": [
+        {
+          "before_file": "cipher.py",
+          "after_file": "cipher.py",
+          "file_pairing": "SAME_PATH",
+          "file_status": "MODIFIED",
+          "retained_algorithms": [],
+          "removed_algorithms": [
+            "AES-256-CBC"
+          ],
+          "added_algorithms": [
+            "AES-256-GCM"
+          ],
+          "transitions": [
+            {
+              "from": "AES-256-CBC",
+              "to": "AES-256-GCM",
+              "classification": "CONVENTIONAL_HARDENING_CANDIDATE",
+              "status": "CANDIDATE_REPLACEMENT_REQUIRES_REVIEW",
+              "before_evidence": [
+                {
+                  "line": 1,
+                  "evidence": "mode = \"AES-256-CBC\""
+                }
+              ],
+              "after_evidence": [
+                {
+                  "line": 1,
+                  "evidence": "mode = \"AES-256-GCM\""
+                }
+              ],
+              "note": "Source-level co-occurrence in one file is a candidate transition, not proof of equivalent function, secure integration or successful remediation."
+            }
+          ],
+          "before_evidence": {
+            "AES-256-CBC": [
+              {
+                "line": 1,
+                "evidence": "mode = \"AES-256-CBC\""
+              }
+            ]
+          },
+          "after_evidence": {
+            "AES-256-GCM": [
+              {
+                "line": 1,
+                "evidence": "mode = \"AES-256-GCM\""
+              }
+            ]
+          }
+        },
+        {
+          "before_file": "comment_doc.py",
+          "after_file": "comment_doc.py",
+          "file_pairing": "SAME_PATH",
+          "file_status": "UNCHANGED",
+          "retained_algorithms": [],
+          "removed_algorithms": [],
+          "added_algorithms": [],
+          "transitions": [],
+          "before_evidence": {},
+          "after_evidence": {}
+        },
+        {
+          "before_file": "digest.py",
+          "after_file": "digest.py",
+          "file_pairing": "SAME_PATH",
+          "file_status": "MODIFIED",
+          "retained_algorithms": [],
+          "removed_algorithms": [
+            "MD5"
+          ],
+          "added_algorithms": [],
+          "transitions": [
+            {
+              "from": [
+                "MD5"
+              ],
+              "to": [],
+              "classification": "ALGORITHM_REMOVED_WITHOUT_DETECTED_REPLACEMENT",
+              "status": "MANUAL_REVIEW_REQUIRED",
+              "before_evidence": {
+                "MD5": [
+                  {
+                    "line": 1,
+                    "evidence": "digest = hashlib.md5(payload)"
+                  }
+                ]
+              },
+              "after_evidence": {},
+              "note": "No replacement algorithm was detected in the paired file. Absence of a detector match is not proof that cryptography was removed safely."
+            }
+          ],
+          "before_evidence": {
+            "MD5": [
+              {
+                "line": 1,
+                "evidence": "digest = hashlib.md5(payload)"
+              }
+            ]
+          },
+          "after_evidence": {}
+        },
+        {
+          "before_file": "kem.py",
+          "after_file": "kem.py",
+          "file_pairing": "SAME_PATH",
+          "file_status": "MODIFIED",
+          "retained_algorithms": [],
+          "removed_algorithms": [
+            "RSA"
+          ],
+          "added_algorithms": [
+            "ML-KEM"
+          ],
+          "transitions": [
+            {
+              "from": "RSA",
+              "to": "ML-KEM",
+              "classification": "CLASSICAL_TO_PQC_CANDIDATE",
+              "status": "CANDIDATE_REPLACEMENT_REQUIRES_REVIEW",
+              "before_evidence": [
+                {
+                  "line": 1,
+                  "evidence": "algorithm = \"RSA\""
+                }
+              ],
+              "after_evidence": [
+                {
+                  "line": 1,
+                  "evidence": "algorithm = \"ML-KEM-768\"",
+                  "token": "ML-KEM-768"
+                }
+              ],
+              "note": "Source-level co-occurrence in one file is a candidate transition, not proof of equivalent function, secure integration or successful remediation."
+            }
+          ],
+          "before_evidence": {
+            "RSA": [
+              {
+                "line": 1,
+                "evidence": "algorithm = \"RSA\""
+              }
+            ]
+          },
+          "after_evidence": {
+            "ML-KEM": [
+              {
+                "line": 1,
+                "evidence": "algorithm = \"ML-KEM-768\"",
+                "token": "ML-KEM-768"
+              }
+            ]
+          }
+        },
+        {
+          "before_file": "multi.py",
+          "after_file": "multi.py",
+          "file_pairing": "SAME_PATH",
+          "file_status": "MODIFIED",
+          "retained_algorithms": [],
+          "removed_algorithms": [
+            "MD5",
+            "RSA"
+          ],
+          "added_algorithms": [
+            "ML-KEM",
+            "SHA-512"
+          ],
+          "transitions": [
+            {
+              "from": [
+                "MD5",
+                "RSA"
+              ],
+              "to": [
+                "ML-KEM",
+                "SHA-512"
+              ],
+              "classification": "AMBIGUOUS_MULTI_ALGORITHM_CHANGE",
+              "status": "MANUAL_REVIEW_REQUIRED",
+              "before_evidence": {
+                "MD5": [
+                  {
+                    "line": 2,
+                    "evidence": "digest = \"MD5\""
+                  }
+                ],
+                "RSA": [
+                  {
+                    "line": 1,
+                    "evidence": "key_exchange = \"RSA\""
+                  }
+                ]
+              },
+              "after_evidence": {
+                "ML-KEM": [
+                  {
+                    "line": 1,
+                    "evidence": "key_exchange = \"ML-KEM-768\"",
+                    "token": "ML-KEM-768"
+                  }
+                ],
+                "SHA-512": [
+                  {
+                    "line": 2,
+                    "evidence": "digest = \"SHA-512\""
+                  }
+                ]
+              },
+              "note": "Multiple algorithms changed in this file; Q-SHIELD does not infer one-to-one replacements."
+            }
+          ],
+          "before_evidence": {
+            "MD5": [
+              {
+                "line": 2,
+                "evidence": "digest = \"MD5\""
+              }
+            ],
+            "RSA": [
+              {
+                "line": 1,
+                "evidence": "key_exchange = \"RSA\""
+              }
+            ]
+          },
+          "after_evidence": {
+            "ML-KEM": [
+              {
+                "line": 1,
+                "evidence": "key_exchange = \"ML-KEM-768\"",
+                "token": "ML-KEM-768"
+              }
+            ],
+            "SHA-512": [
+              {
+                "line": 2,
+                "evidence": "digest = \"SHA-512\""
+              }
+            ]
+          }
+        },
+        {
+          "before_file": "new_alg.py",
+          "after_file": "new_alg.py",
+          "file_pairing": "SAME_PATH",
+          "file_status": "MODIFIED",
+          "retained_algorithms": [
+            "SHA-256"
+          ],
+          "removed_algorithms": [],
+          "added_algorithms": [
+            "SHA-512"
+          ],
+          "transitions": [
+            {
+              "from": [],
+              "to": [
+                "SHA-512"
+              ],
+              "classification": "NEW_ALGORITHM_DETECTED",
+              "status": "REVIEW_NEW_ALGORITHM",
+              "before_evidence": {},
+              "after_evidence": {
+                "SHA-512": [
+                  {
+                    "line": 2,
+                    "evidence": "secondary = hashlib.sha512(payload)"
+                  }
+                ]
+              },
+              "note": "New source-level algorithm evidence; intended use and security properties require review."
+            }
+          ],
+          "before_evidence": {
+            "SHA-256": [
+              {
+                "line": 1,
+                "evidence": "digest = hashlib.sha256(payload)"
+              }
+            ]
+          },
+          "after_evidence": {
+            "SHA-512": [
+              {
+                "line": 2,
+                "evidence": "secondary = hashlib.sha512(payload)"
+              }
+            ],
+            "SHA-256": [
+              {
+                "line": 1,
+                "evidence": "digest = hashlib.sha256(payload)"
+              }
+            ]
+          }
+        },
+        {
+          "before_file": "retained.py",
+          "after_file": "retained.py",
+          "file_pairing": "SAME_PATH",
+          "file_status": "MODIFIED",
+          "retained_algorithms": [
+            "ECC",
+            "SHA-256"
+          ],
+          "removed_algorithms": [],
+          "added_algorithms": [],
+          "transitions": [],
+          "before_evidence": {
+            "ECC": [
+              {
+                "line": 1,
+                "evidence": "curve = \"ECDSA\""
+              }
+            ],
+            "SHA-256": [
+              {
+                "line": 2,
+                "evidence": "digest = \"SHA-256\""
+              }
+            ]
+          },
+          "after_evidence": {
+            "ECC": [
+              {
+                "line": 2,
+                "evidence": "curve = \"ECDSA\""
+              }
+            ],
+            "SHA-256": [
+              {
+                "line": 3,
+                "evidence": "digest = \"SHA-256\""
+              }
+            ]
+          }
+        },
+        {
+          "before_file": "unchanged.py",
+          "after_file": "unchanged.py",
+          "file_pairing": "SAME_PATH",
+          "file_status": "UNCHANGED",
+          "retained_algorithms": [
+            "AES-256-GCM"
+          ],
+          "removed_algorithms": [],
+          "added_algorithms": [],
+          "transitions": [],
+          "before_evidence": {
+            "AES-256-GCM": [
+              {
+                "line": 1,
+                "evidence": "cipher = \"AES-256-GCM\""
+              }
+            ]
+          },
+          "after_evidence": {
+            "AES-256-GCM": [
+              {
+                "line": 1,
+                "evidence": "cipher = \"AES-256-GCM\""
+              }
+            ]
+          }
+        },
+        {
+          "before_file": "rename_old.py",
+          "after_file": "rename_new.py",
+          "file_pairing": "IDENTICAL_CONTENT_RENAME",
+          "file_status": "UNCHANGED_CONTENT_RENAMED",
+          "retained_algorithms": [
+            "ECC"
+          ],
+          "removed_algorithms": [],
+          "added_algorithms": [],
+          "transitions": [],
+          "before_evidence": {
+            "ECC": [
+              {
+                "line": 1,
+                "evidence": "curve_name = \"X25519\""
+              }
+            ]
+          },
+          "after_evidence": {
+            "ECC": [
+              {
+                "line": 1,
+                "evidence": "curve_name = \"X25519\""
+              }
+            ]
+          }
+        },
+        {
+          "before_file": "gone_crypto.py",
+          "after_file": null,
+          "file_pairing": "REMOVED_FILE",
+          "file_status": "FILE_REMOVED_REQUIRES_REVIEW",
+          "retained_algorithms": [],
+          "removed_algorithms": [
+            "ECC"
+          ],
+          "added_algorithms": [],
+          "transitions": [
+            {
+              "from": [
+                "ECC"
+              ],
+              "to": [],
+              "classification": "SOURCE_FILE_REMOVED",
+              "status": "MANUAL_REVIEW_REQUIRED",
+              "before_evidence": {
+                "ECC": [
+                  {
+                    "line": 1,
+                    "evidence": "signature = \"Ed25519\""
+                  }
+                ]
+              },
+              "after_evidence": {},
+              "note": "Cryptographic source file disappeared; no remediation is inferred."
+            }
+          ]
+        },
+        {
+          "before_file": null,
+          "after_file": "new_source.py",
+          "file_pairing": "ADDED_FILE",
+          "file_status": "NEW_FILE",
+          "retained_algorithms": [],
+          "removed_algorithms": [],
+          "added_algorithms": [
+            "SHA-384"
+          ],
+          "transitions": [
+            {
+              "from": [],
+              "to": [
+                "SHA-384"
+              ],
+              "classification": "NEW_SOURCE_FILE",
+              "status": "REVIEW_NEW_SOURCE",
+              "before_evidence": {},
+              "after_evidence": {
+                "SHA-384": [
+                  {
+                    "line": 1,
+                    "evidence": "digest = \"SHA-384\""
+                  }
+                ]
+              },
+              "note": "New source file; algorithm evidence is not automatically linked to a removed file."
+            }
+          ]
+        }
+      ],
+      "counts": {
+        "CONVENTIONAL_HARDENING_CANDIDATE": 1,
+        "ALGORITHM_REMOVED_WITHOUT_DETECTED_REPLACEMENT": 1,
+        "CLASSICAL_TO_PQC_CANDIDATE": 1,
+        "AMBIGUOUS_MULTI_ALGORITHM_CHANGE": 1,
+        "NEW_ALGORITHM_DETECTED": 1,
+        "SOURCE_FILE_REMOVED": 1,
+        "NEW_SOURCE_FILE": 1
+      },
+      "summary": {
+        "files_with_algorithm_changes": 7,
+        "retained_algorithm_file_pairs": 4,
+        "transition_records": 7,
+        "classical_to_pqc_candidates": 1,
+        "conventional_hardening_candidates": 1,
+        "ambiguous_changes": 1,
+        "removed_without_replacement": 1
+      },
+      "limitations": [
+        "Static lexical evidence does not establish runtime reachability, data flow, algorithm equivalence, secure parameter selection or application-level interoperability.",
+        "A removed algorithm is not considered remediated solely because its source token disappeared.",
+        "A PQC candidate is not a verified PQC implementation; consult the separate PQC verification results.",
+        "Algorithms hidden behind wrappers, generated code, unsupported file types or dynamic loading may not be detected."
+      ]
+    },
+    "findings": {
+      "resolved": [
+        {
+          "file_name": "digest.py",
+          "line_number": 1,
+          "algorithm": "MD5",
+          "algorithm_type": "Hashing",
+          "detected_usage": "digest = hashlib.md5(payload)",
+          "evidence_kind": "source_reference",
+          "finding": "Deprecated / weak",
+          "severity": "HIGH",
+          "recommendation": "Replace or redesign this cryptographic usage",
+          "comparison_status": "NOT_DETECTED_IN_AFTER_SOURCE",
+          "verification_scope": "STATIC_SOURCE_COMPARISON_ONLY",
+          "source_file_retained": true,
+          "comparison_review_reason": "The finding was not detected in the retained source path by the after-version static scan. This is not a verified vulnerability fix."
+        },
+        {
+          "file_name": "digest.py",
+          "line_number": 1,
+          "algorithm": "Weak Configuration",
+          "algorithm_type": "Configuration",
+          "detected_usage": "digest = hashlib.md5(payload)",
+          "evidence_kind": "source_code_pattern",
+          "finding": "MD5 is unsuitable for security-sensitive hashing",
+          "severity": "HIGH",
+          "recommendation": "Review and replace the weak configuration",
+          "comparison_status": "NOT_DETECTED_IN_AFTER_SOURCE",
+          "verification_scope": "STATIC_SOURCE_COMPARISON_ONLY",
+          "source_file_retained": true,
+          "comparison_review_reason": "The finding was not detected in the retained source path by the after-version static scan. This is not a verified vulnerability fix."
+        },
+        {
+          "file_name": "kem.py",
+          "line_number": 1,
+          "algorithm": "RSA",
+          "algorithm_type": "Asymmetric",
+          "detected_usage": "algorithm = \"RSA\"",
+          "evidence_kind": "configuration_value",
+          "finding": "Migration planning",
+          "severity": "HIGH",
+          "recommendation": "Review and plan post-quantum migration",
+          "comparison_status": "NOT_DETECTED_IN_AFTER_SOURCE",
+          "verification_scope": "STATIC_SOURCE_COMPARISON_ONLY",
+          "source_file_retained": true,
+          "comparison_review_reason": "The finding was not detected in the retained source path by the after-version static scan. This is not a verified vulnerability fix."
+        }
+      ],
+      "remaining": [],
+      "new": [
+        {
+          "file_name": "kem.py",
+          "line_number": 1,
+          "algorithm": "ML-KEM",
+          "algorithm_type": "Post-quantum key encapsulation",
+          "detected_usage": "algorithm = \"ML-KEM-768\"",
+          "evidence_kind": "configuration_value",
+          "finding": "Post-quantum algorithm reference",
+          "severity": "INFO",
+          "recommendation": "Static PQC family reference detected. Verify the parameter set, required operations, provider support, key lifecycle and application-level behaviour; this reference is not proof of a valid PQC implementation.",
+          "comparison_status": "NEWLY_DETECTED_IN_AFTER_SOURCE",
+          "verification_scope": "STATIC_SOURCE_COMPARISON_ONLY"
+        },
+        {
+          "file_name": "new_alg.py",
+          "line_number": 2,
+          "algorithm": "SHA-512",
+          "algorithm_type": "Hashing",
+          "detected_usage": "secondary = hashlib.sha512(payload)",
+          "evidence_kind": "source_reference",
+          "finding": "Modern digest adoption",
+          "severity": "INFO",
+          "recommendation": "Modern digest detected; confirm intended use and protocol compatibility.",
+          "comparison_status": "NEWLY_DETECTED_IN_AFTER_SOURCE",
+          "verification_scope": "STATIC_SOURCE_COMPARISON_ONLY"
+        }
+      ],
+      "review_required": [],
+      "matched": [],
+      "informational": {
+        "before": [
+          {
+            "file_name": "digest.py",
+            "line_number": 1,
+            "algorithm": "Cryptographic API",
+            "algorithm_type": "Implementation",
+            "detected_usage": "md5",
+            "evidence_kind": "python_ast_call",
+            "finding": "Cryptographic API usage detected through Python AST",
+            "severity": "INFO",
+            "recommendation": "Review the cryptographic API implementation"
+          },
+          {
+            "file_name": "new_alg.py",
+            "line_number": 1,
+            "algorithm": "Cryptographic API",
+            "algorithm_type": "Implementation",
+            "detected_usage": "sha256",
+            "evidence_kind": "python_ast_call",
+            "finding": "Cryptographic API usage detected through Python AST",
+            "severity": "INFO",
+            "recommendation": "Review the cryptographic API implementation"
+          }
+        ],
+        "after": [
+          {
+            "file_name": "new_alg.py",
+            "line_number": 1,
+            "algorithm": "Cryptographic API",
+            "algorithm_type": "Implementation",
+            "detected_usage": "sha256",
+            "evidence_kind": "python_ast_call",
+            "finding": "Cryptographic API usage detected through Python AST",
+            "severity": "INFO",
+            "recommendation": "Review the cryptographic API implementation"
+          },
+          {
+            "file_name": "new_alg.py",
+            "line_number": 2,
+            "algorithm": "Cryptographic API",
+            "algorithm_type": "Implementation",
+            "detected_usage": "sha512",
+            "evidence_kind": "python_ast_call",
+            "finding": "Cryptographic API usage detected through Python AST",
+            "severity": "INFO",
+            "recommendation": "Review the cryptographic API implementation"
+          }
+        ]
+      },
+      "counts": {
+        "before": 3,
+        "after": 2,
+        "resolved": 3,
+        "remaining": 0,
+        "new": 2,
+        "review_required": 0,
+        "source_file_removed_review": 0,
+        "source_path_unverified_review": 0,
+        "reliable_matches": 0,
+        "raw_scanner_before": 7,
+        "raw_scanner_after": 6,
+        "informational_before": 2,
+        "informational_after": 2
+      },
+      "matching_method": "exact source-evidence indexing followed by one-to-one fuzzy matching and conservative ambiguity handling",
+      "matching_threshold": 0.84,
+      "matching_limitations": [
+        "Resolved means not detected by the after-version static scan; it is not a verified vulnerability fix.",
+        "Source-level heuristic matching; not runtime vulnerability verification.",
+        "Ambiguous same-algorithm cases are retained for manual review and are not counted as resolved.",
+        "Findings whose source file is removed or relocated without a match are routed to manual review and are not counted as resolved.",
+        "Findings no longer detected in a retained source path remain static-analysis outcomes, not verified vulnerability fixes.",
+        "Findings whose algorithm category changes may appear as no longer detected and new; inspect source diffs before attributing remediation.",
+        "Scanner false positives and false negatives can affect comparison outcomes."
+      ]
+    },
+    "files": {
+      "common": 8,
+      "added": [
+        "new_source.py"
+      ],
+      "removed": [
+        "gone_crypto.py"
+      ],
+      "renamed_identical_hash": [
+        {
+          "from": "rename_old.py",
+          "to": "rename_new.py",
+          "match": "identical SHA-256"
+        }
+      ]
+    },
+    "code_diffs": [
+      {
+        "file": "cipher.py",
+        "added_lines": 1,
+        "removed_lines": 1,
+        "diff": "--- before/cipher.py\n+++ after/cipher.py\n@@ -1 +1 @@\n-mode = \"AES-256-CBC\"\n+mode = \"AES-256-GCM\""
+      },
+      {
+        "file": "digest.py",
+        "added_lines": 1,
+        "removed_lines": 1,
+        "diff": "--- before/digest.py\n+++ after/digest.py\n@@ -1 +1 @@\n-digest = hashlib.md5(payload)\n+digest = payload.hex()"
+      },
+      {
+        "file": "kem.py",
+        "added_lines": 1,
+        "removed_lines": 1,
+        "diff": "--- before/kem.py\n+++ after/kem.py\n@@ -1 +1 @@\n-algorithm = \"RSA\"\n+algorithm = \"ML-KEM-768\""
+      },
+      {
+        "file": "multi.py",
+        "added_lines": 2,
+        "removed_lines": 2,
+        "diff": "--- before/multi.py\n+++ after/multi.py\n@@ -1,2 +1,2 @@\n-key_exchange = \"RSA\"\n-digest = \"MD5\"\n+key_exchange = \"ML-KEM-768\"\n+digest = \"SHA-512\""
+      },
+      {
+        "file": "new_alg.py",
+        "added_lines": 1,
+        "removed_lines": 0,
+        "diff": "--- before/new_alg.py\n+++ after/new_alg.py\n@@ -1 +1,2 @@\n digest = hashlib.sha256(payload)\n+secondary = hashlib.sha512(payload)"
+      },
+      {
+        "file": "retained.py",
+        "added_lines": 1,
+        "removed_lines": 0,
+        "diff": "--- before/retained.py\n+++ after/retained.py\n@@ -1,2 +1,3 @@\n+# harmless source edit\n curve = \"ECDSA\"\n digest = \"SHA-256\""
+      }
+    ],
+    "migration_effectiveness_percent": 100.0,
+    "finding_resolution_rate_percent": 100.0,
+    "net_actionable_finding_change": 1,
+    "net_actionable_finding_reduction_percent": 33.33,
+    "modern_algorithm_adoptions": [
+      {
+        "file": "cipher.py",
+        "line": 1,
+        "algorithm": "AES-256-GCM",
+        "classification": "AUTHENTICATED_ENCRYPTION_ADOPTED",
+        "review_note": "Verify unique nonce generation, authentication-tag handling, associated data and ciphertext format compatibility."
+      },
+      {
+        "file": "new_alg.py",
+        "line": 1,
+        "algorithm": "SHA-256",
+        "classification": "MODERN_ALGORITHM_ADOPTED",
+        "review_note": "Modern digest configuration/API detected; confirm intended use and protocol compatibility."
+      },
+      {
+        "file": "unchanged.py",
+        "line": 1,
+        "algorithm": "AES-256-GCM",
+        "classification": "AUTHENTICATED_ENCRYPTION_ADOPTED",
+        "review_note": "Verify unique nonce generation, authentication-tag handling, associated data and ciphertext format compatibility."
+      }
+    ],
+    "conventional_hardening_count": 3,
+    "pqc_migration_status": "PQC_PARTIAL_OR_TOKEN_ONLY",
+    "performance": {
+      "comparison_total_ms": 86.5025,
+      "common_files_compared": 8,
+      "finding_pairs_considered": 0,
+      "possible_finding_pairs": 6
+    },
+    "effectiveness_note": "Findings no longer detected in retained source paths divided by original actionable findings. Exact and high-similarity source matches are retained; ambiguous same-algorithm cases and findings in removed or relocated source files require review and are not counted as resolved. This remains a static-analysis heuristic; a finding no longer detected by static analysis is not a verified vulnerability fix."
+  },
+  "pqc_verification": {
+    "verification_level": "PARTIAL_OR_TOKEN_ONLY",
+    "verification_scope": "STATIC_SOURCE_PATTERN_ANALYSIS_ONLY",
+    "source_checks_scope": "AGGREGATE_INDICATORS_ACROSS_FILES; workflow completeness is evaluated within one source file per algorithm family",
+    "uploaded_application_executed": false,
+    "application_runtime_verification": "NOT_PERFORMED",
+    "algorithm_verification": {
+      "ML-KEM": {
+        "static_verification_level": "STATIC_REFERENCE_ONLY",
+        "parameter_sets_detected": [
+          "ML-KEM-768"
+        ],
+        "parameter_sets_by_file": {
+          "kem.py": [
+            "ML-KEM-768"
+          ],
+          "multi.py": [
+            "ML-KEM-768"
+          ]
+        },
+        "evidence_files": [],
+        "complete_workflow_files": [],
+        "integrated_workflow_files": [],
+        "checks_by_file": {},
+        "required_checks": [
+          "mlkem_key_generation",
+          "mlkem_public_key",
+          "mlkem_encapsulation",
+          "mlkem_decapsulation",
+          "mlkem_shared_secret_equality"
+        ],
+        "integrated_checks": [
+          "mlkem_key_generation",
+          "mlkem_public_key",
+          "mlkem_encapsulation",
+          "mlkem_decapsulation",
+          "mlkem_shared_secret_equality",
+          "mlkem_hkdf_derivation",
+          "mlkem_aead_encryption",
+          "mlkem_aead_decryption"
+        ],
+        "runtime_application_verification": "NOT_PERFORMED"
+      },
+      "ML-DSA": {
+        "static_verification_level": "NO_SOURCE_EVIDENCE",
+        "parameter_sets_detected": [],
+        "parameter_sets_by_file": {},
+        "evidence_files": [],
+        "complete_workflow_files": [],
+        "integrated_workflow_files": [],
+        "checks_by_file": {},
+        "required_checks": [
+          "mldsa_key_generation",
+          "mldsa_public_key",
+          "mldsa_signing",
+          "mldsa_verification"
+        ],
+        "integrated_checks": [
+          "mldsa_key_generation",
+          "mldsa_public_key",
+          "mldsa_signing",
+          "mldsa_verification",
+          "mldsa_negative_verification_case"
+        ],
+        "runtime_application_verification": "NOT_PERFORMED"
+      },
+      "SLH-DSA": {
+        "static_verification_level": "NO_SOURCE_EVIDENCE",
+        "parameter_sets_detected": [],
+        "parameter_sets_by_file": {},
+        "evidence_files": [],
+        "complete_workflow_files": [],
+        "integrated_workflow_files": [],
+        "checks_by_file": {},
+        "required_checks": [
+          "slhdsa_key_generation",
+          "slhdsa_public_key",
+          "slhdsa_signing",
+          "slhdsa_verification"
+        ],
+        "integrated_checks": [
+          "slhdsa_key_generation",
+          "slhdsa_public_key",
+          "slhdsa_signing",
+          "slhdsa_verification",
+          "slhdsa_negative_verification_case"
+        ],
+        "runtime_application_verification": "NOT_PERFORMED"
+      }
+    },
+    "source_checks": {
+      "mlkem_provider": false,
+      "mlkem_key_generation": false,
+      "mlkem_public_key": false,
+      "mlkem_encapsulation": false,
+      "mlkem_decapsulation": false,
+      "mlkem_shared_secret_equality": false,
+      "mlkem_hkdf_derivation": false,
+      "mlkem_aead_encryption": false,
+      "mlkem_aead_decryption": false,
+      "mldsa_provider": false,
+      "mldsa_key_generation": false,
+      "mldsa_public_key": false,
+      "mldsa_signing": false,
+      "mldsa_verification": false,
+      "mldsa_negative_verification_case": false,
+      "slhdsa_provider": false,
+      "slhdsa_key_generation": false,
+      "slhdsa_public_key": false,
+      "slhdsa_signing": false,
+      "slhdsa_verification": false,
+      "slhdsa_negative_verification_case": false
+    },
+    "source_checks_by_file": {
+      "cipher.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "comment_doc.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "digest.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "kem.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "multi.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "new_alg.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "new_source.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "rename_new.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "retained.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      },
+      "unchanged.py": {
+        "mlkem_provider": false,
+        "mlkem_key_generation": false,
+        "mlkem_public_key": false,
+        "mlkem_encapsulation": false,
+        "mlkem_decapsulation": false,
+        "mlkem_shared_secret_equality": false,
+        "mlkem_hkdf_derivation": false,
+        "mlkem_aead_encryption": false,
+        "mlkem_aead_decryption": false,
+        "mldsa_provider": false,
+        "mldsa_key_generation": false,
+        "mldsa_public_key": false,
+        "mldsa_signing": false,
+        "mldsa_verification": false,
+        "mldsa_negative_verification_case": false,
+        "slhdsa_provider": false,
+        "slhdsa_key_generation": false,
+        "slhdsa_public_key": false,
+        "slhdsa_signing": false,
+        "slhdsa_verification": false,
+        "slhdsa_negative_verification_case": false
+      }
+    },
+    "source_checks_passed": 0,
+    "source_checks_total": 21,
+    "source_evidence": [],
+    "legacy_aliases": [],
+    "runtime_self_test": {
+      "status": "NOT_RUN",
+      "detail": "Provider self-test was not run during static comparison; use the explicit verification action to run it.",
+      "algorithms": {},
+      "uploaded_application_executed": false
+    },
+    "classical_residuals": {
+      "RSA": false,
+      "ECC_ECDH_ECDSA": false
+    },
+    "limitations": [
+      "Uploaded source is statically inspected and never executed.",
+      "Source checks are evaluated per file, but they do not establish data flow, reachability or that calls execute in one application path.",
+      "Q-SHIELD provider tests exercise the server's installed cryptography provider only; they do not test the uploaded application.",
+      "Static source patterns are not proof of correct protocol design, interoperability, key management or production security.",
+      "SLH-DSA provider testing is reported unavailable when the installed provider exposes no supported SLH-DSA API."
+    ]
+  },
+  "benchmarks": [],
+  "execution_metrics": {
+    "archive_validation_ms": 4.4734,
+    "before_analysis_ms": 8.6899,
+    "after_analysis_ms": 8.379,
+    "comparison_ms": 86.5025,
+    "analysis_total_ms": 109.4372,
+    "python_heap_peak_bytes": 1240271,
+    "python_heap_current_bytes": 451377,
+    "process_memory_before": {
+      "method": "unavailable",
+      "current_rss_bytes": null,
+      "peak_rss_bytes": null
+    },
+    "process_memory_after": {
+      "method": "unavailable",
+      "current_rss_bytes": null,
+      "peak_rss_bytes": null
+    },
+    "process_peak_rss_bytes": null,
+    "memory_measurement_scope": "tracemalloc reports Python allocations; process RSS is a process-wide snapshot/high-water mark and may include other work in the same server process."
+  },
+  "benchmark_note": "Module 5 historical benchmark records; not asserted to originate from these two uploaded projects."
+}

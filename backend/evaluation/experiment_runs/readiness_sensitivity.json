@@ -1,0 +1,624 @@
+{
+  "product": "Q-SHIELD",
+  "experiment": "Readiness heuristic parameter sensitivity analysis",
+  "created_at": "2026-12-28T10:45:13.882292+00:00",
+  "baseline_formula": "max(0,100-sum(min(count*points_per_record,deduction_cap)))",
+  "baseline_weights_and_caps": {
+    "quantum_vulnerable": {
+      "points": 20,
+      "cap": 40
+    },
+    "deprecated_algorithms": {
+      "points": 10,
+      "cap": 30
+    },
+    "critical_findings": {
+      "points": 5,
+      "cap": 15
+    },
+    "weak_configurations": {
+      "points": 5,
+      "cap": 15
+    }
+  },
+  "profiles_note": "Illustrative synthetic count profiles; paper_control_profile uses the counts described in the previous manuscript. Other profiles are constructed for sensitivity exploration.",
+  "scenario_note": "Global +/-20% weight or cap changes and +/-5-point risk-threshold changes are exploratory perturbations, not statistically calibrated alternatives.",
+  "results": [
+    {
+      "profile": "empty_control",
+      "counts": {
+        "quantum_vulnerable": 0,
+        "deprecated_algorithms": 0,
+        "critical_findings": 0,
+        "weak_configurations": 0
+      },
+      "baseline_score": 100,
+      "baseline_risk": "LOW",
+      "scenarios": [
+        {
+          "scenario": "all_weights_minus_20pct",
+          "score": 100.0,
+          "risk": "LOW",
+          "score_delta": 0.0,
+          "deductions": {
+            "quantum_vulnerable": 0.0,
+            "deprecated_algorithms": 0.0,
+            "critical_findings": 0.0,
+            "weak_configurations": 0.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_weights_plus_20pct",
+          "score": 100.0,
+          "risk": "LOW",
+          "score_delta": 0.0,
+          "deductions": {
+            "quantum_vulnerable": 0.0,
+            "deprecated_algorithms": 0.0,
+            "critical_findings": 0.0,
+            "weak_configurations": 0.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_minus_20pct",
+          "score": 100,
+          "risk": "LOW",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 0,
+            "deprecated_algorithms": 0,
+            "critical_findings": 0,
+            "weak_configurations": 0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_plus_20pct",
+          "score": 100,
+          "risk": "LOW",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 0,
+            "deprecated_algorithms": 0,
+            "critical_findings": 0,
+            "weak_configurations": 0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "thresholds_plus_5",
+          "score": 100,
+          "risk": "LOW",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 0,
+            "deprecated_algorithms": 0,
+            "critical_findings": 0,
+            "weak_configurations": 0
+          },
+          "thresholds": [
+            85,
+            65,
+            45
+          ]
+        },
+        {
+          "scenario": "thresholds_minus_5",
+          "score": 100,
+          "risk": "LOW",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 0,
+            "deprecated_algorithms": 0,
+            "critical_findings": 0,
+            "weak_configurations": 0
+          },
+          "thresholds": [
+            75,
+            55,
+            35
+          ]
+        }
+      ],
+      "max_absolute_score_change": 0.0,
+      "risk_class_changed_scenarios": []
+    },
+    {
+      "profile": "one_RSA_record",
+      "counts": {
+        "quantum_vulnerable": 1,
+        "deprecated_algorithms": 0,
+        "critical_findings": 0,
+        "weak_configurations": 0
+      },
+      "baseline_score": 80,
+      "baseline_risk": "LOW",
+      "scenarios": [
+        {
+          "scenario": "all_weights_minus_20pct",
+          "score": 84.0,
+          "risk": "LOW",
+          "score_delta": 4.0,
+          "deductions": {
+            "quantum_vulnerable": 16.0,
+            "deprecated_algorithms": 0.0,
+            "critical_findings": 0.0,
+            "weak_configurations": 0.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_weights_plus_20pct",
+          "score": 76.0,
+          "risk": "MODERATE",
+          "score_delta": -4.0,
+          "deductions": {
+            "quantum_vulnerable": 24.0,
+            "deprecated_algorithms": 0.0,
+            "critical_findings": 0.0,
+            "weak_configurations": 0.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_minus_20pct",
+          "score": 80,
+          "risk": "LOW",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 20,
+            "deprecated_algorithms": 0,
+            "critical_findings": 0,
+            "weak_configurations": 0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_plus_20pct",
+          "score": 80,
+          "risk": "LOW",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 20,
+            "deprecated_algorithms": 0,
+            "critical_findings": 0,
+            "weak_configurations": 0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "thresholds_plus_5",
+          "score": 80,
+          "risk": "MODERATE",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 20,
+            "deprecated_algorithms": 0,
+            "critical_findings": 0,
+            "weak_configurations": 0
+          },
+          "thresholds": [
+            85,
+            65,
+            45
+          ]
+        },
+        {
+          "scenario": "thresholds_minus_5",
+          "score": 80,
+          "risk": "LOW",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 20,
+            "deprecated_algorithms": 0,
+            "critical_findings": 0,
+            "weak_configurations": 0
+          },
+          "thresholds": [
+            75,
+            55,
+            35
+          ]
+        }
+      ],
+      "max_absolute_score_change": 4.0,
+      "risk_class_changed_scenarios": [
+        "all_weights_plus_20pct",
+        "thresholds_plus_5"
+      ]
+    },
+    {
+      "profile": "partial_migration",
+      "counts": {
+        "quantum_vulnerable": 1,
+        "deprecated_algorithms": 2,
+        "critical_findings": 1,
+        "weak_configurations": 3
+      },
+      "baseline_score": 40,
+      "baseline_risk": "HIGH",
+      "scenarios": [
+        {
+          "scenario": "all_weights_minus_20pct",
+          "score": 52.0,
+          "risk": "HIGH",
+          "score_delta": 12.0,
+          "deductions": {
+            "quantum_vulnerable": 16.0,
+            "deprecated_algorithms": 16.0,
+            "critical_findings": 4.0,
+            "weak_configurations": 12.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_weights_plus_20pct",
+          "score": 31.0,
+          "risk": "CRITICAL",
+          "score_delta": -9.0,
+          "deductions": {
+            "quantum_vulnerable": 24.0,
+            "deprecated_algorithms": 24.0,
+            "critical_findings": 6.0,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_minus_20pct",
+          "score": 43.0,
+          "risk": "HIGH",
+          "score_delta": 3.0,
+          "deductions": {
+            "quantum_vulnerable": 20,
+            "deprecated_algorithms": 20,
+            "critical_findings": 5,
+            "weak_configurations": 12.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_plus_20pct",
+          "score": 40,
+          "risk": "HIGH",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 20,
+            "deprecated_algorithms": 20,
+            "critical_findings": 5,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "thresholds_plus_5",
+          "score": 40,
+          "risk": "CRITICAL",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 20,
+            "deprecated_algorithms": 20,
+            "critical_findings": 5,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            85,
+            65,
+            45
+          ]
+        },
+        {
+          "scenario": "thresholds_minus_5",
+          "score": 40,
+          "risk": "HIGH",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 20,
+            "deprecated_algorithms": 20,
+            "critical_findings": 5,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            75,
+            55,
+            35
+          ]
+        }
+      ],
+      "max_absolute_score_change": 12.0,
+      "risk_class_changed_scenarios": [
+        "all_weights_plus_20pct",
+        "thresholds_plus_5"
+      ]
+    },
+    {
+      "profile": "paper_control_profile",
+      "counts": {
+        "quantum_vulnerable": 2,
+        "deprecated_algorithms": 4,
+        "critical_findings": 2,
+        "weak_configurations": 7
+      },
+      "baseline_score": 5,
+      "baseline_risk": "CRITICAL",
+      "scenarios": [
+        {
+          "scenario": "all_weights_minus_20pct",
+          "score": 15.0,
+          "risk": "CRITICAL",
+          "score_delta": 10.0,
+          "deductions": {
+            "quantum_vulnerable": 32.0,
+            "deprecated_algorithms": 30,
+            "critical_findings": 8.0,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_weights_plus_20pct",
+          "score": 3.0,
+          "risk": "CRITICAL",
+          "score_delta": -2.0,
+          "deductions": {
+            "quantum_vulnerable": 40,
+            "deprecated_algorithms": 30,
+            "critical_findings": 12.0,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_minus_20pct",
+          "score": 22.0,
+          "risk": "CRITICAL",
+          "score_delta": 17.0,
+          "deductions": {
+            "quantum_vulnerable": 32.0,
+            "deprecated_algorithms": 24.0,
+            "critical_findings": 10,
+            "weak_configurations": 12.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_plus_20pct",
+          "score": 0,
+          "risk": "CRITICAL",
+          "score_delta": -5,
+          "deductions": {
+            "quantum_vulnerable": 40,
+            "deprecated_algorithms": 36.0,
+            "critical_findings": 10,
+            "weak_configurations": 18.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "thresholds_plus_5",
+          "score": 5,
+          "risk": "CRITICAL",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 40,
+            "deprecated_algorithms": 30,
+            "critical_findings": 10,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            85,
+            65,
+            45
+          ]
+        },
+        {
+          "scenario": "thresholds_minus_5",
+          "score": 5,
+          "risk": "CRITICAL",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 40,
+            "deprecated_algorithms": 30,
+            "critical_findings": 10,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            75,
+            55,
+            35
+          ]
+        }
+      ],
+      "max_absolute_score_change": 17.0,
+      "risk_class_changed_scenarios": []
+    },
+    {
+      "profile": "high_exposure",
+      "counts": {
+        "quantum_vulnerable": 5,
+        "deprecated_algorithms": 6,
+        "critical_findings": 8,
+        "weak_configurations": 10
+      },
+      "baseline_score": 0,
+      "baseline_risk": "CRITICAL",
+      "scenarios": [
+        {
+          "scenario": "all_weights_minus_20pct",
+          "score": 0,
+          "risk": "CRITICAL",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 40,
+            "deprecated_algorithms": 30,
+            "critical_findings": 15,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_weights_plus_20pct",
+          "score": 0,
+          "risk": "CRITICAL",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 40,
+            "deprecated_algorithms": 30,
+            "critical_findings": 15,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_minus_20pct",
+          "score": 20.0,
+          "risk": "CRITICAL",
+          "score_delta": 20.0,
+          "deductions": {
+            "quantum_vulnerable": 32.0,
+            "deprecated_algorithms": 24.0,
+            "critical_findings": 12.0,
+            "weak_configurations": 12.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "all_caps_plus_20pct",
+          "score": 0,
+          "risk": "CRITICAL",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 48.0,
+            "deprecated_algorithms": 36.0,
+            "critical_findings": 18.0,
+            "weak_configurations": 18.0
+          },
+          "thresholds": [
+            80,
+            60,
+            40
+          ]
+        },
+        {
+          "scenario": "thresholds_plus_5",
+          "score": 0,
+          "risk": "CRITICAL",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 40,
+            "deprecated_algorithms": 30,
+            "critical_findings": 15,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            85,
+            65,
+            45
+          ]
+        },
+        {
+          "scenario": "thresholds_minus_5",
+          "score": 0,
+          "risk": "CRITICAL",
+          "score_delta": 0,
+          "deductions": {
+            "quantum_vulnerable": 40,
+            "deprecated_algorithms": 30,
+            "critical_findings": 15,
+            "weak_configurations": 15
+          },
+          "thresholds": [
+            75,
+            55,
+            35
+          ]
+        }
+      ],
+      "max_absolute_score_change": 20.0,
+      "risk_class_changed_scenarios": []
+    }
+  ],
+  "limitations": [
+    "No independent expert risk labels were available.",
+    "This analysis tests sensitivity of the score to parameter changes; it does not establish that the baseline weights are correct.",
+    "Synthetic profiles are not a representative sample of software projects."
+  ]
+}

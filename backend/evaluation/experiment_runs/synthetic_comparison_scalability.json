@@ -1,0 +1,248 @@
+{
+  "product": "Q-SHIELD",
+  "experiment": "Synthetic comparison-core scale test",
+  "created_at": "2026-12-28T10:45:19.652406+00:00",
+  "environment": {
+    "python_version": "3.15.2",
+    "python_implementation": "CPython",
+    "operating_system": "Windows",
+    "os_release": "11",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "machine_architecture": "AMD64",
+    "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+    "logical_cpu_count": 4,
+    "total_memory_bytes": 16901767168,
+    "cryptography_version": "51.0.1",
+    "openssl_version": "OpenSSL 4.1.1 1 Dec 2026",
+    "provider": "cryptography"
+  },
+  "method": {
+    "sizes": [
+      10,
+      25,
+      50
+    ],
+    "lines_per_file": 20,
+    "warmups_excluded": 1,
+    "measured_repetitions": 3,
+    "clock": "time.perf_counter_ns",
+    "memory": "tracemalloc peak Python-managed allocations; excludes some native allocations and is not total process RSS",
+    "projects": "Synthetic Python source projects with one controlled RSA import-key finding per file; before and after contents are identical.",
+    "scope_limitation": "This measures scaling of the scan/compare core on controlled synthetic inputs. It is not a representative real-repository study and does not include ZIP upload or browser overhead."
+  },
+  "results": [
+    {
+      "source_file_count_per_version": 10,
+      "lines_per_file": 20,
+      "total_source_lines_per_version": 200,
+      "source_bytes_per_version": 4150,
+      "raw_findings_per_version": 10,
+      "comparison_counts": {
+        "before": 10,
+        "after": 10,
+        "resolved": 0,
+        "remaining": 10,
+        "new": 0,
+        "review_required": 0,
+        "reliable_matches": 10,
+        "raw_scanner_before": 10,
+        "raw_scanner_after": 10,
+        "informational_before": 0,
+        "informational_after": 0
+      },
+      "candidate_pairs_evaluated": 10,
+      "possible_cross_product_pairs": 100,
+      "timing": {
+        "before_analysis": {
+          "samples": 3,
+          "mean_ms": 48.5945,
+          "median_ms": 48.7929,
+          "stdev_ms": 0.5861,
+          "p95_ms": 49.0293,
+          "min_ms": 47.935,
+          "max_ms": 49.0556
+        },
+        "after_analysis": {
+          "samples": 3,
+          "mean_ms": 50.1159,
+          "median_ms": 49.1028,
+          "stdev_ms": 2.7429,
+          "p95_ms": 52.8095,
+          "min_ms": 48.0237,
+          "max_ms": 53.2213
+        },
+        "comparison": {
+          "samples": 3,
+          "mean_ms": 1.5248,
+          "median_ms": 1.464,
+          "stdev_ms": 0.2292,
+          "p95_ms": 1.7468,
+          "min_ms": 1.3321,
+          "max_ms": 1.7782
+        },
+        "total": {
+          "samples": 3,
+          "mean_ms": 100.3706,
+          "median_ms": 99.7445,
+          "stdev_ms": 3.3176,
+          "p95_ms": 103.5354,
+          "min_ms": 97.4106,
+          "max_ms": 103.9566
+        }
+      },
+      "python_heap_peak": {
+        "samples": 3,
+        "mean_bytes": 89399.33,
+        "median_bytes": 89438,
+        "stdev_bytes": 1550.36,
+        "p95_bytes": 90780.8,
+        "min_bytes": 87830,
+        "max_bytes": 90930
+      },
+      "warmups_excluded": 1,
+      "measured_repetitions": 3
+    },
+    {
+      "source_file_count_per_version": 25,
+      "lines_per_file": 20,
+      "total_source_lines_per_version": 500,
+      "source_bytes_per_version": 10615,
+      "raw_findings_per_version": 25,
+      "comparison_counts": {
+        "before": 25,
+        "after": 25,
+        "resolved": 0,
+        "remaining": 25,
+        "new": 0,
+        "review_required": 0,
+        "reliable_matches": 25,
+        "raw_scanner_before": 25,
+        "raw_scanner_after": 25,
+        "informational_before": 0,
+        "informational_after": 0
+      },
+      "candidate_pairs_evaluated": 25,
+      "possible_cross_product_pairs": 625,
+      "timing": {
+        "before_analysis": {
+          "samples": 3,
+          "mean_ms": 129.6809,
+          "median_ms": 128.1402,
+          "stdev_ms": 6.1561,
+          "p95_ms": 135.6289,
+          "min_ms": 124.4414,
+          "max_ms": 136.461
+        },
+        "after_analysis": {
+          "samples": 3,
+          "mean_ms": 134.7654,
+          "median_ms": 132.6938,
+          "stdev_ms": 4.5034,
+          "p95_ms": 139.208,
+          "min_ms": 131.6706,
+          "max_ms": 139.9318
+        },
+        "comparison": {
+          "samples": 3,
+          "mean_ms": 3.3835,
+          "median_ms": 3.2812,
+          "stdev_ms": 0.3545,
+          "p95_ms": 3.7282,
+          "min_ms": 3.0914,
+          "max_ms": 3.7779
+        },
+        "total": {
+          "samples": 3,
+          "mean_ms": 267.9696,
+          "median_ms": 272.0023,
+          "stdev_ms": 7.3163,
+          "p95_ms": 272.3443,
+          "min_ms": 259.5243,
+          "max_ms": 272.3823
+        }
+      },
+      "python_heap_peak": {
+        "samples": 3,
+        "mean_bytes": 107740.67,
+        "median_bytes": 107527,
+        "stdev_bytes": 828.43,
+        "p95_bytes": 108542.2,
+        "min_bytes": 107040,
+        "max_bytes": 108655
+      },
+      "warmups_excluded": 1,
+      "measured_repetitions": 3
+    },
+    {
+      "source_file_count_per_version": 50,
+      "lines_per_file": 20,
+      "total_source_lines_per_version": 1000,
+      "source_bytes_per_version": 21390,
+      "raw_findings_per_version": 50,
+      "comparison_counts": {
+        "before": 50,
+        "after": 50,
+        "resolved": 0,
+        "remaining": 50,
+        "new": 0,
+        "review_required": 0,
+        "reliable_matches": 50,
+        "raw_scanner_before": 50,
+        "raw_scanner_after": 50,
+        "informational_before": 0,
+        "informational_after": 0
+      },
+      "candidate_pairs_evaluated": 50,
+      "possible_cross_product_pairs": 2500,
+      "timing": {
+        "before_analysis": {
+          "samples": 3,
+          "mean_ms": 253.0849,
+          "median_ms": 255.0147,
+          "stdev_ms": 6.1902,
+          "p95_ms": 257.7737,
+          "min_ms": 246.1597,
+          "max_ms": 258.0803
+        },
+        "after_analysis": {
+          "samples": 3,
+          "mean_ms": 250.4686,
+          "median_ms": 253.2774,
+          "stdev_ms": 9.1189,
+          "p95_ms": 257.3952,
+          "min_ms": 240.2757,
+          "max_ms": 257.8527
+        },
+        "comparison": {
+          "samples": 3,
+          "mean_ms": 6.6768,
+          "median_ms": 6.8299,
+          "stdev_ms": 0.4968,
+          "p95_ms": 7.0541,
+          "min_ms": 6.1214,
+          "max_ms": 7.079
+        },
+        "total": {
+          "samples": 3,
+          "mean_ms": 510.3987,
+          "median_ms": 511.27,
+          "stdev_ms": 5.3916,
+          "p95_ms": 514.8984,
+          "min_ms": 504.6245,
+          "max_ms": 515.3016
+        }
+      },
+      "python_heap_peak": {
+        "samples": 3,
+        "mean_bytes": 142089.33,
+        "median_bytes": 140777,
+        "stdev_bytes": 2328.67,
+        "p95_bytes": 144377.9,
+        "min_bytes": 140713,
+        "max_bytes": 144778
+      },
+      "warmups_excluded": 1,
+      "measured_repetitions": 3
+    }
+  ]
+}
