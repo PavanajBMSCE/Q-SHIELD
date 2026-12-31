@@ -66,7 +66,7 @@ npm run build
 | `backend/scanner/` | syntax-tree analysis (`ir.py`, `semantic.py`), configuration rules, policy (`algorithms.py`) |
 | `backend/assessment/scoring.py` | exposure index and readiness score |
 | `backend/comparison/remediation_verifier.py` | verdict per cryptographic operation |
-| `backend/project_migration/recipes/` | SSH hybrid ML-KEM, ML-DSA tokens, digest upgrade |
+| `backend/project_migration/recipes/` | SSH hybrid ML-KEM and composite ML-DSA keys, ML-DSA tokens (Python, JavaScript, C++, C), digest upgrade; each PQC recipe can also remove the classical algorithms |
 | `backend/signature_migration/`, `backend/migration_policy/` | reviews and decisions, kept until "Clear All" |
 | `frontend/src/Lab.jsx` | page for modules 7.3 to 7.9 |
 | `research/` | every experiment of the article: scripts, inputs, results |
@@ -77,7 +77,7 @@ Each directory in `research/` starts with the script that produces its `results/
 
 | Question | Directory |
 |---|---|
-| Detection accuracy on third-party labels | `accuracy/` |
+| Detection accuracy on third-party labels and executed configurations (`PROTOCOL_ITERATION2.md`) | `accuracy/` |
 | Annotation kit for independent reviewers (not yet completed) | `annotation/` |
 | False "resolved" verdicts | `matcher/` |
 | Readiness score | `scoring/` |

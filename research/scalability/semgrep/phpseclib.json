@@ -1,0 +1,12 @@
+{
+ "repository": "phpseclib",
+ "crypto_findings": 9,
+ "files_with_findings": 6,
+ "rules": 123,
+ "wall_s": 6.1,
+ "jobs": 4,
+ "files_scanned": 543,
+ "errors": 0,
+ "peak_rss_mb": 212.7,
+ "version": "1.190.0"
+}

@@ -339,7 +339,7 @@
  "kendall_tau_of_repository_ranking": {
   "Q-SHIELD": 1.0,
   "disallowed algorithms at the CodeQL ratio (7.5/9.8)": 0.972,
-  "quantum classes at the published LOW ratings": 0.901,
-  "both": 0.931
+  "quantum classes at the published LOW ratings": 0.892,
+  "both": 0.923
  }
 }

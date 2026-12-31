@@ -70,7 +70,7 @@ def exposure_counts(inventory, findings):
     for row in findings:
         cls = classify_exposure(row)
         if cls is None:
-            if row.get("evidence_kind") == "hybrid_component": families.add(str(row.get("algorithm")).strip().upper())      # assessed in place; not an unseen inventory item
+            families.add(str(row.get("algorithm")).strip().upper())      # assessed and found harmless or unconfirmed; the inventory must not count it again
             continue
         family = str(row.get("algorithm")).strip()
         if family.lower() == "weak configuration" and str(row.get("finding", "")).upper().startswith("AES"):

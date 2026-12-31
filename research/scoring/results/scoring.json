@@ -17,7 +17,7 @@
   "exposure_spearman": 0.978,
   "exposure_ci95": [
    0.971,
-   0.984
+   0.983
   ],
   "eq1_spearman": 0.682,
   "eq1_ci95": [
@@ -37,12 +37,12 @@
   "disallowed_vs_semgrep_spearman": 0.668,
   "disallowed_ci95": [
    0.38,
-   0.832
+   0.833
   ],
-  "exposure_vs_semgrep_spearman": 0.674,
+  "exposure_vs_semgrep_spearman": 0.679,
   "exposure_ci95": [
-   0.377,
-   0.809
+   0.389,
+   0.81
   ],
   "eq1_vs_semgrep_spearman": 0.558,
   "eq1_ci95": [
@@ -469,11 +469,11 @@
    {
     "repository": "requests",
     "kloc": 12.8,
-    "readiness": 62.5,
-    "exposure": 6.0,
-    "per_kloc": 0.47,
+    "readiness": 71.4,
+    "exposure": 4.0,
+    "per_kloc": 0.31,
     "counts": {
-     "disallowed_today": 6,
+     "disallowed_today": 4,
      "exposed_secret": 0,
      "quantum_key_establishment": 0,
      "quantum_signature": 0,
@@ -565,32 +565,32 @@
   ]
  },
  "discrimination": {
-  "pairs_with_different_exposure": 495,
+  "pairs_with_different_exposure": 494,
   "eq1_ties": 46,
   "eq1_tie_rate": 0.093,
   "exposure_ties": 0,
   "eq1_distinct_scores": 13,
-  "exposure_distinct_values": 31,
+  "exposure_distinct_values": 30,
   "eq1_minimum_score": 0,
   "projects_at_eq1_minimum": 2
  },
  "sensitivity": {
   "+/-25%": {
    "draws": 1000,
-   "kendall_tau_median": 0.984,
-   "kendall_tau_p2.5": 0.952,
-   "band_change_rate": 0.015
+   "kendall_tau_median": 0.98,
+   "kendall_tau_p2.5": 0.947,
+   "band_change_rate": 0.007
   },
   "+/-50%": {
    "draws": 1000,
-   "kendall_tau_median": 0.956,
+   "kendall_tau_median": 0.951,
    "kendall_tau_p2.5": 0.891,
-   "band_change_rate": 0.051
+   "band_change_rate": 0.043
   },
   "any order-preserving weights": {
    "draws": 1000,
-   "kendall_tau_median": 0.96,
-   "kendall_tau_p2.5": 0.863
+   "kendall_tau_median": 0.955,
+   "kendall_tau_p2.5": 0.858
   },
   "scale K": {
    "5": {
@@ -599,19 +599,19 @@
    },
    "20": {
     "kendall_tau": 1.0,
-    "band_change_rate": 0.25
+    "band_change_rate": 0.281
    }
   },
   "band thresholds": {
-   "-10": 0.156,
+   "-10": 0.188,
    "-5": 0.062,
-   "+5": 0.062,
-   "+10": 0.125
+   "+5": 0.031,
+   "+10": 0.094
   },
   "class removed (kendall tau)": {
-   "disallowed_today": 0.559,
+   "disallowed_today": 0.567,
    "exposed_secret": 0.988,
-   "quantum_key_establishment": 0.843,
+   "quantum_key_establishment": 0.835,
    "quantum_signature": 0.905,
    "legacy_review": 1.0
   }

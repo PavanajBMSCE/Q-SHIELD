@@ -3,7 +3,7 @@
     python rescan.py REPOS            writes scans/*.json and results_final.json   (four workers, not a timing run)
     python rescan.py REPOS --timing   one single-worker scan of five repositories against results/*.json
 
-The timing run in results/ preceded one change: a stricter rule for hard-coded credentials.
+results/ was measured with the released detector; timing_check.json compares five repositories with an earlier session of the same detector.
 """
 import json, os, subprocess, sys
 from statistics import median

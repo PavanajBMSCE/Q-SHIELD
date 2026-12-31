@@ -2,37 +2,37 @@
  "repository": "keycloak",
  "reps": 2,
  "summary": {
-  "files": 11191,
-  "bytes": 76874166,
-  "lines": 1780616,
-  "findings": 1741,
-  "inventory_records": 582,
-  "score": 2.0,
+  "files": 11195,
+  "bytes": 76892837,
+  "lines": 1781185,
+  "findings": 1800,
+  "inventory_records": 627,
+  "score": 3.5,
   "workers_1": {
    "rss_imports_mb": {
-    "median": 52.05,
-    "min": 52.0,
-    "max": 52.1
+    "median": 52.55,
+    "min": 52.5,
+    "max": 52.6
    },
    "load_s": {
-    "median": 0.3196,
-    "min": 0.3056,
-    "max": 0.3335
+    "median": 1.0818,
+    "min": 0.2738,
+    "max": 1.8899
    },
    "rss_loaded_mb": {
-    "median": 146.55,
-    "min": 146.5,
-    "max": 146.6
+    "median": 146.95,
+    "min": 146.8,
+    "max": 147.1
    },
    "scan_s": {
-    "median": 72.1419,
-    "min": 71.8319,
-    "max": 72.4519
+    "median": 73.7384,
+    "min": 71.1512,
+    "max": 76.3256
    },
    "rss_scan_mb": {
-    "median": 634.2,
-    "min": 634.2,
-    "max": 634.2
+    "median": 634.5,
+    "min": 634.4,
+    "max": 634.6
    },
    "rss_largest_worker_mb": {
     "median": 0.0,
@@ -40,143 +40,144 @@
     "max": 0.0
    },
    "inventory_s": {
-    "median": 0.0191,
-    "min": 0.017,
-    "max": 0.0212
+    "median": 0.0166,
+    "min": 0.0157,
+    "max": 0.0175
    },
    "score_s": {
-    "median": 0.0041,
-    "min": 0.004,
-    "max": 0.0041
+    "median": 0.0047,
+    "min": 0.0043,
+    "max": 0.0052
    },
    "verify_s": {
-    "median": 81.2601,
-    "min": 80.1062,
-    "max": 82.414
+    "median": 82.9633,
+    "min": 80.5502,
+    "max": 85.3765
    },
    "rss_verify_mb": {
-    "median": 642.8,
-    "min": 642.7,
-    "max": 642.9
+    "median": 643.7,
+    "min": 643.7,
+    "max": 643.7
    }
   },
   "workers_4": {
    "rss_imports_mb": {
-    "median": 52.1,
-    "min": 52.1,
-    "max": 52.1
+    "median": 52.4,
+    "min": 52.4,
+    "max": 52.4
    },
    "load_s": {
-    "median": 0.3274,
-    "min": 0.3076,
-    "max": 0.3472
+    "median": 0.3211,
+    "min": 0.2614,
+    "max": 0.3807
    },
    "rss_loaded_mb": {
-    "median": 146.5,
-    "min": 146.5,
-    "max": 146.5
+    "median": 146.85,
+    "min": 146.8,
+    "max": 146.9
    },
    "scan_s": {
-    "median": 26.6044,
-    "min": 25.4781,
-    "max": 27.7307
+    "median": 24.7893,
+    "min": 24.4397,
+    "max": 25.139
    },
    "rss_scan_mb": {
-    "median": 207.15,
-    "min": 207.0,
-    "max": 207.3
+    "median": 206.8,
+    "min": 206.8,
+    "max": 206.8
    },
    "rss_largest_worker_mb": {
-    "median": 270.25,
-    "min": 269.9,
-    "max": 270.6
+    "median": 267.15,
+    "min": 266.7,
+    "max": 267.6
    },
    "inventory_s": {
-    "median": 0.0178,
-    "min": 0.0136,
-    "max": 0.0219
+    "median": 0.0147,
+    "min": 0.0143,
+    "max": 0.015
    },
    "score_s": {
-    "median": 0.0049,
-    "min": 0.0037,
-    "max": 0.006
+    "median": 0.0053,
+    "min": 0.0052,
+    "max": 0.0055
    }
   }
  },
  "runs": [
   {
    "workers": 1,
-   "rss_imports_mb": 52.0,
-   "load_s": 0.3335178300003463,
-   "files": 11191,
-   "bytes": 76874166,
-   "lines": 1780616,
-   "rss_loaded_mb": 146.5,
-   "scan_s": 72.45193304399982,
-   "findings": 1741,
-   "rss_scan_mb": 634.2,
+   "rss_imports_mb": 52.5,
+   "load_s": 1.889856133999956,
+   "files": 11195,
+   "bytes": 76892837,
+   "lines": 1781185,
+   "rss_loaded_mb": 146.8,
+   "scan_s": 71.15120312100021,
+   "findings": 1800,
+   "rss_scan_mb": 634.6,
    "rss_largest_worker_mb": 0.0,
-   "inventory_s": 0.01703378900037933,
-   "inventory_records": 582,
-   "score_s": 0.004127659000005224,
-   "score": 2.0,
-   "verify_s": 80.10617628100044,
-   "operations_compared": 308,
-   "rss_verify_mb": 642.9
+   "inventory_s": 0.01750315699996463,
+   "inventory_records": 627,
+   "score_s": 0.005152651999878799,
+   "score": 3.5,
+   "verify_s": 85.37646150599994,
+   "operations_compared": 352,
+   "rss_verify_mb": 643.7
   },
   {
    "workers": 4,
-   "rss_imports_mb": 52.1,
-   "load_s": 0.3075655469992853,
-   "files": 11191,
-   "bytes": 76874166,
-   "lines": 1780616,
-   "rss_loaded_mb": 146.5,
-   "scan_s": 25.478050746000008,
-   "findings": 1741,
-   "rss_scan_mb": 207.3,
-   "rss_largest_worker_mb": 269.9,
-   "inventory_s": 0.013623564999761584,
-   "inventory_records": 582,
-   "score_s": 0.0037190680004641763,
-   "score": 2.0
+   "rss_imports_mb": 52.4,
+   "load_s": 0.2613881820000188,
+   "files": 11195,
+   "bytes": 76892837,
+   "lines": 1781185,
+   "rss_loaded_mb": 146.9,
+   "scan_s": 25.13900687199998,
+   "findings": 1800,
+   "rss_scan_mb": 206.8,
+   "rss_largest_worker_mb": 267.6,
+   "inventory_s": 0.0143123000000287,
+   "inventory_records": 627,
+   "score_s": 0.00545018999991953,
+   "score": 3.5
   },
   {
    "workers": 1,
-   "rss_imports_mb": 52.1,
-   "load_s": 0.30564206000053673,
-   "files": 11191,
-   "bytes": 76874166,
-   "lines": 1780616,
-   "rss_loaded_mb": 146.6,
-   "scan_s": 71.83191260199965,
-   "findings": 1741,
-   "rss_scan_mb": 634.2,
+   "rss_imports_mb": 52.6,
+   "load_s": 0.2737886200000048,
+   "files": 11195,
+   "bytes": 76892837,
+   "lines": 1781185,
+   "rss_loaded_mb": 147.1,
+   "scan_s": 76.32556707499998,
+   "findings": 1800,
+   "rss_scan_mb": 634.4,
    "rss_largest_worker_mb": 0.0,
-   "inventory_s": 0.02117107300000498,
-   "inventory_records": 582,
-   "score_s": 0.004037405000417493,
-   "score": 2.0,
-   "verify_s": 82.41401173800023,
-   "operations_compared": 308,
-   "rss_verify_mb": 642.7
+   "inventory_s": 0.015684830999816768,
+   "inventory_records": 627,
+   "score_s": 0.0042500119998294394,
+   "score": 3.5,
+   "verify_s": 80.55015949100016,
+   "operations_compared": 352,
+   "rss_verify_mb": 643.7
   },
   {
    "workers": 4,
-   "rss_imports_mb": 52.1,
-   "load_s": 0.34722389899980044,
-   "files": 11191,
-   "bytes": 76874166,
-   "lines": 1780616,
-   "rss_loaded_mb": 146.5,
-   "scan_s": 27.73068867799975,
-   "findings": 1741,
-   "rss_scan_mb": 207.0,
-   "rss_largest_worker_mb": 270.6,
-   "inventory_s": 0.02190013700055715,
-   "inventory_records": 582,
-   "score_s": 0.006023365000146441,
-   "score": 2.0
+   "rss_imports_mb": 52.4,
+   "load_s": 0.38071566400003576,
+   "files": 11195,
+   "bytes": 76892837,
+   "lines": 1781185,
+   "rss_loaded_mb": 146.8,
+   "scan_s": 24.439659936999988,
+   "findings": 1800,
+   "rss_scan_mb": 206.8,
+   "rss_largest_worker_mb": 266.7,
+   "inventory_s": 0.014988159000040469,
+   "inventory_records": 627,
+   "score_s": 0.005151770000338729,
+   "score": 3.5
   }
- ]
+ ],
+ "score_note": "scores recomputed with the corrected inventory rule of assessment/scoring.py; times and memory are as measured"
 }

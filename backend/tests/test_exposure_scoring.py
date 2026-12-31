@@ -58,3 +58,10 @@ def test_class_points_sum_to_total():
 def test_original_equation_remains_available_for_traceability():
     rows = [finding(i, "Weak Configuration") for i in range(9)]
     assert calculate_readiness_metrics([], rows)["eq1_legacy"]["score"] == 85
+
+
+def test_inventory_does_not_restore_findings_that_were_judged_harmless():
+    from assessment.scoring import calculate_readiness_metrics
+    comment = {"algorithm": "SHA-1", "severity": "INFO", "confidence": "LOW", "evidence_kind": "lexical_reference", "is_weak": False, "file_name": "a.java", "line_number": 3}
+    assert calculate_readiness_metrics([{"algorithm": "SHA-1"}], [comment])["readiness_score"] == 100
+    assert calculate_readiness_metrics([{"algorithm": "SHA-1"}], [])["readiness_score"] < 100        # an inventory without findings still counts

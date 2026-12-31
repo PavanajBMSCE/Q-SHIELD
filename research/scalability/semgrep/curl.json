@@ -1,0 +1,12 @@
+{
+ "repository": "curl",
+ "crypto_findings": 0,
+ "files_with_findings": 0,
+ "rules": 123,
+ "wall_s": 4.02,
+ "jobs": 4,
+ "files_scanned": 0,
+ "errors": 0,
+ "peak_rss_mb": 123.2,
+ "version": "1.190.0"
+}

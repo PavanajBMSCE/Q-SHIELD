@@ -4,11 +4,11 @@
   "commit": "a1d45c69b0aff93815eddcedc1a414528e2e34a8",
   "url": "https://github.com/Kozea/Radicale",
   "python_files": 101,
-  "operations_before": 15,
+  "operations_before": 6,
   "verdicts": {
    "RESOLVED": 0,
    "MIGRATED_PQC": 0,
-   "PERSISTS": 15,
+   "PERSISTS": 6,
    "REPLACED_WEAK": 0,
    "SUPPRESSED": 0,
    "UNVERIFIABLE": 0,
@@ -16,7 +16,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "NOT_APPLICABLE"
   },
   "digest_edited": [],
@@ -40,7 +44,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "PATCH_GENERATED"
   },
   "digest_edited": [],
@@ -110,7 +118,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "PATCH_GENERATED"
   },
   "digest_edited": [
@@ -141,7 +153,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "PATCH_GENERATED"
   },
   "digest_edited": [
@@ -282,7 +298,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "NOT_APPLICABLE"
   },
   "digest_edited": [],
@@ -306,7 +326,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "NOT_APPLICABLE"
   },
   "digest_edited": [],
@@ -330,7 +354,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "NOT_APPLICABLE"
   },
   "digest_edited": [],
@@ -342,11 +370,11 @@
   "commit": "5be35706cf0a054fab1aff4d52ec3aa1e9a97ebc",
   "url": "https://github.com/healthchecks/healthchecks",
   "python_files": 426,
-  "operations_before": 7,
+  "operations_before": 8,
   "verdicts": {
    "RESOLVED": 3,
    "MIGRATED_PQC": 0,
-   "PERSISTS": 4,
+   "PERSISTS": 5,
    "REPLACED_WEAK": 0,
    "SUPPRESSED": 0,
    "UNVERIFIABLE": 0,
@@ -354,7 +382,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "PATCH_GENERATED"
   },
   "digest_edited": [
@@ -422,7 +454,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "NOT_APPLICABLE"
   },
   "digest_edited": [],
@@ -446,7 +482,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "NOT_APPLICABLE"
   },
   "digest_edited": [],
@@ -470,7 +510,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "NOT_APPLICABLE"
   },
   "digest_edited": [],
@@ -494,7 +538,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "PATCH_GENERATED"
   },
   "digest_edited": [],
@@ -542,7 +590,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "PATCH_GENERATED"
   },
   "digest_edited": [],
@@ -584,7 +636,11 @@
   },
   "status": {
    "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
    "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
    "digest-sha256": "NOT_APPLICABLE"
   },
   "digest_edited": [],

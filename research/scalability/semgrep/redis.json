@@ -1,0 +1,12 @@
+{
+ "repository": "redis",
+ "crypto_findings": 10,
+ "files_with_findings": 3,
+ "rules": 123,
+ "wall_s": 3.43,
+ "jobs": 4,
+ "files_scanned": 27,
+ "errors": 0,
+ "peak_rss_mb": 149.9,
+ "version": "1.190.0"
+}

@@ -1,0 +1,12 @@
+{
+ "repository": "paramiko",
+ "crypto_findings": 0,
+ "files_with_findings": 0,
+ "rules": 123,
+ "wall_s": 3.67,
+ "jobs": 4,
+ "files_scanned": 46,
+ "errors": 0,
+ "peak_rss_mb": 153.4,
+ "version": "1.190.0"
+}

@@ -1,0 +1,12 @@
+{
+ "repository": "ruby-jwt",
+ "crypto_findings": 38,
+ "files_with_findings": 7,
+ "rules": 123,
+ "wall_s": 4.67,
+ "jobs": 4,
+ "files_scanned": 109,
+ "errors": 0,
+ "peak_rss_mb": 177.4,
+ "version": "1.190.0"
+}
