@@ -1,0 +1,349 @@
+{
+ "environment": {
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "vcpus": 4,
+  "flags": [
+   "avx2",
+   "avx512f",
+   "sha_ni",
+   "aes",
+   "bmi2",
+   "adx"
+  ],
+  "virtualised": true,
+  "governor": "not exposed",
+  "memory_kib": "16473216",
+  "os": "Ubuntu 24.04.5 LTS",
+  "kernel": "6.18.44-fc-v5796",
+  "python": "3.13.18",
+  "cryptography": "51.0.1",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "load_before": [
+   2.02587890625,
+   1.611328125,
+   1.45556640625
+  ]
+ },
+ "design": {
+  "processes": 10,
+  "blocks_per_process": 300,
+  "warmup_blocks": 30,
+  "message_bytes": 1024,
+  "timer": "time.perf_counter_ns",
+  "order": "random within block"
+ },
+ "results": {
+  "agree/X25519": {
+   "median_us": 180.82,
+   "ci95_us": [
+    179.373,
+    182.685
+   ],
+   "p95_us": 221.07,
+   "cv_between_processes": 0.0076,
+   "samples": 3000,
+   "ratio_to_reference": 1.0,
+   "ratio_ci95": [
+    0.99,
+    1.011
+   ],
+   "reference": "agree/X25519",
+   "initiator_bytes": 32,
+   "responder_bytes": 32
+  },
+  "agree/ECDH P-256": {
+   "median_us": 249.42,
+   "ci95_us": [
+    247.266,
+    252.334
+   ],
+   "p95_us": 297.53,
+   "cv_between_processes": 0.0107,
+   "samples": 3000,
+   "ratio_to_reference": 1.379,
+   "ratio_ci95": [
+    1.364,
+    1.397
+   ],
+   "reference": "agree/X25519",
+   "initiator_bytes": 65,
+   "responder_bytes": 65
+  },
+  "agree/RSA-3072-OAEP (static key)": {
+   "median_us": 1069.58,
+   "ci95_us": [
+    1066.688,
+    1075.369
+   ],
+   "p95_us": 1411.94,
+   "cv_between_processes": 0.0046,
+   "samples": 3000,
+   "ratio_to_reference": 5.915,
+   "ratio_ci95": [
+    5.864,
+    5.97
+   ],
+   "reference": "agree/X25519",
+   "initiator_bytes": 0,
+   "responder_bytes": 384
+  },
+  "agree/X25519+ML-KEM-768": {
+   "median_us": 422.05,
+   "ci95_us": [
+    417.894,
+    425.66
+   ],
+   "p95_us": 491.75,
+   "cv_between_processes": 0.0087,
+   "samples": 3000,
+   "ratio_to_reference": 2.334,
+   "ratio_ci95": [
+    2.304,
+    2.358
+   ],
+   "reference": "agree/X25519",
+   "initiator_bytes": 1216,
+   "responder_bytes": 1120
+  },
+  "agree/ML-KEM-768": {
+   "median_us": 248.73,
+   "ci95_us": [
+    245.82,
+    251.132
+   ],
+   "p95_us": 303.77,
+   "cv_between_processes": 0.01,
+   "samples": 3000,
+   "ratio_to_reference": 1.376,
+   "ratio_ci95": [
+    1.356,
+    1.39
+   ],
+   "reference": "agree/X25519",
+   "initiator_bytes": 1184,
+   "responder_bytes": 1088
+  },
+  "agree/ML-KEM-1024": {
+   "median_us": 339.01,
+   "ci95_us": [
+    336.034,
+    341.728
+   ],
+   "p95_us": 396.37,
+   "cv_between_processes": 0.0082,
+   "samples": 3000,
+   "ratio_to_reference": 1.875,
+   "ratio_ci95": [
+    1.852,
+    1.891
+   ],
+   "reference": "agree/X25519",
+   "initiator_bytes": 1568,
+   "responder_bytes": 1568
+  },
+  "sign/RSA-3072-PSS": {
+   "median_us": 995.77,
+   "ci95_us": [
+    993.95,
+    999.36
+   ],
+   "p95_us": 1312.98,
+   "cv_between_processes": 0.0037,
+   "samples": 3000,
+   "ratio_to_reference": 22.772,
+   "ratio_ci95": [
+    22.602,
+    22.902
+   ],
+   "reference": "sign/Ed25519",
+   "signature_bytes": 384,
+   "public_key_spki_bytes": 422
+  },
+  "verify/RSA-3072-PSS": {
+   "median_us": 63.93,
+   "ci95_us": [
+    63.422,
+    64.791
+   ],
+   "p95_us": 85.64,
+   "cv_between_processes": 0.0123,
+   "samples": 3000,
+   "ratio_to_reference": 0.513,
+   "ratio_ci95": [
+    0.508,
+    0.519
+   ],
+   "reference": "verify/Ed25519"
+  },
+  "sign/ECDSA P-256": {
+   "median_us": 40.41,
+   "ci95_us": [
+    39.855,
+    41.254
+   ],
+   "p95_us": 58.04,
+   "cv_between_processes": 0.019,
+   "samples": 3000,
+   "ratio_to_reference": 0.924,
+   "ratio_ci95": [
+    0.911,
+    0.942
+   ],
+   "reference": "sign/Ed25519",
+   "signature_bytes": 71,
+   "public_key_spki_bytes": 91
+  },
+  "verify/ECDSA P-256": {
+   "median_us": 95.11,
+   "ci95_us": [
+    94.577,
+    95.963
+   ],
+   "p95_us": 118.71,
+   "cv_between_processes": 0.0074,
+   "samples": 3000,
+   "ratio_to_reference": 0.764,
+   "ratio_ci95": [
+    0.758,
+    0.771
+   ],
+   "reference": "verify/Ed25519"
+  },
+  "sign/Ed25519": {
+   "median_us": 43.73,
+   "ci95_us": [
+    43.525,
+    44.117
+   ],
+   "p95_us": 59.67,
+   "cv_between_processes": 0.0081,
+   "samples": 3000,
+   "ratio_to_reference": 1.0,
+   "ratio_ci95": [
+    0.991,
+    1.008
+   ],
+   "reference": "sign/Ed25519",
+   "signature_bytes": 64,
+   "public_key_spki_bytes": 44
+  },
+  "verify/Ed25519": {
+   "median_us": 124.51,
+   "ci95_us": [
+    123.834,
+    125.641
+   ],
+   "p95_us": 154.55,
+   "cv_between_processes": 0.008,
+   "samples": 3000,
+   "ratio_to_reference": 1.0,
+   "ratio_ci95": [
+    0.994,
+    1.007
+   ],
+   "reference": "verify/Ed25519"
+  },
+  "sign/ML-DSA-44": {
+   "median_us": 139.77,
+   "ci95_us": [
+    125.032,
+    151.101
+   ],
+   "p95_us": 384.34,
+   "cv_between_processes": 0.0723,
+   "samples": 3000,
+   "ratio_to_reference": 3.196,
+   "ratio_ci95": [
+    2.852,
+    3.432
+   ],
+   "reference": "sign/Ed25519",
+   "signature_bytes": 2420,
+   "public_key_spki_bytes": 1334
+  },
+  "verify/ML-DSA-44": {
+   "median_us": 41.83,
+   "ci95_us": [
+    41.415,
+    42.337
+   ],
+   "p95_us": 58.99,
+   "cv_between_processes": 0.0105,
+   "samples": 3000,
+   "ratio_to_reference": 0.336,
+   "ratio_ci95": [
+    0.333,
+    0.34
+   ],
+   "reference": "verify/Ed25519"
+  },
+  "sign/ML-DSA-65": {
+   "median_us": 220.26,
+   "ci95_us": [
+    200.198,
+    239.809
+   ],
+   "p95_us": 642.76,
+   "cv_between_processes": 0.0568,
+   "samples": 3000,
+   "ratio_to_reference": 5.037,
+   "ratio_ci95": [
+    4.558,
+    5.483
+   ],
+   "reference": "sign/Ed25519",
+   "signature_bytes": 3309,
+   "public_key_spki_bytes": 1974
+  },
+  "verify/ML-DSA-65": {
+   "median_us": 60.51,
+   "ci95_us": [
+    59.802,
+    61.007
+   ],
+   "p95_us": 80.57,
+   "cv_between_processes": 0.0079,
+   "samples": 3000,
+   "ratio_to_reference": 0.486,
+   "ratio_ci95": [
+    0.48,
+    0.49
+   ],
+   "reference": "verify/Ed25519"
+  },
+  "sign/ML-DSA-87": {
+   "median_us": 258.18,
+   "ci95_us": [
+    239.238,
+    276.166
+   ],
+   "p95_us": 671.1,
+   "cv_between_processes": 0.0276,
+   "samples": 3000,
+   "ratio_to_reference": 5.904,
+   "ratio_ci95": [
+    5.536,
+    6.283
+   ],
+   "reference": "sign/Ed25519",
+   "signature_bytes": 4627,
+   "public_key_spki_bytes": 2614
+  },
+  "verify/ML-DSA-87": {
+   "median_us": 88.21,
+   "ci95_us": [
+    87.482,
+    88.943
+   ],
+   "p95_us": 112.12,
+   "cv_between_processes": 0.007,
+   "samples": 3000,
+   "ratio_to_reference": 0.708,
+   "ratio_ci95": [
+    0.701,
+    0.714
+   ],
+   "reference": "verify/Ed25519"
+  }
+ }
+}

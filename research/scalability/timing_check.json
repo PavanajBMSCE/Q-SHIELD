@@ -1,0 +1,63 @@
+{
+ "paramiko": {
+  "scan_s": {
+   "first_session": 1.3408,
+   "published": 1.5925,
+   "ratio": 1.188
+  },
+  "verify_s": {
+   "first_session": 1.3628,
+   "published": 1.8303,
+   "ratio": 1.343
+  }
+ },
+ "jose": {
+  "scan_s": {
+   "first_session": 1.2138,
+   "published": 1.2978,
+   "ratio": 1.069
+  },
+  "verify_s": {
+   "first_session": 1.3146,
+   "published": 1.518,
+   "ratio": 1.155
+  }
+ },
+ "caddy": {
+  "scan_s": {
+   "first_session": 4.1628,
+   "published": 4.3832,
+   "ratio": 1.053
+  },
+  "verify_s": {
+   "first_session": 4.8807,
+   "published": 4.7163,
+   "ratio": 0.966
+  }
+ },
+ "redis": {
+  "scan_s": {
+   "first_session": 15.5011,
+   "published": 15.3685,
+   "ratio": 0.991
+  },
+  "verify_s": {
+   "first_session": 17.3414,
+   "published": 16.6118,
+   "ratio": 0.958
+  }
+ },
+ "rails": {
+  "scan_s": {
+   "first_session": 20.3812,
+   "published": 20.5831,
+   "ratio": 1.01
+  },
+  "verify_s": {
+   "first_session": 23.9445,
+   "published": 24.6416,
+   "ratio": 1.029
+  }
+ },
+ "median_ratio_scan": 1.053
+}

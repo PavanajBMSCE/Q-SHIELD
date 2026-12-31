@@ -1,0 +1,2164 @@
+{
+ "tool": "qshield",
+ "backend": "../../../baseline/backend",
+ "split": "dev",
+ "seconds": 1.721,
+ "weak": {
+  "all": {
+   "n": 413,
+   "tp": 106,
+   "fp": 2,
+   "fn": 149,
+   "tn": 156,
+   "precision": 0.9815,
+   "recall": 0.4157,
+   "f1": 0.584,
+   "fpr": 0.0127,
+   "fnr": 0.5843,
+   "precision_ci95": [
+    0.935,
+    0.9949
+   ],
+   "recall_ci95": [
+    0.3569,
+    0.477
+   ],
+   "fpr_ci95": [
+    0.0035,
+    0.045
+   ]
+  },
+  "dataset:kics": {
+   "n": 47,
+   "tp": 0,
+   "fp": 0,
+   "fn": 25,
+   "tn": 22,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.1332
+   ],
+   "fpr_ci95": [
+    0,
+    0.1487
+   ]
+  },
+  "dataset:owasp-java": {
+   "n": 223,
+   "tp": 81,
+   "fp": 0,
+   "fn": 42,
+   "tn": 100,
+   "precision": 1.0,
+   "recall": 0.6585,
+   "f1": 0.7941,
+   "fpr": 0.0,
+   "fnr": 0.3415,
+   "precision_ci95": [
+    0.9547,
+    1
+   ],
+   "recall_ci95": [
+    0.5711,
+    0.7364
+   ],
+   "fpr_ci95": [
+    0,
+    0.037
+   ]
+  },
+  "dataset:semgrep": {
+   "n": 143,
+   "tp": 25,
+   "fp": 2,
+   "fn": 82,
+   "tn": 34,
+   "precision": 0.9259,
+   "recall": 0.2336,
+   "f1": 0.3731,
+   "fpr": 0.0556,
+   "fnr": 0.7664,
+   "precision_ci95": [
+    0.7663,
+    0.9794
+   ],
+   "recall_ci95": [
+    0.1636,
+    0.3222
+   ],
+   "fpr_ci95": [
+    0.0154,
+    0.1814
+   ]
+  },
+  "lang:csharp": {
+   "n": 10,
+   "tp": 2,
+   "fp": 2,
+   "fn": 2,
+   "tn": 4,
+   "precision": 0.5,
+   "recall": 0.5,
+   "f1": 0.5,
+   "fpr": 0.3333,
+   "fnr": 0.5,
+   "precision_ci95": [
+    0.15,
+    0.85
+   ],
+   "recall_ci95": [
+    0.15,
+    0.85
+   ],
+   "fpr_ci95": [
+    0.0968,
+    0.7
+   ]
+  },
+  "lang:go": {
+   "n": 7,
+   "tp": 5,
+   "fp": 0,
+   "fn": 2,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 0.7143,
+   "f1": 0.8333,
+   "fpr": null,
+   "fnr": 0.2857,
+   "precision_ci95": [
+    0.5655,
+    1
+   ],
+   "recall_ci95": [
+    0.3589,
+    0.9178
+   ],
+   "fpr_ci95": null
+  },
+  "lang:java": {
+   "n": 247,
+   "tp": 83,
+   "fp": 0,
+   "fn": 57,
+   "tn": 107,
+   "precision": 1.0,
+   "recall": 0.5929,
+   "f1": 0.7444,
+   "fpr": 0.0,
+   "fnr": 0.4071,
+   "precision_ci95": [
+    0.9558,
+    1
+   ],
+   "recall_ci95": [
+    0.5101,
+    0.6707
+   ],
+   "fpr_ci95": [
+    0,
+    0.0347
+   ]
+  },
+  "lang:json": {
+   "n": 9,
+   "tp": 0,
+   "fp": 0,
+   "fn": 3,
+   "tn": 6,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.5615
+   ],
+   "fpr_ci95": [
+    0,
+    0.3903
+   ]
+  },
+  "lang:php": {
+   "n": 7,
+   "tp": 0,
+   "fp": 0,
+   "fn": 6,
+   "tn": 1,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.3903
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "lang:python": {
+   "n": 76,
+   "tp": 7,
+   "fp": 0,
+   "fn": 50,
+   "tn": 19,
+   "precision": 1.0,
+   "recall": 0.1228,
+   "f1": 0.2188,
+   "fpr": 0.0,
+   "fnr": 0.8772,
+   "precision_ci95": [
+    0.6457,
+    1
+   ],
+   "recall_ci95": [
+    0.0608,
+    0.2325
+   ],
+   "fpr_ci95": [
+    0,
+    0.1682
+   ]
+  },
+  "lang:ruby": {
+   "n": 9,
+   "tp": 9,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": null,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.7009,
+    1
+   ],
+   "recall_ci95": [
+    0.7009,
+    1
+   ],
+   "fpr_ci95": null
+  },
+  "lang:terraform": {
+   "n": 32,
+   "tp": 0,
+   "fp": 0,
+   "fn": 20,
+   "tn": 12,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.1611
+   ],
+   "fpr_ci95": [
+    0,
+    0.2425
+   ]
+  },
+  "lang:yaml": {
+   "n": 16,
+   "tp": 0,
+   "fp": 0,
+   "fn": 9,
+   "tn": 7,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.2991
+   ],
+   "fpr_ci95": [
+    0,
+    0.3543
+   ]
+  }
+ },
+ "inventory_line_recall": {
+  "all": {
+   "found": 114,
+   "n": 256,
+   "recall": 0.4453,
+   "ci95": [
+    0.3857,
+    0.5066
+   ]
+  },
+  "family:AES": {
+   "found": 11,
+   "n": 54,
+   "recall": 0.2037,
+   "ci95": [
+    0.1177,
+    0.329
+   ]
+  },
+  "family:ChaCha20": {
+   "found": 0,
+   "n": 4,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.4899
+   ]
+  },
+  "family:DES": {
+   "found": 3,
+   "n": 9,
+   "recall": 0.3333,
+   "ci95": [
+    0.1206,
+    0.6458
+   ]
+  },
+  "family:DH": {
+   "found": 0,
+   "n": 4,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.4899
+   ]
+  },
+  "family:DSA": {
+   "found": 0,
+   "n": 9,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2991
+   ]
+  },
+  "family:ECC": {
+   "found": 28,
+   "n": 61,
+   "recall": 0.459,
+   "ci95": [
+    0.3401,
+    0.5828
+   ]
+  },
+  "family:MD5": {
+   "found": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "family:ML-DSA": {
+   "found": 5,
+   "n": 7,
+   "recall": 0.7143,
+   "ci95": [
+    0.3589,
+    0.9178
+   ]
+  },
+  "family:ML-KEM": {
+   "found": 6,
+   "n": 10,
+   "recall": 0.6,
+   "ci95": [
+    0.3127,
+    0.8318
+   ]
+  },
+  "family:RC4": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:RSA": {
+   "found": 13,
+   "n": 36,
+   "recall": 0.3611,
+   "ci95": [
+    0.2248,
+    0.5242
+   ]
+  },
+  "family:SHA-1": {
+   "found": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "family:SHA-256": {
+   "found": 32,
+   "n": 39,
+   "recall": 0.8205,
+   "ci95": [
+    0.6733,
+    0.9102
+   ]
+  },
+  "family:SHA-384": {
+   "found": 2,
+   "n": 4,
+   "recall": 0.5,
+   "ci95": [
+    0.15,
+    0.85
+   ]
+  },
+  "family:SHA-512": {
+   "found": 9,
+   "n": 11,
+   "recall": 0.8182,
+   "ci95": [
+    0.523,
+    0.9486
+   ]
+  },
+  "family:SLH-DSA": {
+   "found": 3,
+   "n": 5,
+   "recall": 0.6,
+   "ci95": [
+    0.2307,
+    0.8824
+   ]
+  },
+  "lang:go": {
+   "found": 33,
+   "n": 34,
+   "recall": 0.9706,
+   "ci95": [
+    0.8508,
+    0.9948
+   ]
+  },
+  "lang:java": {
+   "found": 53,
+   "n": 169,
+   "recall": 0.3136,
+   "ci95": [
+    0.2485,
+    0.387
+   ]
+  },
+  "lang:python": {
+   "found": 28,
+   "n": 53,
+   "recall": 0.5283,
+   "ci95": [
+    0.3966,
+    0.6562
+   ]
+  }
+ },
+ "inventory_file_family": {
+  "truth": 154,
+  "reported": 104,
+  "matched": 88,
+  "recall": 0.5714,
+  "precision_lower_bound": 0.8462
+ },
+ "errors": [
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00003.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00226.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00227.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00273.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00354.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00355.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00356.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00374.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00616.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00617.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00638.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00710.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00796.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00875.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00876.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00945.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01041.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01042.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01107.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01124.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01230.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01248.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01325.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01415.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01489.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01566.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01579.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01765.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01830.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01900.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01981.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01997.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02023.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02121.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02219.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02375.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02391.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02392.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02393.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02478.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02663.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02677.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:csharp/dotnet/security/use_deprecated_cipher_algorithm.cs#L38",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:csharp/dotnet/security/use_deprecated_cipher_algorithm.cs#L43",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:csharp/dotnet/security/use_deprecated_cipher_algorithm.cs#L48",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:csharp/dotnet/security/use_deprecated_cipher_algorithm.cs#L53",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/ssl.go#L39",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/use_of_weak_crypto.go#L61",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 22,
+     "start": 22,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 22,
+     "start": 22,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 23,
+     "start": 23,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 23,
+     "start": 23,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-blowfish.java#L4",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-blowfish.java#L9",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-rc4.java#L4",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-rc4.java#L9",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-sha224.java#L8",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-sha224.java#L16",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-sha224.java#L22",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-sha224.java#L53",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/weak-rsa.java#L7",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/weak-rsa.java#L13",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/weak-ssl-context.java#L11",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/weak-ssl-context.java#L16",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/weak-ssl-context.java#L21",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/weak-ssl-context.java#L26",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/weak-ssl-context.java#L31",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:php/lang/security/audit/sha224-hash.php#L4",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:php/lang/security/audit/sha224-hash.php#L7",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:php/lang/security/audit/sha224-hash.php#L10",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:php/lang/security/audit/sha224-hash.php#L13",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:php/lang/security/audit/sha224-hash.php#L16",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:php/lang/security/audit/sha224-hash.php#L19",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insecure-cipher-algorithms.py#L10",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insecure-cipher-algorithms-arc4.py#L10",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L18",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L22",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L26",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L34",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L37",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-rsa-key-size.py#L22",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-rsa-key-size.py#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-rsa-key-size.py#L32",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-rsa-key-size.py#L37",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L7",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L9",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L11",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L17",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L19",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L21",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L26",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L28",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L33",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L35",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L37",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L39",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L44",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L48",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L52",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/weak-ssl-version.py#L56",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-cipher-algorithm.py#L21",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-cipher-algorithm.py#L24",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-cipher-algorithm-des.py#L25",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-cipher-algorithm-des.py#L31",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-cipher-algorithm-rc2.py#L21",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-cipher-algorithm-rc2.py#L25",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "DES/3DES is deprecated or legacy cryptography"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-hash-algorithm.py#L21",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "MD5 is unsuitable for security-sensitive hashing"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "MD5 is unsuitable for security-sensitive hashing"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-hash-algorithm.py#L24",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "MD5 is unsuitable for security-sensitive hashing"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "MD5 is unsuitable for security-sensitive hashing"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-hash-algorithm-md2.py#L20",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "MD5 is unsuitable for security-sensitive hashing"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "MD5 is unsuitable for security-sensitive hashing"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insecure-hash-algorithm-md2.py#L24",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "MD5 is unsuitable for security-sensitive hashing"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "MD5 is unsuitable for security-sensitive hashing"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L9",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L11",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L14",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L16",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L19",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L21",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L26",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-dsa-key-size.py#L31",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/aws/security/aws-elasticsearch-insecure-tls-version.tf#L2",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/azure/security/appservice/azure-appservice-min-tls-version.tf#L9",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/azure/security/azure-mssql-service-mintls-version.tf#L10",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/azure/security/azure-postgresql-min-tls-version.tf#L21",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/gcp/security/gcp-compute-ssl-policy.tf#L3",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/gcp/security/gcp-compute-ssl-policy.tf#L10",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/gcp/security/gcp-insecure-load-balancer-tls-version.tf#L2",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/ansible/aws/elb_using_weak_ciphers/test/positive.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/ansible/aws/secure_ciphers_disabled/test/positive.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/ansible/azure/storage_account_not_using_latest_tls_encryption_version/test/positive.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/ansible/gcp/google_compute_ssl_policy_weak_cipher_in_use/test/positive.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/azureResourceManager/web_app_not_using_tls_last_version/test/positive1.json",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/azureResourceManager/web_app_not_using_tls_last_version/test/positive3.json",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/azureResourceManager/web_app_not_using_tls_last_version/test/positive5.json",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/cloudFormation/aws/cloudfront_without_minimum_protocol_tls_1.2/test/positive1.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/cloudFormation/aws/elb_using_weak_ciphers/test/positive1.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/cloudFormation/aws/secure_ciphers_disabled/test/positive3.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/crossplane/aws/elb_using_weak_ciphers/test/positive.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/k8s/weak_tls_cipher_suites/test/positive1.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/alicloud/slb_policy_with_insecure_tls_version_in_use/test/positive.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/aws/cloudfront_without_minimum_protocol_tls_1.2/test/positive3.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/aws/elb_using_weak_ciphers/test/positive.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/app_service_not_using_latest_tls_encryption_version/test/positive1.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/app_service_not_using_latest_tls_encryption_version/test/positive3.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/function_app_deployment_slot_not_using_latest_tls_encryption_version/test/positive1.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/function_app_deployment_slot_not_using_latest_tls_encryption_version/test/positive2.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/function_app_not_using_latest_tls_encryption_version/test/positive1.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/function_app_not_using_latest_tls_encryption_version/test/positive2.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/function_app_not_using_latest_tls_encryption_version/test/positive3.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/storage_account_not_using_latest_tls_encryption_version/test/positive.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/gcp/google_compute_ssl_policy_weak_cipher_in_use/test/positive.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/nifcloud/load_balancer_use_insecure_tls_policy_name/test/positive2.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/DSAEmbeddedParameters.go#L13@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcEAXBlockCipherTestFile.java#L17@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcEAXBlockCipherTestFile.java#L21@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMSIVBlockCipherTestFile.java#L21@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMSIVBlockCipherTestFile.java#L36@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMSIVBlockCipherTestFile.java#L40@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMSIVBlockCipherTestFile.java#L55@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMSIVBlockCipherTestFile.java#L62@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcKCCMBlockCipherTestFile.java#L17@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcKCCMBlockCipherTestFile.java#L21@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcKCCMBlockCipherTestFile.java#L36@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcKCCMBlockCipherTestFile.java#L40@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcKGCMBlockCipherTestFile.java#L19@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcKGCMBlockCipherTestFile.java#L23@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcOCBBlockCipherTestFile.java#L18@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcOAEPEncodingTestFile.java#L20@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcOAEPEncodingTestFile.java#L25@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcOAEPEncodingTestFile.java#L49@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcOAEPEncodingTestFile.java#L51@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcPKCS1EncodingTestFile.java#L15@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcPKCS1EncodingTestFile.java#L17@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetrickeypair/BcKeyPairGeneratorTestFile.java#L38@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetrickeypair/BcKeyPairGeneratorTestFile.java#L40@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetrickeypair/BcKeyPairGeneratorTestFile.java#L53@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcCTSBlockCipherTestFile.java#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcCTSBlockCipherTestFile.java#L23@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcPaddedBufferedBlockCipherTestFile.java#L14@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcPaddedBufferedBlockCipherTestFile.java#L25@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcCCMParametersTestFile.java#L11@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcKeyParametersTestFile.java#L9@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcNTRUParametersTestFile.java#L20@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcNTRUParametersTestFile.java#L34@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcNTRUParametersTestFile.java#L49@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcNTRUParametersTestFile.java#L68@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcNTRUParametersTestFile.java#L87@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcNTRUParametersTestFile.java#L105@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcParametersWithTestFile.java#L11@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcSABERParametersTestFile.java#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcSABERParametersTestFile.java#L21@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcSABERParametersTestFile.java#L32@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcSABERParametersTestFile.java#L43@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/derivationfunction/BcHKDFBytesGeneratorTestFile.java#L28@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcECIESKEMExtractorTestFile.java#L16@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcECIESKEMExtractorTestFile.java#L24@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcRSAKEMGeneratorTestFile.java#L18@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcRSAKEMGeneratorTestFile.java#L23@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCFBBlockCipherMacTestFile.java#L33@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCFBBlockCipherMacTestFile.java#L38@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCMacTestFile.java#L31@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcGMacTestFile.java#L37@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcGMacTestFile.java#L38@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcGMacTestFile.java#L39@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcHMacTestFile.java#L16@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcPoly1305TestFile.java#L13@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/other/BcIESEngineTestFile.java#L22@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcDSADigestSignerTestFile.java#L17@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcDSADigestSignerTestFile.java#L21@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcDigestingSLHDSASignerTestFile.java#L18@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcEd25519ctxSignerTestFile.java#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcGenericSignerTestFile.java#L18@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcGenericSignerTestFile.java#L24@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcISO9796d2SignerTestFile.java#L19@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcISO9796d2SignerTestFile.java#L22@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPSSSignerTestFile.java#L24@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPSSSignerTestFile.java#L27@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcRSADigestSignerTestFile.java#L16@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcRSADigestSignerTestFile.java#L20@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcRelocatedPQCTestFile.java#L49@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcRelocatedPQCTestFile.java#L52@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcRelocatedPQCTestFile.java#L55@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcX931SignerTestFile.java#L19@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcX931SignerTestFile.java#L22@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/streamcipher/BcChaChaEngineTestFile.java#L11@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/crossfile/KeyGeneratorCaller.java#L25@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/algorithmparametergenerator/JcaAlgorithmParameterGeneratorInitTestFile.java#L8@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/algorithmspec/JcaECGenParameterSpecTestFile.java#L7@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/algorithmspec/JcaIvParameterSpecTestFile.java#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaCipherGetInstance1TestFile.java#L10@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kdf/JcaKDFGetInstanceTestFile.java#L10@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kdf/JcaKDFGetInstanceTestFile.java#L17@SHA-384",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kdf/JcaKDFGetInstanceTestFile.java#L18@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kdf/JcaKDFGetInstanceTestFile.java#L19@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kdf/JcaKDFGetInstanceTestFile.java#L20@SHA-384",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kdf/JcaKDFGetInstanceTestFile.java#L21@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kem/JcaKEMGetInstanceTestFile.java#L12@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kem/JcaKEMGetInstanceTestFile.java#L19@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyagreement/JcaKeyAgreementGetInstanceTestFile.java#L7@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyagreement/JcaKeyAgreementInitTestFile.java#L9@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyfactory/JcaSecretKeyFactoryGenerateSecretTestFile.java#L13@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyfactory/JcaSecretKeyFactoryTranslateKeyTestFile.java#L12@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyfactory/JcaSecretKeyFactoryTranslateKeyTestFile.java#L14@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keygenerator/JcaKeyGeneratorGetInstanceTestFile.java#L8@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keygenerator/JcaKeyGeneratorGetInstanceTestFile.java#L10@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keygenerator/JcaKeyGeneratorGetInstanceTestFile.java#L11@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keygenerator/JcaKeyGeneratorInitParameterSpecTestFile.java#L9@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyspec/JcaDESedeKeySpecTestFile.java#L9@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyspec/JcaECPrivateKeySpecTestFile.java#L11@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSignatureActionSignTestFile.java#L7@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSignatureActionVerifyTestFile.java#L8@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSignatureGetInstanceTestFile.java#L7@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSignatureSetParameter2TestFile.java#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSignatureSetParameter3TestFile.java#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSignatureSetParameterTestFile.java#L9@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureTestFile.java#L19@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureTestFile.java#L21@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureTestFile.java#L26@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureTestFile.java#L27@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L20@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L21@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L22@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L23@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L24@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L25@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L26@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L27@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L32@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusSignatureVariants.java#L33@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/aead/PycaChaCha20Poly1305TestFile.py#L6@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DSA/PycaDSASignTestFile.py#L4@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DiffieHellman/PycaDiffieHellmanGenerateTestFile.py#L6@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/EllipticCurve/PycaEllipticCurveSign2TestFile.py#L4@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/EllipticCurve/PycaEllipticCurveSign2TestFile.py#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/keyagreement/PycaKeyAgreementTestFile.py#L6@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/keyagreement/PycaKeyAgreementTestFile.py#L11@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/keyagreement/PycaKeyAgreementTestFile.py#L15@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/keyagreement/PycaKeyAgreementTestFile.py#L20@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/mac/PycaMacDetectionInCustomFunctionTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesXtsKeySizeTestFile.py#L9@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/wrapping/PycaWrappingWithPaddingTestFile.py#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/ChaCha20TestFile.py#L5@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/PKCS1OAEPKeyTestFile.py#L6@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/PKCS1v15TestFile.py#L5@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/RC4TestFile.py#L4@RC4",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/keyagreement/ECDHTestFile.py#L11@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/keyagreement/X25519GeneratedPrivateKeyTestFile.py#L11@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/keyagreement/X25519TestFile.py#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/keyagreement/X448GeneratedPrivateKeyTestFile.py#L11@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/keyagreement/X448TestFile.py#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/DSSSignTestFile.py#L8@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/EdDSASignTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/EdDSAVerifyTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PKCS1v15SignTestFile.py#L8@RSA",
+   "type": "INV_MISS"
+  }
+ ]
+}

@@ -36,6 +36,13 @@ def initialize_database():
             evidence_kind TEXT NOT NULL DEFAULT 'legacy_unclassified',
             severity TEXT,
             finding TEXT,
+            is_weak INTEGER,
+            quantum_vulnerable INTEGER,
+            confidence TEXT,
+            detector TEXT,
+            variant TEXT,
+            mode TEXT,
+            key_bits INTEGER,
             created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
             FOREIGN KEY(project_id) REFERENCES projects(id)
                 ON DELETE CASCADE
@@ -52,6 +59,13 @@ def initialize_database():
             "ALTER TABLE scan_results ADD COLUMN evidence_kind TEXT NOT NULL "
             "DEFAULT 'legacy_unclassified'"
         )
+    # NULL marks rows written before these attributes were recorded.
+    for column, kind in (
+        ("is_weak", "INTEGER"), ("quantum_vulnerable", "INTEGER"), ("confidence", "TEXT"),
+        ("detector", "TEXT"), ("variant", "TEXT"), ("mode", "TEXT"), ("key_bits", "INTEGER"),
+    ):
+        if column not in scan_columns:
+            cursor.execute(f"ALTER TABLE scan_results ADD COLUMN {column} {kind}")
 
     cursor.execute("""
         CREATE TABLE IF NOT EXISTS crypto_inventory (

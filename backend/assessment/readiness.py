@@ -29,7 +29,7 @@ def calculate_readiness(project_id):
         """, (project_id,)).fetchall()
 
         findings = connection.execute("""
-            SELECT file_name, line_number, algorithm, severity, finding
+            SELECT *
             FROM scan_results
             WHERE project_id = ?
         """, (project_id,)).fetchall()

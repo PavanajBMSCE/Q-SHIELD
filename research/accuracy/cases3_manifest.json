@@ -1,0 +1,31 @@
+{
+ "cases": 74,
+ "sha256": "85532baef2316406498adf96d1aa19b31f6e3ab7de026955e97f540c0abc1b9b",
+ "commit": "82c335f781a61a6d8b052394f84fd1d93edec467",
+ "by_language": {
+  "go": {
+   "weak": 4,
+   "not_weak": 2
+  },
+  "java": {
+   "weak": 8,
+   "not_weak": 1
+  },
+  "javascript": {
+   "weak": 10,
+   "not_weak": 1
+  },
+  "php": {
+   "weak": 4,
+   "not_weak": 2
+  },
+  "python": {
+   "weak": 12,
+   "not_weak": 2
+  },
+  "ruby": {
+   "weak": 27,
+   "not_weak": 1
+  }
+ }
+}

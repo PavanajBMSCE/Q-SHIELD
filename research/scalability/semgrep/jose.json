@@ -1,0 +1,12 @@
+{
+ "repository": "jose",
+ "crypto_findings": 0,
+ "files_with_findings": 0,
+ "rules": 123,
+ "wall_s": 2.82,
+ "jobs": 4,
+ "files_scanned": 96,
+ "errors": 0,
+ "peak_rss_mb": 134.7,
+ "version": "1.190.0"
+}

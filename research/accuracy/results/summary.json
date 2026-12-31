@@ -1,0 +1,383 @@
+{
+ "overall": {
+  "v1": {
+   "n": 1090,
+   "tp": 262,
+   "fp": 66,
+   "fn": 338,
+   "tn": 424,
+   "precision": 0.7988,
+   "recall": 0.4367,
+   "f1": 0.5647,
+   "fpr": 0.1347,
+   "fnr": 0.5633,
+   "balanced_accuracy": 0.651,
+   "bootstrap_ci95": {
+    "precision": [
+     0.7581,
+     0.838
+    ],
+    "recall": [
+     0.3853,
+     0.4917
+    ],
+    "f1": [
+     0.5187,
+     0.612
+    ],
+    "fpr": [
+     0.1014,
+     0.1714
+    ]
+   }
+  },
+  "v2": {
+   "n": 1090,
+   "tp": 545,
+   "fp": 29,
+   "fn": 55,
+   "tn": 461,
+   "precision": 0.9495,
+   "recall": 0.9083,
+   "f1": 0.9284,
+   "fpr": 0.05918,
+   "fnr": 0.09167,
+   "balanced_accuracy": 0.9246,
+   "bootstrap_ci95": {
+    "precision": [
+     0.9256,
+     0.9716
+    ],
+    "recall": [
+     0.8782,
+     0.9388
+    ],
+    "f1": [
+     0.9092,
+     0.9477
+    ],
+    "fpr": [
+     0.0325,
+     0.0889
+    ]
+   }
+  },
+  "semgrep": {
+   "n": 891,
+   "tp": 208,
+   "fp": 12,
+   "fn": 275,
+   "tn": 396,
+   "precision": 0.9455,
+   "recall": 0.4306,
+   "f1": 0.5917,
+   "fpr": 0.02941,
+   "fnr": 0.5694,
+   "balanced_accuracy": 0.7006,
+   "bootstrap_ci95": {
+    "precision": [
+     0.9136,
+     0.9746
+    ],
+    "recall": [
+     0.3688,
+     0.5023
+    ],
+    "f1": [
+     0.5304,
+     0.6574
+    ],
+    "fpr": [
+     0.0137,
+     0.0476
+    ]
+   }
+  },
+  "bandit": {
+   "n": 201,
+   "tp": 94,
+   "fp": 0,
+   "fn": 6,
+   "tn": 101,
+   "precision": 1.0,
+   "recall": 0.94,
+   "f1": 0.9691,
+   "fpr": 0.0,
+   "fnr": 0.06,
+   "balanced_accuracy": 0.97,
+   "bootstrap_ci95": {
+    "precision": [
+     1.0,
+     1.0
+    ],
+    "recall": [
+     0.8788,
+     1.0
+    ],
+    "f1": [
+     0.9355,
+     1.0
+    ],
+    "fpr": [
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "gosec": {
+   "n": 14,
+   "tp": 2,
+   "fp": 4,
+   "fn": 6,
+   "tn": 2,
+   "precision": 0.3333,
+   "recall": 0.25,
+   "f1": 0.2857,
+   "fpr": 0.6667,
+   "fnr": 0.75,
+   "balanced_accuracy": 0.2917,
+   "bootstrap_ci95": {
+    "precision": [
+     0.0,
+     1.0
+    ],
+    "recall": [
+     0.0,
+     0.75
+    ],
+    "f1": [
+     0.0,
+     0.8
+    ],
+    "fpr": [
+     0.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "macro_over_datasets": {
+  "v1": {
+   "datasets": 9,
+   "precision": 0.8535,
+   "recall": 0.3915,
+   "f1": 0.4907,
+   "fpr": 0.1152
+  },
+  "v2": {
+   "datasets": 9,
+   "precision": 0.9294,
+   "recall": 0.8997,
+   "f1": 0.9135,
+   "fpr": 0.1869
+  }
+ },
+ "paired": {
+  "v1": {
+   "common_cases": 1090,
+   "qshield": {
+    "n": 1090,
+    "tp": 545,
+    "fp": 29,
+    "fn": 55,
+    "tn": 461,
+    "precision": 0.9495,
+    "recall": 0.9083,
+    "f1": 0.9284,
+    "fpr": 0.05918,
+    "fnr": 0.09167,
+    "balanced_accuracy": 0.9246
+   },
+   "other": {
+    "n": 1090,
+    "tp": 262,
+    "fp": 66,
+    "fn": 338,
+    "tn": 424,
+    "precision": 0.7988,
+    "recall": 0.4367,
+    "f1": 0.5647,
+    "fpr": 0.1347,
+    "fnr": 0.5633,
+    "balanced_accuracy": 0.651
+   },
+   "only_qshield_correct": 341,
+   "only_other_correct": 21,
+   "mcnemar_exact_p": 1.328e-75
+  },
+  "semgrep": {
+   "common_cases": 891,
+   "qshield": {
+    "n": 891,
+    "tp": 456,
+    "fp": 21,
+    "fn": 27,
+    "tn": 387,
+    "precision": 0.956,
+    "recall": 0.9441,
+    "f1": 0.95,
+    "fpr": 0.05147,
+    "fnr": 0.0559,
+    "balanced_accuracy": 0.9463
+   },
+   "other": {
+    "n": 891,
+    "tp": 208,
+    "fp": 12,
+    "fn": 275,
+    "tn": 396,
+    "precision": 0.9455,
+    "recall": 0.4306,
+    "f1": 0.5917,
+    "fpr": 0.02941,
+    "fnr": 0.5694,
+    "balanced_accuracy": 0.7006
+   },
+   "only_qshield_correct": 256,
+   "only_other_correct": 17,
+   "mcnemar_exact_p": 6.198e-56
+  },
+  "bandit": {
+   "common_cases": 201,
+   "qshield": {
+    "n": 201,
+    "tp": 97,
+    "fp": 0,
+    "fn": 3,
+    "tn": 101,
+    "precision": 1.0,
+    "recall": 0.97,
+    "f1": 0.9848,
+    "fpr": 0.0,
+    "fnr": 0.03,
+    "balanced_accuracy": 0.985
+   },
+   "other": {
+    "n": 201,
+    "tp": 94,
+    "fp": 0,
+    "fn": 6,
+    "tn": 101,
+    "precision": 1.0,
+    "recall": 0.94,
+    "f1": 0.9691,
+    "fpr": 0.0,
+    "fnr": 0.06,
+    "balanced_accuracy": 0.97
+   },
+   "only_qshield_correct": 4,
+   "only_other_correct": 1,
+   "mcnemar_exact_p": 0.375
+  },
+  "gosec": {
+   "common_cases": 14,
+   "qshield": {
+    "n": 14,
+    "tp": 6,
+    "fp": 4,
+    "fn": 2,
+    "tn": 2,
+    "precision": 0.6,
+    "recall": 0.75,
+    "f1": 0.6667,
+    "fpr": 0.6667,
+    "fnr": 0.25,
+    "balanced_accuracy": 0.5417
+   },
+   "other": {
+    "n": 14,
+    "tp": 2,
+    "fp": 4,
+    "fn": 6,
+    "tn": 2,
+    "precision": 0.3333,
+    "recall": 0.25,
+    "f1": 0.2857,
+    "fpr": 0.6667,
+    "fnr": 0.75,
+    "balanced_accuracy": 0.2917
+   },
+   "only_qshield_correct": 4,
+   "only_other_correct": 0,
+   "mcnemar_exact_p": 0.125
+  }
+ },
+ "root_causes": [
+  {
+   "type": "FN",
+   "cause": "infrastructure default or provider policy name: insecure setting is absent or implied, or the line precedes it",
+   "count": 19
+  },
+  {
+   "type": "FN",
+   "cause": "value reaches the API through object fields or calls across classes",
+   "count": 11
+  },
+  {
+   "type": "FN",
+   "cause": "policy difference: suite requires RSA >= 3072 bits, Q-SHIELD applies the 2048-bit minimum of SP 800-131A",
+   "count": 5
+  },
+  {
+   "type": "FN",
+   "cause": "API or parameter not in the knowledge base",
+   "count": 5
+  },
+  {
+   "type": "FN",
+   "cause": "policy difference: CBC reported as MEDIUM review item, not as weak",
+   "count": 4
+  },
+  {
+   "type": "FN",
+   "cause": "in-house wrapper name not decomposed (also missed by CodeQL)",
+   "count": 4
+  },
+  {
+   "type": "FN",
+   "cause": "key size computed or passed through unresolved data flow",
+   "count": 4
+  },
+  {
+   "type": "FN",
+   "cause": "unresolved or unknown algorithm name / property default",
+   "count": 2
+  },
+  {
+   "type": "FN",
+   "cause": "label concerns a non-cryptographic module (CGI)",
+   "count": 1
+  },
+  {
+   "type": "FP",
+   "cause": "path-insensitive: weak value assigned on an infeasible or overwritten branch",
+   "count": 11
+  },
+  {
+   "type": "FP",
+   "cause": "suite label conflict: line is marked 'ok' for one rule although it uses an algorithm other rules of the suite flag",
+   "count": 8
+  },
+  {
+   "type": "FP",
+   "cause": "suite label conflict: Blowfish/CAST5/IDEA labelled strong, but not approved by SP 800-131A",
+   "count": 4
+  },
+  {
+   "type": "FP",
+   "cause": "path- or type-insensitive key-size resolution",
+   "count": 3
+  },
+  {
+   "type": "FP",
+   "cause": "setting is insecure but outside the scope of the labelled query",
+   "count": 2
+  },
+  {
+   "type": "FP",
+   "cause": "name heuristic on a macro whose body was removed",
+   "count": 1
+  }
+ ],
+ "unassigned": []
+}

@@ -1,0 +1,2348 @@
+{
+ "tool": "qshield",
+ "backend": "../../backend",
+ "split": "heldout",
+ "seconds": 3.433,
+ "weak": {
+  "all": {
+   "n": 1090,
+   "tp": 558,
+   "fp": 30,
+   "fn": 42,
+   "tn": 460,
+   "precision": 0.949,
+   "recall": 0.93,
+   "f1": 0.9394,
+   "fpr": 0.0612,
+   "fnr": 0.07,
+   "precision_ci95": [
+    0.9281,
+    0.964
+   ],
+   "recall_ci95": [
+    0.9067,
+    0.9478
+   ],
+   "fpr_ci95": [
+    0.0432,
+    0.0861
+   ]
+  },
+  "dataset:codeql": {
+   "n": 116,
+   "tp": 57,
+   "fp": 5,
+   "fn": 10,
+   "tn": 44,
+   "precision": 0.9194,
+   "recall": 0.8507,
+   "f1": 0.8837,
+   "fpr": 0.102,
+   "fnr": 0.1493,
+   "precision_ci95": [
+    0.8247,
+    0.9651
+   ],
+   "recall_ci95": [
+    0.7466,
+    0.9169
+   ],
+   "fpr_ci95": [
+    0.0444,
+    0.2176
+   ]
+  },
+  "dataset:cryptoapi-bench": {
+   "n": 69,
+   "tp": 45,
+   "fp": 11,
+   "fn": 11,
+   "tn": 2,
+   "precision": 0.8036,
+   "recall": 0.8036,
+   "f1": 0.8036,
+   "fpr": 0.8462,
+   "fnr": 0.1964,
+   "precision_ci95": [
+    0.6816,
+    0.8866
+   ],
+   "recall_ci95": [
+    0.6816,
+    0.8866
+   ],
+   "fpr_ci95": [
+    0.5777,
+    0.9567
+   ]
+  },
+  "dataset:gosec": {
+   "n": 28,
+   "tp": 16,
+   "fp": 3,
+   "fn": 4,
+   "tn": 5,
+   "precision": 0.8421,
+   "recall": 0.8,
+   "f1": 0.8205,
+   "fpr": 0.375,
+   "fnr": 0.2,
+   "precision_ci95": [
+    0.6243,
+    0.9448
+   ],
+   "recall_ci95": [
+    0.584,
+    0.9193
+   ],
+   "fpr_ci95": [
+    0.1368,
+    0.6943
+   ]
+  },
+  "dataset:juliet": {
+   "n": 216,
+   "tp": 108,
+   "fp": 0,
+   "fn": 0,
+   "tn": 108,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.9657,
+    1.0
+   ],
+   "recall_ci95": [
+    0.9657,
+    1.0
+   ],
+   "fpr_ci95": [
+    0,
+    0.0343
+   ]
+  },
+  "dataset:kics": {
+   "n": 44,
+   "tp": 16,
+   "fp": 3,
+   "fn": 1,
+   "tn": 24,
+   "precision": 0.8421,
+   "recall": 0.9412,
+   "f1": 0.8889,
+   "fpr": 0.1111,
+   "fnr": 0.0588,
+   "precision_ci95": [
+    0.6243,
+    0.9448
+   ],
+   "recall_ci95": [
+    0.7302,
+    0.9895
+   ],
+   "fpr_ci95": [
+    0.0385,
+    0.2806
+   ]
+  },
+  "dataset:njsscan": {
+   "n": 8,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": null,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.6756,
+    1
+   ],
+   "recall_ci95": [
+    0.6756,
+    1
+   ],
+   "fpr_ci95": null
+  },
+  "dataset:owasp-java": {
+   "n": 259,
+   "tp": 136,
+   "fp": 0,
+   "fn": 0,
+   "tn": 123,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.9725,
+    1.0
+   ],
+   "recall_ci95": [
+    0.9725,
+    1.0
+   ],
+   "fpr_ci95": [
+    0,
+    0.0303
+   ]
+  },
+  "dataset:owasp-python": {
+   "n": 151,
+   "tp": 71,
+   "fp": 0,
+   "fn": 0,
+   "tn": 80,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.9487,
+    1
+   ],
+   "recall_ci95": [
+    0.9487,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.0458
+   ]
+  },
+  "dataset:semgrep": {
+   "n": 199,
+   "tp": 101,
+   "fp": 8,
+   "fn": 16,
+   "tn": 74,
+   "precision": 0.9266,
+   "recall": 0.8632,
+   "f1": 0.8938,
+   "fpr": 0.0976,
+   "fnr": 0.1368,
+   "precision_ci95": [
+    0.8618,
+    0.9623
+   ],
+   "recall_ci95": [
+    0.7894,
+    0.914
+   ],
+   "fpr_ci95": [
+    0.0503,
+    0.1809
+   ]
+  },
+  "lang:c": {
+   "n": 216,
+   "tp": 108,
+   "fp": 0,
+   "fn": 0,
+   "tn": 108,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.9657,
+    1.0
+   ],
+   "recall_ci95": [
+    0.9657,
+    1.0
+   ],
+   "fpr_ci95": [
+    0,
+    0.0343
+   ]
+  },
+  "lang:conf": {
+   "n": 2,
+   "tp": 1,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.2065,
+    1
+   ],
+   "recall_ci95": [
+    0.2065,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "lang:cpp": {
+   "n": 39,
+   "tp": 20,
+   "fp": 1,
+   "fn": 4,
+   "tn": 14,
+   "precision": 0.9524,
+   "recall": 0.8333,
+   "f1": 0.8889,
+   "fpr": 0.0667,
+   "fnr": 0.1667,
+   "precision_ci95": [
+    0.7733,
+    0.9915
+   ],
+   "recall_ci95": [
+    0.6415,
+    0.9332
+   ],
+   "fpr_ci95": [
+    0.0119,
+    0.2982
+   ]
+  },
+  "lang:csharp": {
+   "n": 4,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "tn": 4,
+   "precision": null,
+   "recall": null,
+   "f1": null,
+   "fpr": 0.0,
+   "fnr": null,
+   "precision_ci95": null,
+   "recall_ci95": null,
+   "fpr_ci95": [
+    0,
+    0.4899
+   ]
+  },
+  "lang:go": {
+   "n": 42,
+   "tp": 22,
+   "fp": 7,
+   "fn": 6,
+   "tn": 7,
+   "precision": 0.7586,
+   "recall": 0.7857,
+   "f1": 0.7719,
+   "fpr": 0.5,
+   "fnr": 0.2143,
+   "precision_ci95": [
+    0.5789,
+    0.8778
+   ],
+   "recall_ci95": [
+    0.6046,
+    0.8979
+   ],
+   "fpr_ci95": [
+    0.268,
+    0.732
+   ]
+  },
+  "lang:java": {
+   "n": 423,
+   "tp": 223,
+   "fp": 15,
+   "fn": 17,
+   "tn": 168,
+   "precision": 0.937,
+   "recall": 0.9292,
+   "f1": 0.9331,
+   "fpr": 0.082,
+   "fnr": 0.0708,
+   "precision_ci95": [
+    0.8986,
+    0.9614
+   ],
+   "recall_ci95": [
+    0.8895,
+    0.9553
+   ],
+   "fpr_ci95": [
+    0.0503,
+    0.1308
+   ]
+  },
+  "lang:javascript": {
+   "n": 8,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": null,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.6756,
+    1
+   ],
+   "recall_ci95": [
+    0.6756,
+    1
+   ],
+   "fpr_ci95": null
+  },
+  "lang:json": {
+   "n": 6,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.5101,
+    1.0
+   ],
+   "recall_ci95": [
+    0.5101,
+    1.0
+   ],
+   "fpr_ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "lang:php": {
+   "n": 10,
+   "tp": 6,
+   "fp": 0,
+   "fn": 2,
+   "tn": 2,
+   "precision": 1.0,
+   "recall": 0.75,
+   "f1": 0.8571,
+   "fpr": 0.0,
+   "fnr": 0.25,
+   "precision_ci95": [
+    0.6097,
+    1
+   ],
+   "recall_ci95": [
+    0.4093,
+    0.9285
+   ],
+   "fpr_ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "lang:python": {
+   "n": 201,
+   "tp": 97,
+   "fp": 0,
+   "fn": 3,
+   "tn": 101,
+   "precision": 1.0,
+   "recall": 0.97,
+   "f1": 0.9848,
+   "fpr": 0.0,
+   "fnr": 0.03,
+   "precision_ci95": [
+    0.9619,
+    1.0
+   ],
+   "recall_ci95": [
+    0.9155,
+    0.9897
+   ],
+   "fpr_ci95": [
+    0,
+    0.0366
+   ]
+  },
+  "lang:ruby": {
+   "n": 64,
+   "tp": 42,
+   "fp": 4,
+   "fn": 4,
+   "tn": 14,
+   "precision": 0.913,
+   "recall": 0.913,
+   "f1": 0.913,
+   "fpr": 0.2222,
+   "fnr": 0.087,
+   "precision_ci95": [
+    0.7968,
+    0.9657
+   ],
+   "recall_ci95": [
+    0.7968,
+    0.9657
+   ],
+   "fpr_ci95": [
+    0.09,
+    0.4521
+   ]
+  },
+  "lang:terraform": {
+   "n": 61,
+   "tp": 21,
+   "fp": 3,
+   "fn": 6,
+   "tn": 31,
+   "precision": 0.875,
+   "recall": 0.7778,
+   "f1": 0.8235,
+   "fpr": 0.0882,
+   "fnr": 0.2222,
+   "precision_ci95": [
+    0.69,
+    0.9566
+   ],
+   "recall_ci95": [
+    0.5924,
+    0.8939
+   ],
+   "fpr_ci95": [
+    0.0305,
+    0.2296
+   ]
+  },
+  "lang:yaml": {
+   "n": 14,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "tn": 8,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.6097,
+    1
+   ],
+   "recall_ci95": [
+    0.6097,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.3244
+   ]
+  }
+ },
+ "inventory_line_recall": {
+  "all": {
+   "found": 266,
+   "n": 294,
+   "recall": 0.9048,
+   "ci95": [
+    0.8658,
+    0.9333
+   ]
+  },
+  "family:AES": {
+   "found": 71,
+   "n": 71,
+   "recall": 1.0,
+   "ci95": [
+    0.9487,
+    1
+   ]
+  },
+  "family:Blowfish": {
+   "found": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "family:ChaCha20": {
+   "found": 2,
+   "n": 4,
+   "recall": 0.5,
+   "ci95": [
+    0.15,
+    0.85
+   ]
+  },
+  "family:DES": {
+   "found": 11,
+   "n": 11,
+   "recall": 1.0,
+   "ci95": [
+    0.7412,
+    1
+   ]
+  },
+  "family:DH": {
+   "found": 8,
+   "n": 10,
+   "recall": 0.8,
+   "ci95": [
+    0.4902,
+    0.9433
+   ]
+  },
+  "family:DSA": {
+   "found": 12,
+   "n": 13,
+   "recall": 0.9231,
+   "ci95": [
+    0.6669,
+    0.9863
+   ]
+  },
+  "family:ECC": {
+   "found": 46,
+   "n": 56,
+   "recall": 0.8214,
+   "ci95": [
+    0.7016,
+    0.9
+   ]
+  },
+  "family:MD5": {
+   "found": 4,
+   "n": 8,
+   "recall": 0.5,
+   "ci95": [
+    0.2152,
+    0.7848
+   ]
+  },
+  "family:ML-DSA": {
+   "found": 5,
+   "n": 7,
+   "recall": 0.7143,
+   "ci95": [
+    0.3589,
+    0.9178
+   ]
+  },
+  "family:ML-KEM": {
+   "found": 8,
+   "n": 9,
+   "recall": 0.8889,
+   "ci95": [
+    0.565,
+    0.9801
+   ]
+  },
+  "family:RC2": {
+   "found": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "family:RC4": {
+   "found": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "family:RSA": {
+   "found": 28,
+   "n": 31,
+   "recall": 0.9032,
+   "ci95": [
+    0.751,
+    0.9665
+   ]
+  },
+  "family:SHA-1": {
+   "found": 2,
+   "n": 3,
+   "recall": 0.6667,
+   "ci95": [
+    0.2077,
+    0.9385
+   ]
+  },
+  "family:SHA-256": {
+   "found": 36,
+   "n": 37,
+   "recall": 0.973,
+   "ci95": [
+    0.8618,
+    0.9952
+   ]
+  },
+  "family:SHA-384": {
+   "found": 3,
+   "n": 3,
+   "recall": 1.0,
+   "ci95": [
+    0.4385,
+    1
+   ]
+  },
+  "family:SHA-512": {
+   "found": 10,
+   "n": 10,
+   "recall": 1.0,
+   "ci95": [
+    0.7225,
+    1.0
+   ]
+  },
+  "family:SLH-DSA": {
+   "found": 17,
+   "n": 18,
+   "recall": 0.9444,
+   "ci95": [
+    0.7424,
+    0.9901
+   ]
+  },
+  "lang:go": {
+   "found": 50,
+   "n": 50,
+   "recall": 1.0,
+   "ci95": [
+    0.9287,
+    1.0
+   ]
+  },
+  "lang:java": {
+   "found": 143,
+   "n": 154,
+   "recall": 0.9286,
+   "ci95": [
+    0.8766,
+    0.9597
+   ]
+  },
+  "lang:python": {
+   "found": 73,
+   "n": 90,
+   "recall": 0.8111,
+   "ci95": [
+    0.7182,
+    0.8786
+   ]
+  }
+ },
+ "inventory_file_family": {
+  "truth": 142,
+  "reported": 156,
+  "matched": 137,
+  "recall": 0.9648,
+  "precision_lower_bound": 0.8782
+ },
+ "errors": [
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase10.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase5.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase6.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase7.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase8.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase1.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "start": 14,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase2.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 13,
+     "start": 13,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase3.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "start": 14,
+     "algorithm": "RC4",
+     "weak": true,
+     "why": "RC4 is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase4.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "start": 14,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase5.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 13,
+     "start": 13,
+     "algorithm": "IDEA",
+     "weak": true,
+     "why": "IDEA is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase5.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase6.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase7.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase8.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABPSCase1.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 9,
+     "start": 9,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABPSCase2.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 9,
+     "start": 9,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABPSCase3.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 9,
+     "start": 9,
+     "algorithm": "MD4",
+     "weak": true,
+     "why": "MD4 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABPSCase4.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 9,
+     "start": 9,
+     "algorithm": "MD2",
+     "weak": true,
+     "why": "MD2 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenmac/BrokenMacBBCase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/ecbcrypto/EcbInSymmCryptoABICase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/ecbcrypto/EcbInSymmCryptoABPSCase1.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 13,
+     "start": 13,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    },
+    {
+     "line": 13,
+     "start": 13,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "AES ECB mode does not provide semantic security"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/insecureasymmetriccrypto/InsecureAsymmetricCipherABPSCase1.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 8,
+     "start": 8,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 16,
+     "start": 16,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L20",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 25,
+     "start": 25,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 49,
+     "start": 49,
+     "algorithm": "RC4",
+     "weak": true,
+     "why": "RC4 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 62,
+     "start": 62,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L25",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 25,
+     "start": 25,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 49,
+     "start": 49,
+     "algorithm": "RC4",
+     "weak": true,
+     "why": "RC4 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 62,
+     "start": 62,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L43",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 25,
+     "start": 25,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 49,
+     "start": 49,
+     "algorithm": "RC4",
+     "weak": true,
+     "why": "RC4 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 62,
+     "start": 62,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L49",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 25,
+     "start": 25,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 49,
+     "start": 49,
+     "algorithm": "RC4",
+     "weak": true,
+     "why": "RC4 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 62,
+     "start": 62,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L62",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 25,
+     "start": 25,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 49,
+     "start": 49,
+     "algorithm": "RC4",
+     "weak": true,
+     "why": "RC4 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 62,
+     "start": 62,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/use_of_weak_rsa_key.go#L21",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 14,
+     "start": 14,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/blowfish-insufficient-key-size.java#L16",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 16,
+     "start": 16,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 22,
+     "start": 22,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/blowfish-insufficient-key-size.java#L22",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 16,
+     "start": 16,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 22,
+     "start": 22,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-md5.java#L23",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 15,
+     "start": 15,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 23,
+     "start": 23,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 29,
+     "start": 29,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/use-of-md5-digest-utils.java#L7",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 15,
+     "start": 15,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:php/lang/security/weak-crypto.php#L4",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 13,
+     "start": 13,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 16,
+     "start": 16,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:php/lang/security/weak-crypto.php#L19",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 13,
+     "start": 13,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 16,
+     "start": 16,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insecure-cipher-mode-ecb.py#L9",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-rsa-key-size.py#L8",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 23,
+     "start": 23,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 25,
+     "start": 25,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 30,
+     "start": 30,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-rsa-key-size.py#L10",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 23,
+     "start": 23,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 25,
+     "start": 25,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 30,
+     "start": 30,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:ruby/lang/security/audit/sha224-hash.rb#L42",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 5,
+     "start": 5,
+     "algorithm": "SHA-224",
+     "weak": true,
+     "why": "112-bit collision strength; deprecated after 2030 (IR 8547; SP 800-131A Rev. 3 draft)"
+    },
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "SHA-224",
+     "weak": true,
+     "why": "112-bit collision strength; deprecated after 2030 (IR 8547; SP 800-131A Rev. 3 draft)"
+    },
+    {
+     "line": 9,
+     "start": 9,
+     "algorithm": "SHA-224",
+     "weak": true,
+     "why": "112-bit collision strength; deprecated after 2030 (IR 8547; SP 800-131A Rev. 3 draft)"
+    },
+    {
+     "line": 11,
+     "start": 11,
+     "algorithm": "SHA-224",
+     "weak": true,
+     "why": "112-bit collision strength; deprecated after 2030 (IR 8547; SP 800-131A Rev. 3 draft)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:ruby/lang/security/audit/sha224-hash.rb#L45",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 5,
+     "start": 5,
+     "algorithm": "SHA-224",
+     "weak": true,
+     "why": "112-bit collision strength; deprecated after 2030 (IR 8547; SP 800-131A Rev. 3 draft)"
+    },
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "SHA-224",
+     "weak": true,
+     "why": "112-bit collision strength; deprecated after 2030 (IR 8547; SP 800-131A Rev. 3 draft)"
+    },
+    {
+     "line": 9,
+     "start": 9,
+     "algorithm": "SHA-224",
+     "weak": true,
+     "why": "112-bit collision strength; deprecated after 2030 (IR 8547; SP 800-131A Rev. 3 draft)"
+    },
+    {
+     "line": 11,
+     "start": 11,
+     "algorithm": "SHA-224",
+     "weak": true,
+     "why": "112-bit collision strength; deprecated after 2030 (IR 8547; SP 800-131A Rev. 3 draft)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:ruby/lang/security/insufficient-rsa-key-size.rb#L13",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "start": 9,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 11,
+     "start": 11,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 26,
+     "start": 26,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:ruby/lang/security/insufficient-rsa-key-size.rb#L21",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "start": 9,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 11,
+     "start": 11,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 26,
+     "start": 26,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:terraform/aws/security/aws-cloudfront-insecure-tls.tf#L2",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 103,
+     "start": 103,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLSv1 (CloudFront default certificate) enabled (RFC 8996 / RFC 7568)"
+    },
+    {
+     "line": 209,
+     "start": 107,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "aws_cloudfront_distribution: legacy protocol TLSv1 enabled"
+    },
+    {
+     "line": 313,
+     "start": 213,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "aws_cloudfront_distribution: CloudFront uses TLSv1 when no minimum protocol version is set"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:terraform/aws/security/aws-insecure-api-gateway-tls-version.tf#L8",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 4,
+     "start": 2,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "aws_api_gateway_domain_name: legacy protocol TLS_1_0 enabled"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:terraform/aws/security/insecure-load-balancer-tls-version.tf#L201",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 215,
+     "start": 210,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "aws_lb_listener: policy ELBSecurityPolicy-2016-08 accepts TLS versions before 1.2"
+    },
+    {
+     "line": 229,
+     "start": 224,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "aws_lb_listener: policy ELBSecurityPolicy-FS-1-1-2019-08 accepts TLS versions before 1.2"
+    },
+    {
+     "line": 243,
+     "start": 238,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "aws_alb_listener: policy ELBSecurityPolicy-FS-1-1-2019-08 accepts TLS versions before 1.2"
+    },
+    {
+     "line": 257,
+     "start": 252,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "aws_alb_listener: policy ELBSecurityPolicy-FS-2018-06 accepts TLS versions before 1.2"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:terraform/azure/security/azure-storage-account-minimum-tlsversion.tf#L3",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 24,
+     "start": 18,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "azurerm_storage_account: legacy protocol TLS1_0 enabled"
+    },
+    {
+     "line": 40,
+     "start": 34,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "azurerm_storage_account: legacy protocol TLS1_1 enabled"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:terraform/azure/security/storage/storage-use-secure-tls-policy.tf#L12",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 23,
+     "start": 19,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "azurerm_storage_account: legacy protocol TLS1_1 enabled"
+    },
+    {
+     "line": 31,
+     "start": 27,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "azurerm_storage_account: legacy protocol TLS1_0 enabled"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L34",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "start": 19,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L47",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "start": 19,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L48",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "start": 19,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L49",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "start": 19,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L50",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "start": 19,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/WeakHashing.java#L21",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 15,
+     "start": 15,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 18,
+     "start": 18,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L44",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 38,
+     "start": 38,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 39,
+     "start": 39,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 41,
+     "start": 41,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 42,
+     "start": 42,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L46",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 38,
+     "start": 38,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 39,
+     "start": 39,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 41,
+     "start": 41,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 42,
+     "start": 42,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L94",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 38,
+     "start": 38,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 39,
+     "start": 39,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 41,
+     "start": 41,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 42,
+     "start": 42,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L99",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 38,
+     "start": 38,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 39,
+     "start": 39,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 41,
+     "start": 41,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 42,
+     "start": 42,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L103",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 38,
+     "start": 38,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 39,
+     "start": 39,
+     "algorithm": "RC2",
+     "weak": true,
+     "why": "RC2 is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 41,
+     "start": 41,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 42,
+     "start": 42,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L20",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    },
+    {
+     "line": 20,
+     "start": 20,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L50",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    },
+    {
+     "line": 20,
+     "start": 20,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L55",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    },
+    {
+     "line": 20,
+     "start": 20,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L65",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 12,
+     "start": 12,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    },
+    {
+     "line": 20,
+     "start": 20,
+     "algorithm": "Blowfish",
+     "weak": true,
+     "why": "BLOWFISH is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "AES",
+     "weak": true,
+     "why": "ECB mode leaks plaintext structure and provides no semantic security"
+    }
+   ]
+  },
+  {
+   "id": "gosec:gosec_samples/g403_2.go",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "gosec:gosec_samples/g403_5.go",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "gosec:gosec_samples/g403_6.go",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "gosec:gosec_samples/g403_10.go",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "gosec:gosec_samples/g403_12.go",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 15,
+     "start": 15,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "gosec:gosec_samples/g403_13.go",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "start": 14,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "gosec:gosec_samples/g403_14.go",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 13,
+     "start": 13,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "kics:assets/queries/terraform/alicloud/slb_policy_with_insecure_tls_version_in_use/test/negative.tf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "TLS cipher suite uses CBC mode without AEAD"
+    }
+   ]
+  },
+  {
+   "id": "kics:assets/queries/terraform/aws/elb_using_weak_ciphers/test/negative.tf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 62,
+     "start": 57,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "aws_load_balancer_policy: policy ELBSecurityPolicy-TLS-1-1-2017-01 accepts TLS versions before 1.2"
+    }
+   ]
+  },
+  {
+   "id": "kics:assets/queries/terraform/aws/secure_ciphers_disabled/test/negative2.tf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 41,
+     "start": 41,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLSv1 (CloudFront default certificate) enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/app_service_not_using_latest_tls_encryption_version/test/positive2.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcChaCha20Poly1305TestFile.java#L16@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcChaCha20Poly1305TestFile.java#L32@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kem/JcaKEMGetInstanceParameterSetTestFile.java#L24@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L10@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L12@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L17@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L23@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L49@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L54@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L65@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L74@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/RSA/PycaRSANumbersTestFile.py#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/RSA/PycaRSANumbersTestFile.py#L11@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L35@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L43@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L50@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L59@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L63@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L71@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L212@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L7@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L9@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L10@SHA-1",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L16@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L17@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/HMACDefaultDigestTestFile.py#L4@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSASignTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSAVerifyTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  }
+ ]
+}

@@ -1,0 +1,5481 @@
+{
+ "advisories": 184,
+ "all": {
+  "n": 184,
+  "falls": 25,
+  "unchanged": 153,
+  "rises": 6,
+  "sign_test_p": 0.0008779102936387062
+ },
+ "visible_before_fix": {
+  "n": 57,
+  "falls": 23,
+  "unchanged": 31,
+  "rises": 3,
+  "sign_test_p": 8.797645568847656e-05
+ },
+ "visible_matching_kind": {
+  "n": 57,
+  "falls": 22,
+  "unchanged": 32,
+  "rises": 3,
+  "sign_test_p": 0.00015652179718017578
+ },
+ "algorithm_CWEs": {
+  "n": 135,
+  "falls": 22,
+  "unchanged": 107,
+  "rises": 6,
+  "sign_test_p": 0.0037191659212112427
+ },
+ "algorithm_CWEs_visible": {
+  "n": 54,
+  "falls": 21,
+  "unchanged": 30,
+  "rises": 3,
+  "sign_test_p": 0.0002771615982055664
+ },
+ "secret_CWEs": {
+  "n": 48,
+  "falls": 3,
+  "unchanged": 45,
+  "rises": 0,
+  "sign_test_p": 0.25
+ },
+ "secret_CWEs_visible": {
+  "n": 3,
+  "falls": 2,
+  "unchanged": 1,
+  "rises": 0,
+  "sign_test_p": 0.5
+ },
+ "rows": [
+  {
+   "id": "GHSA-23cm-x6j7-6hq3",
+   "repo": "matrix-org/matrix-js-sdk",
+   "commit": "894c24880da0e1cc81818f51c0db80e3c9fb2be9",
+   "cwe": [
+    "CWE-200",
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "matrix-js-sdk can be tricked into disclosing E2EE room keys to a participating homeserver"
+  },
+  {
+   "id": "GHSA-2cjv-6wg9-f4f3",
+   "repo": "strapi/strapi",
+   "commit": "41f8cdf116f7f464dae7d591e52d88f7bfa4b7cb",
+   "cwe": [
+    "CWE-261"
+   ],
+   "severity": "MODERATE",
+   "files": 5,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Strapi Password Hashing is Missing Maximum Password Length Validation"
+  },
+  {
+   "id": "GHSA-2frx-2596-x5r6",
+   "repo": "GitoxideLabs/gitoxide",
+   "commit": "f253f02a6658b3b7612a50d56c71f5ae4da4ca21",
+   "cwe": [
+    "CWE-328"
+   ],
+   "severity": "MODERATE",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "gitoxide does not detect SHA-1 collision attacks"
+  },
+  {
+   "id": "GHSA-2j6r-9vv4-6gf5",
+   "repo": "bincyber/go-sqlcrypter",
+   "commit": "96c73cd2b8fd15c9da9b3eafe62c9a040f6537e8",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "github.com/bincyber/go-sqlcrypter vulnerable to IV collision"
+  },
+  {
+   "id": "GHSA-2x45-7fc3-mxwq",
+   "repo": "firebase/php-jwt",
+   "commit": "6b80341bf57838ea2d011487917337901cd71576",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.5,
+   "exposure_after": 0.5,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 1,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 1,
+    "legacy_review": 0
+   },
+   "summary": "php-jwt contains weak encryption"
+  },
+  {
+   "id": "GHSA-2xgq-q749-89fq",
+   "repo": "aws/aws-sdk-ruby",
+   "commit": "b633ba10cd2fbc4cc770b76ab531ed9647654044",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 29,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AWS SDK for Ruby's S3 Encryption Client has a Key Commitment Issue"
+  },
+  {
+   "id": "GHSA-2xwp-m7mq-7q3r",
+   "repo": "aws/aws-encryption-sdk-cli",
+   "commit": "7d21b8051cab9e52e056fe427d2bff19cf146460",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "LOW",
+   "files": 5,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "CLI does not correctly implement strict mode"
+  },
+  {
+   "id": "GHSA-3276-p9f2-8q89",
+   "repo": "TYPO3/typo3",
+   "commit": "09ab77653161f23e266470a5984d4d5e64588355",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 4.0,
+   "exposure_after": 4.0,
+   "matching_before": 4,
+   "matching_after": 4,
+   "counts_before": {
+    "disallowed_today": 4,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 4,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "TYPO3 is vulnerable to insecure randomness during hash generation in forgot password function"
+  },
+  {
+   "id": "GHSA-32cc-x95p-fxcg",
+   "repo": "frangoteam/FUXA",
+   "commit": "ea7b3df066f9fdef8ecdce318398ae40546bc50d",
+   "cwe": [
+    "CWE-1188",
+    "CWE-321"
+   ],
+   "severity": "CRITICAL",
+   "files": 6,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "FUXA Unauthenticated Remote Code Execution via Hardcoded JWT Secret in Default Configuration"
+  },
+  {
+   "id": "GHSA-32g6-mg92-ghm2",
+   "repo": "aws/sagemaker-python-sdk",
+   "commit": "dcdd99f911e8b1a05d19cf1ad939b0fefae47864",
+   "cwe": [
+    "CWE-328",
+    "CWE-440"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 3.0,
+   "exposure_after": 0.0,
+   "matching_before": 3,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "SageMaker Workflow component allows possibility of MD5 hash collisions"
+  },
+  {
+   "id": "GHSA-32r3-57hp-cgfw",
+   "repo": "evershopcommerce/evershop",
+   "commit": "96d9ca3e024e0b63c538911e4a914df3d287cc9f",
+   "cwe": [
+    "CWE-284",
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 110,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "EverShop at risk to unauthorized access via weak HMAC secret"
+  },
+  {
+   "id": "GHSA-33f4-mjch-7fpr",
+   "repo": "ossf/allstar",
+   "commit": "e004ecb540d63ca6f5b1689b41af6c0040a82c73",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "MODERATE",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {},
+   "summary": "Allstar Reviewbot has Authentication Bypass via Hard-coded Webhook Secret"
+  },
+  {
+   "id": "GHSA-33mj-cw25-m34h",
+   "repo": "rabbitmq/amqp091-go",
+   "commit": "c9fd433ecac2e557919e51acc9d809390c402c6e",
+   "cwe": [
+    "CWE-316",
+    "CWE-326"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "RabbitMQ amqp091-go: Missing Explicit TLS Minimum Version Configuration In URI Parser"
+  },
+  {
+   "id": "GHSA-347f-rxg8-qgrv",
+   "repo": "alextselegidis/easyappointments",
+   "commit": "2731d2f17c5140c562426b857e9f5d63da5c4593",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Easy!Appointments uses hard-coded credentials"
+  },
+  {
+   "id": "GHSA-35m5-8cvj-8783",
+   "repo": "Morgan-Phoenix/EnroCrypt",
+   "commit": "e652d56ac60eadfc26489ab83927af13a9b9d8ce",
+   "cwe": [
+    "CWE-326",
+    "CWE-327",
+    "CWE-328",
+    "CWE-916"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 2.2,
+   "exposure_after": 1.2,
+   "matching_before": 3,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "summary": "Improper hashing in enrocrypt"
+  },
+  {
+   "id": "GHSA-365w-hqf6-vxfg",
+   "repo": "unclecode/crawl4ai",
+   "commit": "7976b45817f6afd9b0714ac18403b4d9835e3e57",
+   "cwe": [
+    "CWE-22",
+    "CWE-306",
+    "CWE-79",
+    "CWE-798",
+    "CWE-918",
+    "CWE-94"
+   ],
+   "severity": "CRITICAL",
+   "files": 7,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Crawl4AI: Multiple Docker API Vulnerabilities - File Write, SSRF, Auth Bypass, XSS, JS Execution"
+  },
+  {
+   "id": "GHSA-39pv-4j6c-2g6v",
+   "repo": "angular/angular",
+   "commit": "5f36274da3f961430ae72865159afa02a1dd9133",
+   "cwe": [
+    "CWE-328",
+    "CWE-345"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "@angular/common: Weak 32-Bit Cache Key Hashing in `HttpTransferCache` Leading to Cross-Request Data Leakage and State Poisoning"
+  },
+  {
+   "id": "GHSA-39vm-p9mr-4r27",
+   "repo": "bbangert/beaker",
+   "commit": "91becae76101cf87ce8cbfabe3af2622fc328fe5",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.4,
+   "matching_before": 0,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "summary": "Beaker Sensitive Information Disclosure vulnerability"
+  },
+  {
+   "id": "GHSA-3g75-q268-r9r6",
+   "repo": "aws/amazon-s3-encryption-client-go",
+   "commit": "3e1740ec014e234e6d454291615011122e642b5d",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 51,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Amazon S3 Encryption Client has a Key Commitment Issue"
+  },
+  {
+   "id": "GHSA-3g92-f9ch-qjcm",
+   "repo": "Plonky3/Plonky3",
+   "commit": "5c1dc1d64c0516a8911bbf3ea40f173c21d6ae47",
+   "cwe": [
+    "CWE-328"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Plonky3: The sponge construction used to get a hash function from a cryptographic permutation is not collision resistant for inputs of different lengths"
+  },
+  {
+   "id": "GHSA-3hg2-rh4r-8qf6",
+   "repo": "apache/streampark",
+   "commit": "39034db0c806168afa82e58e4f376e1e3c3b73e4",
+   "cwe": [
+    "CWE-1240"
+   ],
+   "severity": "HIGH",
+   "files": 5,
+   "exposure_before": 3.0,
+   "exposure_after": 0.0,
+   "matching_before": 3,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache StreamPark: Use the user\u2019s password as the secret key Vulnerability"
+  },
+  {
+   "id": "GHSA-3j2f-58rq-g6p7",
+   "repo": "dromara/sureness",
+   "commit": "12987a72cbf1eabbca1e308ed1fe9445958aeca7",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Sureness uses hardcoded key"
+  },
+  {
+   "id": "GHSA-3p7g-wrgg-wq45",
+   "repo": "ibexa/graphql",
+   "commit": "5ae5fb4d1d292ddde8528e040ef8a7c8dd7f9c6d",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "CRITICAL",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "GraphQL queries can expose password hashes"
+  },
+  {
+   "id": "GHSA-435g-fcv3-8j26",
+   "repo": "cryspen/libcrux",
+   "commit": "4d6f5d3c2542b6179a6474dec8cfb8b8ddf31a84",
+   "cwe": [
+    "CWE-20",
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Bug-Fixes in `libcrux-ecdh`, `libcrux-ed25519`, `libcrux-psq`"
+  },
+  {
+   "id": "GHSA-48cr-j2cx-mcr8",
+   "repo": "apache/incubator-answer",
+   "commit": "c3a17046c6c3be1cec16ba49d07d9f7742b7260f",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 1.0,
+   "exposure_after": 0.0,
+   "matching_before": 1,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Answer: Avatar URL leaked user email addresses"
+  },
+  {
+   "id": "GHSA-4fvx-h823-38v3",
+   "repo": "YesWiki/yeswiki",
+   "commit": "b5a8f93b87720d5d5f033a4b3a131ce0fb621dbc",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "YesWiki Uses a Broken or Risky Cryptographic Algorithm"
+  },
+  {
+   "id": "GHSA-4j9m-h44m-2hv8",
+   "repo": "SteeltoeOSS/Steeltoe",
+   "commit": "6cfee5cccddf8f9a31de69b0ca5ccdd771b73e5b",
+   "cwe": [
+    "CWE-256",
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 4,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Steeltoe: OAEP setting silently selects PKCS#1 v1.5 padding"
+  },
+  {
+   "id": "GHSA-4m32-cjv7-f425",
+   "repo": "AstrBotDevs/AstrBot",
+   "commit": "d03e9fb90a0921a1bd10cf480bdacc9aaa246472",
+   "cwe": [
+    "CWE-321",
+    "CWE-345",
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 4,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AstrBot is vulnerable to RCE with hard-coded JWT signing keys"
+  },
+  {
+   "id": "GHSA-4q3h-vp4r-prv2",
+   "repo": "parse-community/parse-server",
+   "commit": "9b94083accb7f3e72c6b8126c195c7a03dd2dfd7",
+   "cwe": [
+    "CWE-327",
+    "CWE-345"
+   ],
+   "severity": "CRITICAL",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 1.5,
+   "matching_before": 0,
+   "matching_after": 3,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 3,
+    "legacy_review": 0
+   },
+   "summary": "Parse Server: Account takeover via JWT algorithm confusion in Google auth adapter"
+  },
+  {
+   "id": "GHSA-4v42-65r3-3gjx",
+   "repo": "aws/amazon-s3-encryption-client-dotnet",
+   "commit": "6a0272c79347b2672eea599f73ee1a94d131e899",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Amazon S3 Encryption Client for .NET has a Key Commitment Issue"
+  },
+  {
+   "id": "GHSA-4w5x-x539-ppf5",
+   "repo": "nats-io/jwt",
+   "commit": "e11ce317263cef69619fc1ca743b195d02aa1d8a",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Incorrect handling of credential expiry by /nats-io/nats-server"
+  },
+  {
+   "id": "GHSA-55mm-5399-7r63",
+   "repo": "octobercms/library",
+   "commit": "28310d4fb336a1741b39498f4474497644a6875c",
+   "cwe": [
+    "CWE-327",
+    "CWE-565"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 1.0,
+   "matching_before": 0,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Reliance on Cookies without validation in OctoberCMS"
+  },
+  {
+   "id": "GHSA-565h-44m8-4c2v",
+   "repo": "xuxueli/xxl-job",
+   "commit": "cb1bd548a6d9512aab6f1ba9c5686de62f863fcd",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "LOW",
+   "files": 38,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "xxl-job has Inadequate Encryption Strength "
+  },
+  {
+   "id": "GHSA-574f-3g2m-x479",
+   "repo": "bcgit/bc-java",
+   "commit": "b42574345414e4b7c8051b16fa1fafe01c29871f",
+   "cwe": [
+    "CWE-323",
+    "CWE-327"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Bouncy Castle for Java GOST 28147 CTR mode reuses keystream after 255 blocks"
+  },
+  {
+   "id": "GHSA-58fg-62fg-3fcj",
+   "repo": "thorsten/phpMyFAQ",
+   "commit": "1aa9be6f8a2fa5c527c983826205229fc3129718",
+   "cwe": [
+    "CWE-328"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 2.0,
+   "exposure_after": 1.0,
+   "matching_before": 2,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "phpMyFAQ has Weak Cryptography - SHA1 for Password Hashing"
+  },
+  {
+   "id": "GHSA-5gvr-v6qv-h5mm",
+   "repo": "thedotmack/claude-mem",
+   "commit": "f32fda8b35e9fe9329f87da65c31149362a03f97",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "claude-mem: The computeObservationContentHash Function is Vulnerable to Hash Collision"
+  },
+  {
+   "id": "GHSA-5v7r-jg9r-vq44",
+   "repo": "danang-id/simple-crypto-js",
+   "commit": "416584369de1dad9b21ac3fe85df0b71cf5718b2",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Insecure Cryptography Algorithm in simple-crypto-js"
+  },
+  {
+   "id": "GHSA-5xv2-q475-rwrh",
+   "repo": "Katello/katello",
+   "commit": "7c256fef9d75029d0ffff58ff1dcda915056d3a3",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Katello uses hard coded credential"
+  },
+  {
+   "id": "GHSA-64rh-r86q-75ff",
+   "repo": "kiali/kiali",
+   "commit": "93f5cd0b6698e8fe8772afb8f35816f6c086aef1",
+   "cwe": [
+    "CWE-321",
+    "CWE-798"
+   ],
+   "severity": "HIGH",
+   "files": 26,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Hard coded cryptographic key in Kiali"
+  },
+  {
+   "id": "GHSA-6655-8ph2-63j3",
+   "repo": "gradio-app/gradio",
+   "commit": "1c609af6918b20d0b4347b9f41b04569d6adca24",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Gradio: Audio cache key ignores metadata when saving numpy audio outputs"
+  },
+  {
+   "id": "GHSA-66hf-2p6w-jqfw",
+   "repo": "laravel/framework",
+   "commit": "b8174169b1807f36de1837751599e2828ceddb9b",
+   "cwe": [
+    "CWE-327",
+    "CWE-79"
+   ],
+   "severity": "MODERATE",
+   "files": 3,
+   "exposure_before": 2.0,
+   "exposure_after": 2.0,
+   "matching_before": 2,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Laravel Framework XSS in Blade templating engine"
+  },
+  {
+   "id": "GHSA-67x4-qr35-qvrm",
+   "repo": "flyteorg/flyteadmin",
+   "commit": "281172edf55fe6800959238fc128964ead6d9101",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "FlyteAdmin's Default OAuth Authorization Server secret must be rotated"
+  },
+  {
+   "id": "GHSA-6845-xw22-ffxv",
+   "repo": "vyperlang/vyper",
+   "commit": "d9f9fdadd81a148cbc68f02dbbbcdc0c92fad652",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Vyper sha3 codegen bug"
+  },
+  {
+   "id": "GHSA-6943-qr24-82vx",
+   "repo": "drakkan/sftpgo",
+   "commit": "f30a9a2095bf90c0661b04fe038e3b7efc788bc6",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 3,
+   "exposure_before": 3.8,
+   "exposure_after": 3.8,
+   "matching_before": 5,
+   "matching_after": 5,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 1,
+    "quantum_signature": 2,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 1,
+    "quantum_signature": 2,
+    "legacy_review": 0
+   },
+   "summary": "sftpgo vulnerable to brute force takeover of OpenID Connect session cookies"
+  },
+  {
+   "id": "GHSA-69cc-cv78-qc8g",
+   "repo": "apache/tomcat",
+   "commit": "5cfa876d73f1ff5f4dc8309c4320f684cbeff74e",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Tomcat: Configured cipher preference order not preserved"
+  },
+  {
+   "id": "GHSA-6c7m-qwxj-mvhp",
+   "repo": "edgexfoundry/app-functions-sdk-go",
+   "commit": "8fa13c6388ce76a6b878b54490eac61aa7d81165",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 4,
+   "exposure_before": 1.0,
+   "exposure_after": 1.0,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Broken encryption in EdgeX Foundry"
+  },
+  {
+   "id": "GHSA-6gch-63wp-4v5f",
+   "repo": "apache/linkis",
+   "commit": "82c2f4b201b746e9206bb58ef98f536fc333aa07",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {},
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Linkis Spark EngineConn: Commons Lang's RandomStringUtils Random string security vulnerability"
+  },
+  {
+   "id": "GHSA-6h88-qjpv-p32m",
+   "repo": "ruby/openssl",
+   "commit": "8108e0a6db133f3375608303fdd2083eb5115062",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 2.0,
+   "exposure_after": 2.0,
+   "matching_before": 2,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "OpenSSL gem for Ruby using inadequate encryption strength"
+  },
+  {
+   "id": "GHSA-6jvc-q2x7-pchv",
+   "repo": "aws/aws-sdk-go",
+   "commit": "35fa6ddf45c061e0f08d3a3b5119f8f4da38f6d1",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 14,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AWS S3 Crypto SDK sends an unencrypted hash of the plaintext alongside the ciphertext as a metadata field"
+  },
+  {
+   "id": "GHSA-6m5f-j7w2-w953",
+   "repo": "WWBN/AVideo",
+   "commit": "00d979d87f8182095c8150609153a43f834e351e",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 3,
+   "exposure_before": 0.8,
+   "exposure_after": 0.8,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 1,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 1,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AVideo has a PGP 2FA Bypass via Cryptographically Broken 512-bit RSA Key Generation in LoginControl Plugin"
+  },
+  {
+   "id": "GHSA-6p6v-m64v-jx8q",
+   "repo": "apache/spark",
+   "commit": "05ba74e5f8043601b7af530429ceaf828d7bb329",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "LOW",
+   "files": 5,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Spark has Inadequate Encryption Strength"
+  },
+  {
+   "id": "GHSA-6rrw-4fm9-rghv",
+   "repo": "gravitl/netmaker",
+   "commit": "9bee12642986cb9534e268447b70e6f0f03c59cf",
+   "cwe": [
+    "CWE-321"
+   ],
+   "severity": "HIGH",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Use of Hard-coded Cryptographic Key in Netmaker"
+  },
+  {
+   "id": "GHSA-6wjw-qf87-fv5v",
+   "repo": "illuminate/encryption",
+   "commit": "51667a52bd7d135c6aa40a897656ffe9d3cd072d",
+   "cwe": [
+    "CWE-1240"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.2,
+   "exposure_after": 0.2,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "summary": "Laravel Encrypter Failure to decryption vulnerability"
+  },
+  {
+   "id": "GHSA-6xp5-7rcx-xfgx",
+   "repo": "sipcapture/homer",
+   "commit": "b2e942031ff8cd7435a244ebef306ee97d16b809",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 5,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Homer: Hardcoded Default Admin Password 'sipcapture' With No Forced Change on First Login"
+  },
+  {
+   "id": "GHSA-7432-952r-cw78",
+   "repo": "authlib/authlib",
+   "commit": "48b345f29f6c459f11c6a40162b6c0b742ef2e22",
+   "cwe": [
+    "CWE-203",
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 6,
+   "exposure_before": 5.6,
+   "exposure_after": 5.6,
+   "matching_before": 9,
+   "matching_after": 9,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 2,
+    "quantum_signature": 6,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 2,
+    "quantum_signature": 6,
+    "legacy_review": 0
+   },
+   "summary": "Authlib Vulnerable to JWE RSA1_5 Bleichenbacher Padding Oracle"
+  },
+  {
+   "id": "GHSA-749j-2hp6-8cxm",
+   "repo": "apache/streampark",
+   "commit": "39034db0c806168afa82e58e4f376e1e3c3b73e4",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 5,
+   "exposure_before": 3.0,
+   "exposure_after": 0.0,
+   "matching_before": 3,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache StreamPark uses a Weak Encryption Algorithm"
+  },
+  {
+   "id": "GHSA-753p-wrj5-g8fj",
+   "repo": "rustpq/pqcrypto",
+   "commit": "0c07fa8badbf44f67d3ff1571df31ca54e5228c0",
+   "cwe": [
+    "CWE-1240",
+    "CWE-200"
+   ],
+   "severity": "HIGH",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "PQClean has a correctness error in HQC decapsulation"
+  },
+  {
+   "id": "GHSA-768m-5w34-2xf5",
+   "repo": "packbackbooks/lti-1-3-php-library",
+   "commit": "de19e8a0b28cdc7750fa3ca98471eeed26ba3e57",
+   "cwe": [
+    "CWE-327",
+    "CWE-330"
+   ],
+   "severity": "HIGH",
+   "files": 7,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "LTI 1.3 Tool Library's function used to generate random nonces not sufficiently cryptographically complex before v5.0"
+  },
+  {
+   "id": "GHSA-77jf-fjjf-xcww",
+   "repo": "openpgpjs/openpgpjs",
+   "commit": "7ba4f8c655e7fd7706e8d7334e44b40fdf56c43e",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Invalid Curve Attack in openpgp"
+  },
+  {
+   "id": "GHSA-7852-w36x-6mf6",
+   "repo": "laravel/framework",
+   "commit": "28e53f23a76206fb130e9a54eb95aa3f010e79c9",
+   "cwe": [
+    "CWE-1240"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.2,
+   "exposure_after": 0.2,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "summary": "Laravel Encrypter Component Potential Decryption Failure Leading to Unintended Behavior"
+  },
+  {
+   "id": "GHSA-794x-2rpg-rfgr",
+   "repo": "jj-vcs/jj",
+   "commit": "350da7d013773377aec0d3a4bf4374d3c941460e",
+   "cwe": [
+    "CWE-328"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Jujutsu does not have SHA-1 collision detection"
+  },
+  {
+   "id": "GHSA-7cwq-p8cr-h9qg",
+   "repo": "buttercup/buttercup-core",
+   "commit": "77fbcdfe4caf57486a3c83c07fc6d36bb0e1d3e1",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 19,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Buttercup allows attackers to obtain the hash of the master password"
+  },
+  {
+   "id": "GHSA-7f33-f4f5-xwgw",
+   "repo": "aws/aws-sdk-go",
+   "commit": "1e84382fa1c0086362b5a4b68e068d4f8518d40e",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 23,
+   "exposure_before": 1.0,
+   "exposure_after": 0.0,
+   "matching_before": 1,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "In-band key negotiation issue in AWS S3 Crypto SDK for golang"
+  },
+  {
+   "id": "GHSA-7m29-f4hw-g2vx",
+   "repo": "refraction-networking/utls",
+   "commit": "24bd1e05a788c1add7f3037f4532ea552b2cee07",
+   "cwe": [
+    "CWE-1240"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "uTLS has a fingerprint vulnerability from GREASE ECH mismatch for Chrome parrots"
+  },
+  {
+   "id": "GHSA-844m-cpr9-jcmh",
+   "repo": "discourse/rails_multisite",
+   "commit": "c6785cdb5c9277dd2c5ac8d55180dd1ece440ed0",
+   "cwe": [
+    "CWE-200",
+    "CWE-327",
+    "CWE-565"
+   ],
+   "severity": "MODERATE",
+   "files": 4,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Rails Multisite secure/signed cookies share secrets between sites in a multi-site application"
+  },
+  {
+   "id": "GHSA-86f3-hf24-76q4",
+   "repo": "gravitl/netmaker",
+   "commit": "1bec97c662670dfdab804343fc42ae4b1d050a87",
+   "cwe": [
+    "CWE-321",
+    "CWE-798"
+   ],
+   "severity": "HIGH",
+   "files": 4,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Use of Hard-coded Cryptographic Key in Netmaker"
+  },
+  {
+   "id": "GHSA-86r9-39j9-99wp",
+   "repo": "square/go-jose",
+   "commit": "c7581939a3656bb65e89d64da0a52364a33d2507",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "CRITICAL",
+   "files": 3,
+   "exposure_before": 12.9,
+   "exposure_after": 12.9,
+   "matching_before": 19,
+   "matching_after": 19,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 8,
+    "quantum_signature": 9,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 8,
+    "quantum_signature": 9,
+    "legacy_review": 0
+   },
+   "summary": "Elliptic Curve Key Disclosure in go-jose"
+  },
+  {
+   "id": "GHSA-8cf7-32gw-wr33",
+   "repo": "auth0/node-jsonwebtoken",
+   "commit": "e1fa9dcc12054a8681db4e6373da1b30cf7016e3",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 5,
+   "exposure_before": 1.5,
+   "exposure_after": 1.5,
+   "matching_before": 3,
+   "matching_after": 3,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 3,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 3,
+    "legacy_review": 0
+   },
+   "summary": "jsonwebtoken unrestricted key type could lead to legacy keys usage "
+  },
+  {
+   "id": "GHSA-8ff6-pc43-jwv3",
+   "repo": "neuvector/neuvector",
+   "commit": "addc9308b3a6359c9789a62ac6e73594c9a544d0",
+   "cwe": [
+    "CWE-759",
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 17,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "NeuVector has an insecure password storage and is vulnerable to rainbow attack"
+  },
+  {
+   "id": "GHSA-8frv-q972-9rq5",
+   "repo": "LFDT-Lockness/cggmp21",
+   "commit": "9d98157e151596573cb071da59d27a4e0ac9b8dc",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "cggmp24 and cggmp21 are vulnerable to signature forgery through altered presignatures"
+  },
+  {
+   "id": "GHSA-8g98-m4j9-qww5",
+   "repo": "tailot/taylored",
+   "commit": "57b7634391959dbbdb39b387ac4dc68157cd58a1",
+   "cwe": [
+    "CWE-22",
+    "CWE-294",
+    "CWE-345",
+    "CWE-916"
+   ],
+   "severity": "CRITICAL",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Taylored webhook validation vulnerabilities"
+  },
+  {
+   "id": "GHSA-8jxm-xp43-qh3q",
+   "repo": "BishopFox/sliver",
+   "commit": "2d1ea6192cac2ff9d6450b2d96043fdbf8561516",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "CRITICAL",
+   "files": 32,
+   "exposure_before": 7.0,
+   "exposure_after": 7.0,
+   "matching_before": 7,
+   "matching_after": 7,
+   "counts_before": {
+    "disallowed_today": 7,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 7,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Silver vulnerable to MitM attack against implants due to a cryptography vulnerability"
+  },
+  {
+   "id": "GHSA-8m4g-j4wp-wgcg",
+   "repo": "authlib/authlib",
+   "commit": "4ff30db442c70e29486e1982cb0ad37c037f5f4b",
+   "cwe": [
+    "CWE-1391",
+    "CWE-287",
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Authlib accepts an empty HMAC key, allowing JWS/JWT signature forgery (HS256/HS384/HS512)"
+  },
+  {
+   "id": "GHSA-8vh3-29mr-m9xg",
+   "repo": "star7th/showdoc",
+   "commit": "4b962c1740311e0d46775023b6acba39ad60e370",
+   "cwe": [
+    "CWE-326",
+    "CWE-347"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 2.0,
+   "exposure_after": 0.0,
+   "matching_before": 2,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Inadequate Encryption Strength in showdoc"
+  },
+  {
+   "id": "GHSA-8x8h-hcq8-jwwx",
+   "repo": "gravitl/netmaker",
+   "commit": "1621c27c1d176b639e9768b2acad7693e387fd51",
+   "cwe": [
+    "CWE-321",
+    "CWE-798"
+   ],
+   "severity": "HIGH",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Netmaker has Hardcoded DNS Secret Key"
+  },
+  {
+   "id": "GHSA-953h-535j-jg2v",
+   "repo": "theagentrouter/agent-router",
+   "commit": "0d1e73037076d72251342d0ea578a36ffb7002c7",
+   "cwe": [
+    "CWE-798",
+    "CWE-863"
+   ],
+   "severity": "MODERATE",
+   "files": 4,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "agent-router: MCP session resume does not verify the embedded anti-hijacking subject; default Helm seed makes session IDs forgeable"
+  },
+  {
+   "id": "GHSA-9g3v-v24q-jj5p",
+   "repo": "ikus060/rdiffweb",
+   "commit": "b5e3bb0a98268d18ceead36ab9b2b7eaacd659a8",
+   "cwe": [
+    "CWE-326",
+    "CWE-770"
+   ],
+   "severity": "HIGH",
+   "files": 5,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "rdiffweb does not have a rate limit on incorrect password attempts to prevent brute force attacks"
+  },
+  {
+   "id": "GHSA-9j3m-fr7q-jxfw",
+   "repo": "beego/beego",
+   "commit": "e7fa4835f71f47ab1d13afd638cebf661800d5a4",
+   "cwe": [
+    "CWE-327",
+    "CWE-328"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 1.0,
+   "exposure_after": 0.0,
+   "matching_before": 1,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Beego has Collision Hazards of MD5 in Cache Key Filenames"
+  },
+  {
+   "id": "GHSA-9p92-x77w-9fw2",
+   "repo": "mattermost/mattermost",
+   "commit": "356880c8430b77a4a390c89d5a33f6928188d137",
+   "cwe": [
+    "CWE-328"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Mattermost makes Use of Weak Hash"
+  },
+  {
+   "id": "GHSA-9v35-4xcr-w9ph",
+   "repo": "netbirdio/netbird",
+   "commit": "cf6210a6f42355e88c422c624376f6fcdaea6729",
+   "cwe": [
+    "CWE-321"
+   ],
+   "severity": "HIGH",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "NetBird uses a static initialization vector (IV)"
+  },
+  {
+   "id": "GHSA-c32j-vqhx-rx3x",
+   "repo": "jwt/ruby-jwt",
+   "commit": "db560b769a07bd9724e77ff505011ac01872106f",
+   "cwe": [
+    "CWE-1391",
+    "CWE-287",
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "ruby-jwt: Empty-key HMAC bypass; cross-language sibling of CVE-2026-44351"
+  },
+  {
+   "id": "GHSA-c3xq-cj8f-7829",
+   "repo": "openstack/python-keystoneclient",
+   "commit": "eeefb784f24c37d5f56a421e1ccc911cace9385e",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "CRITICAL",
+   "files": 2,
+   "exposure_before": 1.4,
+   "exposure_after": 0.4,
+   "matching_before": 3,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "summary": "Inadequate Encryption Strength in python-keystoneclient"
+  },
+  {
+   "id": "GHSA-c4fr-gx5w-8qf2",
+   "repo": "jenkinsci/subversion-plugin",
+   "commit": "7d4562d6f7e40de04bbe29577b51c79f07d05ba6",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Jenkins Subversion Plugin Stores Credentials with Base64 Encoding"
+  },
+  {
+   "id": "GHSA-c5vj-f36q-p9vg",
+   "repo": "codeigniter4/shield",
+   "commit": "ea9688dd01d100193d834117dbfc2cfabcf9ea0b",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 18,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Password Shucking Vulnerability"
+  },
+  {
+   "id": "GHSA-cf8f-w2c5-p5jr",
+   "repo": "keycloak/keycloak",
+   "commit": "9a7c1a91a59ab85e7f8889a505be04a71580777f",
+   "cwe": [
+    "CWE-547",
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "keycloak vulnerable to unauthorized login via mail server setup"
+  },
+  {
+   "id": "GHSA-cqvv-r3g3-26rf",
+   "repo": "free5gc/udm",
+   "commit": "5e1479cc686f058992557669b13fd3761a1b6024",
+   "cwe": [
+    "CWE-327",
+    "CWE-347"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 2.4,
+   "exposure_after": 3.2,
+   "matching_before": 3,
+   "matching_after": 4,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 3,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 4,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "free5GC udm vulnerable to Invalid Curve Attack"
+  },
+  {
+   "id": "GHSA-cvcx-g7wh-x8rf",
+   "repo": "IoFinnet/threshlib",
+   "commit": "369ec50be1437588a9733443bcb2f15b794601d4",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "CRITICAL",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Collision of hash values in github.com/bnb-chain/tss-lib"
+  },
+  {
+   "id": "GHSA-f4vv-55c2-5789",
+   "repo": "HKUDS/LightRAG",
+   "commit": "f7819aa3a49a9d8d92eed8251d82d6ebcafa8cba",
+   "cwe": [
+    "CWE-287",
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "LightRAG is Vulnerable to Authentication Bypass: hardcoded DEFAULT_TOKEN_SECRET and public /auth-status defeat LIGHTRAG_API_KEY protection"
+  },
+  {
+   "id": "GHSA-f5pg-7wfw-84q9",
+   "repo": "aws/aws-sdk-go",
+   "commit": "1e84382fa1c0086362b5a4b68e068d4f8518d40e",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 23,
+   "exposure_before": 1.0,
+   "exposure_after": 0.0,
+   "matching_before": 1,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "CBC padding oracle issue in AWS S3 Crypto SDK for golang"
+  },
+  {
+   "id": "GHSA-f632-9449-3j4w",
+   "repo": "apache/tomcat",
+   "commit": "8d1fc4733a06d1a03b9d644c57010f2ec5f0df38",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Tomcat - XSS in generated JSPs"
+  },
+  {
+   "id": "GHSA-ffqj-6fqr-9h24",
+   "repo": "jpadilla/pyjwt",
+   "commit": "9c528670c455b8d948aff95ed50e22940d1ad3fc",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 3,
+   "exposure_before": 19.6,
+   "exposure_after": 19.6,
+   "matching_before": 29,
+   "matching_after": 29,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 17,
+    "quantum_signature": 12,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 17,
+    "quantum_signature": 12,
+    "legacy_review": 0
+   },
+   "summary": "Key confusion through non-blocklisted public key formats"
+  },
+  {
+   "id": "GHSA-ffqx-q65f-36jf",
+   "repo": "grafana/tempo",
+   "commit": "bb8ca663db34a0980c9758b40d918fda3b4dbec3",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Grafana Tempo has Inadequate Encryption Strength"
+  },
+  {
+   "id": "GHSA-fgrx-4637-fcf5",
+   "repo": "fuel/core",
+   "commit": "59112c96d0a6f2b0ead6a57edd8ac465678bdcb0",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "fuel/core Crypt encryption compromised."
+  },
+  {
+   "id": "GHSA-fh32-35w2-rxcc",
+   "repo": "apache/derby",
+   "commit": "178ca0cfb796b5a5788d25ded0978773ea254332",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 2.0,
+   "exposure_after": 2.0,
+   "matching_before": 2,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Use of Password Hash With Insufficient Computational Effort in Apache Derby"
+  },
+  {
+   "id": "GHSA-fh3f-q9qw-93j9",
+   "repo": "openclaw/openclaw",
+   "commit": "559c8d9930eebb5356506ff1a8cd3dbaec92be77",
+   "cwe": [
+    "CWE-327",
+    "CWE-328"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 1.0,
+   "exposure_after": 0.0,
+   "matching_before": 1,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "OpenClaw replaced a deprecated sandbox hash algorithm"
+  },
+  {
+   "id": "GHSA-fp2w-g92g-fgq4",
+   "repo": "nuxtlabs/github-module",
+   "commit": "5490c43f729eee60f07920bf88c0aabdc1398b6e",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "@nuxtlabs/github-module made Use of Hard-coded Credentials"
+  },
+  {
+   "id": "GHSA-fqw7-839j-hvxj",
+   "repo": "php-censor/php-censor",
+   "commit": "7b011d1b60f543e6ed814315a285cc80074d12e5",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 3.0,
+   "exposure_after": 3.0,
+   "matching_before": 3,
+   "matching_after": 3,
+   "counts_before": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "PHP Censor uses a weak hashing algorithm for the remember me key"
+  },
+  {
+   "id": "GHSA-fv42-mx39-6fpw",
+   "repo": "jenkinsci/script-security-plugin",
+   "commit": "65867aa471265a16198b92fb439782ba3554da66",
+   "cwe": [
+    "CWE-326",
+    "CWE-328"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 2.0,
+   "exposure_after": 1.0,
+   "matching_before": 2,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Whole-script approval in Jenkins Script Security Plugin vulnerable to SHA-1 collisions"
+  },
+  {
+   "id": "GHSA-g29v-q6h7-76wh",
+   "repo": "electerm/electerm",
+   "commit": "9dd8295e37d53396b980cd45dfc5ed11ad79b937",
+   "cwe": [
+    "CWE-326",
+    "CWE-329",
+    "CWE-353",
+    "CWE-759",
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.8,
+   "exposure_after": 0.6,
+   "matching_before": 4,
+   "matching_after": 3,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 4
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 3
+   },
+   "summary": "electerm's encrypt method not safe enough"
+  },
+  {
+   "id": "GHSA-g2jx-37x6-6438",
+   "repo": "ArcadeAI/arcade-mcp",
+   "commit": "44660d18ceb220600401303df860a31ca766c817",
+   "cwe": [
+    "CWE-284",
+    "CWE-321"
+   ],
+   "severity": "MODERATE",
+   "files": 5,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "arcade-mcp-server Has Default Hardcoded Worker Secret That Allows Full Unauthorized Access to All HTTP MCP Worker Endpoints"
+  },
+  {
+   "id": "GHSA-g2p6-hh5v-7hfm",
+   "repo": "stellar/rs-soroban-poseidon",
+   "commit": "ceb20d3593fc4a8a951a7e99d8fa2344f8250a8c",
+   "cwe": [
+    "CWE-328"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Poseidon V1 variable-length input collision via implicit zero-padding"
+  },
+  {
+   "id": "GHSA-g5vf-v6wf-7w2r",
+   "repo": "google/tink",
+   "commit": "93d839a5865b9d950dffdc9d0bc99b71280a8899",
+   "cwe": [
+    "CWE-176",
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Ciphertext Malleability Issue in Tink Java"
+  },
+  {
+   "id": "GHSA-g7vp-j25f-h34p",
+   "repo": "lf-edge/eve",
+   "commit": "c0c966dc31e2ed9aafc155e6be646adb14756c01",
+   "cwe": [
+    "CWE-321",
+    "CWE-798"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "EVE Has Partially Predetermined Vault Key"
+  },
+  {
+   "id": "GHSA-gc24-px2r-5qmf",
+   "repo": "maziggy/bambuddy",
+   "commit": "a82f9278d2d587b7042a0858aab79fd8b6e3add9",
+   "cwe": [
+    "CWE-306",
+    "CWE-321"
+   ],
+   "severity": "CRITICAL",
+   "files": 24,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Bambuddy Uses Hardcoded Secret Key + Many API Endpoints do not Require Authentication"
+  },
+  {
+   "id": "GHSA-gg6r-gp4c-89hp",
+   "repo": "triggerdotdev/trigger.dev",
+   "commit": "5ba8557a51533be05f04245b03e1ca975cd57eff",
+   "cwe": [
+    "CWE-200",
+    "CWE-798",
+    "CWE-862"
+   ],
+   "severity": "CRITICAL",
+   "files": 88,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Trigger.dev: V1 coordinator default-secret unauth Socket.IO"
+  },
+  {
+   "id": "GHSA-gg9x-qcx2-xmrh",
+   "repo": "authlib/joserfc",
+   "commit": "86d00910b2b2d2d07503fee9b572906daefab7f1",
+   "cwe": [
+    "CWE-1391",
+    "CWE-287",
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 2,
+   "exposure_before": 2.0,
+   "exposure_after": 2.0,
+   "matching_before": 4,
+   "matching_after": 4,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 4,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 4,
+    "legacy_review": 0
+   },
+   "summary": "joserfc: HS256/HS384/HS512 verify accepts empty/nil HMAC key (cross-language sibling of CVE-2026-45363)"
+  },
+  {
+   "id": "GHSA-gr79-9v6v-gc9r",
+   "repo": "dexidp/dex",
+   "commit": "5bbdb4420254ba73b9c4df4775fe7bdacf233b17",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Dex discarding TLSconfig and always serves deprecated TLS 1.0/1.1 and insecure ciphers"
+  },
+  {
+   "id": "GHSA-gxhx-2686-5h9g",
+   "repo": "slack-go/slack",
+   "commit": "34ad5c052e446f58505ae8d81a2a72821de107cc",
+   "cwe": [
+    "CWE-1391",
+    "CWE-287",
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "slack-go `SecretsVerifier` accepts empty signing secret without precondition"
+  },
+  {
+   "id": "GHSA-h362-m8f2-5x7c",
+   "repo": "opencast/opencast",
+   "commit": "32bfbe5f78e214e2d589f92050228b91d704758e",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 6,
+   "exposure_before": 2.0,
+   "exposure_after": 1.0,
+   "matching_before": 2,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Password Hashing: Do not use MD5"
+  },
+  {
+   "id": "GHSA-h3h8-3v2v-rg7m",
+   "repo": "gradio-app/gradio",
+   "commit": "dfee0da06d0aa94b3c2684131e7898d5d5c1911e",
+   "cwe": [
+    "CWE-522",
+    "CWE-798"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Gradio: Mocked OAuth Login Exposes Server Credentials and Uses Hardcoded Session Secret"
+  },
+  {
+   "id": "GHSA-h3p9-wrgx-82cm",
+   "repo": "hashicorp/terraform",
+   "commit": "6db3cf8e5b4cfb2a3cd1d99a813b50b2d5d363bb",
+   "cwe": [
+    "CWE-20",
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Use of a Broken or Risky Cryptographic Algorithm in Terraform"
+  },
+  {
+   "id": "GHSA-h773-7gf7-9m2x",
+   "repo": "neuvector/neuvector",
+   "commit": "084a437033b491eeea11bdba1a09dd84ed12ea88",
+   "cwe": [
+    "CWE-321"
+   ],
+   "severity": "MODERATE",
+   "files": 25,
+   "exposure_before": 2.0,
+   "exposure_after": 2.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "NeuVector is shipping cryptographic material into its binary"
+  },
+  {
+   "id": "GHSA-h8v5-p258-pqf4",
+   "repo": "xwiki/xwiki-platform",
+   "commit": "26728f3f23658288683667a5182a916c7ecefc52",
+   "cwe": [
+    "CWE-326",
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 1.6,
+   "exposure_after": 1.6,
+   "matching_before": 2,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 2,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 2,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Use of a Broken or Risky Cryptographic Algorithm in XWiki Crypto API"
+  },
+  {
+   "id": "GHSA-hgm3-wq4h-8vvq",
+   "repo": "geoserver/geoserver",
+   "commit": "0debb8d23a21c48e4ea0102ed451ad6705dcd61c",
+   "cwe": [
+    "CWE-209",
+    "CWE-287",
+    "CWE-321",
+    "CWE-502",
+    "CWE-611",
+    "CWE-798",
+    "CWE-863",
+    "CWE-918"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "GeoServer: Unauthenticated remote command execution via WFS stored query chain"
+  },
+  {
+   "id": "GHSA-hhr2-f668-ff2w",
+   "repo": "gradle/gradle",
+   "commit": "425b2b7a50cd84106a77cdf1ab665c89c6b14d2f",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Use of a weak cryptographic algorithm in Gradle"
+  },
+  {
+   "id": "GHSA-hpc8-7wpm-889w",
+   "repo": "dragonflyoss/Dragonfly2",
+   "commit": "e9da69dc4048bf2a18a671be94616d85e3429433",
+   "cwe": [
+    "CWE-321",
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 5,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Dragonfly2 has hard coded cyptographic key"
+  },
+  {
+   "id": "GHSA-hw43-fcmm-3m5g",
+   "repo": "NationalSecurityAgency/emissary",
+   "commit": "da3a81a8977577597ff2a944820a5ae4e9762368",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Emissary May Use a Broken or Risky Cryptographic Algorithm"
+  },
+  {
+   "id": "GHSA-j92g-9f8w-j867",
+   "repo": "pgjdbc/pgjdbc",
+   "commit": "77df98e4e66c12936ded3478a0954f6f580bad99",
+   "cwe": [
+    "CWE-636",
+    "CWE-757"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "PostgreSQL JDBC Driver: Silent channel-binding authentication downgrade via unsupported certificate algorithms"
+  },
+  {
+   "id": "GHSA-jh6h-v6mp-h22v",
+   "repo": "milvus-io/milvus",
+   "commit": "3d932f1c3e065351c4440c27abe1e6479752544d",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 2,
+   "exposure_before": 1.0,
+   "exposure_after": 2.0,
+   "matching_before": 1,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "milvus: RBAC grantee-id uses truncated MD5 (64-bit), enabling privilege-binding collisions and cross-role privilege forgery"
+  },
+  {
+   "id": "GHSA-jqg8-m35q-jh7j",
+   "repo": "apache/syncope",
+   "commit": "297498ebfc86e4996f5e3e4ef7b7f8b1cd82004b",
+   "cwe": [
+    "CWE-321"
+   ],
+   "severity": "HIGH",
+   "files": 11,
+   "exposure_before": 1.0,
+   "exposure_after": 0.0,
+   "matching_before": 1,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 1,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Syncope's AES encryption stores hard-coded passwords in internal database"
+  },
+  {
+   "id": "GHSA-jqhq-pfg3-fg5p",
+   "repo": "todbot/Blink1Control2",
+   "commit": "74827462aba3a26d7bf157522f69eec999d7ba85",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 1.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 1,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Blink1Control2 uses weak password encryption"
+  },
+  {
+   "id": "GHSA-jwcg-wv5x-vg3g",
+   "repo": "apache/submarine",
+   "commit": "7a1d551798c6785fc68fe028fc46f74c3ee6976d",
+   "cwe": [
+    "CWE-287",
+    "CWE-798"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Submarine Commons Utils has a hard-coded secret"
+  },
+  {
+   "id": "GHSA-jxc4-w54c-qv5r",
+   "repo": "mattermost/mattermost",
+   "commit": "247cd1e51a8c943628dc650e87e794b06aad4c2b",
+   "cwe": [
+    "CWE-328"
+   ],
+   "severity": "HIGH",
+   "files": 7,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Mattermost Server uses weak hashing for OAuth, email verification tokens and invitations"
+  },
+  {
+   "id": "GHSA-m5m3-46gj-wch8",
+   "repo": "sylabs/sif",
+   "commit": "07fb86029a12e3210f6131e065570124605daeaa",
+   "cwe": [
+    "CWE-327",
+    "CWE-347"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 1.2,
+   "exposure_after": 0.4,
+   "matching_before": 2,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "summary": "SIF's Digital Signature Hash Algorithms Not Validated"
+  },
+  {
+   "id": "GHSA-m5vr-3m74-jwxp",
+   "repo": "TYPO3/TYPO3.CMS",
+   "commit": "85d3e70dff35a99ef53f4b561114acfa9e5c47e1",
+   "cwe": [
+    "CWE-20",
+    "CWE-200",
+    "CWE-325",
+    "CWE-327",
+    "CWE-502"
+   ],
+   "severity": "HIGH",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Missing Required Cryptographic Step Leading to Sensitive Information Disclosure in TYPO3 CMS"
+  },
+  {
+   "id": "GHSA-m8v7-469p-5x89",
+   "repo": "folio-org/mod-remote-storage",
+   "commit": "57df495f76e9aa5be9ce7ce3a65f89b6dbcbc13b",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "MODERATE",
+   "files": 7,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Hard-coded System User Credentials in Folio Data Export Spring module "
+  },
+  {
+   "id": "GHSA-mh8g-hprg-8363",
+   "repo": "opencast/opencast",
+   "commit": "1a7172c95af8d542a77ae5b153e4c834dd4788a6",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 1.0,
+   "exposure_after": 1.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Hard-Coded Key Used For Remember-me Token in Opencast"
+  },
+  {
+   "id": "GHSA-mpj8-q39x-wq5h",
+   "repo": "entronad/crypto-es",
+   "commit": "d506677fae3d03a454b37ad126e0c119d416b757",
+   "cwe": [
+    "CWE-327",
+    "CWE-328",
+    "CWE-916"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "crypto-es PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard"
+  },
+  {
+   "id": "GHSA-mqq6-462x-jxmm",
+   "repo": "dhax/go-base",
+   "commit": "cc82b9740fa6b08e0fad409cd4b418e240dd0e00",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 4,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Go Restful API Boilerplate: Hardcoded JWT Secret \"random\" Allows Token Forgery"
+  },
+  {
+   "id": "GHSA-mr45-rx8q-wcm9",
+   "repo": "nats-io/nkeys",
+   "commit": "58fb9d69f42ea73fffad1d14e5914dc666f3daa1",
+   "cwe": [
+    "CWE-321",
+    "CWE-325"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.8,
+   "exposure_after": 0.8,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 1,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 1,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "xkeys seal encryption used fixed key for all encryption"
+  },
+  {
+   "id": "GHSA-mv7p-34fv-4874",
+   "repo": "nocobase/nocobase",
+   "commit": "de4292ea7847dd26c6306445091769f8b9ee96d5",
+   "cwe": [
+    "CWE-1320",
+    "CWE-321"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Authentication Bypass via Default JWT Secret in NocoBase docker-compose Deployments"
+  },
+  {
+   "id": "GHSA-mv8g-fhh6-6267",
+   "repo": "django/django",
+   "commit": "34e10720d81b8d407aa14d763b6a7fe8f13b4f2e",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Django user with hardcoded password created when running tests on Oracle"
+  },
+  {
+   "id": "GHSA-mwjc-5j4x-r686",
+   "repo": "WWBN/AVideo",
+   "commit": "3fdeecef37bb88967a02ccc9b9acc8da95de1c13",
+   "cwe": [
+    "CWE-287",
+    "CWE-312",
+    "CWE-326",
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 1.0,
+   "exposure_after": 1.0,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AVideo has an unauthenticated decrypt oracle leaking any ciphertext"
+  },
+  {
+   "id": "GHSA-p3h7-3c45-qj4v",
+   "repo": "jaraco/keyring",
+   "commit": "162f2ed0e39e16d561732b9fad8af6cd2341d7bd",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.2,
+   "exposure_after": 0.4,
+   "matching_before": 1,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "summary": "Python Keyring does not securely initialize encryption cipher"
+  },
+  {
+   "id": "GHSA-p3pf-mff8-3h47",
+   "repo": "appleboy/gorush",
+   "commit": "067cb597e485e40b790a267187bf7f00730b1c4b",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 1.0,
+   "exposure_after": 0.0,
+   "matching_before": 1,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Gorush uses deprecated TLS versions"
+  },
+  {
+   "id": "GHSA-p4xh-4869-8vrg",
+   "repo": "AdaptiveScale/lxdui",
+   "commit": "e4bffeb9d69a5700a642cb6424453d1894e50d84",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AdaptiveScale LXDUI Hardcoded JWT Secret Key"
+  },
+  {
+   "id": "GHSA-phcg-h58r-gmcq",
+   "repo": "lf-edge/eve",
+   "commit": "d9383a7ee4e1c39f5c8c6d4a63cb2ebd00695e8a",
+   "cwe": [
+    "CWE-328",
+    "CWE-522"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "EVE Doesn't Measure Config Partition From 2 Fronts"
+  },
+  {
+   "id": "GHSA-prfw-69r3-wqxf",
+   "repo": "modelscope/ms-swift",
+   "commit": "27426a6431759a82e2a1c98344b425f90be17e07",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "ms-swift: Image Cache Hash Collision via Missing Dimension Metadata"
+  },
+  {
+   "id": "GHSA-prv5-c2px-j9q3",
+   "repo": "apache/streampark",
+   "commit": "39034db0c806168afa82e58e4f376e1e3c3b73e4",
+   "cwe": [
+    "CWE-321",
+    "CWE-798"
+   ],
+   "severity": "HIGH",
+   "files": 5,
+   "exposure_before": 3.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache StreamPark has a hard-coded encryption key"
+  },
+  {
+   "id": "GHSA-pwqm-x5x6-5586",
+   "repo": "cilium/cilium",
+   "commit": "311fbce5280491cddceab178d83b06fa23688c72",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Cilium has insecure IPsec transport encryption"
+  },
+  {
+   "id": "GHSA-q2rq-qgcf-m22w",
+   "repo": "web2py/web2py",
+   "commit": "9706d125b42481178d2b423de245f5d2faadbf40",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 3.0,
+   "exposure_after": 3.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "web2py remote code execution via hardcoded encryption key in session.connect function"
+  },
+  {
+   "id": "GHSA-q6mh-rqwh-g786",
+   "repo": "enchant97/note-mark",
+   "commit": "18b58775866776ed400c403dd0ccad68c1fa4802",
+   "cwe": [
+    "CWE-326",
+    "CWE-345"
+   ],
+   "severity": "CRITICAL",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Note Mark has a JWT Secret Weakness that allows Full Account Takeover via Token Forgery"
+  },
+  {
+   "id": "GHSA-q6mq-ch85-c8mm",
+   "repo": "payloadcms/payload",
+   "commit": "1bc76e540a10f3ec88340f40591a57dae7456d01",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 5,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Payload: Password hashes use insufficient PBKDF2 iterations"
+  },
+  {
+   "id": "GHSA-qvf5-hvjx-wm27",
+   "repo": "apache/tomcat",
+   "commit": "146f94f87ea398fb592c7a20a5ccbef95e9dd72b",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 3,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Tomcat Request and/or response mix-up"
+  },
+  {
+   "id": "GHSA-qwgm-mxm4-3q2c",
+   "repo": "ruby-ldap/ruby-net-ldap",
+   "commit": "b412ca05f6b430eaa1ce97ac95885b4cf187b04a",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 3.0,
+   "exposure_after": 3.0,
+   "matching_before": 3,
+   "matching_after": 3,
+   "counts_before": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "net-ldap has weak salt when generating passwords"
+  },
+  {
+   "id": "GHSA-qwph-4952-7xr6",
+   "repo": "auth0/node-jsonwebtoken",
+   "commit": "e1fa9dcc12054a8681db4e6373da1b30cf7016e3",
+   "cwe": [
+    "CWE-287",
+    "CWE-327",
+    "CWE-347"
+   ],
+   "severity": "MODERATE",
+   "files": 5,
+   "exposure_before": 1.5,
+   "exposure_after": 1.5,
+   "matching_before": 3,
+   "matching_after": 3,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 3,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 3,
+    "legacy_review": 0
+   },
+   "summary": "jsonwebtoken vulnerable to signature validation bypass due to insecure default algorithm in jwt.verify()"
+  },
+  {
+   "id": "GHSA-r374-rxx8-8654",
+   "repo": "paramiko/paramiko",
+   "commit": "a4489456b6f65281e172380cc4826cee5e851dbb",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 6,
+   "exposure_before": 14.2,
+   "exposure_after": 12.2,
+   "matching_before": 16,
+   "matching_after": 14,
+   "counts_before": {
+    "disallowed_today": 10,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 4,
+    "quantum_signature": 2,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 8,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 4,
+    "quantum_signature": 2,
+    "legacy_review": 0
+   },
+   "summary": "Paramiko rsakey.py allows the SHA-1 algorithm"
+  },
+  {
+   "id": "GHSA-r657-3wqh-g2x9",
+   "repo": "microweber/microweber",
+   "commit": "c48b34dfd6cae7a55b452280d692dc62512574b0",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 2.0,
+   "exposure_after": 1.0,
+   "matching_before": 1,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 1,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Microweber uses hard coded credentials"
+  },
+  {
+   "id": "GHSA-r6w9-259g-gwrv",
+   "repo": "go-vikunja/vikunja",
+   "commit": "00fd2c6155c01faae99be4226b931d8091fd6323",
+   "cwe": [
+    "CWE-312",
+    "CWE-916"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {},
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Vikunja: Plaintext storage of password-reset/email-confirm tokens in database enables account takeover on DB read access"
+  },
+  {
+   "id": "GHSA-r75m-26cq-mjxc",
+   "repo": "serverpod/serverpod",
+   "commit": "a78b9e9f1de74d1300633a122b6cc0f064139ad6",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Serverpod improved security for stored password hashes"
+  },
+  {
+   "id": "GHSA-r82w-3phg-qvr4",
+   "repo": "moodle/moodle",
+   "commit": "0caedaab7cd5a46331d56654ce9301b0a5a04c56",
+   "cwe": [
+    "CWE-324",
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 3,
+   "exposure_before": 1.0,
+   "exposure_after": 1.0,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Moodle uses the same key for QR login and auto-login"
+  },
+  {
+   "id": "GHSA-r9p9-mrjm-926w",
+   "repo": "indutny/elliptic",
+   "commit": "441b7428b0e8f6636c42118ad2aaa186d3c34c3f",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Elliptic Uses a Broken or Risky Cryptographic Algorithm"
+  },
+  {
+   "id": "GHSA-r9q2-3r6x-qmgp",
+   "repo": "jenkinsci/jenkins",
+   "commit": "e6aa166246d1734f4798a9e31f78842f4c85c28b",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 5,
+   "exposure_before": 2.0,
+   "exposure_after": 0.2,
+   "matching_before": 2,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "summary": "Inadequate Encryption Strength in Jenkins"
+  },
+  {
+   "id": "GHSA-rfmp-jvr7-hx78",
+   "repo": "apache/nifi",
+   "commit": "441781cec50f77d9f1e65093f55bbd614b8c5ec6",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 92,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Inadequate Encryption Strength in Apache NiFi"
+  },
+  {
+   "id": "GHSA-rqf5-2wxv-rjf4",
+   "repo": "AsyncHttpClient/async-http-client",
+   "commit": "8376866aa9b5a7653ad19db9d472692f875caa83",
+   "cwe": [
+    "CWE-319",
+    "CWE-522",
+    "CWE-757"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 1.0,
+   "exposure_after": 1.0,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AsyncHttpClient: Digest challenge without a usable nonce downgrades to Basic and sends the password in cleartext"
+  },
+  {
+   "id": "GHSA-rrj9-5q2j-4gvr",
+   "repo": "symfony/symfony",
+   "commit": "bdfe9fe0d94d33dfaca0bc2fe0b00b54767b0c88",
+   "cwe": [
+    "CWE-347",
+    "CWE-757"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Symfony: Mailomat Mailer Webhook Parser Reads the HMAC Algorithm from the Request: Signature Algorithm Downgrade"
+  },
+  {
+   "id": "GHSA-v782-xr4w-3vqx",
+   "repo": "xwiki/xwiki-platform",
+   "commit": "9075668a4135cce114ef2a4b72eba3161a9e94c4",
+   "cwe": [
+    "CWE-200",
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "XWiki Platform: Password hash might be leaked by diff once the xobject holding them is deleted"
+  },
+  {
+   "id": "GHSA-v7gv-xpgf-6395",
+   "repo": "keycloak/keycloak",
+   "commit": "198214310eb45b86707f823ccb5a2d65c814b528",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "HIGH",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Keycloak Build Process Exposes Sensitive Data"
+  },
+  {
+   "id": "GHSA-v9q6-fm48-rx74",
+   "repo": "man-group/dtale",
+   "commit": "32bd6fb4a63de779ff1e51823a456865ea3cbd13",
+   "cwe": [
+    "CWE-20",
+    "CWE-798"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Authentication bypass in dtale"
+  },
+  {
+   "id": "GHSA-vf78-3q9f-92g3",
+   "repo": "folio-org/mod-data-export-spring",
+   "commit": "93aff4566bff59e30f4121b5a2bda5b0b508a446",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 6,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Hard-coded System User Credentials in Folio Data Export Spring module "
+  },
+  {
+   "id": "GHSA-vfmm-jm4v-7frq",
+   "repo": "apache/wicket",
+   "commit": "d2b8848346b8f806e747dca18799d70c37fc893f",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Apache Wicket insecure defaults"
+  },
+  {
+   "id": "GHSA-vjhf-8vqx-vqpq",
+   "repo": "KubeOperator/KubePi",
+   "commit": "3be58b8df5bc05d2343c30371dd5fcf6a9fbbf8b",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "CRITICAL",
+   "files": 6,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "KubePi allows malicious actor to login with a forged JWT token via Hardcoded Jwtsigkeys"
+  },
+  {
+   "id": "GHSA-vjwc-5hfh-2vv5",
+   "repo": "apache/ws-wss4j",
+   "commit": "970b3e3756e2c75bf2379ce198365e1a7168c3c3",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 1.0,
+   "exposure_after": 1.0,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Use of a Broken or Risky Cryptographic Algorithm in Apache WSS4J"
+  },
+  {
+   "id": "GHSA-vqwp-45wm-r9r5",
+   "repo": "streamlit/streamlit",
+   "commit": "fec0f584dae9261abed16cad35b32922104bb933",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Streamlit @st.cache_data hash collision via fixed sampling seed and PIL P-mode palette omission"
+  },
+  {
+   "id": "GHSA-vx8v-g3p3-88vg",
+   "repo": "livehelperchat/livehelperchat",
+   "commit": "6538d6df3d8a60fee254170b08dd76a161f7bfdc",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "HIGH",
+   "files": 3,
+   "exposure_before": 3.0,
+   "exposure_after": 1.0,
+   "matching_before": 3,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 3,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Weak password hash in LiveHelperChat"
+  },
+  {
+   "id": "GHSA-vxf9-vwp6-2w43",
+   "repo": "jahlives/openssl_encrypt",
+   "commit": "1c122790d6d914909514dbe026d051bc06c50844",
+   "cwe": [
+    "CWE-916"
+   ],
+   "severity": "MODERATE",
+   "files": 3,
+   "exposure_before": 0.4,
+   "exposure_after": 0.4,
+   "matching_before": 2,
+   "matching_after": 2,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "summary": "openssl-encrypt sequential XOR cancels the last key-derivation stage"
+  },
+  {
+   "id": "GHSA-w285-wf9q-5w69",
+   "repo": "bcgit/bc-java",
+   "commit": "9385b0ebd277724b167fe1d1456e3c112112be1f",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 6,
+   "exposure_before": 41.6,
+   "exposure_after": 20.8,
+   "matching_before": 45,
+   "matching_after": 23,
+   "counts_before": {
+    "disallowed_today": 28,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 17,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 12,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 11,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "In Bouncy Castle JCE Provider the ECIES implementation allowed the use of ECB mode"
+  },
+  {
+   "id": "GHSA-w72w-9qmj-c9qm",
+   "repo": "anycable/anycable",
+   "commit": "201c67e99e463ed63bd6b345562f4c458385fcee",
+   "cwe": [
+    "CWE-312",
+    "CWE-798"
+   ],
+   "severity": "MODERATE",
+   "files": 4,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AnyCable: Telemetry Subsystem Contains Hardcoded Authentication Token and Transmits CLI Arguments Including Secrets"
+  },
+  {
+   "id": "GHSA-w7qr-q9fh-fj35",
+   "repo": "amir20/dozzle",
+   "commit": "de79f03aa3dbe5bb1e154a7e8d3dccbd229f3ea3",
+   "cwe": [
+    "CWE-326",
+    "CWE-328"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Dozzle uses unsafe hash for passwords"
+  },
+  {
+   "id": "GHSA-w8cp-frxc-55pj",
+   "repo": "ptrd/kwik",
+   "commit": "040b0d1327bfb0a8e35c23c2bd612a4a39b721d4",
+   "cwe": [
+    "CWE-327",
+    "CWE-400"
+   ],
+   "severity": "MODERATE",
+   "files": 8,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Kwik does not discard unused encryption keys"
+  },
+  {
+   "id": "GHSA-wg6q-6289-32hp",
+   "repo": "bcgit/bc-java",
+   "commit": "656bae0dbd9b1521f840521ff786e78749fe3057",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Bouncy Castle Crypto Package For Java: Use of a Broken or Risky Cryptographic Algorithm vulnerability in bcpkix modules"
+  },
+  {
+   "id": "GHSA-wjjv-3mj2-39hf",
+   "repo": "agenticmail/agenticmail",
+   "commit": "1408de543fa3577d8c2d4fdb289c75fe6faafac7",
+   "cwe": [
+    "CWE-20",
+    "CWE-284",
+    "CWE-319",
+    "CWE-798",
+    "CWE-89"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AgenticMail API/storage and outbound relay hardening fixes"
+  },
+  {
+   "id": "GHSA-wr3p-r5fj-wf97",
+   "repo": "beego/beego",
+   "commit": "5a366cd62b555354a917a2d153e6563fe4d6eb88",
+   "cwe": [
+    "CWE-327",
+    "CWE-328"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Beego privilege escalation vulnerability"
+  },
+  {
+   "id": "GHSA-wvcv-832q-fjg7",
+   "repo": "tlsfuzzer/tlslite-ng",
+   "commit": "c28d6d387bba59d8bd5cb3ba15edc42edf54b368",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "HIGH",
+   "files": 7,
+   "exposure_before": 1.0,
+   "exposure_after": 1.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 1,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 1,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "RSA weakness in tslite-ng"
+  },
+  {
+   "id": "GHSA-ww3w-592j-5qrw",
+   "repo": "simplesamlphp/simplesamlphp",
+   "commit": "77df6a932d46daa35e364925eb73a175010dc904",
+   "cwe": [
+    "CWE-326"
+   ],
+   "severity": "MODERATE",
+   "files": 1,
+   "exposure_before": 1.4,
+   "exposure_after": 1.4,
+   "matching_before": 3,
+   "matching_after": 3,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 2
+   },
+   "summary": "SimpleSAMLphp Incorrect IV generation for encryption"
+  },
+  {
+   "id": "GHSA-x44p-gvrj-pj2r",
+   "repo": "aws/amazon-s3-encryption-client-java",
+   "commit": "9d4523edbbc249781b3b3b3f8868fad39c5673d5",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 23,
+   "exposure_before": 5.6,
+   "exposure_after": 5.6,
+   "matching_before": 7,
+   "matching_after": 7,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 7,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 7,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Amazon S3 Encryption Client for Java has a Key Commitment Issue"
+  },
+  {
+   "id": "GHSA-x7g2-wrrp-r6h3",
+   "repo": "mautic/mautic",
+   "commit": "d1cad766a2de74e6c6b89d6d78c2a5f2e36ba91c",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "LOW",
+   "files": 1,
+   "exposure_before": 1.0,
+   "exposure_after": 1.0,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Use of a Broken or Risky Cryptographic Algorithm"
+  },
+  {
+   "id": "GHSA-x7w9-v9f4-288p",
+   "repo": "convex/convex-backend",
+   "commit": "58a14389d5752cc9c3303f6fe71a1d942453c821",
+   "cwe": [
+    "CWE-321"
+   ],
+   "severity": "HIGH",
+   "files": 7,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Convex CLI hardcoded local deployment secret enables code execution via malicious websites"
+  },
+  {
+   "id": "GHSA-x8cp-jf6f-r4xh",
+   "repo": "aws/aws-sdk-php",
+   "commit": "6827cac70397dca07e6e86f7cf630954ec2bc6bf",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "MODERATE",
+   "files": 22,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "AWS SDK for PHP's S3 Encryption Client has a Key Commitment Issue"
+  },
+  {
+   "id": "GHSA-xm5f-hc9r-76f3",
+   "repo": "nov/jose-php",
+   "commit": "1cce55e27adf0274193eb1cd74b927a398a3df4b",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.8,
+   "exposure_after": 0.8,
+   "matching_before": 1,
+   "matching_after": 1,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 1,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 1,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "PHP JOSE Library by Gree Inc. Uses a Broken or Risky Cryptographic Algorithm"
+  },
+  {
+   "id": "GHSA-xqj7-j8j5-f2xr",
+   "repo": "bcgit/bc-java",
+   "commit": "22467b6e8fe19717ecdf201c0cf91bacf04a55ad",
+   "cwe": [
+    "CWE-327"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Bouncy Castle has a flaw in the Low-level interface to RSA key pair generator"
+  },
+  {
+   "id": "GHSA-xr8c-mq5x-5f56",
+   "repo": "dromara/lamp-cloud",
+   "commit": "31f79b122d85ed1b4f354673212692aa8205437a",
+   "cwe": [
+    "CWE-798"
+   ],
+   "severity": "HIGH",
+   "files": 4,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "Dromara Lamp-Cloud Use of Hard-coded Cryptographic Key"
+  },
+  {
+   "id": "GHSA-xrx6-fmxq-rjj2",
+   "repo": "sybrenstuvel/python-rsa",
+   "commit": "dae8ce0d85478e16f2368b2341632775313d41ed",
+   "cwe": [
+    "CWE-327",
+    "CWE-385"
+   ],
+   "severity": "HIGH",
+   "files": 1,
+   "exposure_before": 2.2,
+   "exposure_after": 2.2,
+   "matching_before": 3,
+   "matching_after": 3,
+   "counts_before": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "counts_after": {
+    "disallowed_today": 2,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 1
+   },
+   "summary": "Timing attacks in python-rsa"
+  },
+  {
+   "id": "GHSA-xwcq-pm8m-c4vf",
+   "repo": "brix/crypto-js",
+   "commit": "421dd538b2d34e7c24a5b72cc64dc2b9167db40a",
+   "cwe": [
+    "CWE-327",
+    "CWE-328",
+    "CWE-916"
+   ],
+   "severity": "CRITICAL",
+   "files": 2,
+   "exposure_before": 0.0,
+   "exposure_after": 0.0,
+   "matching_before": 0,
+   "matching_after": 0,
+   "counts_before": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "counts_after": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "summary": "crypto-js PBKDF2 1,000 times weaker than specified in 1993 and 1.3M times weaker than current standard"
+  }
+ ]
+}

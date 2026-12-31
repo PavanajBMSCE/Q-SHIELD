@@ -1,0 +1,526 @@
+{
+ "name": "libjwt-coexist",
+ "mode": "coexist",
+ "source": {
+  "url": "https://github.com/benmcollins/libjwt",
+  "commit": "v3.4.0",
+  "tag": "",
+  "source_files": 144,
+  "product_files": 46,
+  "product_lines": 19864
+ },
+ "recipes": [
+  {
+   "id": "jose-mldsa-c",
+   "title": "ML-DSA signatures for C JWT libraries",
+   "operation": "signature",
+   "replaces": "RS256 / PS256 / ES256 / EdDSA token signatures",
+   "introduces": "ML-DSA-44, ML-DSA-65, ML-DSA-87 and AKP keys",
+   "standards": [
+    "FIPS 204",
+    "RFC 9964"
+   ],
+   "wire_change": "Tokens carry alg=ML-DSA-*; an ML-DSA-65 signature is 3309 bytes, so tokens grow by about 4.4 kB after base64url. Keys use kty=AKP.",
+   "compatibility": "Verifiers must be upgraded before issuers switch. Existing algorithms continue to work. JWT_ALG_INVAL changes its value, so dependants must be rebuilt.",
+   "residual": "Applications must select an ML-DSA algorithm and rotate keys. Only the OpenSSL back end (3.5 or later) implements ML-DSA; others report an error. JOSE has no published standard for post-quantum JWE key management, so removal leaves direct and AES-wrapped symmetric keys only.",
+   "required_tests": [
+    "project test suite",
+    "tokens verified by an independent JOSE implementation, both directions",
+    "tampered token, wrong key and wrong parameter set are rejected"
+   ],
+   "dependency": "OpenSSL 3.5 or later",
+   "language": "c",
+   "can_retire_classical": true,
+   "mode": "coexist",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "include/jwt.h",
+    "libjwt/jwks.c",
+    "libjwt/jwt-private.h",
+    "libjwt/jwt.c",
+    "libjwt/openssl/jwk-export.c",
+    "libjwt/openssl/sign-verify.c",
+    "tools/jwk2key.c"
+   ],
+   "operations": [
+    {
+     "file": "include/jwt.h",
+     "change": "added ML-DSA to algorithm enumeration, key type enumeration"
+    },
+    {
+     "file": "libjwt/jwks.c",
+     "change": "added ML-DSA to key parsing, private members"
+    },
+    {
+     "file": "libjwt/jwt-private.h",
+     "change": "added ML-DSA to back-end interface, required key type"
+    },
+    {
+     "file": "libjwt/jwt.c",
+     "change": "added ML-DSA to algorithm names, algorithm parsing, sign_mldsa, verify_mldsa"
+    },
+    {
+     "file": "libjwt/openssl/jwk-export.c",
+     "change": "added ML-DSA to key export"
+    },
+    {
+     "file": "libjwt/openssl/sign-verify.c",
+     "change": "added ML-DSA to OpenSSL implementation"
+    },
+    {
+     "file": "tools/jwk2key.c",
+     "change": "added ML-DSA to the key tool"
+    }
+   ],
+   "classical_fallback": "Existing algorithms are unchanged; an application selects ML-DSA by algorithm and key."
+  }
+ ],
+ "patch_sha256": "8169d46439e0b0d604ea76ee63de71d168df33c851ddb973e9a459191a8ff1d3",
+ "patch_lines_added": 315,
+ "patch_lines_removed": 1,
+ "scan_before": {
+  "readiness_score": 25.8,
+  "exposure_index": 28.8,
+  "exposure_counts": {
+   "disallowed_today": 1,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 23,
+   "quantum_signature": 16,
+   "legacy_review": 7
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after": {
+  "readiness_score": 25.8,
+  "exposure_index": 28.8,
+  "exposure_counts": {
+   "disallowed_today": 1,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 23,
+   "quantum_signature": 16,
+   "legacy_review": 7
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after_hybrids_counted_as_classical": {
+  "readiness_score": 25.8,
+  "exposure_index": 28.8,
+  "exposure_counts": {
+   "disallowed_today": 1,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 23,
+   "quantum_signature": 16,
+   "legacy_review": 7
+  },
+  "risk_level": "CRITICAL"
+ },
+ "whole_repository_with_tests_and_examples": {
+  "before": {
+   "readiness_score": 25.8,
+   "exposure_index": 28.8,
+   "exposure_counts": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 23,
+    "quantum_signature": 16,
+    "legacy_review": 7
+   },
+   "risk_level": "CRITICAL"
+  },
+  "after": {
+   "readiness_score": 25.8,
+   "exposure_index": 28.8,
+   "exposure_counts": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 23,
+    "quantum_signature": 16,
+    "legacy_review": 7
+   },
+   "risk_level": "CRITICAL"
+  }
+ },
+ "remaining": [
+  {
+   "file_name": "libjwt/jwe.c",
+   "line_number": 242,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "return jwt_ops->encrypt_aes_cbc_hmac(enc, cek, cek_len, iv, iv_len, aad, aad_len, pt, pt_len, ct, ct_len, tag, tag_len);"
+  },
+  {
+   "file_name": "libjwt/jwe.c",
+   "line_number": 242,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "return jwt_ops->encrypt_aes_cbc_hmac(enc, cek, cek_len, iv, iv_len,"
+  },
+  {
+   "file_name": "libjwt/jwe.c",
+   "line_number": 273,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "return jwt_ops->decrypt_aes_cbc_hmac(enc, cek, cek_len, iv, iv_len, aad, aad_len, ct, ct_len, tag, tag_len, pt, pt_len);"
+  },
+  {
+   "file_name": "libjwt/jwe.c",
+   "line_number": 273,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "return jwt_ops->decrypt_aes_cbc_hmac(enc, cek, cek_len, iv, iv_len,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 283,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "mbedtls_aes_crypt_cbc(&aes, MBEDTLS_AES_ENCRYPT, padded, ivc,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 350,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "mbedtls_aes_crypt_cbc(&aes, MBEDTLS_AES_DECRYPT, ct_len, ivc,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 539,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21, md))"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 542,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_rsaes_oaep_encrypt(rsa, mbedtls_ctr_drbg_random, &drbg,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 589,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21, md))"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 593,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_rsaes_oaep_decrypt(rsa, mbedtls_ctr_drbg_random, &drbg,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 944,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_ecdh_gen_public(&grp, &eph_d, &eph_Q,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 949,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_ecdh_compute_shared(&grp, &z,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 976,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_ecdh_compute_shared(&grp, &z, &peer_Q,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwk-parse.c",
+   "line_number": 152,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "mbedtls_rsa_init(&key->rsa);"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwk-parse.c",
+   "line_number": 165,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_import_raw(&key->rsa, n, n_l, p, p_l, q, q_l,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwk-parse.c",
+   "line_number": 167,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "mbedtls_rsa_complete(&key->rsa) ||"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwk-parse.c",
+   "line_number": 168,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "mbedtls_rsa_check_privkey(&key->rsa)) {"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwk-parse.c",
+   "line_number": 181,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_import_raw(&key->rsa, n, n_l, NULL, 0, NULL, 0,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwk-parse.c",
+   "line_number": 192,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "mbedtls_rsa_copy(mbedtls_pk_rsa(pk), &key->rsa) == 0)"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwk-parse.c",
+   "line_number": 332,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "mbedtls_ecp_keypair *kp = mbedtls_pk_ec(pk);"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 174,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_ecdsa_sign(&kp->MBEDTLS_PRIVATE(grp), &r, &s,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 229,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 233,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_rsassa_pss_sign(rsa,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 247,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V15,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 250,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_rsassa_pkcs1_v15_sign(rsa,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 354,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_ecdsa_verify(&kp->MBEDTLS_PRIVATE(grp), hash,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 377,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 380,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_rsassa_pss_verify(rsa,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 388,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V15,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/sign-verify.c",
+   "line_number": 391,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if (mbedtls_rsa_rsassa_pkcs1_v15_verify(rsa,"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 200,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "*cipher = EVP_aes_128_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 200,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "*cipher = EVP_aes_128_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 205,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "*cipher = EVP_aes_192_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 205,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "*cipher = EVP_aes_192_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 210,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "*cipher = EVP_aes_256_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 210,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "*cipher = EVP_aes_256_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 538,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "md = EVP_sha1();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 950,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "pctx = EVP_PKEY_CTX_new_from_name(NULL, \"EC\", NULL);"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 1124,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "gctx = EVP_PKEY_CTX_new_from_name(NULL, \"EC\", NULL);"
+  },
+  {
+   "file_name": "libjwt/openssl/jwk-parse.c",
+   "line_number": 243,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "pctx = EVP_PKEY_CTX_new_from_name(NULL, \"ED25519\", NULL);"
+  },
+  {
+   "file_name": "libjwt/openssl/jwk-parse.c",
+   "line_number": 245,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "pctx = EVP_PKEY_CTX_new_from_name(NULL, \"ED448\", NULL);"
+  },
+  {
+   "file_name": "libjwt/openssl/jwk-parse.c",
+   "line_number": 247,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "pctx = EVP_PKEY_CTX_new_from_name(NULL, \"X25519\", NULL);"
+  },
+  {
+   "file_name": "libjwt/openssl/jwk-parse.c",
+   "line_number": 249,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "pctx = EVP_PKEY_CTX_new_from_name(NULL, \"X448\", NULL);"
+  },
+  {
+   "file_name": "libjwt/openssl/jwk-parse.c",
+   "line_number": 370,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "pctx = EVP_PKEY_CTX_new_from_name(NULL, is_rsa_pss ? \"RSA-PSS\" : \"RSA\", NULL);"
+  },
+  {
+   "file_name": "libjwt/openssl/jwk-parse.c",
+   "line_number": 491,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "pctx = EVP_PKEY_CTX_new_from_name(NULL, \"EC\", NULL);"
+  },
+  {
+   "file_name": "libjwt/openssl/sign-verify.c",
+   "line_number": 91,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ECDSA_SIG_get0(ec_sig, &ec_sig_r, &ec_sig_s);"
+  },
+  {
+   "file_name": "libjwt/openssl/sign-verify.c",
+   "line_number": 97,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ECDSA_SIG_free(ec_sig);"
+  },
+  {
+   "file_name": "libjwt/openssl/sign-verify.c",
+   "line_number": 106,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ECDSA_SIG_free(ec_sig);"
+  },
+  {
+   "file_name": "libjwt/openssl/sign-verify.c",
+   "line_number": 117,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ECDSA_SIG_free(ec_sig);"
+  },
+  {
+   "file_name": "libjwt/openssl/sign-verify.c",
+   "line_number": 359,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ec_sig = ECDSA_SIG_new();"
+  },
+  {
+   "file_name": "libjwt/openssl/sign-verify.c",
+   "line_number": 372,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ECDSA_SIG_set0(ec_sig, ec_sig_r, ec_sig_s);"
+  },
+  {
+   "file_name": "libjwt/openssl/sign-verify.c",
+   "line_number": 417,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ECDSA_SIG_free(ec_sig);"
+  }
+ ],
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 40,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "actionable_before": 40,
+  "still_present": 40,
+  "needs_review": 0
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "name": "jwt-cpp-pqc-only",
+ "mode": "pqc-only",
+ "source": {
+  "url": "https://github.com/Thalhammer/jwt-cpp",
+  "commit": "16134c9731d8417dde6aec652d614ce1ebd1eb83",
+  "tag": "",
+  "source_files": 96,
+  "product_files": 50,
+  "product_lines": 8724
+ },
+ "recipes": [
+  {
+   "id": "jose-mldsa-cpp",
+   "title": "ML-DSA signatures for C++ JWT libraries",
+   "operation": "signature",
+   "replaces": "RS256 / PS256 / ES256 / EdDSA token signatures",
+   "introduces": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
+   "standards": [
+    "FIPS 204",
+    "RFC 9964"
+   ],
+   "wire_change": "Tokens carry alg=ML-DSA-*; an ML-DSA-65 signature is 3309 bytes, so tokens grow by about 4.4 kB after base64url.",
+   "compatibility": "Verifiers must be upgraded before issuers switch. Existing algorithm classes continue to work.",
+   "residual": "Applications must choose the new class and rotate keys. With an OpenSSL older than 3.5 the classes are not compiled.",
+   "required_tests": [
+    "project test suite",
+    "tokens verified by an independent JOSE implementation, both directions",
+    "tampered token, wrong key and wrong parameter set are rejected",
+    "a peer that offers only classical algorithms is refused"
+   ],
+   "dependency": "OpenSSL 3.5 or later",
+   "language": "cpp",
+   "can_retire_classical": true,
+   "mode": "pqc-only",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "include/jwt-cpp/jwt.h"
+   ],
+   "operations": [
+    {
+     "file": "include/jwt-cpp/jwt.h",
+     "namespace": "algorithm",
+     "change": "added mldsa44, mldsa65 and mldsa87"
+    }
+   ],
+   "classical_fallback": "None: the replaced classical algorithms are removed.",
+   "removed": [
+    {
+     "file": "include/jwt-cpp/jwt.h",
+     "change": "removed classes ecdsa, ed25519, ed448, eddsa, es256, es256k, es384, es512, ps256, ps384, ps512, pss, rs256, rs384, rs512, rsa; helpers create_public_key_from_ec_components, create_public_key_from_rsa_components, curve2group, curve2nid, load_private_ec_key_from_string, load_public_ec_key_from_string"
+    }
+   ]
+  }
+ ],
+ "patch_sha256": "3ae927a0f52c8e4a401cf76d2ab0f09557eecfc96874e9482a13955db03a2bc2",
+ "patch_lines_added": 75,
+ "patch_lines_removed": 1259,
+ "scan_before": {
+  "readiness_score": 64.9,
+  "exposure_index": 5.4,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 3,
+   "quantum_signature": 6,
+   "legacy_review": 0
+  },
+  "risk_level": "HIGH"
+ },
+ "scan_after": {
+  "readiness_score": 100.0,
+  "exposure_index": 0.0,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 0,
+   "legacy_review": 0
+  },
+  "risk_level": "LOW"
+ },
+ "scan_after_hybrids_counted_as_classical": {
+  "readiness_score": 100.0,
+  "exposure_index": 0.0,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 0,
+   "legacy_review": 0
+  },
+  "risk_level": "LOW"
+ },
+ "whole_repository_with_tests_and_examples": {
+  "before": {
+   "readiness_score": 64.9,
+   "exposure_index": 5.4,
+   "exposure_counts": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 3,
+    "quantum_signature": 6,
+    "legacy_review": 0
+   },
+   "risk_level": "HIGH"
+  },
+  "after": {
+   "readiness_score": 100.0,
+   "exposure_index": 0.0,
+   "exposure_counts": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 0
+   },
+   "risk_level": "LOW"
+  }
+ },
+ "remaining": [],
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 0,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 9
+  },
+  "actionable_before": 9,
+  "still_present": 0,
+  "needs_review": 9
+ }
+}

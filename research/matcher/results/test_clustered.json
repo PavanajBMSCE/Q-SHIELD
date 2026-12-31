@@ -1,0 +1,44 @@
+{
+ "sites": 59,
+ "pairs": 842,
+ "repositories": 12,
+ "signature": {
+  "false_resolution_rate": 0.4747,
+  "false_resolution_ci95": [
+   0.4598,
+   0.4864
+  ],
+  "sites_with_false_resolution": 59,
+  "recognition_rate": 0.7031,
+  "recognition_ci95": [
+   0.6332,
+   0.7719
+  ]
+ },
+ "v1": {
+  "false_resolution_rate": 0.2773,
+  "false_resolution_ci95": [
+   0.26,
+   0.2924
+  ],
+  "sites_with_false_resolution": 58,
+  "recognition_rate": 0.4672,
+  "recognition_ci95": [
+   0.4386,
+   0.4892
+  ]
+ },
+ "verifier": {
+  "false_resolution_rate": 0.0,
+  "false_resolution_ci95": [
+   0,
+   0.0606
+  ],
+  "sites_with_false_resolution": 0,
+  "recognition_rate": 0.8821,
+  "recognition_ci95": [
+   0.807,
+   0.9437
+  ]
+ }
+}

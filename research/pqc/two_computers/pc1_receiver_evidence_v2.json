@@ -1,0 +1,93 @@
+{
+  "experiment": "Q-SHIELD G1.6 Cross-Machine V2",
+  "role": "receiver",
+  "peer": "('192.168.0.154', 57629)",
+  "results": [
+    {
+      "suite": "RSA",
+      "case": "normal",
+      "result": "PASS",
+      "detail": "Expected behaviour verified"
+    },
+    {
+      "suite": "RSA",
+      "case": "empty",
+      "result": "PASS",
+      "detail": "Expected behaviour verified"
+    },
+    {
+      "suite": "RSA",
+      "case": "unicode",
+      "result": "PASS",
+      "detail": "Expected behaviour verified"
+    },
+    {
+      "suite": "RSA",
+      "case": "tamper_ciphertext",
+      "result": "PASS",
+      "detail": "AES-GCM authentication rejected packet"
+    },
+    {
+      "suite": "RSA",
+      "case": "tamper_aad",
+      "result": "PASS",
+      "detail": "AES-GCM authentication rejected packet"
+    },
+    {
+      "suite": "RSA",
+      "case": "tamper_key",
+      "result": "PASS",
+      "detail": "RSA-OAEP rejected invalid wrapped key"
+    },
+    {
+      "suite": "RSA",
+      "case": "wrong_recipient",
+      "result": "PASS",
+      "detail": "RSA-OAEP rejected invalid wrapped key"
+    },
+    {
+      "suite": "MLKEM768",
+      "case": "normal",
+      "result": "PASS",
+      "detail": "Expected behaviour verified"
+    },
+    {
+      "suite": "MLKEM768",
+      "case": "empty",
+      "result": "PASS",
+      "detail": "Expected behaviour verified"
+    },
+    {
+      "suite": "MLKEM768",
+      "case": "unicode",
+      "result": "PASS",
+      "detail": "Expected behaviour verified"
+    },
+    {
+      "suite": "MLKEM768",
+      "case": "tamper_ciphertext",
+      "result": "PASS",
+      "detail": "AES-GCM authentication rejected packet"
+    },
+    {
+      "suite": "MLKEM768",
+      "case": "tamper_aad",
+      "result": "PASS",
+      "detail": "AES-GCM authentication rejected packet"
+    },
+    {
+      "suite": "MLKEM768",
+      "case": "tamper_key",
+      "result": "PASS",
+      "detail": "AES-GCM authentication rejected packet"
+    },
+    {
+      "suite": "MLKEM768",
+      "case": "wrong_recipient",
+      "result": "PASS",
+      "detail": "AES-GCM authentication rejected packet"
+    }
+  ],
+  "passed": 14,
+  "total": 14
+}

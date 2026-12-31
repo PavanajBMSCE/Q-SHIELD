@@ -1,0 +1,162 @@
+{
+ "pyjwt": "2.15.1",
+ "module": "../../../migrate/final/pyjwt-pqc-only/jwt/__init__.py",
+ "tests": [
+  {
+   "test": "ML-DSA-44: PEM round trip through jwt.encode / jwt.decode",
+   "passed": true,
+   "detail": "token 3286 bytes"
+  },
+  {
+   "test": "ML-DSA-44: token issued here is verified by golang-jwt; altered token is not",
+   "passed": true,
+   "detail": "VALID from-py"
+  },
+  {
+   "test": "ML-DSA-44: token issued by golang-jwt from the same seed is verified here",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "test": "ML-DSA-65: PEM round trip through jwt.encode / jwt.decode",
+   "passed": true,
+   "detail": "token 4471 bytes"
+  },
+  {
+   "test": "ML-DSA-65: token issued here is verified by golang-jwt; altered token is not",
+   "passed": true,
+   "detail": "VALID from-py"
+  },
+  {
+   "test": "ML-DSA-65: token issued by golang-jwt from the same seed is verified here",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "test": "ML-DSA-87: PEM round trip through jwt.encode / jwt.decode",
+   "passed": true,
+   "detail": "token 6229 bytes"
+  },
+  {
+   "test": "ML-DSA-87: token issued here is verified by golang-jwt; altered token is not",
+   "passed": true,
+   "detail": "VALID from-py"
+  },
+  {
+   "test": "ML-DSA-87: token issued by golang-jwt from the same seed is verified here",
+   "passed": true,
+   "detail": "ok"
+  },
+  {
+   "test": "altered signature, wrong key and wrong parameter set are rejected",
+   "passed": true,
+   "detail": [
+    "InvalidSignatureError",
+    "InvalidSignatureError",
+    "InvalidKeyError"
+   ]
+  },
+  {
+   "test": "algorithm not on the allow-list is rejected",
+   "passed": true,
+   "detail": "InvalidAlgorithmError"
+  },
+  {
+   "test": "key confusion: ML-DSA public key PEM cannot be used as an HMAC secret, nor an RSA key as ML-DSA",
+   "passed": true,
+   "detail": [
+    "InvalidKeyError",
+    "InvalidKeyError"
+   ]
+  },
+  {
+   "test": "JWK (AKP) round trip; key without alg and mismatched halves are rejected",
+   "passed": true,
+   "detail": [
+    "InvalidKeyError",
+    "InvalidKeyError"
+   ]
+  },
+  {
+   "test": "application over HTTP with ML-DSA-44: login, access, verify, refresh, revoke, tampered token refused",
+   "passed": true,
+   "detail": "access token 3421 bytes"
+  },
+  {
+   "test": "application over HTTP with ML-DSA-65: login, access, verify, refresh, revoke, tampered token refused",
+   "passed": true,
+   "detail": "access token 4606 bytes"
+  },
+  {
+   "test": "application over HTTP with ML-DSA-87: login, access, verify, refresh, revoke, tampered token refused",
+   "passed": true,
+   "detail": "access token 6364 bytes"
+  },
+  {
+   "test": "application: wrong password refused under ML-DSA",
+   "passed": true,
+   "detail": "401"
+  },
+  {
+   "test": "application token (ML-DSA-65) is verified by golang-jwt",
+   "passed": true,
+   "detail": "VALID "
+  },
+  {
+   "test": "cut-over: RS256 tokens issued before the switch are refused afterwards (users must log in again)",
+   "passed": true,
+   "detail": "401; no silent acceptance"
+  }
+ ],
+ "timing": {
+  "ML-DSA-65": {
+   "login_ms": [
+    4.44,
+    3.5744,
+    4.4384,
+    3.1872,
+    5.5846,
+    3.5379,
+    4.4794,
+    4.8913,
+    4.9795,
+    4.8733,
+    5.1774,
+    5.1556,
+    5.0877,
+    5.0007,
+    4.754,
+    4.2389,
+    3.3021,
+    3.3128,
+    4.3058,
+    4.1025
+   ],
+   "access_ms": [
+    2.8063,
+    3.1509,
+    3.2581,
+    3.363,
+    4.0056,
+    2.6215,
+    2.5677,
+    3.7645,
+    3.493,
+    2.6146,
+    3.4514,
+    2.7279,
+    3.2417,
+    3.0094,
+    2.8535,
+    3.336,
+    2.7094,
+    3.0271,
+    3.0656,
+    2.625
+   ]
+  }
+ },
+ "token_bytes": {
+  "ML-DSA-65": 4606
+ }
+}

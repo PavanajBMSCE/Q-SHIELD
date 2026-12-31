@@ -31,8 +31,9 @@ from archive_validation import (
     open_validated_zip,
 )
 from comparison.finding_matcher import compare_findings
+from comparison.remediation_verifier import verify as verify_remediation
 from scanner.crypto_detector import (
-    scan_file, SUPPORTED_EXTENSIONS,
+    scan_detailed, SUPPORTED_EXTENSIONS,
     _remove_python_comments, _remove_other_comments, _mask_strings
 )
 
@@ -155,7 +156,7 @@ def _safe_read_zip(upload):
     """Validate one archive with the shared policy, then scan the same accepted entries."""
     raw = upload.read(MAX_ARCHIVE_BYTES + 1)
     if not raw or len(raw) > MAX_ARCHIVE_BYTES:
-        raise ValueError("ZIP must be non-empty and no larger than 25 MiB.")
+        raise ValueError(f"ZIP must be non-empty and no larger than {MAX_ARCHIVE_BYTES // 1048576} MiB.")
     archive = open_validated_zip(raw)
     try:
         files = {}
@@ -182,7 +183,7 @@ def _safe_read_zip(upload):
         archive.close()
 
 
-def _analyse(files):
+def _analyse(files, scan=None):
     analysis_started = time.perf_counter_ns()
     findings = []
     algorithms = Counter()
@@ -193,8 +194,9 @@ def _analyse(files):
     file_summaries = {}
 
     scan_started = time.perf_counter_ns()
+    scan = scan or scan_detailed(files)
     for filename, source in sorted(files.items()):
-        raw_findings = scan_file(filename, source)
+        raw_findings = scan.results[filename][0] if filename in scan.results else []
         for item in raw_findings:
             finding = dict(item)
             finding["file_name"] = filename
@@ -508,7 +510,7 @@ def _build_algorithm_transition_ledger(before_files, after_files, before_file_me
     }
 
 
-def _compare(before, after, before_files, after_files):
+def _compare(before, after, before_files, after_files, scans=(None, None)):
     comparison_started = time.perf_counter_ns()
     before_info = [x for x in before["findings"] if _is_informational_inventory(x)]
     after_info = [x for x in after["findings"] if _is_informational_inventory(x)]
@@ -543,6 +545,10 @@ def _compare(before, after, before_files, after_files):
                 modern_adoptions.append({"file": filename, "line": line_no, "algorithm": "SHA-256", "classification": "MODERN_ALGORITHM_ADOPTED", "review_note": context})
             if re.search(r"AESGCM|AES[-_ ]?256[-_ ]?GCM", line, re.I):
                 modern_adoptions.append({"file": filename, "line": line_no, "algorithm": "AES-256-GCM", "classification": "AUTHENTICATED_ENCRYPTION_ADOPTED", "review_note": "Verify unique nonce generation, authentication-tag handling, associated data and ciphertext format compatibility."})
+
+    # Remediation is decided per cryptographic operation, not by whether a finding's
+    # file name, description or signature disappeared (see remediation_verifier).
+    remediation = verify_remediation(before_files, after_files, before_scan=scans[0], after_scan=scans[1])
 
     before_names, after_names = set(before_files), set(after_files)
     common = sorted(before_names & after_names)
@@ -610,6 +616,8 @@ def _compare(before, after, before_files, after_files):
         },
         "files": {"common": len(common), "added": added, "removed": removed, "renamed_identical_hash": renamed},
         "code_diffs": diffs,
+        "remediation_verification": remediation,
+        "verified_remediation_rate_percent": (round(100 * remediation["remediated"] / remediation["actionable_before"], 2) if remediation["actionable_before"] else None),
         "migration_effectiveness_percent": effectiveness,
         "finding_resolution_rate_percent": effectiveness,
         "net_actionable_finding_change": net_finding_change,
@@ -746,6 +754,7 @@ def _build_pdf(report):
               PageBreak()]
     story += [Paragraph("1. Executive Summary", styles["Section"])]
     f = report["comparison"]["findings"]["counts"]
+    remediation = report["comparison"].get("remediation_verification", {})
     summary = [
         ["Metric", "Before", "After", "Change"],
         ["Source files", report["before"]["analysis"]["file_count"], report["after"]["analysis"]["file_count"],
@@ -759,7 +768,8 @@ def _build_pdf(report):
         ["PQC algorithms detected", sum(report["before"]["analysis"]["pqc_algorithms"].values()),
          sum(report["after"]["analysis"]["pqc_algorithms"].values()), "—"],
         ["Not detected after migration (source-level)", f.get("before", 0), f.get("after", 0), f.get("resolved", 0)],
-        ["Finding resolution rate", "—", ("N/A" if report["comparison"].get("finding_resolution_rate_percent", report["comparison"]["migration_effectiveness_percent"]) is None else f"{report['comparison'].get('finding_resolution_rate_percent', report['comparison']['migration_effectiveness_percent'])}%"), "Source-level matching; not proof of a fix"],
+        ["Findings no longer detected (share)", "—", ("N/A" if report["comparison"].get("finding_resolution_rate_percent", report["comparison"]["migration_effectiveness_percent"]) is None else f"{report['comparison'].get('finding_resolution_rate_percent', report['comparison']['migration_effectiveness_percent'])}%"), "Source-level matching; not proof of a fix"],
+        ["Verified remediation (per operation)", remediation.get("actionable_before", "—"), remediation.get("remediated", "—"), "N/A" if report["comparison"].get("verified_remediation_rate_percent") is None else f"{report['comparison']['verified_remediation_rate_percent']}%"],
         ["Net actionable finding reduction", f["before"], f["after"], f"{report['comparison'].get('net_actionable_finding_change', f['before'] - f['after']):+d} ({'N/A' if report['comparison'].get('net_actionable_finding_reduction_percent') is None else str(report['comparison']['net_actionable_finding_reduction_percent']) + '%'})"],
         ["Conventional hardening adoptions", "—", report["comparison"].get("conventional_hardening_count", 0), "Reported separately"],
         ["PQC migration evidence", "—", report["comparison"].get("pqc_migration_status", "NOT_ASSESSED"), "Not proof of implementation"],
@@ -776,29 +786,15 @@ def _build_pdf(report):
         "Net actionable finding reduction is reported separately because a no-longer-detected finding may be accompanied by a newly introduced finding. "
         "Neither metric verifies a vulnerability fix or application-level security. Ambiguous matches remain subject to manual review.", styles["SmallNote"]
     ), Spacer(1,2*mm)]
-    story += [Paragraph("1.1 Readiness Deduction Breakdown", styles["Section"])]
-    before_breakdown = report["before"]["analysis"]["readiness"].get("risk_breakdown", {})
-    after_breakdown = report["after"]["analysis"]["readiness"].get("risk_breakdown", {})
-    readiness_labels = {
-        "quantum_vulnerable": "Quantum-vulnerable records",
-        "deprecated_algorithms": "Deprecated algorithm records",
-        "critical_findings": "Critical findings",
-        "weak_configurations": "Weak configurations",
-    }
-    readiness_rows = [["Category", "Before: count / deduction", "After: count / deduction", "Cap reached"]]
-    saturated_any = False
-    for key, label in readiness_labels.items():
-        old = before_breakdown.get(key, {})
-        new = after_breakdown.get(key, {})
-        old_text = f"{old.get('count', 0)} / {old.get('deduction', 0)} of {old.get('deduction_cap', '—')}"
-        new_text = f"{new.get('count', 0)} / {new.get('deduction', 0)} of {new.get('deduction_cap', '—')}"
-        cap_text = []
-        if old.get("cap_reached"):
-            cap_text.append("Before")
-        if new.get("cap_reached"):
-            cap_text.append("After")
-        saturated_any = saturated_any or bool(cap_text)
-        readiness_rows.append([label, old_text, new_text, ", ".join(cap_text) or "No"])
+    story += [Paragraph("1.1 Readiness Exposure Breakdown", styles["Section"])]
+    before_ready = report["before"]["analysis"]["readiness"]
+    after_ready = report["after"]["analysis"]["readiness"]
+    readiness_rows = [["Category (weight)", "Before: operations / exposure", "After: operations / exposure"]]
+    for key in dict.fromkeys([*before_ready.get("risk_breakdown", {}), *after_ready.get("risk_breakdown", {})]):
+        old = before_ready.get("risk_breakdown", {}).get(key, {})
+        new = after_ready.get("risk_breakdown", {}).get(key, {})
+        readiness_rows.append([f"{(old or new).get('label', key)} ({(old or new).get('weight', '—')})",
+                               f"{old.get('count', 0)} / {old.get('exposure', 0)}", f"{new.get('count', 0)} / {new.get('exposure', 0)}"])
     readiness_table = Table(readiness_rows, repeatRows=1)
     readiness_table.setStyle(TableStyle([
         ("BACKGROUND", (0,0), (-1,0), colors.HexColor("#12345A")),
@@ -806,14 +802,21 @@ def _build_pdf(report):
         ("GRID", (0,0), (-1,-1), .3, colors.grey),
         ("FONTSIZE", (0,0), (-1,-1), 7),
         ("PADDING", (0,0), (-1,-1), 5),
-        ("VALIGN", (0,0), (-1,-1), "MIDDLE"),
     ]))
     story.append(readiness_table)
-    if saturated_any:
-        story.append(Paragraph(
-            "At least one category reached its deduction cap. Additional records in that category do not reduce the score further; interpret the score together with the recorded counts and residual findings.",
-            styles["BodyText"]
-        ))
+    story.append(Paragraph("The score decreases with every additional exposed operation and has no per-category cap, so a score change always reflects a change in counted operations.", styles["SmallNote"]))
+    if remediation.get("operations"):
+        story += [Paragraph("1.2 Remediation Verdict per Operation", styles["Section"])]
+        verdict_rows = [["Verdict", "Operation before", "Explanation"]]
+        for item in sorted(remediation["operations"], key=lambda x: (x["remediated"], x["verdict"]))[:60]:
+            verdict_rows.append([Paragraph(escape(str(x)), styles["SmallNote"]) for x in (
+                item["verdict"], f"{item['algorithm']} at {item['before']['file']}:{item['before']['line']}", item["explanation"])])
+        verdict_table = Table(verdict_rows, repeatRows=1, colWidths=[32*mm, 72*mm, 74*mm])
+        verdict_table.setStyle(TableStyle([("BACKGROUND",(0,0),(-1,0),colors.HexColor("#12345A")),("TEXTCOLOR",(0,0),(-1,0),colors.white),("GRID",(0,0),(-1,-1),.3,colors.grey),("FONTSIZE",(0,0),(-1,0),7),("VALIGN",(0,0),(-1,-1),"TOP")]))
+        story.append(verdict_table)
+        if len(remediation["operations"]) > 60:
+            story.append(Paragraph(f"{len(remediation['operations']) - 60} further operations are in the JSON evidence.", styles["SmallNote"]))
+        story.append(Paragraph("Static evidence only: functional validation of the uploaded project was not run.", styles["SmallNote"]))
     for version_label, version_data in (("Before", report["before"]["analysis"]["readiness"]), ("After", report["after"]["analysis"]["readiness"])):
         if version_data.get("quantum_risk_warning"):
             story.append(Paragraph(f"<b>{version_label}:</b> {escape(str(version_data['quantum_risk_warning']))}", styles["BodyText"]))
@@ -1016,7 +1019,7 @@ def _build_pdf(report):
         ["Finding/file comparison (ms)", "—", comparison_perf.get("comparison_total_ms", "—")],
         ["ZIP validation (ms)", "—", execution.get("archive_validation_ms", "—")],
         ["Analysis total (ms)", "—", execution.get("analysis_total_ms", "—")],
-        ["Peak traced Python heap (bytes)", "—", execution.get("python_heap_peak_bytes", "—")],
+        ["Peak traced Python heap (bytes)", "—", execution.get("python_heap_peak_bytes") or "not traced"],
         ["Process peak RSS (bytes)", "—", execution.get("process_peak_rss_bytes", "—")],
     ]
     perf_table = Table(performance_rows, repeatRows=1)
@@ -1121,10 +1124,12 @@ def analyze_comparison():
     stage = "reading uploaded ZIP archives"
     trace_started_here = False
     try:
-        if not tracemalloc.is_tracing():
+        # Tracing every allocation slows the analysis severalfold, so it is opt-in; RSS is always recorded.
+        if os.environ.get("QSHIELD_TRACE_HEAP") == "1" and not tracemalloc.is_tracing():
             tracemalloc.start()
             trace_started_here = True
-        tracemalloc.reset_peak()
+        if tracemalloc.is_tracing():
+            tracemalloc.reset_peak()
         analysis_started = time.perf_counter_ns()
         process_memory_before = _process_memory_snapshot()
         before_bytes=before_upload.read(); after_bytes=after_upload.read()
@@ -1135,12 +1140,18 @@ def analyze_comparison():
         after_files, after_hash, after_size = _safe_read_zip(io.BytesIO(after_bytes))
         archive_validation_ms = round((time.perf_counter_ns() - archive_validation_started) / 1_000_000, 4)
         stage = "scanning original project"
-        before_analysis=_analyse(before_files)
+        scan_started=time.perf_counter_ns(); before_scan=scan_detailed(before_files); before_scan_ms=(time.perf_counter_ns()-scan_started)/1_000_000
+        before_analysis=_analyse(before_files, before_scan)
         stage = "scanning migrated project"
-        after_analysis=_analyse(after_files)
+        scan_started=time.perf_counter_ns(); after_scan=scan_detailed(after_files, previous=before_scan); after_scan_ms=(time.perf_counter_ns()-scan_started)/1_000_000
+        after_analysis=_analyse(after_files, after_scan)
+        for analysis, elapsed in ((before_analysis, before_scan_ms), (after_analysis, after_scan_ms)):
+            # The scan runs before _analyse so that its result can be shared with the verifier.
+            for key in ("scanner_detection_ms", "analysis_total_ms"):
+                analysis["performance"][key] = round(analysis["performance"][key] + elapsed, 4)
         stage = "comparing cryptographic findings and source changes"
-        comparison=_compare(before_analysis,after_analysis,before_files,after_files)
-        current_heap_bytes, peak_heap_bytes = tracemalloc.get_traced_memory()
+        comparison=_compare(before_analysis,after_analysis,before_files,after_files,(before_scan,after_scan))
+        current_heap_bytes, peak_heap_bytes = tracemalloc.get_traced_memory() if tracemalloc.is_tracing() else (None, None)
         process_memory_after = _process_memory_snapshot()
         execution_metrics = {
             "archive_validation_ms": archive_validation_ms,
@@ -1148,12 +1159,12 @@ def analyze_comparison():
             "after_analysis_ms": after_analysis.get("performance", {}).get("analysis_total_ms"),
             "comparison_ms": comparison.get("performance", {}).get("comparison_total_ms"),
             "analysis_total_ms": round((time.perf_counter_ns() - analysis_started) / 1_000_000, 4),
-            "python_heap_peak_bytes": int(peak_heap_bytes),
-            "python_heap_current_bytes": int(current_heap_bytes),
+            "python_heap_peak_bytes": peak_heap_bytes,
+            "python_heap_current_bytes": current_heap_bytes,
             "process_memory_before": process_memory_before,
             "process_memory_after": process_memory_after,
             "process_peak_rss_bytes": process_memory_after.get("peak_rss_bytes"),
-            "memory_measurement_scope": "tracemalloc reports Python allocations; process RSS is a process-wide snapshot/high-water mark and may include other work in the same server process.",
+            "memory_measurement_scope": "Python heap figures are recorded only when QSHIELD_TRACE_HEAP=1; process RSS is a process-wide snapshot/high-water mark and may include other work in the same server process.",
         }
         # Use the same source verifier for the initial comparison and the explicit
         # verification action. This prevents the status card from relying on a
@@ -1202,6 +1213,8 @@ def analyze_comparison():
                                    "new":comparison["findings"]["counts"]["new"],
                                    "migration_effectiveness_percent":comparison["migration_effectiveness_percent"],
                                    "finding_resolution_rate_percent":comparison.get("finding_resolution_rate_percent"),
+                                   "verified_remediation_rate_percent":comparison.get("verified_remediation_rate_percent"),
+                                   "remediation_verification":{k:v for k,v in comparison["remediation_verification"].items() if k not in ("operations","introduced")},
                                    "net_actionable_finding_change":comparison.get("net_actionable_finding_change"),
                                    "net_actionable_finding_reduction_percent":comparison.get("net_actionable_finding_reduction_percent"),
                                    "before_readiness":before_analysis["readiness"],

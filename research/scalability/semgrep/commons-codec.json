@@ -1,0 +1,12 @@
+{
+ "repository": "commons-codec",
+ "crypto_findings": 0,
+ "files_with_findings": 0,
+ "rules": 123,
+ "wall_s": 4.06,
+ "jobs": 4,
+ "files_scanned": 90,
+ "errors": 0,
+ "peak_rss_mb": 155.2,
+ "version": "1.190.0"
+}

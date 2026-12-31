@@ -1,0 +1,347 @@
+{
+ "name": "libjwt-pqc-only",
+ "mode": "pqc-only",
+ "source": {
+  "url": "https://github.com/benmcollins/libjwt",
+  "commit": "v3.4.0",
+  "tag": "",
+  "source_files": 144,
+  "product_files": 46,
+  "product_lines": 19864
+ },
+ "recipes": [
+  {
+   "id": "jose-mldsa-c",
+   "title": "ML-DSA signatures for C JWT libraries",
+   "operation": "signature",
+   "replaces": "RS256 / PS256 / ES256 / EdDSA token signatures",
+   "introduces": "ML-DSA-44, ML-DSA-65, ML-DSA-87 and AKP keys",
+   "standards": [
+    "FIPS 204",
+    "RFC 9964"
+   ],
+   "wire_change": "Tokens carry alg=ML-DSA-*; an ML-DSA-65 signature is 3309 bytes, so tokens grow by about 4.4 kB after base64url. Keys use kty=AKP.",
+   "compatibility": "Verifiers must be upgraded before issuers switch. Existing algorithms continue to work. JWT_ALG_INVAL changes its value, so dependants must be rebuilt.",
+   "residual": "Applications must select an ML-DSA algorithm and rotate keys. Only the OpenSSL back end (3.5 or later) implements ML-DSA; others report an error. JOSE has no published standard for post-quantum JWE key management, so removal leaves direct and AES-wrapped symmetric keys only.",
+   "required_tests": [
+    "project test suite",
+    "tokens verified by an independent JOSE implementation, both directions",
+    "tampered token, wrong key and wrong parameter set are rejected",
+    "a peer that offers only classical algorithms is refused"
+   ],
+   "dependency": "OpenSSL 3.5 or later",
+   "language": "c",
+   "can_retire_classical": true,
+   "mode": "pqc-only",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "include/jwt.h",
+    "libjwt/gnutls/jwe.c",
+    "libjwt/gnutls/jwk-parse.c",
+    "libjwt/gnutls/jwt-gnutls.h",
+    "libjwt/gnutls/sign-verify.c",
+    "libjwt/jwe-common.c",
+    "libjwt/jwe-setget.c",
+    "libjwt/jwe.c",
+    "libjwt/jwks.c",
+    "libjwt/jwt-private.h",
+    "libjwt/jwt.c",
+    "libjwt/mbedtls/jwe.c",
+    "libjwt/mbedtls/jwk-parse.c",
+    "libjwt/mbedtls/jwt-mbedtls.h",
+    "libjwt/mbedtls/sign-verify.c",
+    "libjwt/openssl/jwe.c",
+    "libjwt/openssl/jwk-export.c",
+    "libjwt/openssl/jwk-parse.c",
+    "libjwt/openssl/jwt-openssl.h",
+    "libjwt/openssl/sign-verify.c",
+    "tools/jwk2key.c"
+   ],
+   "operations": [
+    {
+     "file": "include/jwt.h",
+     "change": "added ML-DSA to algorithm enumeration, key type enumeration"
+    },
+    {
+     "file": "libjwt/jwks.c",
+     "change": "added ML-DSA to key parsing, private members"
+    },
+    {
+     "file": "libjwt/jwt-private.h",
+     "change": "added ML-DSA to back-end interface, required key type"
+    },
+    {
+     "file": "libjwt/jwt.c",
+     "change": "added ML-DSA to algorithm names, algorithm parsing, sign_mldsa, verify_mldsa"
+    },
+    {
+     "file": "libjwt/openssl/jwk-export.c",
+     "change": "added ML-DSA to key export"
+    },
+    {
+     "file": "libjwt/openssl/sign-verify.c",
+     "change": "added ML-DSA to OpenSSL implementation"
+    },
+    {
+     "file": "tools/jwk2key.c",
+     "change": "added ML-DSA to the key tool"
+    }
+   ],
+   "classical_fallback": "None: the replaced classical algorithms are removed.",
+   "removed": [
+    {
+     "file": "libjwt/gnutls/jwe.c",
+     "change": "1123 -> 612 lines"
+    },
+    {
+     "file": "libjwt/gnutls/jwk-parse.c",
+     "change": "539 -> 63 lines"
+    },
+    {
+     "file": "libjwt/gnutls/jwt-gnutls.h",
+     "change": "147 -> 92 lines"
+    },
+    {
+     "file": "libjwt/gnutls/sign-verify.c",
+     "change": "459 -> 102 lines"
+    },
+    {
+     "file": "libjwt/jwe-common.c",
+     "change": "1695 -> 1599 lines"
+    },
+    {
+     "file": "libjwt/jwe-setget.c",
+     "change": "114 -> 90 lines"
+    },
+    {
+     "file": "libjwt/jwe.c",
+     "change": "452 -> 361 lines"
+    },
+    {
+     "file": "libjwt/jwks.c",
+     "change": "789 -> 773 lines"
+    },
+    {
+     "file": "libjwt/jwt-private.h",
+     "change": "663 -> 585 lines"
+    },
+    {
+     "file": "libjwt/jwt.c",
+     "change": "808 -> 650 lines"
+    },
+    {
+     "file": "libjwt/mbedtls/jwe.c",
+     "change": "1025 -> 484 lines"
+    },
+    {
+     "file": "libjwt/mbedtls/jwk-parse.c",
+     "change": "559 -> 49 lines"
+    },
+    {
+     "file": "libjwt/mbedtls/jwt-mbedtls.h",
+     "change": "117 -> 91 lines"
+    },
+    {
+     "file": "libjwt/mbedtls/sign-verify.c",
+     "change": "437 -> 119 lines"
+    },
+    {
+     "file": "libjwt/openssl/jwe.c",
+     "change": "1184 -> 516 lines"
+    },
+    {
+     "file": "libjwt/openssl/jwk-export.c",
+     "change": "390 -> 243 lines"
+    },
+    {
+     "file": "libjwt/openssl/jwk-parse.c",
+     "change": "569 -> 42 lines"
+    },
+    {
+     "file": "libjwt/openssl/jwt-openssl.h",
+     "change": "87 -> 56 lines"
+    },
+    {
+     "file": "libjwt/openssl/sign-verify.c",
+     "change": "642 -> 291 lines"
+    },
+    {
+     "file": "tools/jwk2key.c",
+     "change": "265 -> 244 lines"
+    },
+    {
+     "file": "(library)",
+     "change": "removed functions: __check_key_bits, alg_is_rsa, concat_kdf, concat_put_data, crv_is_okp_x, decode_member, ec_alg_type, ec_crv_to_curve, ec_crv_to_group, ec_crv_to_ossl_name, ecdh_keydatalen, ecdh_z, encode_coord, epk_ec_from_json, epk_ec_to_json, epk_from_json, epk_okp_from_json, epk_okp_to_json, epk_to_json, finalize, get_one_bn, gid_is_montgomery, gnutls_decrypt_cek_rsa, gnutls_ecdh_derive, gnutls_encrypt_cek_rsa, gnutls_process_ec, gnutls_process_eddsa, gnutls_process_rsa, gnutls_sign_sha_pem, gnutls_unwrap_aes_kw_raw, gnutls_verify_sha_pem, gnutls_wrap_aes_kw_raw, jwe_aeskw_unwrap_raw, jwe_aeskw_wrap_raw, jwe_alg_is_ecdh, jwe_alg_is_ecdh_direct, jwe_ecdh_derive, jwk_new, jwt_ec_d2i, mbedtls_decrypt_cek_rsa, mbedtls_ecdh_derive, mbedtls_encrypt_cek_rsa, mbedtls_process_ec, mbedtls_process_eddsa, mbedtls_process_rsa, mbedtls_sign_sha_pem, mbedtls_unwrap_aes_kw_raw, mbedtls_verify_sha_pem, mbedtls_wrap_aes_kw_raw, nist_crv_info, nist_fieldlen, oaep_dig, oaep_md, oaep_set_md, okp_crv_info, okp_epk_from_json, okp_epk_to_json, openssl_decrypt_cek_rsa, openssl_decrypt_cek_rsa_pem, openssl_ecdh_derive, openssl_encrypt_cek_rsa, openssl_encrypt_cek_rsa_pem, openssl_process_ec, openssl_process_eddsa, openssl_process_rsa, openssl_sign_sha_pem, openssl_unwrap_aes_kw_raw, openssl_verify_sha_pem, openssl_wrap_aes_kw_raw, pctx_to_pem, process_ec_key, process_eddsa_key, process_rsa_key, rsa_oaep_decrypt_pkey, rsa_oaep_encrypt_pkey, set_ec_pub_key, set_one_bn, set_one_octet, set_one_string, set_pem, set_pem_from_pk, set_rsa_oaep_spki, sign_md_info"
+    }
+   ]
+  }
+ ],
+ "patch_sha256": "b1b4c1cdf4d93adc905f363168afd98af2be237c9a06b0472425feaf3afba299",
+ "patch_lines_added": 307,
+ "patch_lines_removed": 4995,
+ "scan_before": {
+  "readiness_score": 25.8,
+  "exposure_index": 28.8,
+  "exposure_counts": {
+   "disallowed_today": 1,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 23,
+   "quantum_signature": 16,
+   "legacy_review": 7
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after": {
+  "readiness_score": 87.7,
+  "exposure_index": 1.4,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 0,
+   "legacy_review": 7
+  },
+  "risk_level": "LOW"
+ },
+ "scan_after_hybrids_counted_as_classical": {
+  "readiness_score": 87.7,
+  "exposure_index": 1.4,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 0,
+   "legacy_review": 7
+  },
+  "risk_level": "LOW"
+ },
+ "whole_repository_with_tests_and_examples": {
+  "before": {
+   "readiness_score": 25.8,
+   "exposure_index": 28.8,
+   "exposure_counts": {
+    "disallowed_today": 1,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 23,
+    "quantum_signature": 16,
+    "legacy_review": 7
+   },
+   "risk_level": "CRITICAL"
+  },
+  "after": {
+   "readiness_score": 87.7,
+   "exposure_index": 1.4,
+   "exposure_counts": {
+    "disallowed_today": 0,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 0,
+    "quantum_signature": 0,
+    "legacy_review": 7
+   },
+   "risk_level": "LOW"
+  }
+ },
+ "remaining": [
+  {
+   "file_name": "libjwt/jwe.c",
+   "line_number": 176,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "return jwt_ops->encrypt_aes_cbc_hmac(enc, cek, cek_len, iv, iv_len, aad, aad_len, pt, pt_len, ct, ct_len, tag, tag_len);"
+  },
+  {
+   "file_name": "libjwt/jwe.c",
+   "line_number": 176,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "return jwt_ops->encrypt_aes_cbc_hmac(enc, cek, cek_len, iv, iv_len,"
+  },
+  {
+   "file_name": "libjwt/jwe.c",
+   "line_number": 207,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "return jwt_ops->decrypt_aes_cbc_hmac(enc, cek, cek_len, iv, iv_len, aad, aad_len, ct, ct_len, tag, tag_len, pt, pt_len);"
+  },
+  {
+   "file_name": "libjwt/jwe.c",
+   "line_number": 207,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "return jwt_ops->decrypt_aes_cbc_hmac(enc, cek, cek_len, iv, iv_len,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 283,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "mbedtls_aes_crypt_cbc(&aes, MBEDTLS_AES_ENCRYPT, padded, ivc,"
+  },
+  {
+   "file_name": "libjwt/mbedtls/jwe.c",
+   "line_number": 350,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "mbedtls_aes_crypt_cbc(&aes, MBEDTLS_AES_DECRYPT, ct_len, ivc,"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 200,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "*cipher = EVP_aes_128_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 200,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "*cipher = EVP_aes_128_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 205,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "*cipher = EVP_aes_192_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 205,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "*cipher = EVP_aes_192_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 210,
+   "algorithm": "AES",
+   "finding": "CBC provides no authentication; prefer AES-GCM",
+   "detected_usage": "*cipher = EVP_aes_256_cbc();"
+  },
+  {
+   "file_name": "libjwt/openssl/jwe.c",
+   "line_number": 210,
+   "algorithm": "Weak Configuration",
+   "finding": "AES CBC mode requires correct IV handling and separate authentication",
+   "detected_usage": "*cipher = EVP_aes_256_cbc();"
+  }
+ ],
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 0,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 40
+  },
+  "actionable_before": 40,
+  "still_present": 0,
+  "needs_review": 40
+ }
+}

@@ -1,4 +1,5 @@
-from assessment.scoring import calculate_readiness_metrics
+"""Eq. (1) of the first manuscript is kept for traceability; these tests pin its behaviour."""
+from assessment.scoring import calculate_eq1_metrics
 
 
 def test_readiness_breakdown_matches_audit_report_example():
@@ -19,7 +20,7 @@ def test_readiness_breakdown_matches_audit_report_example():
          "finding": "Weak configuration detected"}
         for i in range(7)
     )
-    result = calculate_readiness_metrics(inventory, findings)
+    result = calculate_eq1_metrics(inventory, findings)
     assert result["readiness_score"] == 5
     assert result["risk_level"] == "CRITICAL"
     assert result["total_risk_points"] == 95
@@ -33,7 +34,7 @@ def test_duplicate_critical_and_weak_findings_are_deduplicated():
     inventory = [{"algorithm": "RSA"}]
     finding = {"file_name": "app.py", "line_number": 8, "algorithm": "Weak Configuration",
                "severity": "CRITICAL", "finding": "TLS verification disabled"}
-    result = calculate_readiness_metrics(inventory, [finding, dict(finding)])
+    result = calculate_eq1_metrics(inventory, [finding, dict(finding)])
     assert result["risk_breakdown"]["critical_findings"]["count"] == 1
     assert result["risk_breakdown"]["weak_configurations"]["count"] == 1
 
@@ -45,7 +46,7 @@ def test_readiness_reports_when_deduction_caps_hide_additional_records():
         {"algorithm": "MD5"}, {"algorithm": "SHA-1"}, {"algorithm": "DES"},
         {"algorithm": "MD5"},
     ]
-    result = calculate_readiness_metrics(inventory, [])
+    result = calculate_eq1_metrics(inventory, [])
 
     quantum = result["risk_breakdown"]["quantum_vulnerable"]
     deprecated = result["risk_breakdown"]["deprecated_algorithms"]
@@ -63,7 +64,7 @@ def test_readiness_reports_when_deduction_caps_hide_additional_records():
 
 
 def test_residual_rsa_applies_high_overall_risk_floor_without_changing_score():
-    result = calculate_readiness_metrics([{"algorithm": "RSA"}], [])
+    result = calculate_eq1_metrics([{"algorithm": "RSA"}], [])
     assert result["readiness_score"] == 80
     assert result["score_band_risk_level"] == "LOW"
     assert result["risk_level"] == "HIGH"
@@ -77,7 +78,7 @@ def test_residual_rsa_applies_high_overall_risk_floor_without_changing_score():
 
 
 def test_residual_ecc_applies_high_floor_and_normalises_algorithm_value():
-    result = calculate_readiness_metrics([{"algorithm": " ecc "}], [])
+    result = calculate_eq1_metrics([{"algorithm": " ecc "}], [])
     assert result["readiness_score"] == 80
     assert result["score_band_risk_level"] == "LOW"
     assert result["risk_level"] == "HIGH"
@@ -98,7 +99,7 @@ def test_critical_score_band_is_never_lowered_by_quantum_floor():
          "severity": "HIGH", "finding": f"Weak configuration {i}"}
         for i in range(4)
     ]
-    result = calculate_readiness_metrics(inventory, findings)
+    result = calculate_eq1_metrics(inventory, findings)
     assert result["readiness_score"] == 0
     assert result["score_band_risk_level"] == "CRITICAL"
     assert result["risk_level"] == "CRITICAL"
@@ -107,7 +108,7 @@ def test_critical_score_band_is_never_lowered_by_quantum_floor():
 
 
 def test_no_detected_rsa_ecc_keeps_score_derived_risk_classification():
-    result = calculate_readiness_metrics([], [])
+    result = calculate_eq1_metrics([], [])
     assert result["readiness_score"] == 100
     assert result["score_band_risk_level"] == "LOW"
     assert result["risk_level"] == "LOW"
@@ -118,7 +119,7 @@ def test_no_detected_rsa_ecc_keeps_score_derived_risk_classification():
 
 def test_quantum_floor_preserves_existing_migration_score_and_breakdown():
     inventory = [{"algorithm": "RSA"}, {"algorithm": "ECC"}, {"algorithm": "AES"}]
-    result = calculate_readiness_metrics(inventory, [])
+    result = calculate_eq1_metrics(inventory, [])
     assert result["readiness_score"] == 60
     assert result["score_band_risk_level"] == "MODERATE"
     assert result["risk_level"] == "HIGH"

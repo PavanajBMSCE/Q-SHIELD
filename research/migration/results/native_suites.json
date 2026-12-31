@@ -1,0 +1,255 @@
+{
+ "jose-js": {
+  "before": {
+   "jwa": {
+    "passed": 252,
+    "failed": 0,
+    "messages": []
+   },
+   "jws": {
+    "passed": 81,
+    "failed": 0
+   },
+   "jsonwebtoken": {
+    "passed": 511,
+    "failed": 0,
+    "files_that_sign_with_a_removed_algorithm_while_loading": [],
+    "failures": {}
+   }
+  },
+  "coexist": {
+   "jwa": {
+    "passed": 252,
+    "failed": 0,
+    "messages": []
+   },
+   "jws": {
+    "passed": 81,
+    "failed": 0
+   },
+   "jsonwebtoken": {
+    "passed": 511,
+    "failed": 0,
+    "files_that_sign_with_a_removed_algorithm_while_loading": [],
+    "failures": {}
+   }
+  },
+  "pqc-only": {
+   "jwa": {
+    "passed": 101,
+    "failed": 86,
+    "messages": [
+     " is not a valid algorithm.",
+     " is not a valid algorithm.   Supported algorithms are:   "
+    ]
+   },
+   "jws": {
+    "passed": 18,
+    "failed": 6
+   },
+   "jsonwebtoken": {
+    "passed": 443,
+    "failed": 24,
+    "files_that_sign_with_a_removed_algorithm_while_loading": [
+     "jwt.asymmetric_signing.tests.js",
+     "option-complete.test.js"
+    ],
+    "failures": {
+     "signing a token asynchronously when signing a token should work for RS algorithms when modulus length is less than 2048 when allowInsecureKeySizes is ": "\"algorithm\" must be a valid string enum value",
+     "issue 70 - public key start with BEING PUBLIC KEY should work": "\"algorithm\" must be a valid string enum value",
+     "public key start with BEGIN RSA PUBLIC KEY should work for RS family of algorithms": "\"algorithm\" must be a valid string enum value",
+     "public key start with BEGIN RSA PUBLIC KEY should work for RS algorithms when modulus length is less than 2048 when allowInsecureKeySizes is true": "\"algorithm\" must be a valid string enum value",
+     "public key start with BEGIN RSA PUBLIC KEY should work for PS family of algorithms": "\"algorithm\" must be a valid string enum value",
+     "schema sign options should validate algorithm": "\"algorithm\" must be a valid string enum value",
+     "Asymmetric key validation RS256 when validating a key with an invalid private key type should throw an error": "expected [Function] to throw error matching /\"alg\" parameter for \"[\\w\\d-]+\" key ty\u2026/ but got 'Unknown key type \"ec\".'",
+     "Asymmetric key validation ES256 when validating a key with an invalid private key type should throw an error": "expected [Function] to throw error matching /\"alg\" parameter for \"[\\w\\d-]+\" key ty\u2026/ but got 'Unknown key type \"rsa\".'",
+     "Asymmetric key validation PS256 when validating a key with an invalid private key type should throw an error": "expected [Function] to throw error matching /\"alg\" parameter for \"[\\w\\d-]+\" key ty\u2026/ but got 'Unknown key type \"ec\".'",
+     "Asymmetric key validation Elliptic curve algorithms when validating keys generated using Elliptic Curves should accept an ES256 token for key with cur": "expected [Function] to not throw an error but 'Error: Unknown key type \"ec\".' was thrown",
+     "Asymmetric key validation Elliptic curve algorithms when validating keys generated using Elliptic Curves should throw an error when validating an ES25": "expected [Function] to throw error including '\"alg\" parameter \"ES256\" requires curv\u2026' but got 'Unknown key type \"ec\".'",
+     "Asymmetric key validation Elliptic curve algorithms when validating keys generated using Elliptic Curves should throw an error when validating an ES38": "expected [Function] to throw error including '\"alg\" parameter \"ES384\" requires curv\u2026' but got 'Unknown key type \"ec\".'",
+     "Asymmetric key validation Elliptic curve algorithms when validating keys generated using Elliptic Curves should accept an ES384 token for key with cur": "expected [Function] to not throw an error but 'Error: Unknown key type \"ec\".' was thrown",
+     "Asymmetric key validation Elliptic curve algorithms when validating keys generated using Elliptic Curves should throw an error when validating an ES51": "expected [Function] to throw error including '\"alg\" parameter \"ES512\" requires curv\u2026' but got 'Unknown key type \"ec\".'",
+     "Asymmetric key validation Elliptic curve algorithms when validating keys generated using Elliptic Curves should accept an ES512 token for key with cur": "expected [Function] to not throw an error but 'Error: Unknown key type \"ec\".' was thrown",
+     "Asymmetric key validation RSA-PSS algorithms it should throw an error when validating a key with wrong RSA-RSS parameters": "expected [Function] to throw error including 'Invalid key for this operation, its R\u2026' but got 'Unknown key type \"rsa-pss\".'",
+     "Asymmetric key validation RSA-PSS algorithms it should throw an error when validating a key with invalid salt length": "expected [Function] to throw error including 'Invalid key for this operation, its R\u2026' but got 'Unknown key type \"rsa-pss\".'",
+     "Asymmetric key validation RSA-PSS algorithms it should pass the validation when the key matches all the requirements for the algorithm": "expected [Function] to not throw an error but 'Error: Unknown key type \"rsa-pss\".' was thrown",
+     "verify should first assume JSON claim set": "\"RS256\" is not a valid algorithm.\n  Supported algorithms are:\n  \"HS256\", \"HS384\", \"HS512\", \"ML-DSA-44\", \"ML-DSA-65\", \"ML-DSA-87\" and \"none\".",
+     "verify when verifying a token with an unsupported public key type should throw an error": "expected [Function] to throw error including 'Unknown key type \"dsa\".' but got 'invalid algorithm'",
+     "verify when verifying a token with an incorrect public key type should throw a validation error if key validation is enabled": "expected [Function] to throw error including '\"alg\" parameter for \"rsa\" key type mu\u2026' but got 'Unknown key type \"rsa\".'"
+    }
+   }
+  }
+ },
+ "jwt-cpp": {
+  "before": {
+   "passed": 276,
+   "failed": 0,
+   "skipped": 0,
+   "test_definitions": 234,
+   "definitions_naming_a_removed_algorithm": 0
+  },
+  "coexist": {
+   "passed": 276,
+   "failed": 0,
+   "skipped": 0,
+   "test_definitions": 234,
+   "definitions_naming_a_removed_algorithm": 0
+  },
+  "pqc-only": {
+   "passed": 160,
+   "failed": 0,
+   "skipped": 0,
+   "test_definitions": 234,
+   "definitions_naming_a_removed_algorithm": 70
+  }
+ },
+ "tools": {
+  "openssl": "3.5.10",
+  "node": "v24.24.0",
+  "gcc": "13.3.0"
+ },
+ "libjwt": {
+  "before": {
+   "programs": 24,
+   "programs_passed": 24,
+   "compiler_warnings": 0,
+   "failing_tests": [],
+   "failing_tests_that_do_not_refer_to_a_removed_algorithm": {},
+   "checks": 0,
+   "check_failures": 0
+  },
+  "coexist": {
+   "programs": 24,
+   "programs_passed": 24,
+   "compiler_warnings": 0,
+   "failing_tests": [],
+   "failing_tests_that_do_not_refer_to_a_removed_algorithm": {},
+   "checks": 0,
+   "check_failures": 0,
+   "upstream_mldsa_test_file": {
+    "checks": 14,
+    "failures": 0
+   }
+  },
+  "pqc-only": {
+   "programs": 24,
+   "programs_passed": 9,
+   "compiler_warnings": 0,
+   "failing_tests": [
+    "alg_roundtrip",
+    "curve_mismatch",
+    "decrypt_nonempty_ek",
+    "dir_rejects_multi",
+    "ec_key_prime256v1",
+    "ec_key_secp384r1",
+    "ec_key_secp521r1",
+    "ecdh_direct_rejects_multi",
+    "eddsa_key_ed25519",
+    "eddsa_key_ed448",
+    "flat_compact_reject_multi",
+    "flat_ecdh_dir",
+    "flat_ecdh_kw",
+    "flat_rsa_gcm",
+    "garbage_ek",
+    "gen_ec_stress",
+    "gen_es384_pub",
+    "general_ecdh_kw",
+    "general_rsa_cbc",
+    "hs256_wrong_key",
+    "interop",
+    "kat_rfc7518_appc",
+    "kat_rfc7518_appc_tampered_hdr",
+    "kw_128",
+    "kw_192",
+    "kw_256",
+    "kw_bad_base64_ek",
+    "kw_empty_ek_rejected",
+    "kw_tamper_ek",
+    "matching_alg_wrong_key",
+    "missing_epk",
+    "no_match_with_aad",
+    "no_matching_recipient",
+    "null_handling",
+    "okp_curve_mismatch",
+    "partyinfo",
+    "partyinfo_binds_kdf",
+    "recipient_header_and_partyinfo",
+    "rsa_ec_short",
+    "rsa_key_2048",
+    "rsa_key_4096",
+    "rsa_key_8192",
+    "rsa_no_alg_JWT_ALG_PS256",
+    "rsa_no_alg_JWT_ALG_PS384",
+    "rsa_no_alg_JWT_ALG_PS512",
+    "rsa_no_alg_JWT_ALG_RS256",
+    "rsa_no_alg_JWT_ALG_RS384",
+    "rsa_no_alg_JWT_ALG_RS512",
+    "rsa_oaep_kty",
+    "rsa_priv_bad64",
+    "rsa_priv_missing",
+    "rsa_pss_key_2048",
+    "rsa_pss_key_2048_384",
+    "rsa_pss_key_2048_512",
+    "rsa_pub_bad64",
+    "rsa_pub_bad_type",
+    "rsa_pub_missing",
+    "rsa_short",
+    "rsa_sig_rejected",
+    "rt_oaep256_cbc",
+    "rt_oaep256_gcm",
+    "rt_oaep_gcm",
+    "rt_p256_cbc",
+    "rt_p256_gcm",
+    "rt_p384",
+    "rt_p521",
+    "second_recipient_matches",
+    "sign_es256_bad_sig",
+    "tamper_ek",
+    "tamper_epk",
+    "test_alg_confusion_malformed_jwk_kty_alg",
+    "test_append_to_set",
+    "test_der_matches_pem",
+    "test_export_is_base64url",
+    "test_export_public_only",
+    "test_export_reimport",
+    "test_export_set",
+    "test_fromkey_buf",
+    "test_fromkey_file",
+    "test_gen_kid",
+    "test_jwks_ec_pub_bad64",
+    "test_jwks_ec_pub_bad_component_decode",
+    "test_jwks_ec_pub_bad_points",
+    "test_jwks_ec_pub_bad_type",
+    "test_jwks_ec_pub_missing",
+    "test_jwks_key_op_all_types",
+    "test_jwks_key_op_bad_type",
+    "test_jwks_keyring_load",
+    "test_jwks_rsa_pss_alg_string",
+    "three_recipients",
+    "unsupported_curve",
+    "verify_eddsa_mbedtls_rejected",
+    "verify_es256_bad_sig",
+    "verify_es256_tampered",
+    "verify_ps256_bad_b64_sig",
+    "verify_ps256_bad_b64_sig_255",
+    "verify_ps256_bad_sig",
+    "verify_ps256_nosig",
+    "verify_rs256_tampered",
+    "verify_rs_after_ps_same_key",
+    "verify_rsapss384",
+    "wrong_key",
+    "x25519_cbc",
+    "x25519_direct",
+    "x25519_kw",
+    "x448_direct"
+   ],
+   "failing_tests_that_do_not_refer_to_a_removed_algorithm": {},
+   "checks": 521,
+   "check_failures": 196,
+   "upstream_mldsa_test_file": {
+    "checks": 14,
+    "failures": 0
+   }
+  }
+ }
+}

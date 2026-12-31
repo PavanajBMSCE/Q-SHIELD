@@ -1,0 +1,101 @@
+{
+ "name": "paramiko-5.0.0",
+ "source": {
+  "url": "https://github.com/paramiko/paramiko",
+  "commit": "710cc5c02e2ded370d8d24e261e2baa8317a20fa",
+  "tag": "5.0.0",
+  "source_files": 82,
+  "product_files": 52,
+  "product_lines": 19066
+ },
+ "recipes": [
+  {
+   "id": "ssh-mlkem768x25519",
+   "title": "Hybrid ML-KEM-768 + X25519 key exchange for SSH",
+   "operation": "key-establishment",
+   "replaces": "X25519 / ECDH / DH as sole key exchange",
+   "introduces": "ML-KEM-768 combined with X25519",
+   "standards": [
+    "FIPS 203",
+    "RFC 10042",
+    "RFC 8731"
+   ],
+   "wire_change": "A new key-exchange method is offered first; message layout follows RFC 10042 (client share 1216 bytes, server share 1120 bytes).",
+   "compatibility": "Negotiated: peers without the method continue with a classical one.",
+   "residual": "Host keys and user authentication stay classical (Ed25519/ECDSA/RSA). A downgrade to classical exchange remains possible until classical methods are disabled.",
+   "required_tests": [
+    "project test suite",
+    "hybrid handshake with an independent SSH implementation, both roles",
+    "file transfer over the hybrid channel",
+    "tampered share is rejected",
+    "classical-only peer still connects",
+    "rekey"
+   ],
+   "dependency": "cryptography built with ML-KEM support (OpenSSL 3.5 or later)",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "paramiko/kex_hybrid_mlkem.py",
+    "paramiko/transport.py"
+   ],
+   "operations": [
+    {
+     "file": "paramiko/transport.py",
+     "class": "Transport",
+     "change": "registered and preferred the hybrid key exchange"
+    },
+    {
+     "file": "paramiko/transport.py",
+     "class": "Transport",
+     "change": "key derivation accepts an octet-string secret"
+    }
+   ],
+   "classical_fallback": "Classical methods remain registered, after the hybrid one, for peers without ML-KEM."
+  }
+ ],
+ "patch_sha256": "f173dc2b9b8a44ffc76fec39babb4593ee807c16fe8bc8a319d0516f4efe911c",
+ "patch_lines_added": 126,
+ "patch_lines_removed": 2,
+ "scan_before": {
+  "readiness_score": 21.0,
+  "exposure_index": 37.6,
+  "exposure_counts": {
+   "disallowed_today": 15,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 22,
+   "quantum_signature": 10,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after": {
+  "readiness_score": 20.3,
+  "exposure_index": 39.2,
+  "exposure_counts": {
+   "disallowed_today": 15,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 24,
+   "quantum_signature": 10,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [
+  "ML-KEM paramiko/kex_hybrid_mlkem.py"
+ ],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 47,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "actionable_before": 47,
+  "still_present": 47,
+  "needs_review": 0
+ }
+}

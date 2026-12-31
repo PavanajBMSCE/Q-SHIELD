@@ -1,0 +1,12 @@
+{
+ "repository": "kubernetes",
+ "crypto_findings": 26,
+ "files_with_findings": 21,
+ "rules": 123,
+ "wall_s": 20.27,
+ "jobs": 4,
+ "files_scanned": 9371,
+ "errors": 1,
+ "peak_rss_mb": 895.8,
+ "version": "1.190.0"
+}

@@ -1,0 +1,650 @@
+[
+ {
+  "application": "Radicale",
+  "commit": "a1d45c69b0aff93815eddcedc1a414528e2e34a8",
+  "url": "https://github.com/Kozea/Radicale",
+  "python_files": 101,
+  "operations_before": 6,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 6,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "NOT_APPLICABLE"
+  },
+  "digest_edited": [],
+  "digest_review": [],
+  "review_reasons": {}
+ },
+ {
+  "application": "beets",
+  "commit": "a0daf3ff199d293c35e92baee3eae199410e2751",
+  "url": "https://github.com/beetbox/beets",
+  "python_files": 166,
+  "operations_before": 6,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 6,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "PATCH_GENERATED"
+  },
+  "digest_edited": [],
+  "digest_review": [
+   {
+    "file": "beetsplug/subsonicplaylist.py",
+    "line": 162,
+    "function": "generate_token",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "beetsplug/subsonicupdate.py",
+    "line": 80,
+    "function": "__create_token",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "beetsplug/absubmit.py",
+    "line": 98,
+    "function": "__init__",
+    "algorithm": "sha1",
+    "reason": "the digest appears to be stored or used as a persistent key"
+   },
+   {
+    "file": "beetsplug/thumbnails.py",
+    "line": 171,
+    "function": "thumbnail_file_name",
+    "algorithm": "md5",
+    "reason": "the digest appears to be stored or used as a persistent key"
+   },
+   {
+    "file": "beetsplug/embyupdate.py",
+    "line": 72,
+    "function": "password_data",
+    "algorithm": "sha1",
+    "reason": "the digest appears to be stored or used as a persistent key"
+   },
+   {
+    "file": "beetsplug/embyupdate.py",
+    "line": 73,
+    "function": "password_data",
+    "algorithm": "md5",
+    "reason": "the digest appears to be stored or used as a persistent key"
+   }
+  ],
+  "review_reasons": {
+   "the digest appears to be defined by a protocol or format": 2,
+   "the digest appears to be stored or used as a persistent key": 4
+  }
+ },
+ {
+  "application": "borg",
+  "commit": "dd965836888aca7c1241b0b55f686517714770a6",
+  "url": "https://github.com/borgbackup/borg",
+  "python_files": 245,
+  "operations_before": 1,
+  "verdicts": {
+   "RESOLVED": 1,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 0,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "PATCH_GENERATED"
+  },
+  "digest_edited": [
+   {
+    "file": "src/borg/testsuite/helpers/datastruct_test.py",
+    "line": 11,
+    "function": "test_stable_dict",
+    "algorithm": "md5"
+   }
+  ],
+  "digest_review": [],
+  "review_reasons": {}
+ },
+ {
+  "application": "changedetection.io",
+  "commit": "5d405fbb6175d2f514746047d817b951ba95d105",
+  "url": "https://github.com/dgtlmoon/changedetection.io",
+  "python_files": 215,
+  "operations_before": 20,
+  "verdicts": {
+   "RESOLVED": 1,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 19,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "PATCH_GENERATED"
+  },
+  "digest_edited": [
+   {
+    "file": "changedetectionio/processors/base.py",
+    "line": 837,
+    "function": "run_changedetection",
+    "algorithm": "md5"
+   }
+  ],
+  "digest_review": [
+   {
+    "file": "changedetectionio/model/Watch.py",
+    "line": 1422,
+    "function": "_llm_summary_prompt_hash",
+    "algorithm": "md5",
+    "reason": "the code depends on the digest length"
+   },
+   {
+    "file": "changedetectionio/processors/base.py",
+    "line": 829,
+    "function": "get_raw_document_checksum",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/processors/__init__.py",
+    "line": 394,
+    "function": "generate_processor_badge_colors",
+    "algorithm": "md5",
+    "reason": "the code depends on the digest length"
+   },
+   {
+    "file": "changedetectionio/processors/image_ssim_diff/processor.py",
+    "line": 52,
+    "function": "run_changedetection",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/processors/image_ssim_diff/processor.py",
+    "line": 233,
+    "function": "run_changedetection",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/processors/image_ssim_diff/processor.py",
+    "line": 154,
+    "function": "run_changedetection",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/processors/restock_diff/processor.py",
+    "line": 694,
+    "function": "run_changedetection",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/processors/restock_diff/plugins/llm_restock.py",
+    "line": 139,
+    "function": "restock_cache_key",
+    "algorithm": "md5",
+    "reason": "the digest appears to be stored or used as a persistent key"
+   },
+   {
+    "file": "changedetectionio/processors/text_json_diff/processor.py",
+    "line": 149,
+    "function": "get_filter_config_hash",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/processors/text_json_diff/processor.py",
+    "line": 338,
+    "function": "preprocess_pdf",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/processors/text_json_diff/processor.py",
+    "line": 505,
+    "function": "calculate",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/llm/evaluator.py",
+    "line": 681,
+    "function": "compute_summary_cache_key",
+    "algorithm": "md5",
+    "reason": "the digest appears to be stored or used as a persistent key"
+   },
+   {
+    "file": "changedetectionio/content_fetchers/puppeteer.py",
+    "line": 934,
+    "function": "fetch_page",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/content_fetchers/requests.py",
+    "line": 345,
+    "function": "_run_sync",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   },
+   {
+    "file": "changedetectionio/blueprint/browser_steps/__init__.py",
+    "line": 443,
+    "function": "browsersteps_ui_update",
+    "algorithm": "md5",
+    "reason": "the digest appears to be defined by a protocol or format"
+   }
+  ],
+  "review_reasons": {
+   "the code depends on the digest length": 2,
+   "the digest appears to be defined by a protocol or format": 11,
+   "the digest appears to be stored or used as a persistent key": 2
+  }
+ },
+ {
+  "application": "cli",
+  "commit": "5b604c37c6c67e18e7c3e9aee6c88a8c22b98345",
+  "url": "https://github.com/httpie/cli",
+  "python_files": 89,
+  "operations_before": 2,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 2,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "NOT_APPLICABLE"
+  },
+  "digest_edited": [],
+  "digest_review": [],
+  "review_reasons": {}
+ },
+ {
+  "application": "fabric",
+  "commit": "ded51893f02c33d2bc7c157624c44a039a952037",
+  "url": "https://github.com/fabric/fabric",
+  "python_files": 27,
+  "operations_before": 0,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 0,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "NOT_APPLICABLE"
+  },
+  "digest_edited": [],
+  "digest_review": [],
+  "review_reasons": {}
+ },
+ {
+  "application": "glances",
+  "commit": "da973d2572a9fd94a6d8af2af3cd79dbd3b395a8",
+  "url": "https://github.com/nicolargo/glances",
+  "python_files": 252,
+  "operations_before": 0,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 0,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "NOT_APPLICABLE"
+  },
+  "digest_edited": [],
+  "digest_review": [],
+  "review_reasons": {}
+ },
+ {
+  "application": "healthchecks",
+  "commit": "5be35706cf0a054fab1aff4d52ec3aa1e9a97ebc",
+  "url": "https://github.com/healthchecks/healthchecks",
+  "python_files": 426,
+  "operations_before": 8,
+  "verdicts": {
+   "RESOLVED": 3,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 5,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "PATCH_GENERATED"
+  },
+  "digest_edited": [
+   {
+    "file": "hc/api/models.py",
+    "line": 1548,
+    "function": "authorize_signal",
+    "algorithm": "sha1"
+   },
+   {
+    "file": "hc/api/models.py",
+    "line": 1563,
+    "function": "authorize_pushover",
+    "algorithm": "sha1"
+   },
+   {
+    "file": "hc/api/models.py",
+    "line": 1571,
+    "function": "authorize_ntfy",
+    "algorithm": "sha1"
+   }
+  ],
+  "digest_review": [
+   {
+    "file": "hc/api/models.py",
+    "line": 434,
+    "function": "unique_key",
+    "algorithm": "sha1",
+    "reason": "the code depends on the digest length"
+   },
+   {
+    "file": "hc/api/models.py",
+    "line": 1520,
+    "function": "authorize_login_email",
+    "algorithm": "sha1",
+    "reason": "the code depends on the digest length"
+   },
+   {
+    "file": "hc/api/models.py",
+    "line": 1535,
+    "function": "authorize_login_password",
+    "algorithm": "sha1",
+    "reason": "the digest appears to be stored or used as a persistent key"
+   }
+  ],
+  "review_reasons": {
+   "the code depends on the digest length": 2,
+   "the digest appears to be stored or used as a persistent key": 1
+  }
+ },
+ {
+  "application": "isso",
+  "commit": "fd83c24f280c0198decf5b26e2f51b2db110b3c1",
+  "url": "https://github.com/isso-comments/isso",
+  "python_files": 31,
+  "operations_before": 2,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 2,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "NOT_APPLICABLE"
+  },
+  "digest_edited": [],
+  "digest_review": [],
+  "review_reasons": {}
+ },
+ {
+  "application": "jupyterhub",
+  "commit": "259db93aa4baa1eeaa10ee2eabe6bb151c5938f1",
+  "url": "https://github.com/jupyterhub/jupyterhub",
+  "python_files": 117,
+  "operations_before": 3,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 3,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "NOT_APPLICABLE"
+  },
+  "digest_edited": [],
+  "digest_review": [],
+  "review_reasons": {}
+ },
+ {
+  "application": "mkdocs",
+  "commit": "2862536793b3c67d9d83c33e0dd6d50a791928f8",
+  "url": "https://github.com/mkdocs/mkdocs",
+  "python_files": 39,
+  "operations_before": 0,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 0,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "NOT_APPLICABLE"
+  },
+  "digest_edited": [],
+  "digest_review": [],
+  "review_reasons": {}
+ },
+ {
+  "application": "netmiko",
+  "commit": "228851505114e80ab4bbac382751262af0819196",
+  "url": "https://github.com/ktbyers/netmiko",
+  "python_files": 313,
+  "operations_before": 9,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 9,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "PATCH_GENERATED"
+  },
+  "digest_edited": [],
+  "digest_review": [
+   {
+    "file": "netmiko/scp_handler.py",
+    "line": 332,
+    "function": "file_md5",
+    "algorithm": "md5",
+    "reason": "declared as not used for security"
+   },
+   {
+    "file": "netmiko/cisco/cisco_ios.py",
+    "line": 222,
+    "function": "file_md5",
+    "algorithm": "md5",
+    "reason": "declared as not used for security"
+   },
+   {
+    "file": "netmiko/cisco/cisco_ios.py",
+    "line": 228,
+    "function": "config_md5",
+    "algorithm": "md5",
+    "reason": "declared as not used for security"
+   }
+  ],
+  "review_reasons": {
+   "declared as not used for security": 3
+  }
+ },
+ {
+  "application": "searxng",
+  "commit": "66aa12c6f5fa1a76d4be1918c6c1cd296f18a749",
+  "url": "https://github.com/searxng/searxng",
+  "python_files": 379,
+  "operations_before": 3,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 3,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "PATCH_GENERATED"
+  },
+  "digest_edited": [],
+  "digest_review": [
+   {
+    "file": "searx/engines/wikidata.py",
+    "line": 147,
+    "function": "get_thumbnail",
+    "algorithm": "md5",
+    "reason": "the code depends on the digest length"
+   },
+   {
+    "file": "searx/plugins/ahmia_filter.py",
+    "line": 43,
+    "function": "on_result",
+    "algorithm": "md5",
+    "reason": "the function is imported by name, so the import has to change as well"
+   }
+  ],
+  "review_reasons": {
+   "the code depends on the digest length": 1,
+   "the function is imported by name, so the import has to change as well": 1
+  }
+ },
+ {
+  "application": "sshtunnel",
+  "commit": "b7aa9c448ac1e99aa0f50364b30b46eda5414f1b",
+  "url": "https://github.com/pahaz/sshtunnel",
+  "python_files": 5,
+  "operations_before": 0,
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 0,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "status": {
+   "ssh-mlkem768x25519": "NOT_APPLICABLE",
+   "ssh-mldsa44-ed25519": "NOT_APPLICABLE",
+   "jose-mldsa": "NOT_APPLICABLE",
+   "jose-mldsa-js": "NOT_APPLICABLE",
+   "jose-mldsa-c": "NOT_APPLICABLE",
+   "jose-mldsa-cpp": "NOT_APPLICABLE",
+   "digest-sha256": "NOT_APPLICABLE"
+  },
+  "digest_edited": [],
+  "digest_review": [],
+  "review_reasons": {}
+ }
+]

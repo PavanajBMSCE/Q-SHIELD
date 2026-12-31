@@ -1,0 +1,323 @@
+--- a/packages/jsonwebtoken/lib/validateAsymmetricKey.js
++++ b/packages/jsonwebtoken/lib/validateAsymmetricKey.js
+@@ -1,16 +1,8 @@
+-const ASYMMETRIC_KEY_DETAILS_SUPPORTED = require('./asymmetricKeyDetailsSupported');
+-const RSA_PSS_KEY_DETAILS_SUPPORTED = require('./rsaPssKeyDetailsSupported');
+ 
+ const allowedAlgorithmsForKeys = {
+-  'ec': ['ES256', 'ES384', 'ES512'],
+-  'rsa': ['RS256', 'PS256', 'RS384', 'PS384', 'RS512', 'PS512'],
+-  'rsa-pss': ['PS256', 'PS384', 'PS512']
+-};
+-
+-const allowedCurves = {
+-  ES256: 'prime256v1',
+-  ES384: 'secp384r1',
+-  ES512: 'secp521r1',
++  'ml-dsa-44': ['ML-DSA-44'],
++  'ml-dsa-65': ['ML-DSA-65'],
++  'ml-dsa-87': ['ML-DSA-87']
+ };
+ 
+ module.exports = function(algorithm, key) {
+@@ -29,38 +21,4 @@
+     throw new Error(`"alg" parameter for "${keyType}" key type must be one of: ${allowedAlgorithms.join(', ')}.`)
+   }
+ 
+-  /*
+-   * Ignore the next block from test coverage because it gets executed
+-   * conditionally depending on the Node version. Not ignoring it would
+-   * prevent us from reaching the target % of coverage for versions of
+-   * Node under 15.7.0.
+-   */
+-  /* istanbul ignore next */
+-  if (ASYMMETRIC_KEY_DETAILS_SUPPORTED) {
+-    switch (keyType) {
+-    case 'ec':
+-      const keyCurve = key.asymmetricKeyDetails.namedCurve;
+-      const allowedCurve = allowedCurves[algorithm];
+-
+-      if (keyCurve !== allowedCurve) {
+-        throw new Error(`"alg" parameter "${algorithm}" requires curve "${allowedCurve}".`);
+-      }
+-      break;
+-
+-    case 'rsa-pss':
+-      if (RSA_PSS_KEY_DETAILS_SUPPORTED) {
+-        const length = parseInt(algorithm.slice(-3), 10);
+-        const { hashAlgorithm, mgf1HashAlgorithm, saltLength } = key.asymmetricKeyDetails;
+-
+-        if (hashAlgorithm !== `sha${length}` || mgf1HashAlgorithm !== hashAlgorithm) {
+-          throw new Error(`Invalid key for this operation, its RSA-PSS parameters do not meet the requirements of "alg" ${algorithm}.`);
+-        }
+-
+-        if (saltLength !== undefined && saltLength > length >> 3) {
+-          throw new Error(`Invalid key for this operation, its RSA-PSS parameter saltLength does not meet the requirements of "alg" ${algorithm}.`)
+-        }
+-      }
+-      break;
+-    }
+-  }
+ }
+--- a/packages/jsonwebtoken/sign.js
++++ b/packages/jsonwebtoken/sign.js
+@@ -1,5 +1,4 @@
+ const timespan = require('./lib/timespan');
+-const PS_SUPPORTED = require('./lib/psSupported');
+ const validateAsymmetricKey = require('./lib/validateAsymmetricKey');
+ const jws = require('jws');
+ const includes = require('lodash.includes');
+@@ -11,10 +10,7 @@
+ const once = require('lodash.once');
+ const { KeyObject, createSecretKey, createPrivateKey } = require('crypto')
+ 
+-const SUPPORTED_ALGS = ['RS256', 'RS384', 'RS512', 'ES256', 'ES384', 'ES512', 'HS256', 'HS384', 'HS512', 'none'];
+-if (PS_SUPPORTED) {
+-  SUPPORTED_ALGS.splice(3, 0, 'PS256', 'PS384', 'PS512');
+-}
++const SUPPORTED_ALGS = ['HS256', 'HS384', 'HS512', 'none', 'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87'];
+ 
+ const sign_options_schema = {
+   expiresIn: { isValid: function(value) { return isInteger(value) || (isString(value) && value); }, message: '"expiresIn" should be a number of seconds or string representing a timespan' },
+@@ -125,7 +121,7 @@
+ 
+   if (header.alg.startsWith('HS') && secretOrPrivateKey.type !== 'secret') {
+     return failure(new Error((`secretOrPrivateKey must be a symmetric key when using ${header.alg}`)))
+-  } else if (/^(?:RS|PS|ES)/.test(header.alg)) {
++  } else if (/^(?:RS|PS|ES|ML-DSA)/.test(header.alg)) {
+     if (secretOrPrivateKey.type !== 'private') {
+       return failure(new Error((`secretOrPrivateKey must be an asymmetric key when using ${header.alg}`)))
+     }
+--- a/packages/jsonwebtoken/verify.js
++++ b/packages/jsonwebtoken/verify.js
+@@ -4,19 +4,11 @@
+ const decode = require('./decode');
+ const timespan = require('./lib/timespan');
+ const validateAsymmetricKey = require('./lib/validateAsymmetricKey');
+-const PS_SUPPORTED = require('./lib/psSupported');
+ const jws = require('jws');
+ const {KeyObject, createSecretKey, createPublicKey} = require("crypto");
+ 
+-const PUB_KEY_ALGS = ['RS256', 'RS384', 'RS512'];
+-const EC_KEY_ALGS = ['ES256', 'ES384', 'ES512'];
+-const RSA_KEY_ALGS = ['RS256', 'RS384', 'RS512'];
++const PUB_KEY_ALGS = [];
+ const HS_ALGS = ['HS256', 'HS384', 'HS512'];
+-
+-if (PS_SUPPORTED) {
+-  PUB_KEY_ALGS.splice(PUB_KEY_ALGS.length, 0, 'PS256', 'PS384', 'PS512');
+-  RSA_KEY_ALGS.splice(RSA_KEY_ALGS.length, 0, 'PS256', 'PS384', 'PS512');
+-}
+ 
+ module.exports = function (jwtString, secretOrPublicKey, options, callback) {
+   if ((typeof options === 'function') && !callback) {
+@@ -132,10 +124,8 @@
+     if (!options.algorithms) {
+       if (secretOrPublicKey.type === 'secret') {
+         options.algorithms = HS_ALGS;
+-      } else if (['rsa', 'rsa-pss'].includes(secretOrPublicKey.asymmetricKeyType)) {
+-        options.algorithms = RSA_KEY_ALGS
+-      } else if (secretOrPublicKey.asymmetricKeyType === 'ec') {
+-        options.algorithms = EC_KEY_ALGS
++      } else if (/^ml-dsa-/.test(secretOrPublicKey.asymmetricKeyType)) {
++        options.algorithms = [secretOrPublicKey.asymmetricKeyType.toUpperCase()]
+       } else {
+         options.algorithms = PUB_KEY_ALGS
+       }
+@@ -147,7 +137,7 @@
+ 
+     if (header.alg.startsWith('HS') && secretOrPublicKey.type !== 'secret') {
+       return done(new JsonWebTokenError((`secretOrPublicKey must be a symmetric key when using ${header.alg}`)))
+-    } else if (/^(?:RS|PS|ES)/.test(header.alg) && secretOrPublicKey.type !== 'public') {
++    } else if (/^(?:RS|PS|ES|ML-DSA)/.test(header.alg) && secretOrPublicKey.type !== 'public') {
+       return done(new JsonWebTokenError((`secretOrPublicKey must be an asymmetric key when using ${header.alg}`)))
+     }
+ 
+--- a/packages/jwa/index.js
++++ b/packages/jwa/index.js
+@@ -1,15 +1,13 @@
+ var Buffer = require('safe-buffer').Buffer;
+ var crypto = require('crypto');
+-var formatEcdsa = require('ecdsa-sig-formatter');
+ var util = require('util');
+ 
+-var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "RS256", "RS384", "RS512", "PS256", "PS384", "PS512", "ES256", "ES384", "ES512" and "none".'
++var MSG_INVALID_ALGORITHM = '"%s" is not a valid algorithm.\n  Supported algorithms are:\n  "HS256", "HS384", "HS512", "ML-DSA-44", "ML-DSA-65", "ML-DSA-87" and "none".'
+ var MSG_INVALID_SECRET = 'secret must be a string or buffer';
+ var MSG_INVALID_VERIFIER_KEY = 'key must be a string or a buffer';
+ var MSG_INVALID_SIGNER_KEY = 'key must be a string, a buffer or an object';
+ 
+ var supportsKeyObjects = typeof crypto.createPublicKey === 'function';
+-var supportsOneShotSign = typeof crypto.sign === 'function';
+ if (supportsKeyObjects) {
+   MSG_INVALID_VERIFIER_KEY += ' or a KeyObject';
+   MSG_INVALID_SECRET += 'or a KeyObject';
+@@ -157,90 +155,6 @@
+   }
+ }
+ 
+-function createKeySigner(bits) {
+- return function sign(thing, privateKey) {
+-    checkIsPrivateKey(privateKey);
+-    thing = normalizeInput(thing);
+-    // Even though we are specifying "RSA" here, this works with ECDSA
+-    // keys as well.
+-    var signer = crypto.createSign('RSA-SHA' + bits);
+-    var sig = (signer.update(thing), signer.sign(privateKey, 'base64'));
+-    return fromBase64(sig);
+-  }
+-}
+-
+-function createKeyVerifier(bits) {
+-  return function verify(thing, signature, publicKey) {
+-    checkIsPublicKey(publicKey);
+-    thing = normalizeInput(thing);
+-    signature = toBase64(signature);
+-    var verifier = crypto.createVerify('RSA-SHA' + bits);
+-    verifier.update(thing);
+-    return verifier.verify(publicKey, signature, 'base64');
+-  }
+-}
+-
+-// A plain { key, ... } object. Buffers, KeyObjects and CryptoKeys have no
+-// `key` property and are passed as the key itself.
+-function isKeyOptions(key) {
+-  return typeof key === 'object' && key !== null && 'key' in key;
+-}
+-
+-function createPSSKeySigner(bits) {
+-  return function sign(thing, privateKey) {
+-    checkIsPrivateKey(privateKey);
+-    thing = normalizeInput(thing);
+-    // A { key, passphrase } object is spread into the options, as crypto
+-    // does not accept it nested under `key`.
+-    var options = isKeyOptions(privateKey) ? Object.assign({}, privateKey) : { key: privateKey };
+-    options.padding = crypto.constants.RSA_PKCS1_PSS_PADDING;
+-    options.saltLength = crypto.constants.RSA_PSS_SALTLEN_DIGEST;
+-    var sig;
+-    if (supportsOneShotSign) {
+-      // One-shot signing: the OpenSSL FIPS provider rejects PSS through
+-      // createSign().sign(), which signs a precomputed digest.
+-      sig = crypto.sign('sha' + bits, Buffer.from(thing), options).toString('base64');
+-    } else {
+-      var signer = crypto.createSign('RSA-SHA' + bits);
+-      sig = (signer.update(thing), signer.sign(options, 'base64'));
+-    }
+-    return fromBase64(sig);
+-  }
+-}
+-
+-function createPSSKeyVerifier(bits) {
+-  return function verify(thing, signature, publicKey) {
+-    checkIsPublicKey(publicKey);
+-    thing = normalizeInput(thing);
+-    signature = toBase64(signature);
+-    var verifier = crypto.createVerify('RSA-SHA' + bits);
+-    verifier.update(thing);
+-    return verifier.verify({
+-      key: publicKey,
+-      padding: crypto.constants.RSA_PKCS1_PSS_PADDING,
+-      saltLength: crypto.constants.RSA_PSS_SALTLEN_DIGEST
+-    }, signature, 'base64');
+-  }
+-}
+-
+-function createECDSASigner(bits) {
+-  var inner = createKeySigner(bits);
+-  return function sign() {
+-    var signature = inner.apply(null, arguments);
+-    signature = formatEcdsa.derToJose(signature, 'ES' + bits);
+-    return signature;
+-  };
+-}
+-
+-function createECDSAVerifer(bits) {
+-  var inner = createKeyVerifier(bits);
+-  return function verify(thing, signature, publicKey) {
+-    signature = formatEcdsa.joseToDer(signature, 'ES' + bits).toString('base64');
+-    var result = inner(thing, signature, publicKey);
+-    return result;
+-  };
+-}
+-
+ function createNoneSigner() {
+   return function sign() {
+     return '';
+@@ -253,22 +167,44 @@
+   }
+ }
+ 
++// ML-DSA (FIPS 204) for JWS, RFC 9964: pure ML-DSA over the signing input with
++// an empty context. Generated by the Q-SHIELD recipe `jose-mldsa-js`.
++function mldsaKey(algorithm, key, parse) {
++  var parsed = key !== null && typeof key === 'object' && typeof key.asymmetricKeyType === 'string' ? key : parse(key);
++  if (parsed.asymmetricKeyType !== algorithm.toLowerCase())
++    throw typeError('a key for %s is required', algorithm);
++  return parsed;
++}
++
++function createMLDSASigner(algorithm) {
++  return function sign(thing, privateKey) {
++    checkIsPrivateKey(privateKey);
++    var key = mldsaKey(algorithm, privateKey, crypto.createPrivateKey);
++    return fromBase64(crypto.sign(null, Buffer.from(normalizeInput(thing)), key).toString('base64'));
++  }
++}
++
++function createMLDSAVerifier(algorithm) {
++  return function verify(thing, signature, publicKey) {
++    checkIsPublicKey(publicKey);
++    var key = mldsaKey(algorithm, publicKey, crypto.createPublicKey);
++    return crypto.verify(null, Buffer.from(normalizeInput(thing)), key, Buffer.from(toBase64(signature), 'base64'));
++  }
++}
++
+ module.exports = function jwa(algorithm) {
+   var signerFactories = {
+     hs: createHmacSigner,
+-    rs: createKeySigner,
+-    ps: createPSSKeySigner,
+-    es: createECDSASigner,
+     none: createNoneSigner,
+   }
+   var verifierFactories = {
+     hs: createHmacVerifier,
+-    rs: createKeyVerifier,
+-    ps: createPSSKeyVerifier,
+-    es: createECDSAVerifer,
+     none: createNoneVerifier,
+   }
+-  var match = algorithm.match(/^(RS|PS|ES|HS)(256|384|512)$|^(none)$/);
++  if (/^ML-DSA-(?:44|65|87)$/.test(algorithm)) {
++    return { sign: createMLDSASigner(algorithm), verify: createMLDSAVerifier(algorithm) };
++  }
++  var match = algorithm.match(/^(HS)(256|384|512)$|^(none)$/);
+   if (!match)
+     throw typeError(MSG_INVALID_ALGORITHM, algorithm);
+   var algo = (match[1] || match[3]).toLowerCase();
+--- a/packages/jwa/package.json
++++ b/packages/jwa/package.json
+@@ -13,7 +13,6 @@
+   },
+   "dependencies": {
+     "buffer-equal-constant-time": "^1.0.1",
+-    "ecdsa-sig-formatter": "1.0.11",
+     "safe-buffer": "^5.0.1"
+   },
+   "devDependencies": {
+--- a/packages/jws/index.js
++++ b/packages/jws/index.js
+@@ -2,12 +2,7 @@
+ var SignStream = require('./lib/sign-stream');
+ var VerifyStream = require('./lib/verify-stream');
+ 
+-var ALGORITHMS = [
+-  'HS256', 'HS384', 'HS512',
+-  'RS256', 'RS384', 'RS512',
+-  'PS256', 'PS384', 'PS512',
+-  'ES256', 'ES384', 'ES512'
+-];
++var ALGORITHMS = ['HS256', 'HS384', 'HS512', 'ML-DSA-44', 'ML-DSA-65', 'ML-DSA-87'];
+ 
+ exports.ALGORITHMS = ALGORITHMS;
+ exports.sign = SignStream.sign;

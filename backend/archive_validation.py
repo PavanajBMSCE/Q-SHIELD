@@ -8,6 +8,7 @@ signature-review and end-to-end audit endpoints.
 from __future__ import annotations
 
 import io
+import os
 import stat
 import unicodedata
 import zipfile
@@ -15,10 +16,19 @@ from pathlib import PurePosixPath
 from typing import BinaryIO
 
 MIB = 1024 * 1024
-MAX_ARCHIVE_BYTES = 25 * MIB
-MAX_ARCHIVE_ENTRIES = 1000
-MAX_EXPANDED_BYTES = 100 * MIB
-MAX_MEMBER_BYTES = 2 * MIB
+
+
+def _limit(name: str, default: int) -> int:
+    """A positive whole number from the environment, else the default."""
+    value = os.environ.get(name, "").strip()
+    return int(value) if value.isdecimal() and int(value) > 0 else default
+
+
+# The limits protect the web service. An operator can change them; the analysis itself has none.
+MAX_ARCHIVE_BYTES = _limit("QSHIELD_MAX_ARCHIVE_MIB", 25) * MIB
+MAX_ARCHIVE_ENTRIES = _limit("QSHIELD_MAX_ARCHIVE_ENTRIES", 5000)
+MAX_EXPANDED_BYTES = _limit("QSHIELD_MAX_EXPANDED_MIB", 100) * MIB
+MAX_MEMBER_BYTES = _limit("QSHIELD_MAX_FILE_MIB", 2) * MIB
 MAX_COMPRESSION_RATIO = 100.0
 _ALLOWED_COMPRESSION = {
     zipfile.ZIP_STORED,
@@ -93,6 +103,7 @@ def validate_zip_members(archive: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
     total_uncompressed = 0
     seen: dict[str, tuple[str, bool]] = {}
     file_paths: set[str] = set()
+    parents: set[str] = set()          # every directory implied by a member seen so far
 
     for info in members:
         key, is_directory = _canonical_member_name(info)
@@ -116,12 +127,13 @@ def validate_zip_members(archive: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
             raise ArchiveValidationError(
                 f"ZIP path conflicts with an existing file: {info.filename!r}."
             )
-        if not is_directory and any(existing.startswith(key + "/") for existing in seen):
+        if not is_directory and key in parents:
             raise ArchiveValidationError(
                 f"ZIP file path conflicts with existing child entries: {info.filename!r}."
             )
 
         seen[key] = (info.filename, is_directory)
+        parents.update(ancestors)
         if is_directory:
             if info.file_size or info.compress_size:
                 raise ArchiveValidationError(
@@ -136,12 +148,12 @@ def validate_zip_members(archive: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
             )
         if info.file_size > MAX_MEMBER_BYTES:
             raise ArchiveValidationError(
-                f"ZIP member exceeds the 2 MiB per-file limit: {info.filename!r}."
+                f"ZIP member exceeds the {MAX_MEMBER_BYTES // MIB} MiB per-file limit: {info.filename!r}."
             )
         total_uncompressed += info.file_size
         if total_uncompressed > MAX_EXPANDED_BYTES:
             raise ArchiveValidationError(
-                "ZIP exceeds the 100 MiB expanded-size limit."
+                f"ZIP exceeds the {MAX_EXPANDED_BYTES // MIB} MiB expanded-size limit."
             )
         if info.file_size and not info.compress_size:
             raise ArchiveValidationError(
@@ -155,12 +167,6 @@ def validate_zip_members(archive: zipfile.ZipFile) -> list[zipfile.ZipInfo]:
                     f"({ratio:.1f}:1; maximum {MAX_COMPRESSION_RATIO:.0f}:1)."
                 )
 
-    # Catch a parent-file conflict when the parent file appeared after a child.
-    for key in file_paths:
-        if any(other.startswith(key + "/") for other in seen):
-            raise ArchiveValidationError(
-                f"ZIP file path conflicts with existing child entries: {key!r}."
-            )
     return members
 
 
@@ -172,7 +178,7 @@ def open_validated_zip(raw: bytes | bytearray | memoryview) -> zipfile.ZipFile:
     if not raw_bytes:
         raise ArchiveValidationError("Uploaded ZIP is empty.")
     if len(raw_bytes) > MAX_ARCHIVE_BYTES:
-        raise ArchiveValidationError("ZIP exceeds the 25 MiB compressed upload limit.")
+        raise ArchiveValidationError(f"ZIP exceeds the {MAX_ARCHIVE_BYTES // MIB} MiB compressed upload limit.")
     try:
         archive = zipfile.ZipFile(io.BytesIO(raw_bytes), "r")
     except (zipfile.BadZipFile, OSError, ValueError) as exc:
@@ -192,5 +198,5 @@ def open_validated_zip_upload(upload: BinaryIO) -> zipfile.ZipFile:
     except OSError as exc:
         raise ArchiveValidationError("Could not read uploaded ZIP archive.") from exc
     if len(raw) > MAX_ARCHIVE_BYTES:
-        raise ArchiveValidationError("ZIP exceeds the 25 MiB compressed upload limit.")
+        raise ArchiveValidationError(f"ZIP exceeds the {MAX_ARCHIVE_BYTES // MIB} MiB compressed upload limit.")
     return open_validated_zip(raw)

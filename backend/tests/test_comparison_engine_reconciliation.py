@@ -221,7 +221,7 @@ def test_project_analysis_uses_residual_quantum_risk_floor():
     )
     result = _analyse({"crypto.py": source})
 
-    assert result["readiness"]["readiness_score"] == 80
+    assert result["readiness"]["readiness_score"] == 92.6
     assert result["readiness"]["score_band_risk_level"] == "LOW"
     assert result["readiness"]["risk_level"] == "HIGH"
     assert result["readiness"]["risk_floor"]["applied"] is True

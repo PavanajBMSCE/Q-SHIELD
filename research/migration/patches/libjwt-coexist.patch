@@ -1,0 +1,463 @@
+--- a/include/jwt.h
++++ b/include/jwt.h
+@@ -72,6 +72,9 @@
+ 	JWT_ALG_PS512,		/**< RSASSA-PSS using SHA-512 and MGF1 with SHA-512 */
+ 	JWT_ALG_ES256K,		/**< ECDSA using secp256k1 and SHA-256 */
+ 	JWT_ALG_EDDSA,		/**< EdDSA using Ed25519 */
++	JWT_ALG_ML_DSA_44,	/**< ML-DSA-44, FIPS 204 and RFC 9964 */
++	JWT_ALG_ML_DSA_65,	/**< ML-DSA-65, FIPS 204 and RFC 9964 */
++	JWT_ALG_ML_DSA_87,	/**< ML-DSA-87, FIPS 204 and RFC 9964 */
+ 	JWT_ALG_INVAL,		/**< An invalid algorithm from the caller or the token */
+ } jwt_alg_t;
+ 
+@@ -170,6 +173,7 @@
+ 	JWK_KEY_TYPE_RSA,		/**< RSA keys (RSA and RSA-PSS) */
+ 	JWK_KEY_TYPE_OKP,		/**< Octet Key Pair (e.g. EdDSA) */
+ 	JWK_KEY_TYPE_OCT,		/**< Octet sequence (e.g. HS256) */
++	JWK_KEY_TYPE_AKP,		/**< Algorithm Key Pair (e.g. ML-DSA) */
+ } jwk_key_type_t;
+ 
+ /** @ingroup jwks_item_grp
+--- a/libjwt/jwks.c
++++ b/libjwt/jwks.c
+@@ -188,6 +188,13 @@
+ 	} else if (!strcmp(kty, "OKP")) {
+ 		item->kty = JWK_KEY_TYPE_OKP;
+ 		jwt_ops->process_eddsa(item->json, item);
++	} else if (!strcmp(kty, "AKP")) {
++		item->kty = JWK_KEY_TYPE_AKP;
++		if (jwt_ops->process_akp == NULL)
++			jwt_write_error(item,
++				"Crypto backend has no ML-DSA");
++		else
++			jwt_ops->process_akp(item->json, item);
+ 	} else if (!strcmp(kty, "oct")) {
+ 		item->kty = JWK_KEY_TYPE_OCT;
+ 		process_octet(item->json, item);
+@@ -694,6 +701,7 @@
+  * public form. The returned array is NULL-terminated. */
+ static const char **jwk_priv_members(jwk_key_type_t kty)
+ {
++	static const char *akp[] = { "priv", NULL };
+ 	static const char *rsa[] = { "d", "p", "q", "dp", "dq", "qi", NULL };
+ 	static const char *ec_okp[] = { "d", NULL };
+ 	static const char *oct[] = { "k", NULL };
+@@ -705,6 +713,8 @@
+ 	case JWK_KEY_TYPE_EC:
+ 	case JWK_KEY_TYPE_OKP:
+ 		return ec_okp;
++	case JWK_KEY_TYPE_AKP:
++		return akp;
+ 	case JWK_KEY_TYPE_OCT:
+ 		return oct;
+ 	// LCOV_EXCL_START
+--- a/libjwt/jwt-private.h
++++ b/libjwt/jwt-private.h
+@@ -255,6 +255,14 @@
+ 	int (*process_eddsa)(jwt_json_t *jwk, jwk_item_t *item);
+ 	int (*process_rsa)(jwt_json_t *jwk, jwk_item_t *item);
+ 	int (*process_ec)(jwt_json_t *jwk, jwk_item_t *item);
++	int (*process_akp)(jwt_json_t *jwk, jwk_item_t *item);
++
++	/* ML-DSA; NULL when the backend does not provide it */
++	int (*sign_mldsa)(jwt_t *jwt, char **out, unsigned int *len,
++		const char *str, unsigned int str_len);
++	int (*verify_mldsa)(jwt_t *jwt, const char *head,
++		unsigned int head_len, unsigned char *sig,
++		int sig_len);
+ 	void (*process_item_free)(jwk_item_t *item);
+ 
+ 	/* Inverse of the process_* ops: convert a native key (PEM, DER, or raw
+@@ -459,6 +467,11 @@
+ 	case JWT_ALG_EDDSA:
+ 		return JWK_KEY_TYPE_OKP;
+ 
++	case JWT_ALG_ML_DSA_44:
++	case JWT_ALG_ML_DSA_65:
++	case JWT_ALG_ML_DSA_87:
++		return JWK_KEY_TYPE_AKP;
++
+ 	// LCOV_EXCL_START
+ 	default:
+ 		return JWK_KEY_TYPE_NONE;
+--- a/libjwt/jwt.c
++++ b/libjwt/jwt.c
+@@ -53,6 +53,12 @@
+ 		return "PS512";
+ 	case JWT_ALG_EDDSA:
+ 		return "EdDSA";
++	case JWT_ALG_ML_DSA_44:
++		return "ML-DSA-44";
++	case JWT_ALG_ML_DSA_65:
++		return "ML-DSA-65";
++	case JWT_ALG_ML_DSA_87:
++		return "ML-DSA-87";
+ 	default:
+ 		return NULL;
+ 	}
+@@ -93,6 +99,12 @@
+ 		return JWT_ALG_PS512;
+ 	else if (!strcmp(alg, "EdDSA"))
+ 		return JWT_ALG_EDDSA;
++	else if (!strcmp(alg, "ML-DSA-44"))
++		return JWT_ALG_ML_DSA_44;
++	else if (!strcmp(alg, "ML-DSA-65"))
++		return JWT_ALG_ML_DSA_65;
++	else if (!strcmp(alg, "ML-DSA-87"))
++		return JWT_ALG_ML_DSA_87;
+ 
+ 	return JWT_ALG_INVAL;
+ }
+@@ -350,6 +362,20 @@
+ 			return 0;
+ 		}
+ 
++	/* ML-DSA */
++	case JWT_ALG_ML_DSA_44:
++	case JWT_ALG_ML_DSA_65:
++	case JWT_ALG_ML_DSA_87:
++		if (jwt_ops->sign_mldsa == NULL) {
++			jwt_write_error(jwt, "Crypto backend has no ML-DSA");
++			return 1;
++		}
++		if (jwt_ops->sign_mldsa(jwt, out, len, str, str_len)) {
++			jwt_write_error(jwt, "Token failed signing");
++			return 1;
++		}
++		return 0;
++
+ 	/* You wut, mate? */
+ 	// LCOV_EXCL_START
+ 	default:
+@@ -452,6 +478,26 @@
+ 
+ 		if (jwt_ops->verify_sha_pem(jwt, head, head_len,
+ 					    (unsigned char *)sig, sig_len))
++			jwt_write_error(jwt, "Token failed verification");
++		break;
++
++	/* ML-DSA */
++	case JWT_ALG_ML_DSA_44:
++	case JWT_ALG_ML_DSA_65:
++	case JWT_ALG_ML_DSA_87:
++		if (jwt_ops->verify_mldsa == NULL) {
++			jwt_write_error(jwt, "Crypto backend has no ML-DSA");
++			break;
++		}
++
++		sig = jwt_base64uri_decode(sig_b64, &sig_len);
++		if (sig == NULL) {
++			jwt_write_error(jwt, "Error decoding signature");
++			break;
++		}
++
++		if (jwt_ops->verify_mldsa(jwt, head, head_len,
++					  (unsigned char *)sig, sig_len))
+ 			jwt_write_error(jwt, "Token failed verification");
+ 		break;
+ 
+--- a/libjwt/openssl/jwk-export.c
++++ b/libjwt/openssl/jwk-export.c
+@@ -128,7 +128,7 @@
+ static void get_one_octet(EVP_PKEY *pkey, const char *ossl_param,
+ 			  jwt_json_t *jwk, const char *name)
+ {
+-	unsigned char buf[256];
++	unsigned char buf[2592];
+ 	size_t len = 0;
+ 	char *b64;
+ 
+@@ -242,6 +242,40 @@
+ 	return pkey;
+ }
+ 
++/* ML-DSA (RFC 9964): "pub" is the raw public key and "priv" the 32-byte seed.
++ * Returns 1 for an ML-DSA key. A private key without its seed has no private
++ * JWK form, so *priv is cleared. With a jwk, the members are written to it. */
++static int process_mldsa_key(EVP_PKEY *pkey, int *priv, jwt_json_t *jwk)
++{
++#if OPENSSL_VERSION_NUMBER >= 0x30500000L
++	static const char *names[] = { "ML-DSA-44", "ML-DSA-65", "ML-DSA-87" };
++	unsigned char seed[32];
++	size_t i, len = 0;
++
++	for (i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
++		if (EVP_PKEY_is_a(pkey, names[i]) != 1)
++			continue;
++		if (*priv && (EVP_PKEY_get_octet_string_param(pkey,
++			      OSSL_PKEY_PARAM_ML_DSA_SEED, seed, sizeof(seed),
++			      &len) != 1 || len != sizeof(seed)))
++			*priv = 0;
++		OPENSSL_cleanse(seed, sizeof(seed));
++		if (jwk == NULL)
++			return 1;
++		jwt_json_obj_set(jwk, "kty", jwt_json_create_str("AKP"));
++		jwt_json_obj_set(jwk, "alg", jwt_json_create_str(names[i]));
++		get_one_octet(pkey, OSSL_PKEY_PARAM_PUB_KEY, jwk, "pub");
++		if (*priv)
++			get_one_octet(pkey, OSSL_PKEY_PARAM_ML_DSA_SEED, jwk,
++				      "priv");
++		return 1;
++	}
++#else
++	(void)pkey; (void)priv; (void)jwk;
++#endif
++	return 0;
++}
++
+ /* Convert a single native key (in memory) to a JWK JSON object and append it
+  * to the out_array. Returns 0 if a key (or HMAC fallback) was produced, or -1
+  * if the input could not be parsed as any key. */
+@@ -273,6 +307,10 @@
+ 		// LCOV_EXCL_STOP
+ 	}
+ 
++	/* An ML-DSA key without its seed is exported as a public key */
++	if (pkey != NULL)
++		process_mldsa_key(pkey, &priv, NULL);
++
+ 	if (pkey != NULL && !priv) {
+ 		jwt_json_obj_set(jwk, "use", jwt_json_create_str("sig"));
+ 	} else {
+@@ -291,6 +329,12 @@
+ 		return 0;
+ 	}
+ 
++	if (process_mldsa_key(pkey, &priv, jwk)) {
++		EVP_PKEY_free(pkey);
++		jwt_json_arr_append(out_array, jwk);
++		return 0;
++	}
++
+ 	switch (EVP_PKEY_get_base_id(pkey)) {
+ 	case EVP_PKEY_RSA:
+ 		jwt_json_obj_set(jwk, "kty", jwt_json_create_str("RSA"));
+--- a/libjwt/openssl/sign-verify.c
++++ b/libjwt/openssl/sign-verify.c
+@@ -10,6 +10,8 @@
+ #include <string.h>
+ 
+ #include <openssl/bio.h>
++#include <openssl/core_names.h>
++#include <openssl/params.h>
+ #include <openssl/evp.h>
+ #include <openssl/hmac.h>
+ #include <openssl/buffer.h>
+@@ -417,6 +419,194 @@
+ 	return jwt->error;
+ }
+ 
++/* ML-DSA (FIPS 204) for JWS and JWK, RFC 9964: pure ML-DSA with an empty
++ * context. A key is accepted only for its own parameter set.
++ * Generated by the Q-SHIELD recipe `jose-mldsa-c`. */
++#if OPENSSL_VERSION_NUMBER >= 0x30500000L
++static const char *mldsa_name(jwt_alg_t alg)
++{
++	switch (alg) {
++	case JWT_ALG_ML_DSA_44:
++	case JWT_ALG_ML_DSA_65:
++	case JWT_ALG_ML_DSA_87:
++		return jwt_alg_str(alg);
++	default:
++		return NULL;
++	}
++}
++
++static int openssl_sign_mldsa(jwt_t *jwt, char **out, unsigned int *len,
++			      const char *str, unsigned int str_len)
++{
++	const char *name = mldsa_name(jwt->alg);
++	EVP_PKEY *pkey = jwt->key->provider_data;
++	EVP_MD_CTX *ctx = NULL;
++	unsigned char *sig = NULL;
++	size_t slen = 0;
++	int ret = 1;
++
++	if (name == NULL || pkey == NULL || EVP_PKEY_is_a(pkey, name) != 1) {
++		jwt_write_error(jwt, "JWT[OpenSSL]: Incompatible key for ML-DSA");
++		return 1;
++	}
++
++	ctx = EVP_MD_CTX_new();
++	if (ctx == NULL ||
++	    EVP_DigestSignInit(ctx, NULL, NULL, NULL, pkey) != 1 ||
++	    EVP_DigestSign(ctx, NULL, &slen, (const unsigned char *)str,
++			   str_len) != 1)
++		goto sign_mldsa_done;
++
++	sig = jwt_malloc(slen);
++	if (sig == NULL ||
++	    EVP_DigestSign(ctx, sig, &slen, (const unsigned char *)str,
++			   str_len) != 1)
++		goto sign_mldsa_done;
++
++	*out = (char *)sig;
++	*len = slen;
++	sig = NULL;
++	ret = 0;
++
++sign_mldsa_done:
++	if (ret)
++		jwt_write_error(jwt, "JWT[OpenSSL]: ML-DSA signing failed");
++	jwt_freemem(sig);
++	EVP_MD_CTX_free(ctx);
++
++	return ret;
++}
++
++static int openssl_verify_mldsa(jwt_t *jwt, const char *head,
++				unsigned int head_len, unsigned char *sig,
++				int slen)
++{
++	const char *name = mldsa_name(jwt->alg);
++	EVP_PKEY *pkey = jwt->key->provider_data;
++	EVP_MD_CTX *ctx;
++	int ok;
++
++	if (name == NULL || pkey == NULL || slen <= 0 ||
++	    EVP_PKEY_is_a(pkey, name) != 1) {
++		jwt_write_error(jwt, "JWT[OpenSSL]: Incompatible key for ML-DSA");
++		return 1;
++	}
++
++	ctx = EVP_MD_CTX_new();
++	ok = ctx != NULL &&
++	     EVP_DigestVerifyInit(ctx, NULL, NULL, NULL, pkey) == 1 &&
++	     EVP_DigestVerify(ctx, sig, slen, (const unsigned char *)head,
++			      head_len) == 1;
++	EVP_MD_CTX_free(ctx);
++	if (!ok)
++		jwt_write_error(jwt, "JWT[OpenSSL]: Failed to verify signature");
++
++	return ok ? 0 : 1;
++}
++
++/* Build a key from the "pub" (raw public key) or "priv" (32-byte seed) member.
++ * When both are present they must belong together. */
++static EVP_PKEY *mldsa_from_jwk(const char *name, const char *member,
++				jwt_json_t *val)
++{
++	const int priv = !strcmp(member, "priv");
++	EVP_PKEY_CTX *ctx = NULL;
++	EVP_PKEY *pkey = NULL;
++	unsigned char *bin = NULL;
++	OSSL_PARAM params[2];
++	int len = 0;
++
++	if (!jwt_json_is_string(val))
++		return NULL;
++	bin = jwt_base64uri_decode(jwt_json_str_val(val), &len);
++	if (bin == NULL || len <= 0 || (priv && len != 32))
++		goto from_jwk_done;
++
++	params[0] = OSSL_PARAM_construct_octet_string(
++		priv ? OSSL_PKEY_PARAM_ML_DSA_SEED : OSSL_PKEY_PARAM_PUB_KEY,
++		bin, len);
++	params[1] = OSSL_PARAM_construct_end();
++
++	ctx = EVP_PKEY_CTX_new_from_name(NULL, name, NULL);
++	if (ctx == NULL || EVP_PKEY_fromdata_init(ctx) != 1 ||
++	    EVP_PKEY_fromdata(ctx, &pkey, priv ? EVP_PKEY_KEYPAIR :
++			      EVP_PKEY_PUBLIC_KEY, params) != 1)
++		pkey = NULL;
++
++from_jwk_done:
++	if (bin != NULL && len > 0)
++		OPENSSL_cleanse(bin, len);
++	jwt_freemem(bin);
++	EVP_PKEY_CTX_free(ctx);
++
++	return pkey;
++}
++
++static int openssl_process_akp(jwt_json_t *jwk, jwk_item_t *item)
++{
++	jwt_json_t *alg = jwt_json_obj_get(jwk, "alg");
++	jwt_json_t *pub = jwt_json_obj_get(jwk, "pub");
++	jwt_json_t *priv = jwt_json_obj_get(jwk, "priv");
++	EVP_PKEY *pkey = NULL, *peer = NULL;
++	const char *name = NULL;
++	char *src = NULL;
++	BIO *bio;
++	long len;
++
++	if (alg != NULL && jwt_json_is_string(alg))
++		name = mldsa_name(jwt_str_alg(jwt_json_str_val(alg)));
++	if (name == NULL) {
++		jwt_write_error(item, "AKP key needs an ML-DSA `alg`");
++		return -1;
++	}
++	if (pub == NULL && priv == NULL) {
++		jwt_write_error(item, "Need a `pub` or `priv` component for ML-DSA");
++		return -1;
++	}
++
++	if (pub != NULL)
++		peer = mldsa_from_jwk(name, "pub", pub);
++	if (priv != NULL)
++		pkey = mldsa_from_jwk(name, "priv", priv);
++	if ((pub != NULL && peer == NULL) || (priv != NULL && pkey == NULL) ||
++	    (pub != NULL && priv != NULL && EVP_PKEY_eq(pkey, peer) != 1)) {
++		jwt_write_error(item, "Invalid ML-DSA key components");
++		EVP_PKEY_free(pkey);
++		EVP_PKEY_free(peer);
++		return -1;
++	}
++	if (pkey != NULL)
++		EVP_PKEY_free(peer);
++	else
++		pkey = peer;
++
++	item->is_private_key = priv != NULL;
++	item->provider = JWT_CRYPTO_OPS_OPENSSL;
++	item->provider_data = pkey;
++	EVP_PKEY_get_size_t_param(pkey, OSSL_PKEY_PARAM_BITS, &item->bits);
++
++	/* The PEM form is optional */
++	bio = BIO_new(BIO_s_mem());
++	if (bio != NULL && (priv != NULL ?
++	    PEM_write_bio_PrivateKey(bio, pkey, NULL, NULL, 0, NULL, NULL) :
++	    PEM_write_bio_PUBKEY(bio, pkey)) == 1) {
++		len = BIO_get_mem_data(bio, &src);
++		item->pem = OPENSSL_malloc(len + 1);
++		if (item->pem != NULL) {
++			memcpy(item->pem, src, len);
++			item->pem[len] = '\0';
++		}
++	}
++	BIO_free(bio);
++
++	return 0;
++}
++#else
++#define openssl_sign_mldsa NULL
++#define openssl_verify_mldsa NULL
++#define openssl_process_akp NULL
++#endif
++
+ /* Export our ops */
+ struct jwt_crypto_ops jwt_openssl_ops = {
+ 	.name			= "openssl",
+@@ -430,6 +620,9 @@
+ 	.process_eddsa		= openssl_process_eddsa,
+ 	.process_rsa		= openssl_process_rsa,
+ 	.process_ec		= openssl_process_ec,
++	.process_akp		= openssl_process_akp,
++	.sign_mldsa		= openssl_sign_mldsa,
++	.verify_mldsa		= openssl_verify_mldsa,
+ 	.process_item_free	= openssl_process_item_free,
+ 	.key2jwk		= openssl_key2jwk,
+ 
+--- a/tools/jwk2key.c
++++ b/tools/jwk2key.c
+@@ -74,6 +74,10 @@
+ 		pre = "eddsa";
+ 		name = "ED25519";
+ 		break;
++	case JWK_KEY_TYPE_AKP:
++		pre = "mldsa";
++		name = jwt_alg_str(jwks_item_alg(item));
++		break;
+ 	default:
+ 		fprintf(stderr, "Unknown kty\n");
+ 		return;

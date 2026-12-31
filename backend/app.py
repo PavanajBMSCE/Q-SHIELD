@@ -17,7 +17,8 @@ from archive_validation import (
     open_validated_zip, open_validated_zip_upload,
 )
 
-from scanner.crypto_detector import scan_file, SUPPORTED_EXTENSIONS
+from scanner.ir import parser_status
+from scanner.crypto_detector import scan_project, SUPPORTED_EXTENSIONS
 from inventory.metadata import INVENTORY_ALGORITHMS, PQC_ALGORITHMS, extract_parameter_set
 from assessment.readiness import assessment_bp
 from recommendations.engine import recommendation_bp
@@ -94,7 +95,8 @@ def health_check():
             "status": "healthy",
             "backend": "Flask",
             "database": "connected",
-            "application": "Q-SHIELD"
+            "application": "Q-SHIELD",
+            "parsers": parser_status()
         }), 200
     except Exception:
         app.logger.exception("Health check failed")
@@ -459,7 +461,7 @@ def upload_project():
     try:
         file_bytes = uploaded_file.read(MAX_ARCHIVE_BYTES + 1)
         if len(file_bytes) > MAX_ARCHIVE_BYTES:
-            raise ValueError("ZIP exceeds the 25 MiB compressed upload limit.")
+            raise ValueError(f"ZIP exceeds the {MAX_ARCHIVE_BYTES // 1048576} MiB compressed upload limit.")
         if not file_bytes:
             return jsonify({"error": "Uploaded ZIP is empty"}), 400
 
@@ -493,7 +495,10 @@ def upload_project():
             file_contents[member.filename] = content.decode(
                 "utf-8", errors="replace"
             )
-            findings.extend(scan_file(member.filename, content))
+
+        # The whole project is scanned together so that constants and wrappers
+        # defined in one file are resolved where another file uses them.
+        findings = scan_project(file_contents)
 
         connection = get_db_connection()
 
@@ -508,9 +513,10 @@ def upload_project():
             connection.execute("""
                 INSERT INTO scan_results (
                     project_id, file_name, line_number, algorithm,
-                    algorithm_type, detected_usage, evidence_kind, severity, finding
+                    algorithm_type, detected_usage, evidence_kind, severity, finding,
+                    is_weak, quantum_vulnerable, confidence, detector, variant, mode, key_bits
                 )
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """, (
                 project_id,
                 finding.get("file_name"),
@@ -520,7 +526,14 @@ def upload_project():
                 finding.get("detected_usage"),
                 finding.get("evidence_kind", "legacy_unclassified"),
                 finding.get("severity"),
-                finding.get("finding")
+                finding.get("finding"),
+                int(bool(finding.get("is_weak"))),
+                int(bool(finding.get("quantum_vulnerable"))),
+                finding.get("confidence"),
+                finding.get("detector"),
+                finding.get("variant"),
+                finding.get("mode"),
+                finding.get("key_bits"),
             ))
 
         generate_inventory(connection, project_id, file_contents)
@@ -740,7 +753,7 @@ def inventory_summary(project_id):
 @app.errorhandler(413)
 def file_too_large(error):
     return jsonify({
-        "error": "Request exceeds the 52 MiB upload limit; each ZIP is limited to 25 MiB."
+        "error": f"Request exceeds the {app.config['MAX_CONTENT_LENGTH'] // 1048576} MiB upload limit; each ZIP is limited to {MAX_ARCHIVE_BYTES // 1048576} MiB."
     }), 413
 
 

@@ -1,0 +1,12 @@
+{
+ "repository": "keycloak",
+ "crypto_findings": 18,
+ "files_with_findings": 15,
+ "rules": 123,
+ "wall_s": 13.36,
+ "jobs": 4,
+ "files_scanned": 6719,
+ "errors": 0,
+ "peak_rss_mb": 201.1,
+ "version": "1.190.0"
+}

@@ -1,0 +1,41 @@
+{
+ "server": "OpenSSH_10.7p2, OpenSSL 3.5.10 1 Dec 2026",
+ "server_offers_only": [
+  "mlkem768x25519-sha256",
+  "ssh-mldsa44-ed25519"
+ ],
+ "log_shows_hybrid_kex": true,
+ "log_shows_hybrid_host_key": true,
+ "runs": {
+  "original / authorised key": {
+   "exit": 1,
+   "file_sha256_correct": false,
+   "error": "paramiko.ssh_exception.IncompatiblePeer: Incompatible ssh peer (no acceptable kex algorithm)"
+  },
+  "original / unknown key": {
+   "exit": 1,
+   "file_sha256_correct": false,
+   "error": "paramiko.ssh_exception.IncompatiblePeer: Incompatible ssh peer (no acceptable kex algorithm)"
+  },
+  "coexist / authorised key": {
+   "exit": 0,
+   "file_sha256_correct": true,
+   "error": null
+  },
+  "coexist / unknown key": {
+   "exit": 1,
+   "file_sha256_correct": false,
+   "error": "paramiko.ssh_exception.SSHException: Invalid key"
+  },
+  "pqc-only / authorised key": {
+   "exit": 0,
+   "file_sha256_correct": true,
+   "error": null
+  },
+  "pqc-only / unknown key": {
+   "exit": 1,
+   "file_sha256_correct": false,
+   "error": "paramiko.ssh_exception.AuthenticationException: Authentication failed."
+  }
+ }
+}

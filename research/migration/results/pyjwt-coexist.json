@@ -1,0 +1,463 @@
+{
+ "name": "pyjwt-coexist",
+ "mode": "coexist",
+ "source": {
+  "url": "https://github.com/jpadilla/pyjwt",
+  "commit": "7d5ef55e42ce42221f58dc49943e92ccad1fa66a",
+  "tag": "2.15.1",
+  "source_files": 56,
+  "product_files": 24,
+  "product_lines": 3922
+ },
+ "recipes": [
+  {
+   "id": "jose-mldsa",
+   "title": "ML-DSA signatures for JSON Web Tokens",
+   "operation": "signature",
+   "replaces": "RS256 / ES256 / EdDSA token signatures",
+   "introduces": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
+   "standards": [
+    "FIPS 204",
+    "RFC 9964"
+   ],
+   "wire_change": "Tokens carry alg=ML-DSA-*; an ML-DSA-65 signature is 3309 bytes, so tokens grow by about 4.4 kB after base64url.",
+   "compatibility": "Verifiers must be upgraded before issuers switch. Existing algorithms continue to work.",
+   "residual": "Applications must select the new algorithm and rotate keys; key confusion is prevented by strict key-type checks. Large tokens can exceed HTTP header limits.",
+   "required_tests": [
+    "project test suite",
+    "tokens verified by an independent JOSE implementation, both directions",
+    "tampered token, wrong key, wrong parameter set and alg confusion are rejected",
+    "application login, refresh and access flows"
+   ],
+   "dependency": "cryptography built with ML-DSA support (OpenSSL 3.5 or later)",
+   "language": "python",
+   "can_retire_classical": true,
+   "mode": "coexist",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "jwt/algorithms.py",
+    "jwt/api_jwk.py",
+    "jwt/mldsa.py"
+   ],
+   "operations": [
+    {
+     "file": "jwt/algorithms.py",
+     "function": "get_default_algorithms",
+     "change": "registered ML-DSA-44, ML-DSA-65, ML-DSA-87"
+    },
+    {
+     "file": "jwt/api_jwk.py",
+     "class": "PyJWK",
+     "change": "accepts AKP keys, taking the algorithm from the key"
+    }
+   ],
+   "classical_fallback": "Existing algorithms are unchanged; an application selects ML-DSA by name and key."
+  }
+ ],
+ "patch_sha256": "dcd74eeb0db4671042fc58ef745d2adb5a9c0d144863cbfea2bde0273af801ba",
+ "patch_lines_added": 128,
+ "patch_lines_removed": 0,
+ "scan_before": {
+  "readiness_score": 23.8,
+  "exposure_index": 32.0,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 30,
+   "quantum_signature": 16,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after": {
+  "readiness_score": 23.8,
+  "exposure_index": 32.0,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 30,
+   "quantum_signature": 16,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after_hybrids_counted_as_classical": {
+  "readiness_score": 23.8,
+  "exposure_index": 32.0,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 30,
+   "quantum_signature": 16,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "whole_repository_with_tests_and_examples": {
+  "before": {
+   "readiness_score": 12.0,
+   "exposure_index": 73.0,
+   "exposure_counts": {
+    "disallowed_today": 9,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 60,
+    "quantum_signature": 32,
+    "legacy_review": 0
+   },
+   "risk_level": "CRITICAL"
+  },
+  "after": {
+   "readiness_score": 12.0,
+   "exposure_index": 73.0,
+   "exposure_counts": {
+    "disallowed_today": 9,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 60,
+    "quantum_signature": 32,
+    "legacy_review": 0
+   },
+   "risk_level": "CRITICAL"
+  }
+ },
+ "remaining": [
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 90,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "AllowedECKeys: TypeAlias = Union[EllipticCurvePrivateKey, EllipticCurvePublicKey]"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 97,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "RSAPrivateKey, EllipticCurvePrivateKey, Ed25519PrivateKey, Ed448PrivateKey"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 101,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "RSAPublicKey, EllipticCurvePublicKey, Ed25519PublicKey, Ed448PublicKey"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 162,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "\"ES256\": ECAlgorithm(ECAlgorithm.SHA256, SECP256R1),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 163,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "\"ES256K\": ECAlgorithm(ECAlgorithm.SHA256, SECP256K1),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 164,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "\"ES384\": ECAlgorithm(ECAlgorithm.SHA384, SECP384R1),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 165,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "\"ES521\": ECAlgorithm(ECAlgorithm.SHA512, SECP521R1),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 167,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ECAlgorithm.SHA512, SECP521R1"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 651,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "public_numbers = RSAPublicNumbers( from_base64url_uint(obj[\"e\"]), from_base64url_uint(obj[\"n\"]), )"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 657,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "numbers = RSAPrivateNumbers( d=from_base64url_uint(obj[\"d\"]), p=from_base64url_uint(obj[\"p\"]), q=from_base64url_uint(obj[\"q\"]), dmp1=from_base64url_uint(obj[\"dp\"]), dmq1=from_base64url_uint(obj[\"dq\"])"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 668,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "p, q = rsa_recover_prime_factors( public_numbers.n, d, public_numbers.e )"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 672,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "numbers = RSAPrivateNumbers( d=d, p=p, q=q, dmp1=rsa_crt_dmp1(d, p), dmq1=rsa_crt_dmq1(d, q),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 676,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "dmp1=rsa_crt_dmp1(d, p),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 677,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "dmq1=rsa_crt_dmq1(d, q),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 678,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "iqmp=rsa_crt_iqmp(p, q),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 685,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "return RSAPublicNumbers( from_base64url_uint(obj[\"e\"]), from_base64url_uint(obj[\"n\"]), ).public_key()"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 693,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "signature: bytes = key.sign(msg, padding.PKCS1v15(), self.hash_alg())"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 698,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "key.verify(sig, msg, padding.PKCS1v15(), self.hash_alg())"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 715,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "get_args(Union[EllipticCurvePrivateKey, EllipticCurvePublicKey]),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 721,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "expected_curve: type[EllipticCurve] | None = None,"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 760,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ec_public_key = cast(EllipticCurvePublicKey, public_key)"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 766,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ec_private_key = cast(EllipticCurvePrivateKey, private_key)"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 770,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "def sign(self, msg: bytes, key: EllipticCurvePrivateKey) -> bytes:"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 771,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "der_sig = key.sign(msg, ECDSA(self.hash_alg()))"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 784,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if isinstance(key, EllipticCurvePrivateKey)"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 787,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "public_key.verify(der_sig, msg, ECDSA(self.hash_alg()))"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 802,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if isinstance(key_obj, EllipticCurvePrivateKey):"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 804,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "elif isinstance(key_obj, EllipticCurvePublicKey):"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 809,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if isinstance(key_obj.curve, SECP256R1):"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 811,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "elif isinstance(key_obj.curve, SECP384R1):"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 813,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "elif isinstance(key_obj.curve, SECP521R1):"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 815,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "elif isinstance(key_obj.curve, SECP256K1):"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 833,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "if isinstance(key_obj, EllipticCurvePrivateKey):"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 866,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "curve_obj: EllipticCurve"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 870,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "curve_obj = SECP256R1()"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 877,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "curve_obj = SECP384R1()"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 884,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "curve_obj = SECP521R1()"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 891,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "curve_obj = SECP256K1()"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 899,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "public_numbers = EllipticCurvePublicNumbers("
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 914,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "return EllipticCurvePrivateNumbers("
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 926,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "padding.PSS( mgf=padding.MGF1(self.hash_alg()), salt_length=self.hash_alg().digest_size, ),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 939,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "padding.PSS( mgf=padding.MGF1(self.hash_alg()), salt_length=self.hash_alg().digest_size, ),"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 1114,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "return Ed25519PublicKey.from_public_bytes(x)"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 1115,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "return Ed448PublicKey.from_public_bytes(x)"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 1119,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "private_key = Ed25519PrivateKey.from_private_bytes(d)"
+  },
+  {
+   "file_name": "jwt/algorithms.py",
+   "line_number": 1121,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "private_key = Ed448PrivateKey.from_private_bytes(d)"
+  }
+ ],
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 46,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "actionable_before": 46,
+  "still_present": 46,
+  "needs_review": 0
+ }
+}

@@ -1,0 +1,2513 @@
+{
+ "tool": "bandit",
+ "backend": null,
+ "split": "heldout",
+ "seconds": 0.241,
+ "weak": {
+  "all": {
+   "n": 335,
+   "tp": 46,
+   "fp": 6,
+   "fn": 134,
+   "tn": 149,
+   "precision": 0.8846,
+   "recall": 0.2556,
+   "f1": 0.3966,
+   "fpr": 0.0387,
+   "fnr": 0.7444,
+   "precision_ci95": [
+    0.7703,
+    0.946
+   ],
+   "recall_ci95": [
+    0.1974,
+    0.3239
+   ],
+   "fpr_ci95": [
+    0.0179,
+    0.0819
+   ]
+  },
+  "dataset:sonarsource": {
+   "n": 335,
+   "tp": 46,
+   "fp": 6,
+   "fn": 134,
+   "tn": 149,
+   "precision": 0.8846,
+   "recall": 0.2556,
+   "f1": 0.3966,
+   "fpr": 0.0387,
+   "fnr": 0.7444,
+   "precision_ci95": [
+    0.7703,
+    0.946
+   ],
+   "recall_ci95": [
+    0.1974,
+    0.3239
+   ],
+   "fpr_ci95": [
+    0.0179,
+    0.0819
+   ]
+  },
+  "lang:python": {
+   "n": 335,
+   "tp": 46,
+   "fp": 6,
+   "fn": 134,
+   "tn": 149,
+   "precision": 0.8846,
+   "recall": 0.2556,
+   "f1": 0.3966,
+   "fpr": 0.0387,
+   "fnr": 0.7444,
+   "precision_ci95": [
+    0.7703,
+    0.946
+   ],
+   "recall_ci95": [
+    0.1974,
+    0.3239
+   ],
+   "fpr_ci95": [
+    0.0179,
+    0.0819
+   ]
+  }
+ },
+ "inventory_line_recall": {},
+ "inventory_file_family": {
+  "truth": 0,
+  "reported": 0,
+  "matched": 0,
+  "recall": 0.0,
+  "precision_lower_bound": 0.0
+ },
+ "errors": [
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L29",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L60",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L62",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L63",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L65",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L72",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L83",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L85",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L101",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L102",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L118",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L122",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L126",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L129",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L132",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L133",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L136",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L142",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L143",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L144",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L145",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L146",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L199",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L211",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L213",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L236",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L237",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L263",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/hashing/hashingData.py#L264",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 13,
+     "algorithm": "B303",
+     "weak": true,
+     "why": "Use of insecure MD2, MD4, MD5, or SHA1 hash function."
+    },
+    {
+     "line": 120,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak MD5 hash for security. Consider usedforsecurity=False"
+    },
+    {
+     "line": 128,
+     "algorithm": "B324",
+     "weak": true,
+     "why": "Use of weak SHA1 hash for security. Consider usedforsecurity=False"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L10",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L26",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L49",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L62",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L86",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L92",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L94",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L96",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L98",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L104",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L106",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L109",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L111",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L113",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L116",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L120",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L123",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L127",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L130",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L134",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L138",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L145",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L150",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L157",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L159",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L205",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithm.py#L216",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 6,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.DES.new. Replace with a known secure ci"
+    },
+    {
+     "line": 14,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC2.new. Replace with a known secure c"
+    },
+    {
+     "line": 18,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.ARC4.new. Replace with a known secure c"
+    },
+    {
+     "line": 22,
+     "algorithm": "B304",
+     "weak": true,
+     "why": "Use of insecure cipher Cryptodome.Cipher.Blowfish.new. Replace with a known secu"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithmModuleTry.py#L16",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/robustCipherAlgorithmModuleTry.py#L23",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L9",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L13",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L14",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L16",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L26",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L28",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L37",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L38",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L39",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L40",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L42",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L53",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L55",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L56",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L59",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L71",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L76",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L77",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L78",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L80",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L90",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L95",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L96",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L97",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L102",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L104",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L107",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L110",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L119",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L121",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/hotspots/strongCryptographicKeys.py#L125",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L6",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L14",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L15",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L16",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L17",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L61",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L132",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L148",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L149",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L150",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L160",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L174",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L183",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L189",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L191",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L195",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol.py#L197",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    },
+    {
+     "line": 22,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "ssl.wrap_socket call with insecure SSL/TLS protocol version identified, security"
+    },
+    {
+     "line": 98,
+     "algorithm": "B502",
+     "weak": true,
+     "why": "Function call with insecure SSL/TLS protocol identified, possible security issue"
+    }
+   ]
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_apigateway.py#L17",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_apigateway.py#L18",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_apigateway.py#L19",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_apigateway.py#L20",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_apigateway.py#L42",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_apigateway.py#L43",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L20",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L21",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L22",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L23",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L25",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L49",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L51",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L52",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L53",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L54",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L55",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L56",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L57",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_elastic_and_open_search.py#L58",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_fallback_import.py#L7",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L5",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L6",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L7",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L8",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L15",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L16",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L17",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L18",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonarsource:python-checks/src/test/resources/checks/weakSSLProtocol_python39.py#L25",
+   "type": "FN",
+   "findings": []
+  }
+ ]
+}

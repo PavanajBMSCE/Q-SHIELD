@@ -1,0 +1,2547 @@
+{
+ "repositories": 32,
+ "summary": {
+  "same": {
+   "pairs": 32,
+   "repositories": 32,
+   "exact": 32,
+   "operations": 2946,
+   "expected": 0,
+   "found": 0,
+   "false_remediated": 0,
+   "introduced": 0,
+   "expected_introduced": 0,
+   "kept": 0
+  },
+  "introduced": {
+   "pairs": 77,
+   "repositories": 26,
+   "exact": 77,
+   "operations": 7697,
+   "expected": 0,
+   "found": 0,
+   "false_remediated": 0,
+   "introduced": 77,
+   "expected_introduced": 77,
+   "kept": 0
+  },
+  "partial": {
+   "pairs": 14,
+   "repositories": 14,
+   "exact": 12,
+   "operations": 2349,
+   "expected": 134,
+   "found": 132,
+   "false_remediated": 0,
+   "introduced": 1,
+   "expected_introduced": 0,
+   "kept": 138
+  },
+  "deleted": {
+   "pairs": 16,
+   "repositories": 16,
+   "exact": 16,
+   "operations": 2425,
+   "expected": 0,
+   "found": 0,
+   "false_remediated": 0,
+   "introduced": 0,
+   "expected_introduced": 0,
+   "kept": 0
+  }
+ },
+ "rows": [
+  {
+   "repo": "WordPress",
+   "case": "deleted",
+   "operations": 141,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "caddy",
+   "case": "deleted",
+   "operations": 25,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "curl",
+   "case": "deleted",
+   "operations": 72,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "django",
+   "case": "deleted",
+   "operations": 35,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "grpc",
+   "case": "deleted",
+   "operations": 24,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "itsdangerous",
+   "case": "deleted",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "keycloak",
+   "case": "deleted",
+   "operations": 352,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "kubernetes",
+   "case": "deleted",
+   "operations": 223,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "nextcloud",
+   "case": "deleted",
+   "operations": 259,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "phpseclib",
+   "case": "deleted",
+   "operations": 297,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "rails",
+   "case": "deleted",
+   "operations": 96,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "redis",
+   "case": "deleted",
+   "operations": 184,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "ruby-jwt",
+   "case": "deleted",
+   "operations": 85,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "spring-security",
+   "case": "deleted",
+   "operations": 222,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "strapi",
+   "case": "deleted",
+   "operations": 40,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW",
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "vault",
+   "case": "deleted",
+   "operations": 366,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": [
+    "REMOVED_REVIEW"
+   ],
+   "ok": true
+  },
+  {
+   "repo": "WordPress",
+   "case": "introduced",
+   "operations": 141,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "wp-includes/js/jquery/ui/resizable.min.js",
+     11,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "WordPress",
+   "case": "introduced",
+   "operations": 141,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "wp-includes/js/mediaelement/mediaelement-and-player.js",
+     8543,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "WordPress",
+   "case": "introduced",
+   "operations": 141,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "wp-includes/js/api-request.min.js",
+     4,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "caddy",
+   "case": "introduced",
+   "operations": 25,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "modules/caddyhttp/encode/testdata/caddy_asciinema_player.js",
+     4,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "caddy",
+   "case": "introduced",
+   "operations": 25,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     ".github/scripts/release-proposal.js",
+     124,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "commons-codec",
+   "case": "introduced",
+   "operations": 108,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "src/test/java/org/apache/commons/codec/ResourcesTest.java",
+     46,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "commons-codec",
+   "case": "introduced",
+   "operations": 108,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "src/test/java/org/apache/commons/codec/language/ColognePhoneticTest.java",
+     276,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "commons-codec",
+   "case": "introduced",
+   "operations": 108,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "src/test/java/org/apache/commons/codec/digest/XXHash32OverflowTest.java",
+     60,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "curl",
+   "case": "introduced",
+   "operations": 72,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/http/test_16_info.py",
+     126,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "curl",
+   "case": "introduced",
+   "operations": 72,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/http/test_13_proxy_auth.py",
+     192,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "curl",
+   "case": "introduced",
+   "operations": 72,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/http/testenv/nghttpx.py",
+     436,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "devise",
+   "case": "introduced",
+   "operations": 0,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "lib/generators/mongoid/devise_generator.rb",
+     61,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "devise",
+   "case": "introduced",
+   "operations": 0,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "lib/devise/controllers/store_location.rb",
+     80,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "devise",
+   "case": "introduced",
+   "operations": 0,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "test/integration/recoverable_test.rb",
+     379,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "django",
+   "case": "introduced",
+   "operations": 35,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/inline_formsets/tests.py",
+     271,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "django",
+   "case": "introduced",
+   "operations": 35,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "django/contrib/admin/static/admin/js/vendor/select2/i18n/hu.js",
+     5,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "django",
+   "case": "introduced",
+   "operations": 35,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/test_runner_apps/sample/pattern_tests.py",
+     11,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "express",
+   "case": "introduced",
+   "operations": 0,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "examples/typescript/index.ts",
+     24,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "express",
+   "case": "introduced",
+   "operations": 0,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "test/req.stale.js",
+     53,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "express",
+   "case": "introduced",
+   "operations": 0,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "test/res.sendFile.js",
+     1022,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "grpc",
+   "case": "introduced",
+   "operations": 24,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "examples/python/keep_alive/greeter_server.py",
+     82,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "grpc",
+   "case": "introduced",
+   "operations": 24,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "py_xds_protos/envoy/extensions/internal_redirect/filter_state/v3/filter_state_config_pb2.py",
+     46,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "grpc",
+   "case": "introduced",
+   "operations": 24,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "py_xds_protos/google/api/servicecontrol/v1/check_error_pb2.py",
+     45,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "itsdangerous",
+   "case": "introduced",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/test_itsdangerous/test_encoding.py",
+     42,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "itsdangerous",
+   "case": "introduced",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "src/itsdangerous/__init__.py",
+     22,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "itsdangerous",
+   "case": "introduced",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/test_itsdangerous/test_signer.py",
+     114,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jjwt",
+   "case": "introduced",
+   "operations": 3,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "api/src/main/java/io/jsonwebtoken/io/IOException.java",
+     48,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jjwt",
+   "case": "introduced",
+   "operations": 3,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "impl/src/main/java/io/jsonwebtoken/impl/security/StandardKeyOperations.java",
+     38,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jjwt",
+   "case": "introduced",
+   "operations": 3,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "api/src/main/java/io/jsonwebtoken/security/DigestAlgorithm.java",
+     103,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jose",
+   "case": "introduced",
+   "operations": 50,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "src/lib/key.ts",
+     344,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jose",
+   "case": "introduced",
+   "operations": 50,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tools/attw-check.js",
+     88,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jose",
+   "case": "introduced",
+   "operations": 50,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "src/jwks/remote.ts",
+     558,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "keycloak",
+   "case": "introduced",
+   "operations": 352,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "core/src/test/java/org/keycloak/mdoc/MdocCredentialCreationAndSigningTest.java",
+     213,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "keycloak",
+   "case": "introduced",
+   "operations": 352,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/base/src/test/java/org/keycloak/tests/forms/LoginSSLTest.java",
+     113,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "keycloak",
+   "case": "introduced",
+   "operations": 352,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "test-framework/core/src/main/java/org/keycloak/testframework/events/AdminEventsSupplier.java",
+     27,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "kubernetes",
+   "case": "introduced",
+   "operations": 223,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "staging/src/k8s.io/kubectl/pkg/util/i18n/translations/extract.py",
+     110,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "kubernetes",
+   "case": "introduced",
+   "operations": 223,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "hack/boilerplate/test/fail.py",
+     22,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "kubernetes",
+   "case": "introduced",
+   "operations": 223,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "test/images/node-perf/pytorch-wide-deep/train_wide_deep.py",
+     290,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "nextcloud",
+   "case": "introduced",
+   "operations": 259,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "apps/files_reminders/l10n/sk.js",
+     39,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "nextcloud",
+   "case": "introduced",
+   "operations": 259,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "lib/l10n/lo.js",
+     480,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "nextcloud",
+   "case": "introduced",
+   "operations": 259,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "apps/updatenotification/src/init.ts",
+     43,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "node-jsonwebtoken",
+   "case": "introduced",
+   "operations": 57,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "decode.js",
+     33,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "node-jsonwebtoken",
+   "case": "introduced",
+   "operations": 57,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "test/set_headers.tests.js",
+     21,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "node-jsonwebtoken",
+   "case": "introduced",
+   "operations": 57,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "test/issue_147.tests.js",
+     14,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "paramiko",
+   "case": "introduced",
+   "operations": 64,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "sites/www/conf.py",
+     33,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "paramiko",
+   "case": "introduced",
+   "operations": 64,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "paramiko/file.py",
+     533,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "paramiko",
+   "case": "introduced",
+   "operations": 64,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "paramiko/rsakey.py",
+     233,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "pyjwt",
+   "case": "introduced",
+   "operations": 101,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/test_api_jwt.py",
+     1257,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "pyjwt",
+   "case": "introduced",
+   "operations": 101,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/test_api_jws.py",
+     1323,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "pyjwt",
+   "case": "introduced",
+   "operations": 101,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/test_exceptions.py",
+     12,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "python-tuf",
+   "case": "introduced",
+   "operations": 1,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "examples/manual_repo/hashed_bin_delegation.py",
+     228,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "python-tuf",
+   "case": "introduced",
+   "operations": 1,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/simple_server.py",
+     23,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "python-tuf",
+   "case": "introduced",
+   "operations": 1,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/generated_data/__init__.py",
+     7,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "rails",
+   "case": "introduced",
+   "operations": 96,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "activerecord/lib/arel/nodes/infix_operation.rb",
+     105,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "rails",
+   "case": "introduced",
+   "operations": 96,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "railties/test/generators/scaffold_controller_generator_test.rb",
+     470,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "rails",
+   "case": "introduced",
+   "operations": 96,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "actioncable/lib/action_cable/subscription_adapter/subscriber_map.rb",
+     165,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "redis",
+   "case": "introduced",
+   "operations": 184,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "modules/vector-sets/examples/movies/insert.py",
+     62,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "redis",
+   "case": "introduced",
+   "operations": 184,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tools/array-bench.py",
+     436,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "redis",
+   "case": "introduced",
+   "operations": 184,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "modules/vector-sets/tests/rdb_params_count_cap.py",
+     64,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "requests",
+   "case": "introduced",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/test_packages.py",
+     18,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "requests",
+   "case": "introduced",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "setup.py",
+     14,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "requests",
+   "case": "introduced",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "src/requests/__init__.py",
+     224,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "ruby-jwt",
+   "case": "introduced",
+   "operations": 85,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "lib/jwt/encoded_token/signature_verifier.rb",
+     69,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "ruby-jwt",
+   "case": "introduced",
+   "operations": 85,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "spec/jwt/jwt_spec.rb",
+     1525,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "ruby-jwt",
+   "case": "introduced",
+   "operations": 85,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "spec/jwt/jwa/ps_spec.rb",
+     233,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "securesystemslib",
+   "case": "introduced",
+   "operations": 58,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "securesystemslib/_gpg/common.py",
+     881,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "securesystemslib",
+   "case": "introduced",
+   "operations": 58,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "securesystemslib/storage.py",
+     290,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "securesystemslib",
+   "case": "introduced",
+   "operations": 58,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "securesystemslib/signer/_signature.py",
+     107,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "spring-security",
+   "case": "introduced",
+   "operations": 222,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "acl/src/main/java/org/springframework/security/acls/domain/AclAuthorizationStrategyImpl.java",
+     174,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "spring-security",
+   "case": "introduced",
+   "operations": 222,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "test/src/test/java/org/springframework/security/test/web/servlet/response/SecurityMockMvcResultMatchersTests.java",
+     119,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "spring-security",
+   "case": "introduced",
+   "operations": 222,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "core/src/main/java/org/springframework/security/authentication/ott/package-info.java",
+     14,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "strapi",
+   "case": "introduced",
+   "operations": 40,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/api/tests/plugins/i18n/graphql.api-test.ts",
+     262,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "strapi",
+   "case": "introduced",
+   "operations": 40,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "packages/plugins/graphql/server/src/config/default-config.ts",
+     11,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "strapi",
+   "case": "introduced",
+   "operations": 40,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "tests/api/tests/core/upload/admin/file-upload-and-url-import.api-test.ts",
+     600,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "vault",
+   "case": "introduced",
+   "operations": 366,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "ui/tests/acceptance/enterprise-control-groups-test.js",
+     207,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "vault",
+   "case": "introduced",
+   "operations": 366,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "ui/tests/integration/components/upgrade-page-test.js",
+     52,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "vault",
+   "case": "introduced",
+   "operations": 366,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 1,
+   "introduced_at": [
+    [
+     "ui/lib/core/app/components/copy-secret-dropdown.js",
+     9,
+     "MD5"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "WordPress",
+   "case": "partial",
+   "operations": 141,
+   "expected": 4,
+   "found": 4,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 4
+  },
+  {
+   "repo": "caddy",
+   "case": "partial",
+   "operations": 25,
+   "expected": 3,
+   "found": 3,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 3
+  },
+  {
+   "repo": "django",
+   "case": "partial",
+   "operations": 35,
+   "expected": 3,
+   "found": 3,
+   "false": [],
+   "missed": [],
+   "introduced": 1,
+   "expected_introduced": 0,
+   "introduced_at": [
+    [
+     "tests/utils_tests/test_crypto.py",
+     45,
+     "SHA-1"
+    ]
+   ],
+   "deleted_verdicts": null,
+   "ok": false,
+   "kept": 4
+  },
+  {
+   "repo": "grpc",
+   "case": "partial",
+   "operations": 24,
+   "expected": 1,
+   "found": 1,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 1
+  },
+  {
+   "repo": "keycloak",
+   "case": "partial",
+   "operations": 352,
+   "expected": 3,
+   "found": 3,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 3
+  },
+  {
+   "repo": "kubernetes",
+   "case": "partial",
+   "operations": 223,
+   "expected": 9,
+   "found": 9,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 9
+  },
+  {
+   "repo": "nextcloud",
+   "case": "partial",
+   "operations": 259,
+   "expected": 54,
+   "found": 52,
+   "false": [],
+   "missed": [
+    [
+     "apps/dav/tests/unit/CalDAV/WebcalCaching/RefreshWebcalServiceTest.php",
+     465
+    ],
+    [
+     "lib/private/Collaboration/Reference/ReferenceManager.php",
+     180
+    ]
+   ],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": false,
+   "kept": 55
+  },
+  {
+   "repo": "phpseclib",
+   "case": "partial",
+   "operations": 297,
+   "expected": 4,
+   "found": 4,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 4
+  },
+  {
+   "repo": "rails",
+   "case": "partial",
+   "operations": 96,
+   "expected": 37,
+   "found": 37,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 37
+  },
+  {
+   "repo": "redis",
+   "case": "partial",
+   "operations": 184,
+   "expected": 5,
+   "found": 5,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 5
+  },
+  {
+   "repo": "ruby-jwt",
+   "case": "partial",
+   "operations": 85,
+   "expected": 1,
+   "found": 1,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 1
+  },
+  {
+   "repo": "spring-security",
+   "case": "partial",
+   "operations": 222,
+   "expected": 1,
+   "found": 1,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 2
+  },
+  {
+   "repo": "strapi",
+   "case": "partial",
+   "operations": 40,
+   "expected": 2,
+   "found": 2,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 3
+  },
+  {
+   "repo": "vault",
+   "case": "partial",
+   "operations": 366,
+   "expected": 7,
+   "found": 7,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true,
+   "kept": 7
+  },
+  {
+   "repo": "WordPress",
+   "case": "same",
+   "operations": 141,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "age",
+   "case": "same",
+   "operations": 26,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "caddy",
+   "case": "same",
+   "operations": 25,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "commons-codec",
+   "case": "same",
+   "operations": 108,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "curl",
+   "case": "same",
+   "operations": 72,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "devise",
+   "case": "same",
+   "operations": 0,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "django",
+   "case": "same",
+   "operations": 35,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "express",
+   "case": "same",
+   "operations": 0,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "golang-jwt",
+   "case": "same",
+   "operations": 8,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "grpc",
+   "case": "same",
+   "operations": 24,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "itsdangerous",
+   "case": "same",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jellyfin",
+   "case": "same",
+   "operations": 7,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jjwt",
+   "case": "same",
+   "operations": 3,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jose",
+   "case": "same",
+   "operations": 50,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "jwt-dotnet",
+   "case": "same",
+   "operations": 28,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "keycloak",
+   "case": "same",
+   "operations": 352,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "kubernetes",
+   "case": "same",
+   "operations": 223,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "nextcloud",
+   "case": "same",
+   "operations": 259,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "node-jsonwebtoken",
+   "case": "same",
+   "operations": 57,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "paramiko",
+   "case": "same",
+   "operations": 64,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "php-jwt",
+   "case": "same",
+   "operations": 6,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "phpseclib",
+   "case": "same",
+   "operations": 297,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "pyjwt",
+   "case": "same",
+   "operations": 101,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "python-tuf",
+   "case": "same",
+   "operations": 1,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "rails",
+   "case": "same",
+   "operations": 96,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "redis",
+   "case": "same",
+   "operations": 184,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "requests",
+   "case": "same",
+   "operations": 4,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "ruby-jwt",
+   "case": "same",
+   "operations": 85,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "securesystemslib",
+   "case": "same",
+   "operations": 58,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "spring-security",
+   "case": "same",
+   "operations": 222,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "strapi",
+   "case": "same",
+   "operations": 40,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  },
+  {
+   "repo": "vault",
+   "case": "same",
+   "operations": 366,
+   "expected": 0,
+   "found": 0,
+   "false": [],
+   "missed": [],
+   "introduced": 0,
+   "expected_introduced": 0,
+   "introduced_at": [],
+   "deleted_verdicts": null,
+   "ok": true
+  }
+ ]
+}

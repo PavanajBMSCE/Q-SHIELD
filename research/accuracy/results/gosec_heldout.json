@@ -1,0 +1,590 @@
+{
+ "tool": "gosec",
+ "backend": null,
+ "split": "heldout",
+ "seconds": 4.127,
+ "weak": {
+  "all": {
+   "n": 14,
+   "tp": 2,
+   "fp": 4,
+   "fn": 6,
+   "tn": 2,
+   "precision": 0.3333,
+   "recall": 0.25,
+   "f1": 0.2857,
+   "fpr": 0.6667,
+   "fnr": 0.75,
+   "precision_ci95": [
+    0.0968,
+    0.7
+   ],
+   "recall_ci95": [
+    0.0715,
+    0.5907
+   ],
+   "fpr_ci95": [
+    0.3,
+    0.9032
+   ]
+  },
+  "dataset:semgrep": {
+   "n": 14,
+   "tp": 2,
+   "fp": 4,
+   "fn": 6,
+   "tn": 2,
+   "precision": 0.3333,
+   "recall": 0.25,
+   "f1": 0.2857,
+   "fpr": 0.6667,
+   "fnr": 0.75,
+   "precision_ci95": [
+    0.0968,
+    0.7
+   ],
+   "recall_ci95": [
+    0.0715,
+    0.5907
+   ],
+   "fpr_ci95": [
+    0.3,
+    0.9032
+   ]
+  },
+  "lang:go": {
+   "n": 14,
+   "tp": 2,
+   "fp": 4,
+   "fn": 6,
+   "tn": 2,
+   "precision": 0.3333,
+   "recall": 0.25,
+   "f1": 0.2857,
+   "fpr": 0.6667,
+   "fnr": 0.75,
+   "precision_ci95": [
+    0.0968,
+    0.7
+   ],
+   "recall_ci95": [
+    0.0715,
+    0.5907
+   ],
+   "fpr_ci95": [
+    0.3,
+    0.9032
+   ]
+  }
+ },
+ "inventory_line_recall": {
+  "all": {
+   "found": 0,
+   "n": 50,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0713
+   ]
+  },
+  "family:AES": {
+   "found": 0,
+   "n": 5,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.4345
+   ]
+  },
+  "family:DSA": {
+   "found": 0,
+   "n": 3,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.5615
+   ]
+  },
+  "family:ECC": {
+   "found": 0,
+   "n": 20,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.1611
+   ]
+  },
+  "family:MD5": {
+   "found": 0,
+   "n": 2,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "family:ML-KEM": {
+   "found": 0,
+   "n": 2,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "family:RC4": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:RSA": {
+   "found": 0,
+   "n": 5,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.4345
+   ]
+  },
+  "family:SHA-1": {
+   "found": 0,
+   "n": 2,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "family:SHA-256": {
+   "found": 0,
+   "n": 6,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.3903
+   ]
+  },
+  "family:SHA-384": {
+   "found": 0,
+   "n": 2,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "family:SHA-512": {
+   "found": 0,
+   "n": 2,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "lang:go": {
+   "found": 0,
+   "n": 50,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0713
+   ]
+  }
+ },
+ "inventory_file_family": {
+  "truth": 22,
+  "reported": 0,
+  "matched": 0,
+  "recall": 0.0,
+  "precision_lower_bound": 0.0
+ },
+ "errors": [
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L20",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 62,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 49,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 43,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 25,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L25",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 62,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 49,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 43,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 25,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L43",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 62,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 49,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 43,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 25,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L49",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 62,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 49,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 43,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 25,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/bad_imports.go#L62",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 62,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 49,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 43,
+     "algorithm": "G401",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    },
+    {
+     "line": 25,
+     "algorithm": "G405",
+     "weak": true,
+     "why": "Use of weak cryptographic primitive"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/sha224-hash.go#L22",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/sha224-hash.go#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/sha224-hash.go#L37",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/sha224-hash.go#L42",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/use_of_weak_rsa_key.go#L21",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 14,
+     "algorithm": "G403",
+     "weak": true,
+     "why": "RSA keys should be at least 2048 bits"
+    }
+   ]
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoAESGCMEncryptTestFile.go#L15@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoAESGCMWithNonceSizeTestFile.go#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoAESGCMWithNonceSizeTestFile.go#L30@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoAESTestFile.go#L18@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoDSATestFile.go#L23@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoDSATestFile.go#L30@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoDSATestFile.go#L36@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDHTestFile.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDHTestFile.go#L22@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDHTestFile.go#L34@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDSASignASN1TestFile.go#L11@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDSASignASN1TestFile.go#L14@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoEd25519TestFile.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoEd25519TestFile.go#L17@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoEd25519VerifyTestFile.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoEd25519VerifyTestFile.go#L18@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoHKDFTestFile.go#L14@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoMD5TestFile.go#L9@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoMD5TestFile.go#L15@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoMLKEM1024TestFile.go#L9@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoMLKEMNewDecapsulationKeyTestFile.go#L10@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRC4TestFile.go#L11@RC4",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAEncryptPKCS1v15TestFile.go#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAEncryptPKCS1v15TestFile.go#L18@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAMixedUseTestFile.go#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAMixedUseTestFile.go#L14@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAMixedUseTestFile.go#L15@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA1TestFile.go#L9@SHA-1",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA1TestFile.go#L15@SHA-1",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L10@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L22@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L31@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L35@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L41@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA512TestFile.go#L10@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA512TestFile.go#L16@SHA-384",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA512TestFile.go#L22@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA512TestFile.go#L26@SHA-384",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L14@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L16@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L17@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L18@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/ReceiverIsolation.go#L43@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L12@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L18@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L24@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L31@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L41@ECC",
+   "type": "INV_MISS"
+  }
+ ]
+}

@@ -1,0 +1,467 @@
+{
+ "tool": "qshield",
+ "backend": "../../backend",
+ "split": "heldout",
+ "seconds": 0.104,
+ "weak": {
+  "all": {
+   "n": 175,
+   "tp": 40,
+   "fp": 11,
+   "fn": 9,
+   "tn": 115,
+   "precision": 0.7843,
+   "recall": 0.8163,
+   "f1": 0.8,
+   "fpr": 0.0873,
+   "fnr": 0.1837,
+   "precision_ci95": [
+    0.6537,
+    0.8751
+   ],
+   "recall_ci95": [
+    0.6864,
+    0.9002
+   ],
+   "fpr_ci95": [
+    0.0494,
+    0.1496
+   ]
+  },
+  "dataset:executed-gitea": {
+   "n": 30,
+   "tp": 6,
+   "fp": 0,
+   "fn": 6,
+   "tn": 18,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6667,
+   "fpr": 0.0,
+   "fnr": 0.5,
+   "precision_ci95": [
+    0.6097,
+    1
+   ],
+   "recall_ci95": [
+    0.2538,
+    0.7462
+   ],
+   "fpr_ci95": [
+    0,
+    0.1759
+   ]
+  },
+  "dataset:executed-node": {
+   "n": 25,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "tn": 23,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.6576
+   ],
+   "fpr_ci95": [
+    0,
+    0.1431
+   ]
+  },
+  "dataset:executed-openssl": {
+   "n": 28,
+   "tp": 2,
+   "fp": 10,
+   "fn": 0,
+   "tn": 16,
+   "precision": 0.1667,
+   "recall": 1.0,
+   "f1": 0.2857,
+   "fpr": 0.3846,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.047,
+    0.448
+   ],
+   "recall_ci95": [
+    0.3424,
+    1
+   ],
+   "fpr_ci95": [
+    0.2243,
+    0.5747
+   ]
+  },
+  "dataset:executed-registry": {
+   "n": 19,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "tn": 16,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.4385,
+    1
+   ],
+   "recall_ci95": [
+    0.4385,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.1936
+   ]
+  },
+  "dataset:executed-tomcat": {
+   "n": 28,
+   "tp": 11,
+   "fp": 1,
+   "fn": 1,
+   "tn": 15,
+   "precision": 0.9167,
+   "recall": 0.9167,
+   "f1": 0.9167,
+   "fpr": 0.0625,
+   "fnr": 0.0833,
+   "precision_ci95": [
+    0.6461,
+    0.9851
+   ],
+   "recall_ci95": [
+    0.6461,
+    0.9851
+   ],
+   "fpr_ci95": [
+    0.0111,
+    0.2833
+   ]
+  },
+  "dataset:executed-traefik": {
+   "n": 45,
+   "tp": 18,
+   "fp": 0,
+   "fn": 0,
+   "tn": 27,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.8241,
+    1
+   ],
+   "recall_ci95": [
+    0.8241,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.1246
+   ]
+  },
+  "lang:env": {
+   "n": 44,
+   "tp": 3,
+   "fp": 0,
+   "fn": 2,
+   "tn": 39,
+   "precision": 1.0,
+   "recall": 0.6,
+   "f1": 0.75,
+   "fpr": 0.0,
+   "fnr": 0.4,
+   "precision_ci95": [
+    0.4385,
+    1
+   ],
+   "recall_ci95": [
+    0.2307,
+    0.8824
+   ],
+   "fpr_ci95": [
+    0,
+    0.0897
+   ]
+  },
+  "lang:ini": {
+   "n": 58,
+   "tp": 8,
+   "fp": 10,
+   "fn": 6,
+   "tn": 34,
+   "precision": 0.4444,
+   "recall": 0.5714,
+   "f1": 0.5,
+   "fpr": 0.2273,
+   "fnr": 0.4286,
+   "precision_ci95": [
+    0.2456,
+    0.6628
+   ],
+   "recall_ci95": [
+    0.3259,
+    0.7862
+   ],
+   "fpr_ci95": [
+    0.1284,
+    0.3699
+   ]
+  },
+  "lang:toml": {
+   "n": 45,
+   "tp": 18,
+   "fp": 0,
+   "fn": 0,
+   "tn": 27,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.8241,
+    1
+   ],
+   "recall_ci95": [
+    0.8241,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.1246
+   ]
+  },
+  "lang:xml": {
+   "n": 28,
+   "tp": 11,
+   "fp": 1,
+   "fn": 1,
+   "tn": 15,
+   "precision": 0.9167,
+   "recall": 0.9167,
+   "f1": 0.9167,
+   "fpr": 0.0625,
+   "fnr": 0.0833,
+   "precision_ci95": [
+    0.6461,
+    0.9851
+   ],
+   "recall_ci95": [
+    0.6461,
+    0.9851
+   ],
+   "fpr_ci95": [
+    0.0111,
+    0.2833
+   ]
+  }
+ },
+ "inventory_line_recall": {},
+ "inventory_file_family": {
+  "truth": 0,
+  "reported": 0,
+  "matched": 0,
+  "recall": 0.0,
+  "precision_lower_bound": 0.0
+ },
+ "errors": [
+  {
+   "id": "executed:gitea/064/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/067/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/074/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/075/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/076/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/078/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:openssl/080/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLSV1 enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/083/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLSV1 enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/084/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLSV1.1 enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/087/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLSV1.1 enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/090/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 11,
+     "start": 11,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "@SECLEVEL=0 accepts keys below 112-bit strength and SHA-1 signatures"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/094/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 11,
+     "start": 11,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "@SECLEVEL=0 accepts keys below 112-bit strength and SHA-1 signatures"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/099/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "cipher list ALL includes unauthenticated suites"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/101/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "cipher list enables 3DES"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/102/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "cipher list enables 3DES"
+    }
+   ]
+  },
+  {
+   "id": "executed:openssl/106/openssl.cnf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 10,
+     "start": 10,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "TLS cipher suite uses DES"
+    }
+   ]
+  },
+  {
+   "id": "executed:node/131/server.env",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:node/135/server.env",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/170/server.xml",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 5,
+     "start": 5,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol SSLV2 enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "executed:tomcat/177/server.xml",
+   "type": "FN",
+   "findings": []
+  }
+ ]
+}

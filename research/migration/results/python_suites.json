@@ -1,0 +1,1233 @@
+{
+ "paramiko-before": {
+  "counts": {
+   "passed": 541,
+   "skipped": 18
+  },
+  "not_passed": {},
+  "passed": 541
+ },
+ "paramiko-coexist": {
+  "counts": {
+   "passed": 540,
+   "skipped": 18,
+   "failed": 1
+  },
+  "not_passed": {
+   "tests/test_transport.py::TestExtInfo::test_ext_info_handshake_exposed_in_client_kexinit": {
+    "outcome": "failed",
+    "why": "AssertionError: assert {'server-sig-...rsa-sha2-256'} == {'server-sig-...rsa-sha2-256'}"
+   }
+  },
+  "passed": 540
+ },
+ "paramiko-pqc-only": {
+  "counts": {
+   "passed": 408,
+   "error": 48,
+   "failed": 86,
+   "skipped": 17
+  },
+  "not_passed": {
+   "tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/pkey.py::PKey_::from_type_string::accepts_passphrase[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/pkey.py::PKey_::from_path::loads_from_Path[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/pkey.py::PKey_::fingerprint[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/pkey.py::PKey_::algorithm_name[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ssh-rsa]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:+VdI/...3xd+qyvbNI34c' == 'SHA256:OhNL3...D4djEE7Co0Yng'"
+   },
+   "tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/pkey.py::PKey_::from_type_string::accepts_passphrase[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/pkey.py::PKey_::from_path::loads_from_Path[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/pkey.py::PKey_::fingerprint[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/pkey.py::PKey_::algorithm_name[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[rsa-sha2-512]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:STZ9G...IkxXytCJ3LGWk' == 'SHA256:44W6x...uGz+vQ9OQ+Eaw'"
+   },
+   "tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/pkey.py::PKey_::from_type_string::accepts_passphrase[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/pkey.py::PKey_::from_path::loads_from_Path[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/pkey.py::PKey_::fingerprint[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/pkey.py::PKey_::algorithm_name[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ssh-ed25519]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:LeFRF...CM6jfHH/7A6yk' == 'SHA256:J6VES...mOy2TqkMLO4ow'"
+   },
+   "tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/pkey.py::PKey_::from_type_string::accepts_passphrase[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/pkey.py::PKey_::from_path::loads_from_Path[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/pkey.py::PKey_::fingerprint[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/pkey.py::PKey_::algorithm_name[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ecdsa-sha2-nistp256]": {
+    "outcome": "error",
+    "why": "AssertionError: assert 'SHA256:QpJ5o...6ERUF6lkNZfyo' == 'SHA256:BrQG0.../pUHl3wWM26Yg'"
+   },
+   "tests/agent.py::AgentKey_::signing_data[algo=default-flag=0-cert=True]": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/agent.py::AgentKey_::signing_data[algo=rsa-sha2-256-flag=2-cert=True]": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/agent.py::AgentKey_::signing_data[algo=rsa-sha2-512-flag=4-cert=True]": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/agent.py::AgentKey_::signing_data[algo=rsa-sha2-256-cert-v01@openssh.com-flag=2-cert=True]": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/agent.py::AgentKey_::signing_data[algo=rsa-sha2-512-cert-v01@openssh.com-flag=4-cert=True]": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/auth.py::SHA2SignaturePubkeys::pubkey_auth_honors_disabled_algorithms": {
+    "outcome": "failed",
+    "why": "assert False"
+   },
+   "tests/auth.py::SHA2SignaturePubkeys::first_client_preferred_algo_used_when_no_server_sig_algs": {
+    "outcome": "failed",
+    "why": "assert not True"
+   },
+   "tests/auth.py::SHA2SignaturePubkeys::sha2_512": {
+    "outcome": "failed",
+    "why": "AttributeError: 'Transport' object has no attribute '_agreed_pubkey_algorithm'"
+   },
+   "tests/auth.py::SHA2SignaturePubkeys::sha2_256": {
+    "outcome": "failed",
+    "why": "AttributeError: 'Transport' object has no attribute '_agreed_pubkey_algorithm'"
+   },
+   "tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_shows_pkey_repr": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'InMemoryPriv...6jfHH/7A6yk))' == 'InMemoryPriv...y2TqkMLO4ow))'"
+   },
+   "tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_appends_agent_flag_when_AgentKey": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'InMemoryPriv...6yk)) [agent]' == 'InMemoryPriv...4ow)) [agent]'"
+   },
+   "tests/pkey.py::PKey_::from_path::expands_user": {
+    "outcome": "failed",
+    "why": "FileNotFoundError: [Errno 2] No such file or directory: 'whatever'"
+   },
+   "tests/pkey.py::PKey_::from_path::raises_UnknownKeyType_for_unknown_types": {
+    "outcome": "failed",
+    "why": "Failed: DID NOT RAISE <class 'paramiko.pkey.UnknownKeyType'>"
+   },
+   "tests/pkey.py::PKey_::from_path::leaves_cryptography_exceptions_untouched": {
+    "outcome": "failed",
+    "why": "Failed: DID NOT RAISE <class 'ValueError'>"
+   },
+   "tests/pkey.py::PKey_::from_path::automatically_loads_certificates::existing_cert_loaded_when_given_key_path": {
+    "outcome": "failed",
+    "why": "assert None is not None"
+   },
+   "tests/pkey.py::PKey_::from_path::automatically_loads_certificates::can_be_given_cert_path_instead": {
+    "outcome": "failed",
+    "why": "assert None is not None"
+   },
+   "tests/pkey.py::PKey_::load_certificate::rsa_public_cert_blobs": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'rsa-sha2-256' == 'ssh-mldsa44-ed25519'"
+   },
+   "tests/pkey.py::PKey_::load_certificate::loading_cert_of_different_type_from_key_raises_ValueError": {
+    "outcome": "failed",
+    "why": "AssertionError: Regex pattern did not match."
+   },
+   "tests/pkey.py::PKey_::identifiers_classmethods::rsa_is_all_combos_of_cert_and_sha_type": {
+    "outcome": "failed",
+    "why": "AssertionError: assert ['ssh-mldsa44-ed25519'] == ['rsa-sha2-25...@openssh.com']"
+   },
+   "tests/pkey.py::PKey_::identifiers_classmethods::ed25519_is_protocol_name": {
+    "outcome": "failed",
+    "why": "AssertionError: assert ['ssh-mldsa44-ed25519'] == ['ssh-ed25519']"
+   },
+   "tests/pkey.py::PKey_::identifiers_classmethods::ecdsa_is_all_curve_names": {
+    "outcome": "failed",
+    "why": "AssertionError: assert ['ssh-mldsa44-ed25519'] == ['ecdsa-sha2-...ha2-nistp521']"
+   },
+   "tests/pkey.py::PKey_::write_private_key_and_file::uses_private_key_property[rsa.key-RSAPrivateKey]": {
+    "outcome": "failed",
+    "why": "AssertionError: assert False"
+   },
+   "tests/pkey.py::PKey_::write_private_key_and_file::uses_private_key_property[ecdsa-256.key-EllipticCurvePrivateKey]": {
+    "outcome": "failed",
+    "why": "AssertionError: assert False"
+   },
+   "tests/pkey.py::PKey_::write_private_key_and_file::can_write_multiple_formats[key_format0-Substitute-key_kwargs0-RSA]": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'BEGIN RSA PRIVATE KEY' in '-----BEGIN OPENSSH PRIVATE KEY-----\\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAFWwAAABNzc2gtbW\\nxkc2E0NC...G5xbn6ZgsjVavKyYP+4Uzv2gQVq\\nLO/9f/jZepD0fiQbLurw8E/1xvsEjRWU2rC39/OM"
+   },
+   "tests/pkey.py::PKey_::write_private_key_and_file::can_write_multiple_formats[key_format0-Substitute-key_kwargs1-EC]": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'BEGIN EC PRIVATE KEY' in '-----BEGIN OPENSSH PRIVATE KEY-----\\nb3BlbnNzaC1rZXktdjEAAAAABG5vbmUAAAAEbm9uZQAAAAAAAAABAAAFWwAAABNzc2gtbW\\nxkc2E0NC...yBsLTEfu4qNPN2u1DbdS2v2QNS8\\ntOE/8XCmxPIGSvuAs/Px2lKONbntbnmGyCpOk8UgA"
+   },
+   "tests/pkey.py::Ed25519Key_::has_non_excepting_repr_during_load_errors": {
+    "outcome": "failed",
+    "why": "AssertionError: Regex pattern did not match."
+   },
+   "tests/test_client.py::SSHClientTest::test_auto_add_policy": {
+    "outcome": "failed",
+    "why": "AssertionError: PKey([14 chars]its=512, fp=SHA256:QpJ5o8umEDHsN5UZkCLHQjhV34x3KR6ERUF6lkNZfyo) != PKey([14 chars]its=512, fp=SHA256:+VdI/u3a9sm9qKFRfmzbAEPtf66H0C3xd+qyvbNI34c)"
+   },
+   "tests/test_client.py::SSHClientTest::test_certs_allowed_as_key_filename_values": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/test_client.py::SSHClientTest::test_certs_implicitly_loaded_alongside_key_filename_keys": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/test_client.py::SSHClientTest::test_client_ecdsa": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ecdsa-sha2-nistp256-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/test_client.py::SSHClientTest::test_client_ed25519": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-ed25519-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/test_client.py::SSHClientTest::test_client_rsa": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/test_client.py::SSHClientTest::test_host_key_negotiation_3": {
+    "outcome": "failed",
+    "why": "paramiko.ssh_exception.BadHostKeyException: Host key for server '127.0.0.1' does not match: got 'AAAAE3NzaC1tbGRzYTQ0LWVkMjU1MTkAAAVAqydT4vw92KD7xkSVN3+IF0hu3BFnZYI2BLFkHXE7v1mPmupjHud6hY8bM/DdjXh7koOWE+/v/HKM2cnajnosjkyX7fQs+BA0viGP3UXYNBJ"
+   },
+   "tests/test_client.py::SSHClientTest::test_multiple_key_files": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/test_client.py::SSHClientTest::test_multiple_key_files_failure": {
+    "outcome": "failed",
+    "why": "ValueError: PublicBlob type ssh-rsa-cert-v01@openssh.com incompatible with key type ssh-mldsa44-ed25519"
+   },
+   "tests/test_client.py::SSHClientTest::test_save_host_keys": {
+    "outcome": "failed",
+    "why": "KeyError: 'ssh-rsa'"
+   },
+   "tests/test_client.py::PasswordPassphraseTests::test_passphrase_kwarg_used_for_key_passphrase": {
+    "outcome": "failed",
+    "why": "paramiko.ssh_exception.AuthenticationException: Authentication failed."
+   },
+   "tests/test_client.py::PasswordPassphraseTests::test_password_kwarg_used_for_passphrase_when_no_passphrase_kwarg_given": {
+    "outcome": "failed",
+    "why": "paramiko.ssh_exception.AuthenticationException: Authentication failed."
+   },
+   "tests/test_hostkeys.py::HostKeysTest::test_add": {
+    "outcome": "failed",
+    "why": "paramiko.ssh_exception.SSHException: Invalid key"
+   },
+   "tests/test_hostkeys.py::HostKeysTest::test_delitem": {
+    "outcome": "failed",
+    "why": "KeyError: 'happy.example.com'"
+   },
+   "tests/test_hostkeys.py::HostKeysTest::test_dict": {
+    "outcome": "failed",
+    "why": "AssertionError: False is not true"
+   },
+   "tests/test_hostkeys.py::HostKeysTest::test_dict_set": {
+    "outcome": "failed",
+    "why": "paramiko.ssh_exception.SSHException: Invalid key"
+   },
+   "tests/test_hostkeys.py::HostKeysTest::test_entry_delitem": {
+    "outcome": "failed",
+    "why": "KeyError: 'happy.example.com'"
+   },
+   "tests/test_hostkeys.py::HostKeysTest::test_load": {
+    "outcome": "failed",
+    "why": "assert 0 == 4"
+   },
+   "tests/test_hostkeys.py::HostKeysTabsTest::test_add": {
+    "outcome": "failed",
+    "why": "paramiko.ssh_exception.SSHException: Invalid key"
+   },
+   "tests/test_hostkeys.py::HostKeysTabsTest::test_delitem": {
+    "outcome": "failed",
+    "why": "KeyError: 'happy.example.com'"
+   },
+   "tests/test_hostkeys.py::HostKeysTabsTest::test_dict": {
+    "outcome": "failed",
+    "why": "AssertionError: False is not true"
+   },
+   "tests/test_hostkeys.py::HostKeysTabsTest::test_dict_set": {
+    "outcome": "failed",
+    "why": "paramiko.ssh_exception.SSHException: Invalid key"
+   },
+   "tests/test_hostkeys.py::HostKeysTabsTest::test_entry_delitem": {
+    "outcome": "failed",
+    "why": "KeyError: 'happy.example.com'"
+   },
+   "tests/test_hostkeys.py::HostKeysTabsTest::test_load": {
+    "outcome": "failed",
+    "why": "assert 0 == 4"
+   },
+   "tests/test_pkey.py::KeyTest::test_generate_ecdsa": {
+    "outcome": "failed",
+    "why": "AssertionError: 512 != 256"
+   },
+   "tests/test_pkey.py::KeyTest::test_keyfile_is_actually_encrypted": {
+    "outcome": "failed",
+    "why": "AssertionError: '-----BEGIN OPENSSH PRIVATE KEY-----' != '-----BEGIN RSA PRIVATE KEY-----'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_ecdsa_256": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp256' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_ecdsa_384": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp384' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_ecdsa_521": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp521' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_ecdsa_password_256": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp256' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_ecdsa_password_384": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp384' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_ecdsa_password_521": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp521' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_ecdsa_transmutes_crypto_exceptions": {
+    "outcome": "failed",
+    "why": "Failed: DID NOT RAISE <class 'paramiko.ssh_exception.SSHException'>"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_openssh_format_EC_key": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp384' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_openssh_format_RSA_key": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ssh-rsa' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_rsa": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ssh-rsa' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_rsa_password": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ssh-rsa' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_load_rsa_transmutes_crypto_exceptions": {
+    "outcome": "failed",
+    "why": "Failed: DID NOT RAISE <class 'paramiko.ssh_exception.SSHException'>"
+   },
+   "tests/test_pkey.py::KeyTest::test_loading_empty_keys_errors_usefully": {
+    "outcome": "failed",
+    "why": "Failed: DID NOT RAISE <class 'paramiko.ssh_exception.SSHException'>"
+   },
+   "tests/test_pkey.py::KeyTest::test_loading_openssh_RSA_keys_uses_correct_p_q": {
+    "outcome": "failed",
+    "why": "TypeError: 'NoneType' object is not subscriptable"
+   },
+   "tests/test_pkey.py::KeyTest::test_new_keyfiles_avoid_descriptor_race_integration": {
+    "outcome": "failed",
+    "why": "assert PKey(alg=MLDSA44, bits=512, fp=SHA256:Ir37s+2A1Q5D5oIO9cARhDhOx5jRBfgKt2agLYibJsI) == PKey(alg=MLDSA44, bits=512, fp=SHA256:63h8jzz8iVrqCZIx7P7baJ2qRXhNm/4r3OJSa7wfHFc)"
+   },
+   "tests/test_pkey.py::KeyTest::test_salt_size": {
+    "outcome": "failed",
+    "why": "AssertionError: '-----BEGIN OPENSSH PRIVATE KEY-----' != '-----BEGIN RSA PRIVATE KEY-----'"
+   },
+   "tests/test_pkey.py::KeyTest::test_sign_and_verify_rsa_sha2_256": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'ssh-mldsa44-ed25519' == 'rsa-sha2-256'"
+   },
+   "tests/test_pkey.py::KeyTest::test_sign_and_verify_rsa_sha2_512": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'ssh-mldsa44-ed25519' == 'rsa-sha2-512'"
+   },
+   "tests/test_pkey.py::KeyTest::test_sign_ecdsa_256": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp256' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_sign_ecdsa_384": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp384' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_sign_ecdsa_521": {
+    "outcome": "failed",
+    "why": "AssertionError: 'ecdsa-sha2-nistp521' != 'ssh-mldsa44-ed25519'"
+   },
+   "tests/test_pkey.py::KeyTest::test_stringification": {
+    "outcome": "failed",
+    "why": "AssertionError: 'PKey(alg=MLDSA44, bits=512, fp=SHA256:+Vd[37 chars]34c)' != '\\x00\\x00\\x00\\x07ssh-rsa\\x00\\x00\\x00\\x01#\\[121 chars]\\x1f'"
+   },
+   "tests/test_sftp.py::TestSFTP::test_check": {
+    "outcome": "failed",
+    "why": "OSError: No supported hash types found"
+   },
+   "tests/test_transport.py::TransportTest::test_compute_key": {
+    "outcome": "failed",
+    "why": "AssertionError: b'207E66594CA87C44ECCBA3B3CD39FDDB378E6FDB0F97C54B2AA0CFBF900CD995' != b'4848478A430A74EC8FCA6F46971E980B5A067EF849DA2A3181241CEF898D1CEA'"
+   },
+   "tests/test_transport.py::TransportTest::test_special": {
+    "outcome": "failed",
+    "why": "ValueError: unknown cipher"
+   },
+   "tests/test_transport.py::ServiceRequestingTransportTest::test_compute_key": {
+    "outcome": "failed",
+    "why": "AssertionError: b'207E66594CA87C44ECCBA3B3CD39FDDB378E6FDB0F97C54B2AA0CFBF900CD995' != b'4848478A430A74EC8FCA6F46971E980B5A067EF849DA2A3181241CEF898D1CEA'"
+   },
+   "tests/test_transport.py::ServiceRequestingTransportTest::test_special": {
+    "outcome": "failed",
+    "why": "ValueError: unknown cipher"
+   },
+   "tests/test_transport.py::AlgorithmDisablingTests::test_preferred_lists_filter_disabled_algorithms": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'hmac-md5' in ('hmac-sha2-256', 'hmac-sha2-512', 'hmac-sha2-256-etm@openssh.com', 'hmac-sha2-512-etm@openssh.com')"
+   },
+   "tests/test_transport.py::TestSHA2SignatureKeyExchange::test_explicit_client_hostkey_not_limited": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'ssh-mldsa44-ed25519' == 'rsa-sha2-512'"
+   },
+   "tests/test_transport.py::TestSHA2SignatureKeyExchange::test_kex_with_sha2_256": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'ssh-mldsa44-ed25519' == 'rsa-sha2-256'"
+   },
+   "tests/test_transport.py::TestSHA2SignatureKeyExchange::test_kex_with_sha2_512": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'ssh-mldsa44-ed25519' == 'rsa-sha2-512'"
+   },
+   "tests/test_transport.py::TestExtInfo::test_client_uses_server_sig_algs_for_pubkey_auth": {
+    "outcome": "failed",
+    "why": "AttributeError: 'Transport' object has no attribute '_agreed_pubkey_algorithm'"
+   },
+   "tests/test_transport.py::TestExtInfo::test_ext_info_handshake_exposed_in_client_kexinit": {
+    "outcome": "failed",
+    "why": "AssertionError: assert {'server-sig-...sa44-ed25519'} == {'server-sig-...rsa-sha2-256'}"
+   },
+   "tests/test_util.py::UtilTest::test_host_keys": {
+    "outcome": "failed",
+    "why": "assert 2 == 0"
+   }
+  },
+  "passed": 408
+ },
+ "pyjwt-before": {
+  "counts": {
+   "passed": 471,
+   "skipped": 4
+  },
+  "not_passed": {},
+  "passed": 471
+ },
+ "pyjwt-coexist": {
+  "counts": {
+   "passed": 471,
+   "skipped": 4
+  },
+  "not_passed": {},
+  "passed": 471
+ },
+ "pyjwt-pqc-only": {
+  "counts": {
+   "failed": 159,
+   "passed": 312,
+   "skipped": 4
+  },
+  "not_passed": {
+   "tests/test_advisory.py::TestAdvisory::test_ghsa_ffqj_6fqr_9h24": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidAlgorithmError: The specified alg value is not allowed"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_hmac_prepare_key_rejects_der_public_key[SubjectPublicKeyInfo]": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_hmac_prepare_key_rejects_der_public_key[PKCS1]": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_should_parse_pem_public_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_should_accept_pem_private_key_bytes": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_should_accept_unicode_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_should_reject_non_string_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_verify_should_return_false_if_signature_invalid": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_jwk_public_and_private_keys_should_parse_and_verify": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_jwk_fails_on_invalid_json": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_private_key_to_jwk_works_with_from_jwk": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_public_key_to_jwk_works_with_from_jwk": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_to_jwk_returns_correct_values_for_public_key[False]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_to_jwk_returns_correct_values_for_public_key[True]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_to_jwk_returns_correct_values_for_private_key[False]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_to_jwk_returns_correct_values_for_private_key[True]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_to_jwk_raises_exception_on_invalid_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_to_jwk_with_valid_curves[False]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_to_jwk_with_valid_curves[True]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_to_jwk_with_invalid_curve": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_jwk_public_and_private_keys_should_parse_and_verify": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_private_key_to_jwk_works_with_from_jwk": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_public_key_to_jwk_works_with_from_jwk": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_jwk_private_key_with_other_primes_is_invalid": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_jwk_private_key_with_missing_values_is_invalid": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_jwk_private_key_can_recover_prime_factors": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_jwk_private_key_with_missing_required_values_is_invalid": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_jwk_raises_exception_if_not_a_valid_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_to_jwk_returns_correct_values_for_public_key[False]": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_to_jwk_returns_correct_values_for_public_key[True]": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_to_jwk_returns_correct_values_for_private_key[False]": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_to_jwk_returns_correct_values_for_private_key[True]": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_to_jwk_raises_exception_on_invalid_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_from_jwk_raises_exception_on_invalid_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_should_reject_non_string_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_should_accept_pem_private_key_bytes": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_should_accept_ssh_public_key_bytes": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_verify_should_return_false_if_signature_invalid": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_verify_should_return_false_if_signature_wrong_length": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_ec_should_throw_exception_on_wrong_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_pss_sign_then_verify_should_return_true": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAPSSAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithms::test_rsa_pss_verify_should_return_false_if_signature_invalid": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAPSSAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithmsRFC7520::test_rsa_verify_should_return_true_for_test_vector": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithmsRFC7520::test_rsapss_verify_should_return_true_for_test_vector": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAPSSAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestAlgorithmsRFC7520::test_ec_verify_should_return_true_for_test_vector": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_inconsistent_private_key[False-Ed25519]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_inconsistent_private_key[False-Ed448]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_inconsistent_private_key[True-Ed25519]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_inconsistent_private_key[True-Ed448]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_private_key_with_invalid_public_length[0-Ed25519]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_private_key_with_invalid_public_length[0-Ed448]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_private_key_with_invalid_public_length[1-Ed25519]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_private_key_with_invalid_public_length[1-Ed448]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_private_key_with_invalid_public_length[56-Ed25519]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_private_key_with_invalid_public_length[56-Ed448]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_private_key_with_invalid_public_length[58-Ed25519]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_jwk_should_reject_private_key_with_invalid_public_length[58-Ed448]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_should_reject_non_string_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_sign_should_generate_correct_signature_value[testkey_ed25519-testkey_ed25519.pub-hello_world_sig]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_sign_should_generate_correct_signature_value[testkey_ed25519.pem-testkey_ed25519.pub.pem-hello_world_sig_pem]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_verify_should_return_false_if_signature_invalid[testkey_ed25519.pub-hello_world_sig]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_verify_should_return_false_if_signature_invalid[testkey_ed25519.pub.pem-hello_world_sig_pem]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_verify_should_return_true_if_signature_valid[testkey_ed25519.pub-hello_world_sig]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_verify_should_return_true_if_signature_valid[testkey_ed25519.pub.pem-hello_world_sig_pem]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_prepare_key_should_be_idempotent[testkey_ed25519.pub]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_prepare_key_should_be_idempotent[testkey_ed25519.pub.pem]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_prepare_key_should_reject_invalid_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_jwk_private_key_should_parse_and_verify": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_jwk_private_key_should_parse_and_verify_with_private_key_as_is": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_jwk_public_key_should_parse_and_verify": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_jwk_fails_on_invalid_json": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_to_jwk_works_with_from_jwk[False]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed25519_to_jwk_works_with_from_jwk[True]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_to_jwk_raises_exception_on_invalid_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed448_jwk_private_key_should_parse_and_verify": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed448_jwk_private_key_should_parse_and_verify_with_private_key_as_is": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed448_jwk_public_key_should_parse_and_verify": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed448_jwk_fails_on_invalid_json": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed448_to_jwk_works_with_from_jwk[False]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_okp_ed448_to_jwk_works_with_from_jwk[True]": {
+    "outcome": "failed",
+    "why": "RuntimeError: OKPAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_rsa_can_compute_digest": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestOKPAlgorithms::test_rsa_prepare_key_raises_invalid_key_error_on_invalid_pem": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_rejects_wrong_curve_for_es256": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_rejects_wrong_curve_for_es384": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_rejects_wrong_curve_for_es512": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_rejects_wrong_curve_for_es256k": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_accepts_correct_curve_for_es256": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_accepts_correct_curve_for_es384": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_accepts_correct_curve_for_es512": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_accepts_correct_curve_for_es256k": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_rejects_p192_for_es256": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_algorithm_without_expected_curve_accepts_any_curve": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_default_algorithms_have_correct_expected_curve": {
+    "outcome": "failed",
+    "why": "KeyError: 'ES256'"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_ec_curve_validation_with_pem_key": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestECCurveValidation::test_jwt_encode_decode_rejects_wrong_curve": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestKeyLengthValidation::test_rsa_small_key_returns_warning_message": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestKeyLengthValidation::test_rsa_small_public_key_returns_warning_message": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestKeyLengthValidation::test_rsa_2048_key_no_warning": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestKeyLengthValidation::test_rsa_pss_inherits_validation": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAPSSAlgorithm was removed by the migration"
+   },
+   "tests/test_algorithms.py::TestKeyLengthValidation::test_rsa_pem_weak_key_validated": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_from_jwk_data_dict": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_from_jwk_data_json_string": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_without_alg_from_dict": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidKeyError: Unsupported kty: RSA"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_from_dict_with_algorithm": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKError: Unable to find an algorithm for key: {'kty': 'RSA', 'kid': 'bilbo.baggins@hobbiton.example', 'use': 'sig', 'n': 'n4EPtAOCc9AlkeQHPzHStgAbgs7bTZLwUBZdR8_KuKPEHLd4rHVTeT-O-XV2jRojdNhxJWTDvNd7nqQ0VEiZQHz_AJmSCpMaJMRB"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_ec_p256_from_dict": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidKeyError: Unsupported kty: EC"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_ec_p384_from_dict": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidKeyError: Unsupported kty: EC"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_ec_p521_from_dict": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidKeyError: Unsupported kty: EC"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_ec_secp256k1_from_dict": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidKeyError: Unsupported kty: EC"
+   },
+   "tests/test_api_jwk.py::TestPyJWK::test_should_load_key_okp_without_alg_from_dict": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidKeyError: Unsupported kty: OKP"
+   },
+   "tests/test_api_jwk.py::TestPyJWKSet::test_should_skip_malformed_rsa_key_and_load_remaining_keys": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_api_jwk.py::TestPyJWKSet::test_should_load_keys_from_jwk_data_dict": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jwk.py::TestPyJWKSet::test_should_load_keys_from_jwk_data_json_string": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jwk.py::TestPyJWKSet::test_keyset_should_index_by_kid": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jwk.py::TestPyJWKSet::test_keyset_iterator": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jwk.py::TestPyJWKSet::test_keyset_skips_members_that_are_not_objects": {
+    "outcome": "failed",
+    "why": "RuntimeError: RSAAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jwk.py::TestPyJWKSet::test_jwk_with_invalid_component_type_raises_invalid_key_error": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKError: Unable to find an algorithm for key: {'kty': 'RSA', 'alg': 'RS256', 'n': 1, 'e': 'AQAB'}"
+   },
+   "tests/test_api_jwk.py::TestPyJWKSet::test_keyset_with_unknown_alg": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_with_headers_alg_es256": {
+    "outcome": "failed",
+    "why": "NotImplementedError: Algorithm not supported"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_with_alg_hs256_and_headers_alg_es256": {
+    "outcome": "failed",
+    "why": "NotImplementedError: Algorithm not supported"
+   },
+   "tests/test_api_jws.py::TestJWS::test_decodes_valid_es384_jws": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidAlgorithmError: Algorithm not supported"
+   },
+   "tests/test_api_jws.py::TestJWS::test_decodes_valid_rs384_jws": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidAlgorithmError: Algorithm not supported"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_decode_rsa_related_algorithms[RS256]": {
+    "outcome": "failed",
+    "why": "NotImplementedError: Algorithm not supported"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_decode_rsa_related_algorithms[RS384]": {
+    "outcome": "failed",
+    "why": "NotImplementedError: Algorithm not supported"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_decode_rsa_related_algorithms[RS512]": {
+    "outcome": "failed",
+    "why": "NotImplementedError: Algorithm not supported"
+   },
+   "tests/test_api_jws.py::TestJWS::test_rsa_related_algorithms": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'RS256' in ['none', 'ML-DSA-87', 'ML-DSA-65', 'HS256', 'ML-DSA-44', 'HS512', ...]"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_decode_ecdsa_related_algorithms[ES256-jwk_ec_key_P-256.json-jwk_ec_pub_P-256.json]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_decode_ecdsa_related_algorithms[ES256K-jwk_ec_key_secp256k1.json-jwk_ec_pub_secp256k1.json]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_decode_ecdsa_related_algorithms[ES384-jwk_ec_key_P-384.json-jwk_ec_pub_P-384.json]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jws.py::TestJWS::test_encode_decode_ecdsa_related_algorithms[ES512-jwk_ec_key_P-521.json-jwk_ec_pub_P-521.json]": {
+    "outcome": "failed",
+    "why": "RuntimeError: ECAlgorithm was removed by the migration"
+   },
+   "tests/test_api_jws.py::TestJWS::test_ecdsa_related_algorithms": {
+    "outcome": "failed",
+    "why": "AssertionError: assert 'ES256' in ['none', 'ML-DSA-87', 'ML-DSA-65', 'HS256', 'ML-DSA-44', 'HS512', ...]"
+   },
+   "tests/test_api_jwt.py::TestJWT::test_decodes_valid_es256_jwt[compact]": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidAlgorithmError: Algorithm not supported"
+   },
+   "tests/test_api_jwt.py::TestJWT::test_decodes_valid_es256_jwt[alb-padded]": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidAlgorithmError: Algorithm not supported"
+   },
+   "tests/test_api_jwt.py::TestJWT::test_decodes_valid_rs384_jwt": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.InvalidAlgorithmError: Algorithm not supported"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_fetch_data_forwards_headers_to_correct_url": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_signing_keys": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_signing_keys_if_no_use_provided": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_signing_keys_raises_if_none_found": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_signing_key": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_signing_key_caches_result": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_signing_key_does_not_cache_opt_out": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_signing_key_from_jwt": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set_caches_result": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set_returns_pyjwkset_cached_by_the_client": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set_accepts_externally_cached_pyjwkset": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_client_caches_the_parsed_jwk_set": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwk_set_reuses_the_cached_instance": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_fetch_data_override_result_is_cached": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_cache_put_none_clears_the_cache": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwt_set_cache_expired_result": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwt_set_cache_disabled": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwt_set_failed_refresh_preserves_cached_jwks": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwt_set_refresh_cache": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwt_set_no_matching_kid_after_second_attempt": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_unknown_kid_refresh_is_cooled_down": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_unknown_kid_refresh_runs_again_after_cooldown": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_unknown_kid_refresh_serializes_concurrent_misses": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_unknown_kid_refresh_ignores_cooldown_when_cache_disabled": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   },
+   "tests/test_jwks_client.py::TestPyJWKClient::test_get_jwt_set_sslcontext_default": {
+    "outcome": "failed",
+    "why": "jwt.exceptions.PyJWKSetError: The JWK Set did not contain any usable keys. Perhaps 'cryptography' is not installed?"
+   }
+  },
+  "passed": 312
+ }
+}

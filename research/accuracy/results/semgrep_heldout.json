@@ -1,0 +1,4152 @@
+{
+ "tool": "semgrep",
+ "backend": null,
+ "split": "heldout",
+ "seconds": 12.681,
+ "weak": {
+  "all": {
+   "n": 891,
+   "tp": 208,
+   "fp": 12,
+   "fn": 275,
+   "tn": 396,
+   "precision": 0.9455,
+   "recall": 0.4306,
+   "f1": 0.5917,
+   "fpr": 0.0294,
+   "fnr": 0.5694,
+   "precision_ci95": [
+    0.9071,
+    0.9685
+   ],
+   "recall_ci95": [
+    0.3872,
+    0.4752
+   ],
+   "fpr_ci95": [
+    0.0169,
+    0.0507
+   ]
+  },
+  "dataset:codeql": {
+   "n": 116,
+   "tp": 6,
+   "fp": 0,
+   "fn": 61,
+   "tn": 49,
+   "precision": 1.0,
+   "recall": 0.0896,
+   "f1": 0.1644,
+   "fpr": 0.0,
+   "fnr": 0.9104,
+   "precision_ci95": [
+    0.6097,
+    1
+   ],
+   "recall_ci95": [
+    0.0417,
+    0.1819
+   ],
+   "fpr_ci95": [
+    0,
+    0.0727
+   ]
+  },
+  "dataset:cryptoapi-bench": {
+   "n": 69,
+   "tp": 8,
+   "fp": 9,
+   "fn": 48,
+   "tn": 4,
+   "precision": 0.4706,
+   "recall": 0.1429,
+   "f1": 0.2192,
+   "fpr": 0.6923,
+   "fnr": 0.8571,
+   "precision_ci95": [
+    0.2617,
+    0.6904
+   ],
+   "recall_ci95": [
+    0.0742,
+    0.2574
+   ],
+   "fpr_ci95": [
+    0.4237,
+    0.8732
+   ]
+  },
+  "dataset:gosec": {
+   "n": 28,
+   "tp": 16,
+   "fp": 2,
+   "fn": 4,
+   "tn": 6,
+   "precision": 0.8889,
+   "recall": 0.8,
+   "f1": 0.8421,
+   "fpr": 0.25,
+   "fnr": 0.2,
+   "precision_ci95": [
+    0.672,
+    0.969
+   ],
+   "recall_ci95": [
+    0.584,
+    0.9193
+   ],
+   "fpr_ci95": [
+    0.0715,
+    0.5907
+   ]
+  },
+  "dataset:juliet": {
+   "n": 216,
+   "tp": 0,
+   "fp": 0,
+   "fn": 108,
+   "tn": 108,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.0343
+   ],
+   "fpr_ci95": [
+    0,
+    0.0343
+   ]
+  },
+  "dataset:kics": {
+   "n": 44,
+   "tp": 3,
+   "fp": 1,
+   "fn": 14,
+   "tn": 26,
+   "precision": 0.75,
+   "recall": 0.1765,
+   "f1": 0.2857,
+   "fpr": 0.037,
+   "fnr": 0.8235,
+   "precision_ci95": [
+    0.3006,
+    0.9544
+   ],
+   "recall_ci95": [
+    0.0619,
+    0.4103
+   ],
+   "fpr_ci95": [
+    0.0066,
+    0.1828
+   ]
+  },
+  "dataset:njsscan": {
+   "n": 8,
+   "tp": 0,
+   "fp": 0,
+   "fn": 8,
+   "tn": 0,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": null,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.3244
+   ],
+   "fpr_ci95": null
+  },
+  "dataset:owasp-java": {
+   "n": 259,
+   "tp": 121,
+   "fp": 0,
+   "fn": 15,
+   "tn": 123,
+   "precision": 1.0,
+   "recall": 0.8897,
+   "f1": 0.9416,
+   "fpr": 0.0,
+   "fnr": 0.1103,
+   "precision_ci95": [
+    0.9692,
+    1
+   ],
+   "recall_ci95": [
+    0.826,
+    0.932
+   ],
+   "fpr_ci95": [
+    0,
+    0.0303
+   ]
+  },
+  "dataset:owasp-python": {
+   "n": 151,
+   "tp": 54,
+   "fp": 0,
+   "fn": 17,
+   "tn": 80,
+   "precision": 1.0,
+   "recall": 0.7606,
+   "f1": 0.864,
+   "fpr": 0.0,
+   "fnr": 0.2394,
+   "precision_ci95": [
+    0.9336,
+    1
+   ],
+   "recall_ci95": [
+    0.6496,
+    0.8448
+   ],
+   "fpr_ci95": [
+    0,
+    0.0458
+   ]
+  },
+  "lang:c": {
+   "n": 216,
+   "tp": 0,
+   "fp": 0,
+   "fn": 108,
+   "tn": 108,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.0343
+   ],
+   "fpr_ci95": [
+    0,
+    0.0343
+   ]
+  },
+  "lang:cpp": {
+   "n": 39,
+   "tp": 0,
+   "fp": 0,
+   "fn": 24,
+   "tn": 15,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.138
+   ],
+   "fpr_ci95": [
+    0,
+    0.2039
+   ]
+  },
+  "lang:go": {
+   "n": 28,
+   "tp": 16,
+   "fp": 2,
+   "fn": 4,
+   "tn": 6,
+   "precision": 0.8889,
+   "recall": 0.8,
+   "f1": 0.8421,
+   "fpr": 0.25,
+   "fnr": 0.2,
+   "precision_ci95": [
+    0.672,
+    0.969
+   ],
+   "recall_ci95": [
+    0.584,
+    0.9193
+   ],
+   "fpr_ci95": [
+    0.0715,
+    0.5907
+   ]
+  },
+  "lang:java": {
+   "n": 380,
+   "tp": 135,
+   "fp": 9,
+   "fn": 84,
+   "tn": 152,
+   "precision": 0.9375,
+   "recall": 0.6164,
+   "f1": 0.7438,
+   "fpr": 0.0559,
+   "fnr": 0.3836,
+   "precision_ci95": [
+    0.8855,
+    0.9668
+   ],
+   "recall_ci95": [
+    0.5506,
+    0.6783
+   ],
+   "fpr_ci95": [
+    0.0297,
+    0.1028
+   ]
+  },
+  "lang:javascript": {
+   "n": 8,
+   "tp": 0,
+   "fp": 0,
+   "fn": 8,
+   "tn": 0,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": null,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.3244
+   ],
+   "fpr_ci95": null
+  },
+  "lang:json": {
+   "n": 6,
+   "tp": 0,
+   "fp": 0,
+   "fn": 4,
+   "tn": 2,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.4899
+   ],
+   "fpr_ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "lang:python": {
+   "n": 151,
+   "tp": 54,
+   "fp": 0,
+   "fn": 17,
+   "tn": 80,
+   "precision": 1.0,
+   "recall": 0.7606,
+   "f1": 0.864,
+   "fpr": 0.0,
+   "fnr": 0.2394,
+   "precision_ci95": [
+    0.9336,
+    1
+   ],
+   "recall_ci95": [
+    0.6496,
+    0.8448
+   ],
+   "fpr_ci95": [
+    0,
+    0.0458
+   ]
+  },
+  "lang:ruby": {
+   "n": 25,
+   "tp": 0,
+   "fp": 0,
+   "fn": 16,
+   "tn": 9,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.1936
+   ],
+   "fpr_ci95": [
+    0,
+    0.2991
+   ]
+  },
+  "lang:terraform": {
+   "n": 24,
+   "tp": 3,
+   "fp": 1,
+   "fn": 4,
+   "tn": 16,
+   "precision": 0.75,
+   "recall": 0.4286,
+   "f1": 0.5455,
+   "fpr": 0.0588,
+   "fnr": 0.5714,
+   "precision_ci95": [
+    0.3006,
+    0.9544
+   ],
+   "recall_ci95": [
+    0.1582,
+    0.7495
+   ],
+   "fpr_ci95": [
+    0.0105,
+    0.2698
+   ]
+  },
+  "lang:yaml": {
+   "n": 14,
+   "tp": 0,
+   "fp": 0,
+   "fn": 6,
+   "tn": 8,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.3903
+   ],
+   "fpr_ci95": [
+    0,
+    0.3244
+   ]
+  }
+ },
+ "inventory_line_recall": {
+  "all": {
+   "found": 0,
+   "n": 294,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0129
+   ]
+  },
+  "family:AES": {
+   "found": 0,
+   "n": 71,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0513
+   ]
+  },
+  "family:Blowfish": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:ChaCha20": {
+   "found": 0,
+   "n": 4,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.4899
+   ]
+  },
+  "family:DES": {
+   "found": 0,
+   "n": 11,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2588
+   ]
+  },
+  "family:DH": {
+   "found": 0,
+   "n": 10,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2775
+   ]
+  },
+  "family:DSA": {
+   "found": 0,
+   "n": 13,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2281
+   ]
+  },
+  "family:ECC": {
+   "found": 0,
+   "n": 56,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0642
+   ]
+  },
+  "family:MD5": {
+   "found": 0,
+   "n": 8,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.3244
+   ]
+  },
+  "family:ML-DSA": {
+   "found": 0,
+   "n": 7,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.3543
+   ]
+  },
+  "family:ML-KEM": {
+   "found": 0,
+   "n": 9,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2991
+   ]
+  },
+  "family:RC2": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:RC4": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:RSA": {
+   "found": 0,
+   "n": 31,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.1103
+   ]
+  },
+  "family:SHA-1": {
+   "found": 0,
+   "n": 3,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.5615
+   ]
+  },
+  "family:SHA-256": {
+   "found": 0,
+   "n": 37,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0941
+   ]
+  },
+  "family:SHA-384": {
+   "found": 0,
+   "n": 3,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.5615
+   ]
+  },
+  "family:SHA-512": {
+   "found": 0,
+   "n": 10,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2775
+   ]
+  },
+  "family:SLH-DSA": {
+   "found": 0,
+   "n": 18,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.1759
+   ]
+  },
+  "lang:go": {
+   "found": 0,
+   "n": 50,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0713
+   ]
+  },
+  "lang:java": {
+   "found": 0,
+   "n": 154,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0243
+   ]
+  },
+  "lang:python": {
+   "found": 0,
+   "n": 90,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0409
+   ]
+  }
+ },
+ "inventory_file_family": {
+  "truth": 142,
+  "reported": 0,
+  "matched": 0,
+  "recall": 0.0,
+  "precision_lower_bound": 0.0
+ },
+ "errors": [
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00029.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00074.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00143.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00274.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest00797.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01043.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01044.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01168.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01414.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01416.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01580.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01654.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01766.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest01996.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-java:src/main/java/org/owasp/benchmark/testcode/BenchmarkTest02577.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00244.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00320.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00321.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00322.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00323.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00410.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00483.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00484.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00485.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00581.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00582.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00583.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00642.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00643.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00796.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest00975.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "owasp-python:testcode/BenchmarkTest01146.py",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase1.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase10.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase11.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase12.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase13.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase14.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase15.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase3.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase4.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase5.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase6.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase7.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase8.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABICase9.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase1.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "algorithm": "ecb-cipher",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-ecb-cipher-yaml.ecb-cipher"
+    },
+    {
+     "line": 14,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 16,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase2.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 13,
+     "algorithm": "use-of-blowfish",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-blowfish-yaml.use-of-blowfish"
+    },
+    {
+     "line": 15,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase3.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "algorithm": "use-of-rc4",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc4-yaml.use-of-rc4"
+    },
+    {
+     "line": 16,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase4.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 16,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABPSCase5.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 15,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABSCase1.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABSCase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABSCase3.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABSCase4.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoABSCase5.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoBBCase5.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokencrypto/BrokenCryptoCorrected.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase1.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase10.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase11.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase12.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase3.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase4.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase5.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase6.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase7.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase8.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABICase9.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABPSCase1.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "use-of-sha1",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-sha1-yaml.use-of-sha1"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABPSCase2.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 9,
+     "algorithm": "use-of-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-md5-yaml.use-of-md5"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABSCase1.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABSCase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABSCase3.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashABSCase4.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashBBCase3.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenhash/BrokenHashBBCase4.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenmac/BrokenMacBBCase1.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/brokenmac/BrokenMacBBCase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/ecbcrypto/EcbInSymmCryptoABICase1.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/ecbcrypto/EcbInSymmCryptoABICase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/ecbcrypto/EcbInSymmCryptoABICase3.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/ecbcrypto/EcbInSymmCryptoABPSCase1.java",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 13,
+     "algorithm": "ecb-cipher",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-ecb-cipher-yaml.ecb-cipher"
+    },
+    {
+     "line": 13,
+     "algorithm": "use-of-aes-ecb",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-aes-ecb-yaml.use-of-aes-ecb"
+    },
+    {
+     "line": 15,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    }
+   ]
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/ecbcrypto/EcbInSymmCryptoABSCase1.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/insecureasymmetriccrypto/InsecureAsymmetricCipherABICase1.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/insecureasymmetriccrypto/InsecureAsymmetricCipherABICase2.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "cryptoapi-bench:src/main/java/org/cryptoapi/bench/insecureasymmetriccrypto/InsecureAsymmetricCipherABICase3.java",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L34",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L35",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L48",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L49",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L50",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L55",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L57",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L58",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L60",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L61",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L62",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L63",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L64",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L65",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L66",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L67",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L68",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/Test.java#L69",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 19,
+     "algorithm": "des-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+    },
+    {
+     "line": 43,
+     "algorithm": "use-of-rc2",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+    },
+    {
+     "line": 47,
+     "algorithm": "cbc-padding-oracle",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+    },
+    {
+     "line": 54,
+     "algorithm": "desede-is-deprecated",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+    }
+   ]
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/WeakHashing.java#L15",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/WeakHashing.java#L18",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:java/ql/test/query-tests/security/CWE-327/semmle/tests/WeakHashing.java#L21",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L38",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L39",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L41",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L42",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L46",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L47",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L49",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L51",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L52",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L53",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L54",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L88",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L89",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L91",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L92",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L94",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L95",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L97",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L99",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L100",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L101",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L102",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L103",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:cpp/ql/test/query-tests/Security/CWE/CWE-327/test.cpp#L121",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L4",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L12",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L28",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L37",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L42",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L47",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L52",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L57",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L60",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L62",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L67",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L70",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L72",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L75",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L77",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "codeql:ruby/ql/test/query-tests/security/cwe-327/broken_crypto.rb#L79",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 81,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 84,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    },
+    {
+     "line": 86,
+     "algorithm": "weak-hashes-md5",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+    }
+   ]
+  },
+  {
+   "id": "gosec:gosec_samples/g403_3.go",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 12,
+     "algorithm": "use-of-weak-rsa-key",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-go-lang-security-audit-crypto-use_of_weak_rsa_key-yaml.use-of-weak-rsa-key"
+    }
+   ]
+  },
+  {
+   "id": "gosec:gosec_samples/g403_13.go",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 14,
+     "algorithm": "use-of-weak-rsa-key",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-go-lang-security-audit-crypto-use_of_weak_rsa_key-yaml.use-of-weak-rsa-key"
+    }
+   ]
+  },
+  {
+   "id": "gosec:gosec_samples/g406_0.go",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "gosec:gosec_samples/g406_1.go",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "gosec:gosec_samples/g506_0.go",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "gosec:gosec_samples/g507_0.go",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "njsscan:tests/assets/node_source/true_positives/semantic_grep/crypto/crypto_node.js#L4",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "njsscan:tests/assets/node_source/true_positives/semantic_grep/crypto/crypto_node.js#L11",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "njsscan:tests/assets/node_source/true_positives/semantic_grep/crypto/crypto_node.js#L17",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "njsscan:tests/assets/node_source/true_positives/semantic_grep/crypto/crypto_node.js#L25",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "njsscan:tests/assets/node_source/true_positives/semantic_grep/crypto/crypto_node.js#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "njsscan:tests/assets/node_source/true_positives/semantic_grep/crypto/crypto_node.js#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "njsscan:tests/assets/node_source/true_positives/semantic_grep/crypto/crypto_node.js#L47",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "njsscan:tests/assets/node_source/true_positives/semantic_grep/crypto/crypto_node.js#L58",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_01.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_02.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_03.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_04.c#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_05.c#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_06.c#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_07.c#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_08.c#L37",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_09.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_10.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_11.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_12.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_13.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_14.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_15.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_16.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_17.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_3DES_18.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_01.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_02.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_03.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_04.c#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_05.c#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_06.c#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_07.c#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_08.c#L37",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_09.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_10.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_11.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_12.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_13.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_14.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_15.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_16.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_17.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_DES_18.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_01.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_02.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_03.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_04.c#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_05.c#L30",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_06.c#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_07.c#L29",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_08.c#L37",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_09.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_10.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_11.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_12.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_13.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_14.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_15.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_16.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_17.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE327_Use_Broken_Crypto/CWE327_Use_Broken_Crypto__w32_RC5_18.c#L24",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_01.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_02.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_03.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_04.c#L33",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_05.c#L33",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_06.c#L32",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_07.c#L32",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_08.c#L40",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_09.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_10.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_11.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_12.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_13.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_14.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_15.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_16.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_17.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD2_18.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_01.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_02.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_03.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_04.c#L33",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_05.c#L33",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_06.c#L32",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_07.c#L32",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_08.c#L40",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_09.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_10.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_11.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_12.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_13.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_14.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_15.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_16.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_17.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_MD5_18.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_01.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_02.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_03.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_04.c#L33",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_05.c#L33",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_06.c#L32",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_07.c#L32",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_08.c#L40",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_09.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_10.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_11.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_12.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_13.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_14.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_15.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_16.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_17.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "juliet:testcases/CWE328_Reversible_One_Way_Hash/CWE328_Reversible_One_Way_Hash__w32_SHA1_18.c#L27",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/ansible/aws/cloudfront_without_minimum_protocol_tls_1.2/test/positive.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/azureResourceManager/web_app_not_using_tls_last_version/test/positive7.json",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/cloudFormation/aws/cloudfront_without_minimum_protocol_tls_1.2/test/positive2.json",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/cloudFormation/aws/elb_using_weak_ciphers/test/positive2.json",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/cloudFormation/aws/secure_ciphers_disabled/test/positive1.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/cloudFormation/aws/secure_ciphers_disabled/test/positive2.json",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/crossplane/aws/cloudfront_without_minimum_protocol_tls_1.2/test/positive.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/k8s/weak_tls_cipher_suites/test/positive2.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/k8s/weak_tls_cipher_suites/test/positive3.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/pulumi/gcp/google_compute_ssl_policy_weak_cipher_in_use/test/positive.yaml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/app_service_not_using_latest_tls_encryption_version/test/negative1.tf",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 1,
+     "algorithm": "azure-appservice-client-certificate",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
+    },
+    {
+     "line": 14,
+     "algorithm": "azure-appservice-client-certificate",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
+    },
+    {
+     "line": 26,
+     "algorithm": "azure-appservice-client-certificate",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
+    },
+    {
+     "line": 33,
+     "algorithm": "azure-appservice-client-certificate",
+     "weak": true,
+     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
+    }
+   ]
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/app_service_not_using_latest_tls_encryption_version/test/positive2.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/postgresql_not_using_latest_tls_encryption_version/test/positive.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/redis_cache_not_using_latest_tls_encryption_version/test/positive1.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/redis_cache_not_using_latest_tls_encryption_version/test/positive2.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoAESGCMEncryptTestFile.go#L15@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoAESGCMWithNonceSizeTestFile.go#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoAESGCMWithNonceSizeTestFile.go#L30@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoAESTestFile.go#L18@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoDSATestFile.go#L23@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoDSATestFile.go#L30@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoDSATestFile.go#L36@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDHTestFile.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDHTestFile.go#L22@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDHTestFile.go#L34@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDSASignASN1TestFile.go#L11@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoECDSASignASN1TestFile.go#L14@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoEd25519TestFile.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoEd25519TestFile.go#L17@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoEd25519VerifyTestFile.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoEd25519VerifyTestFile.go#L18@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoHKDFTestFile.go#L14@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoMD5TestFile.go#L9@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoMD5TestFile.go#L15@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoMLKEM1024TestFile.go#L9@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoMLKEMNewDecapsulationKeyTestFile.go#L10@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRC4TestFile.go#L11@RC4",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAEncryptPKCS1v15TestFile.go#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAEncryptPKCS1v15TestFile.go#L18@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAMixedUseTestFile.go#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAMixedUseTestFile.go#L14@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoRSAMixedUseTestFile.go#L15@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA1TestFile.go#L9@SHA-1",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA1TestFile.go#L15@SHA-1",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L10@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L22@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L31@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L35@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA256TestFile.go#L41@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA512TestFile.go#L10@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA512TestFile.go#L16@SHA-384",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA512TestFile.go#L22@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/GoCryptoSHA512TestFile.go#L26@SHA-384",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L14@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L16@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L17@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/PointerArguments.go#L18@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/ReceiverIsolation.go#L43@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L12@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L18@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L24@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L31@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:go/src/test/files/rules/detection/gocrypto/UnresolvedArguments.go#L41@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcCCMBlockCipherTestFile.java#L17@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcCCMBlockCipherTestFile.java#L21@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcCCMBlockCipherTestFile.java#L36@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcCCMBlockCipherTestFile.java#L41@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcChaCha20Poly1305TestFile.java#L16@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcChaCha20Poly1305TestFile.java#L32@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMBlockCipherTestFile.java#L20@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMBlockCipherTestFile.java#L23@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMBlockCipherTestFile.java#L38@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMBlockCipherTestFile.java#L42@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMBlockCipherTestFile.java#L57@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMBlockCipherTestFile.java#L63@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMBlockCipherTestFile.java#L78@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/BcGCMBlockCipherTestFile.java#L85@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/aeadcipher/InlineCipherContext.java#L10@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcAsymmetricBlockCipherTestFile.java#L16@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcBufferedAsymmetricBlockCipherTestFile.java#L15@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcBufferedAsymmetricBlockCipherTestFile.java#L16@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcBufferedAsymmetricBlockCipherTestFile.java#L22@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcISO9796d1EncodingTestFile.java#L16@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/asymmetricblockcipher/BcISO9796d1EncodingTestFile.java#L18@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/basicagreement/BcECDHBasicAgreementTestFile.java#L19@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/basicagreement/BcECDHBasicAgreementTestFile.java#L37@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/basicagreement/BcRawAgreementAndXWingTestFile.java#L15@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/basicagreement/BcRawAgreementAndXWingTestFile.java#L20@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/basicagreement/BcRawAgreementAndXWingTestFile.java#L25@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/basicagreement/BcRawAgreementAndXWingTestFile.java#L28@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcDefaultBufferedBlockCipherTestFile.java#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcDefaultBufferedBlockCipherTestFile.java#L23@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcNISTCTSBlockCipherTestFile.java#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcNISTCTSBlockCipherTestFile.java#L24@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/bufferedblockcipher/BcPaddedBufferedBlockCipherCustomPaddingTestFile.java#L14@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcAEADParametersTestFile.java#L11@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcCramerShoupParametersTestFile.java#L14@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcCramerShoupParametersTestFile.java#L16@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcCramerShoupParametersTestFile.java#L26@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcCramerShoupParametersTestFile.java#L28@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcCramerShoupParametersTestFile.java#L47@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcCramerShoupParametersTestFile.java#L49@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcGMSSParametersTestFile.java#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcGMSSParametersTestFile.java#L23@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcGMSSParametersTestFile.java#L34@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcGMSSParametersTestFile.java#L45@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcIESParametersTestFile.java#L10@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/cipherparameters/BcIESParametersTestFile.java#L19@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/derivationfunction/BcHandshakeKDFFunctionTestFile.java#L18@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/derivationfunction/BcHandshakeKDFFunctionTestFile.java#L25@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/derivationfunction/BcKDFCounterBytesGeneratorTestFile.java#L13@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/derivationfunction/BcKDFCounterBytesGeneratorTestFile.java#L14@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/derivationfunction/BcMGF1BytesGeneratorTestFile.java#L9@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/dsa/BcDSATestFile.java#L17@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/dsa/BcDSATestFile.java#L28@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcECIESKEMGeneratorTestFile.java#L18@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcECIESKEMGeneratorTestFile.java#L20@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcECIESKEMGeneratorTestFile.java#L24@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcRSAKEMExtractorTestFile.java#L14@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcRSAKEMExtractorTestFile.java#L16@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/encapsulatedsecret/BcRSAKEMExtractorTestFile.java#L25@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/legacy/BcLegacy186TestFile.java#L18@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/legacy/BcLegacy186TestFile.java#L24@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcBlockCipherMacTestFile.java#L30@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcBlockCipherMacTestFile.java#L34@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCBCBlockCipherMacTestFile.java#L18@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCBCBlockCipherMacTestFile.java#L23@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCBCBlockCipherMacTestFile.java#L40@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCBCBlockCipherMacTestFile.java#L48@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCBCBlockCipherMacTestFile.java#L62@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCBCBlockCipherMacTestFile.java#L70@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCBCBlockCipherMacTestFile.java#L84@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcCBCBlockCipherMacTestFile.java#L95@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcISO9797Alg3MacTestFile.java#L32@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcISO9797Alg3MacTestFile.java#L33@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/other/BcSM2EngineTestFile.java#L20@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/other/BcSM2EngineTestFile.java#L26@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcDigestingStateAwareMessageSignerTestFile.java#L14@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcHashMLDSASignerTestFile.java#L11@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcHashMLDSASignerTestFile.java#L17@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcHashMLDSASignerTestFile.java#L22@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcHashMLDSASignerTestFile.java#L28@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcHashMLDSASignerTestFile.java#L34@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcISO9796d2PSSSignerTestFile.java#L16@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcISO9796d2PSSSignerTestFile.java#L19@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcISO9796d2PSSSignerTestFile.java#L22@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPQCMessageSignerTestFile.java#L16@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPQCMessageSignerTestFile.java#L21@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPQCMessageSignerTestFile.java#L26@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPQCMessageSignerTestFile.java#L32@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPQCMessageSignerTestFile.java#L37@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPQCMessageSignerTestFile.java#L43@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPQCMessageSignerTestFile.java#L49@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/signer/BcPQCMessageSignerTestFile.java#L65@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/wrapper/BcAESWrapEngineTestFile.java#L17@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/wrapper/BcRFC3394WrapEngineTestFile.java#L19@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/wrapper/BcRFC3394WrapEngineTestFile.java#L20@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/wrapper/BcRFC3394WrapEngineTestFile.java#L38@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/wrapper/BcRFC3394WrapEngineTestFile.java#L40@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/algorithmparametergenerator/JcaAlgorithmParameterGeneratorGetInstanceTestFile.java#L9@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/algorithmspec/JcaDHGenParameterSpecTestFile.java#L9@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/algorithmspec/JcaGCMParameterSpecTestFile.java#L27@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/algorithmspec/JcaGCMParameterSpecTestFile.java#L32@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaCipherGetInstance2TestFile.java#L9@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaCipherGetInstanceCyclicAssignmentTestFile.java#L15@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaCipherInitTestFile.java#L7@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaCipherSecretKeySpecTestFile.java#L10@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaCipherSecretKeySpecTestFile.java#L11@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L11@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L12@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L14@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L22@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L23@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L29@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L31@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L33@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/cipher/JcaTripleDESSecretKeySpecTestFile.java#L34@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kem/JcaKEMGetInstanceParameterSetTestFile.java#L11@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kem/JcaKEMGetInstanceParameterSetTestFile.java#L17@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kem/JcaKEMGetInstanceParameterSetTestFile.java#L19@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/kem/JcaKEMGetInstanceParameterSetTestFile.java#L24@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyagreement/JcaKeyAgreementGenerateSecretAlgorithmTestFile.java#L8@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyagreement/JcaKeyAgreementGenerateSecretKeySizeTestFile.java#L8@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyagreement/JcaKeyAgreementGenerateSecretTestFile.java#L9@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyfactory/JcaKeyFactoryGenerateTestFile.java#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyfactory/JcaKeyFactoryGetInstanceTestFile.java#L6@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyfactory/JcaSecretKeyFactoryGetInstanceTestFile.java#L9@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keygenerator/JcaKeyGeneratorInitTestFile.java#L8@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keygenerator/JcaKeyPairGeneratorGetInstanceTestFile.java#L6@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keygenerator/JcaKeyPairGeneratorGetInstanceTestFile.java#L7@ML-KEM",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keygenerator/JcaKeyPairGeneratorGetInstanceTestFile.java#L8@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyspec/JcaDESKeySpecTestFile.java#L9@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyspec/JcaDSAPrivateKeySpecConstantTestFile.java#L11@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/keyspec/JcaDSAPrivateKeySpecTestFile.java#L11@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L7@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L8@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L9@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L10@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L11@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L12@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L14@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L15@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L16@SLH-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/jca/signature/JcaSlhDsaGetInstanceTestFile.java#L17@ML-DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L23@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L24@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L25@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L28@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L33@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L35@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L41@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L49@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L54@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L65@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L69@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/NimbusJwsHeaders.java#L74@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/nimbus/TokenSigner.java#L16@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/aead/PycaAESGCMTestFile.py#L6@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/aead/PycaAESGCMTestFile.py#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DSA/PycaDSANumbersTestFile.py#L11@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DSA/PycaDSANumbersTestFile.py#L12@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DiffieHellman/PycaDiffieHellmanNumbersTestFile.py#L11@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DiffieHellman/PycaDiffieHellmanNumbersTestFile.py#L12@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/EllipticCurve/PycaEllipticCurveKeyExchangeTestFile.py#L6@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/EllipticCurve/PycaEllipticCurveKeyExchangeTestFile.py#L15@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/EllipticCurve/PycaEllipticCurveSignTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/RSA/PycaRSANumbersTestFile.py#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/RSA/PycaRSANumbersTestFile.py#L11@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L8@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L9@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L11@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L12@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L13@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L17@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L27@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L35@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L43@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L50@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L59@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L63@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L67@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L71@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L212@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L220@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/hash/PycaHashDirectTest.py#L3@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/kdf/PycaHKDFExpandTestFile.py#L8@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/kdf/PycaKBKDFCMACTestFile.py#L9@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/kdf/PycaKBKDFHMACTestFile.py#L10@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/kdf/PycaPBKDF2TestFile.py#L9@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/mac/PycaCMACTestFile.py#L9@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/mac/PycaHMACTestFile.py#L9@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesKeySizeTestFile.py#L17@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesKeySizeTestFile.py#L21@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesKeySizeTestFile.py#L25@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesKeySizeTestFile.py#L29@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaStreamCipher1TestFile.py#L7@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/wrapping/PycaWrappingTestFile.py#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/wrapping/PycaWrappingTestFile.py#L28@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/wrapping/PycaWrappingTestFile.py#L31@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/BlowfishTestFile.py#L4@Blowfish",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/ChaCha20Poly1305TestFile.py#L5@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/ClassAttributeReceiversTestFile.py#L8@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/DESTestFile.py#L4@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/PKCS1OAEPTestFile.py#L6@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/PKCS1v15KeyTestFile.py#L5@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/RC2TestFile.py#L4@RC2",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/MD5TestFile.py#L3@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA256TestFile.py#L3@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA384TestFile.py#L3@SHA-384",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L3@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L4@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L5@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L6@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L7@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L10@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/kdf/PBKDF1TestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/kdf/PBKDF2PositionalTestFile.py#L8@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/kdf/PBKDF2TestFile.py#L7@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/CMACTestFile.py#L5@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L7@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L8@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L9@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L10@SHA-1",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L11@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L12@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L16@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L17@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/HMACDefaultDigestTestFile.py#L4@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/DSATestFile.py#L4@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/DSATestFile.py#L5@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/DSATestFile.py#L6@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/RSATestFile.py#L4@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/RSATestFile.py#L5@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/RSATestFile.py#L6@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/DSSVerifyTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/DSSVerifyTestFile.py#L8@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSASignTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSASignTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSAVerifyTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSAVerifyTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PKCS1v15VerifyTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PKCS1v15VerifyTestFile.py#L8@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PSSSignTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PSSSignTestFile.py#L8@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PSSVerifyTestFile.py#L8@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PSSVerifyTestFile.py#L9@RSA",
+   "type": "INV_MISS"
+  }
+ ]
+}

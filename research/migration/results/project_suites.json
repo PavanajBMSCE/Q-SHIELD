@@ -1,0 +1,61 @@
+{
+ "paramiko-after": {
+  "tests": 559,
+  "failed": 0,
+  "skipped": 18,
+  "failed_tests": [],
+  "time_s": 85.029
+ },
+ "paramiko-before": {
+  "tests": 559,
+  "failed": 0,
+  "skipped": 18,
+  "failed_tests": [],
+  "time_s": 83.491
+ },
+ "pyjwt-after": {
+  "tests": 475,
+  "failed": 0,
+  "skipped": 4,
+  "failed_tests": [],
+  "time_s": 6.114
+ },
+ "pyjwt-before": {
+  "tests": 475,
+  "failed": 0,
+  "skipped": 4,
+  "failed_tests": [],
+  "time_s": 6.247
+ },
+ "simplejwt-after": {
+  "tests": 184,
+  "failed": 6,
+  "skipped": 0,
+  "failed_tests": [
+   "tests.test_backends.TestTokenBackend::test_decode_success",
+   "tests.test_backends.TestTokenBackend::test_decode_with_expiry",
+   "tests.test_backends.TestTokenBackend::test_decode_with_invalid_sig",
+   "tests.test_backends.TestTokenBackend::test_decode_with_invalid_sig_no_verify",
+   "tests.test_backends.TestTokenBackend::test_decode_with_no_expiry",
+   "tests.test_backends.TestTokenBackend::test_decode_with_no_expiry_no_verify"
+  ],
+  "time_s": 2.537
+ },
+ "simplejwt-before": {
+  "tests": 184,
+  "failed": 6,
+  "skipped": 0,
+  "failed_tests": [
+   "tests.test_backends.TestTokenBackend::test_decode_success",
+   "tests.test_backends.TestTokenBackend::test_decode_with_expiry",
+   "tests.test_backends.TestTokenBackend::test_decode_with_invalid_sig",
+   "tests.test_backends.TestTokenBackend::test_decode_with_invalid_sig_no_verify",
+   "tests.test_backends.TestTokenBackend::test_decode_with_no_expiry",
+   "tests.test_backends.TestTokenBackend::test_decode_with_no_expiry_no_verify"
+  ],
+  "time_s": 2.581
+ },
+ "paramiko_same_tests": true,
+ "pyjwt_same_tests": true,
+ "simplejwt_same_tests": true
+}

@@ -1,0 +1,278 @@
+{
+ "tool": "qshield",
+ "backend": "../../backend",
+ "split": "heldout",
+ "seconds": 0.116,
+ "weak": {
+  "all": {
+   "n": 74,
+   "tp": 65,
+   "fp": 2,
+   "fn": 0,
+   "tn": 7,
+   "precision": 0.9701,
+   "recall": 1.0,
+   "f1": 0.9848,
+   "fpr": 0.2222,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.8975,
+    0.9918
+   ],
+   "recall_ci95": [
+    0.9442,
+    1.0
+   ],
+   "fpr_ci95": [
+    0.0632,
+    0.5474
+   ]
+  },
+  "dataset:bearer": {
+   "n": 74,
+   "tp": 65,
+   "fp": 2,
+   "fn": 0,
+   "tn": 7,
+   "precision": 0.9701,
+   "recall": 1.0,
+   "f1": 0.9848,
+   "fpr": 0.2222,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.8975,
+    0.9918
+   ],
+   "recall_ci95": [
+    0.9442,
+    1.0
+   ],
+   "fpr_ci95": [
+    0.0632,
+    0.5474
+   ]
+  },
+  "lang:go": {
+   "n": 6,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.5101,
+    1.0
+   ],
+   "recall_ci95": [
+    0.5101,
+    1.0
+   ],
+   "fpr_ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "lang:java": {
+   "n": 9,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.6756,
+    1
+   ],
+   "recall_ci95": [
+    0.6756,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "lang:javascript": {
+   "n": 11,
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.7225,
+    1.0
+   ],
+   "recall_ci95": [
+    0.7225,
+    1.0
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "lang:php": {
+   "n": 6,
+   "tp": 4,
+   "fp": 2,
+   "fn": 0,
+   "tn": 0,
+   "precision": 0.6667,
+   "recall": 1.0,
+   "f1": 0.8,
+   "fpr": 1.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.3,
+    0.9032
+   ],
+   "recall_ci95": [
+    0.5101,
+    1.0
+   ],
+   "fpr_ci95": [
+    0.3424,
+    1
+   ]
+  },
+  "lang:python": {
+   "n": 14,
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.7575,
+    1
+   ],
+   "recall_ci95": [
+    0.7575,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "lang:ruby": {
+   "n": 28,
+   "tp": 27,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.8754,
+    1
+   ],
+   "recall_ci95": [
+    0.8754,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  }
+ },
+ "inventory_line_recall": {},
+ "inventory_file_family": {
+  "truth": 0,
+  "reported": 0,
+  "matched": 0,
+  "recall": 0.0,
+  "precision_lower_bound": 0.0
+ },
+ "errors": [
+  {
+   "id": "bearer:php/lang/weak_hash_md/safe.php",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 3,
+     "start": 3,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 5,
+     "start": 5,
+     "algorithm": "MD4",
+     "weak": true,
+     "why": "MD4 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    }
+   ]
+  },
+  {
+   "id": "bearer:php/lang/weak_hash_sha1/safe.php",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 3,
+     "start": 3,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 5,
+     "start": 5,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  }
+ ]
+}

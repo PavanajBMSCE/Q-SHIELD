@@ -1,0 +1,464 @@
+{
+ "provider": {
+  "cryptography": "51.0.1",
+  "openssl": "OpenSSL 4.1.1 1 Dec 2026",
+  "python": "3.13.18"
+ },
+ "matrix": {
+  "ML-KEM-512: js-noble -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-512: js-noble -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-512: java-bouncycastle -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-512: java-bouncycastle -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: python-openssl -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: python-openssl -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: python-openssl -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: python-openssl -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: go-stdlib -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: go-stdlib -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: go-stdlib -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: go-stdlib -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: js-noble -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: js-noble -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: js-noble -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: js-noble -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: java-bouncycastle -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: java-bouncycastle -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: java-bouncycastle -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-768: java-bouncycastle -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: python-openssl -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: python-openssl -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: python-openssl -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: python-openssl -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: go-stdlib -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: go-stdlib -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: go-stdlib -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: go-stdlib -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: js-noble -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: js-noble -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: js-noble -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: js-noble -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: java-bouncycastle -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: java-bouncycastle -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: java-bouncycastle -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-KEM-1024: java-bouncycastle -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: python-openssl -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: python-openssl -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: python-openssl -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: python-openssl -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: go-stdlib -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: go-stdlib -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: go-stdlib -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: go-stdlib -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: js-noble -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: js-noble -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: js-noble -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: js-noble -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: java-bouncycastle -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: java-bouncycastle -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: java-bouncycastle -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-44: java-bouncycastle -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: python-openssl -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: python-openssl -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: python-openssl -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: python-openssl -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: go-stdlib -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: go-stdlib -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: go-stdlib -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: go-stdlib -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: js-noble -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: js-noble -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: js-noble -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: js-noble -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: java-bouncycastle -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: java-bouncycastle -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: java-bouncycastle -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-65: java-bouncycastle -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: python-openssl -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: python-openssl -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: python-openssl -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: python-openssl -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: go-stdlib -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: go-stdlib -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: go-stdlib -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: go-stdlib -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: js-noble -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: js-noble -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: js-noble -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: js-noble -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: java-bouncycastle -> python-openssl": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: java-bouncycastle -> go-stdlib": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: java-bouncycastle -> js-noble": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  },
+  "ML-DSA-87: java-bouncycastle -> java-bouncycastle": {
+   "agree": 20,
+   "altered_rejected": 20,
+   "trials": 20
+  }
+ },
+ "failures": [],
+ "acvp": {
+  "ML-KEM-768 keyGen": {
+   "passed": 25,
+   "total": 25
+  },
+  "ML-KEM-1024 keyGen": {
+   "passed": 25,
+   "total": 25
+  },
+  "ML-DSA-44 keyGen": {
+   "passed": 25,
+   "total": 25
+  },
+  "ML-DSA-65 keyGen": {
+   "passed": 25,
+   "total": 25
+  },
+  "ML-DSA-87 keyGen": {
+   "passed": 25,
+   "total": 25
+  },
+  "ML-DSA-44 sigVer": {
+   "passed": 15,
+   "total": 15
+  },
+  "ML-DSA-65 sigVer": {
+   "passed": 15,
+   "total": 15
+  },
+  "ML-DSA-87 sigVer": {
+   "passed": 15,
+   "total": 15
+  }
+ }
+}

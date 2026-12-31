@@ -1,0 +1,725 @@
+{
+ "tool": "bandit",
+ "backend": null,
+ "split": "heldout",
+ "seconds": 0.593,
+ "weak": {
+  "all": {
+   "n": 201,
+   "tp": 94,
+   "fp": 0,
+   "fn": 6,
+   "tn": 101,
+   "precision": 1.0,
+   "recall": 0.94,
+   "f1": 0.9691,
+   "fpr": 0.0,
+   "fnr": 0.06,
+   "precision_ci95": [
+    0.9607,
+    1
+   ],
+   "recall_ci95": [
+    0.8752,
+    0.9722
+   ],
+   "fpr_ci95": [
+    0,
+    0.0366
+   ]
+  },
+  "dataset:owasp-python": {
+   "n": 151,
+   "tp": 71,
+   "fp": 0,
+   "fn": 0,
+   "tn": 80,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.9487,
+    1
+   ],
+   "recall_ci95": [
+    0.9487,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.0458
+   ]
+  },
+  "dataset:semgrep": {
+   "n": 50,
+   "tp": 23,
+   "fp": 0,
+   "fn": 6,
+   "tn": 21,
+   "precision": 1.0,
+   "recall": 0.7931,
+   "f1": 0.8846,
+   "fpr": 0.0,
+   "fnr": 0.2069,
+   "precision_ci95": [
+    0.8569,
+    1
+   ],
+   "recall_ci95": [
+    0.6161,
+    0.9015
+   ],
+   "fpr_ci95": [
+    0,
+    0.1546
+   ]
+  },
+  "lang:python": {
+   "n": 201,
+   "tp": 94,
+   "fp": 0,
+   "fn": 6,
+   "tn": 101,
+   "precision": 1.0,
+   "recall": 0.94,
+   "f1": 0.9691,
+   "fpr": 0.0,
+   "fnr": 0.06,
+   "precision_ci95": [
+    0.9607,
+    1
+   ],
+   "recall_ci95": [
+    0.8752,
+    0.9722
+   ],
+   "fpr_ci95": [
+    0,
+    0.0366
+   ]
+  }
+ },
+ "inventory_line_recall": {
+  "all": {
+   "found": 0,
+   "n": 90,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0409
+   ]
+  },
+  "family:AES": {
+   "found": 0,
+   "n": 13,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2281
+   ]
+  },
+  "family:Blowfish": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:ChaCha20": {
+   "found": 0,
+   "n": 2,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "family:DES": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:DH": {
+   "found": 0,
+   "n": 5,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.4345
+   ]
+  },
+  "family:DSA": {
+   "found": 0,
+   "n": 8,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.3244
+   ]
+  },
+  "family:ECC": {
+   "found": 0,
+   "n": 14,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2153
+   ]
+  },
+  "family:MD5": {
+   "found": 0,
+   "n": 6,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.3903
+   ]
+  },
+  "family:RC2": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:RSA": {
+   "found": 0,
+   "n": 12,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.2425
+   ]
+  },
+  "family:SHA-1": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:SHA-256": {
+   "found": 0,
+   "n": 17,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.1843
+   ]
+  },
+  "family:SHA-384": {
+   "found": 0,
+   "n": 1,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "family:SHA-512": {
+   "found": 0,
+   "n": 8,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.3244
+   ]
+  },
+  "lang:python": {
+   "found": 0,
+   "n": 90,
+   "recall": 0.0,
+   "ci95": [
+    0,
+    0.0409
+   ]
+  }
+ },
+ "inventory_file_family": {
+  "truth": 54,
+  "reported": 0,
+  "matched": 0,
+  "recall": 0.0,
+  "precision_lower_bound": 0.0
+ },
+ "errors": [
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-dsa-key-size.py#L5",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 13,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "DSA key sizes below 2048 bits are considered breakable. "
+    },
+    {
+     "line": 17,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "DSA key sizes below 2048 bits are considered breakable. "
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-dsa-key-size.py#L9",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 13,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "DSA key sizes below 2048 bits are considered breakable. "
+    },
+    {
+     "line": 17,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "DSA key sizes below 2048 bits are considered breakable. "
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/sha224-hash.py#L4",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/lang/security/audit/sha224-hash.py#L7",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-rsa-key-size.py#L8",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 23,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "RSA key sizes below 2048 bits are considered breakable. "
+    },
+    {
+     "line": 25,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "RSA key sizes below 2048 bits are considered breakable. "
+    },
+    {
+     "line": 28,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "RSA key sizes below 1024 bits are considered breakable. "
+    },
+    {
+     "line": 30,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "RSA key sizes below 1024 bits are considered breakable. "
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/pycryptodome/security/insufficient-rsa-key-size.py#L10",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 23,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "RSA key sizes below 2048 bits are considered breakable. "
+    },
+    {
+     "line": 25,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "RSA key sizes below 2048 bits are considered breakable. "
+    },
+    {
+     "line": 28,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "RSA key sizes below 1024 bits are considered breakable. "
+    },
+    {
+     "line": 30,
+     "algorithm": "B505",
+     "weak": true,
+     "why": "RSA key sizes below 1024 bits are considered breakable. "
+    }
+   ]
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/aead/PycaAESGCMTestFile.py#L6@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/aead/PycaAESGCMTestFile.py#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DSA/PycaDSANumbersTestFile.py#L11@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DSA/PycaDSANumbersTestFile.py#L12@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DiffieHellman/PycaDiffieHellmanNumbersTestFile.py#L11@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DiffieHellman/PycaDiffieHellmanNumbersTestFile.py#L12@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/EllipticCurve/PycaEllipticCurveKeyExchangeTestFile.py#L6@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/EllipticCurve/PycaEllipticCurveKeyExchangeTestFile.py#L15@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/EllipticCurve/PycaEllipticCurveSignTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/RSA/PycaRSANumbersTestFile.py#L10@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/RSA/PycaRSANumbersTestFile.py#L11@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L8@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L9@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L10@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L11@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L12@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L13@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L17@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L27@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L35@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L43@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L50@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L59@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L63@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L67@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L71@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L212@DH",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/UnresolvedReceiversTestFile.py#L220@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/hash/PycaHashDirectTest.py#L3@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/kdf/PycaHKDFExpandTestFile.py#L8@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/kdf/PycaKBKDFCMACTestFile.py#L9@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/kdf/PycaKBKDFHMACTestFile.py#L10@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/kdf/PycaPBKDF2TestFile.py#L9@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/mac/PycaCMACTestFile.py#L9@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/mac/PycaHMACTestFile.py#L9@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesKeySizeTestFile.py#L17@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesKeySizeTestFile.py#L21@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesKeySizeTestFile.py#L25@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaAesKeySizeTestFile.py#L29@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/symmetric/PycaStreamCipher1TestFile.py#L7@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/wrapping/PycaWrappingTestFile.py#L12@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/wrapping/PycaWrappingTestFile.py#L28@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/wrapping/PycaWrappingTestFile.py#L31@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/BlowfishTestFile.py#L4@Blowfish",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/ChaCha20Poly1305TestFile.py#L5@ChaCha20",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/ClassAttributeReceiversTestFile.py#L8@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/DESTestFile.py#L4@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/PKCS1OAEPTestFile.py#L6@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/PKCS1v15KeyTestFile.py#L5@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/cipher/RC2TestFile.py#L4@RC2",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/MD5TestFile.py#L3@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA256TestFile.py#L3@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA384TestFile.py#L3@SHA-384",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L3@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L4@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L5@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L6@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L7@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/hash/SHA512UnsupportedTruncateTestFile.py#L10@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/kdf/PBKDF1TestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/kdf/PBKDF2PositionalTestFile.py#L8@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/kdf/PBKDF2TestFile.py#L7@SHA-512",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/CMACTestFile.py#L5@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L7@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L8@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L9@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L10@SHA-1",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L11@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L12@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L16@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/DigestArguments.py#L17@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/mac/HMACDefaultDigestTestFile.py#L4@MD5",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/DSATestFile.py#L4@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/DSATestFile.py#L5@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/DSATestFile.py#L6@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/RSATestFile.py#L4@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/RSATestFile.py#L5@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/publickey/RSATestFile.py#L6@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/DSSVerifyTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/DSSVerifyTestFile.py#L8@DSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSASignTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSASignTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSAVerifyTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/ECDSAVerifyTestFile.py#L8@ECC",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PKCS1v15VerifyTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PKCS1v15VerifyTestFile.py#L8@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PSSSignTestFile.py#L7@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PSSSignTestFile.py#L8@RSA",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PSSVerifyTestFile.py#L8@SHA-256",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pycrypto/signature/PSSVerifyTestFile.py#L9@RSA",
+   "type": "INV_MISS"
+  }
+ ]
+}
