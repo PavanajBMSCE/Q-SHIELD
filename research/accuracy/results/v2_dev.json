@@ -1,0 +1,876 @@
+{
+ "tool": "qshield",
+ "backend": "../../backend",
+ "split": "dev",
+ "seconds": 1.88,
+ "weak": {
+  "all": {
+   "n": 413,
+   "tp": 238,
+   "fp": 3,
+   "fn": 17,
+   "tn": 155,
+   "precision": 0.9876,
+   "recall": 0.9333,
+   "f1": 0.9597,
+   "fpr": 0.019,
+   "fnr": 0.0667,
+   "precision_ci95": [
+    0.964,
+    0.9958
+   ],
+   "recall_ci95": [
+    0.8958,
+    0.958
+   ],
+   "fpr_ci95": [
+    0.0065,
+    0.0543
+   ]
+  },
+  "dataset:kics": {
+   "n": 47,
+   "tp": 22,
+   "fp": 1,
+   "fn": 3,
+   "tn": 21,
+   "precision": 0.9565,
+   "recall": 0.88,
+   "f1": 0.9167,
+   "fpr": 0.0455,
+   "fnr": 0.12,
+   "precision_ci95": [
+    0.7901,
+    0.9923
+   ],
+   "recall_ci95": [
+    0.7004,
+    0.9583
+   ],
+   "fpr_ci95": [
+    0.0081,
+    0.218
+   ]
+  },
+  "dataset:owasp-java": {
+   "n": 223,
+   "tp": 123,
+   "fp": 0,
+   "fn": 0,
+   "tn": 100,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.9697,
+    1
+   ],
+   "recall_ci95": [
+    0.9697,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.037
+   ]
+  },
+  "dataset:semgrep": {
+   "n": 143,
+   "tp": 93,
+   "fp": 2,
+   "fn": 14,
+   "tn": 34,
+   "precision": 0.9789,
+   "recall": 0.8692,
+   "f1": 0.9208,
+   "fpr": 0.0556,
+   "fnr": 0.1308,
+   "precision_ci95": [
+    0.9265,
+    0.9942
+   ],
+   "recall_ci95": [
+    0.7923,
+    0.9204
+   ],
+   "fpr_ci95": [
+    0.0154,
+    0.1814
+   ]
+  },
+  "lang:csharp": {
+   "n": 10,
+   "tp": 4,
+   "fp": 2,
+   "fn": 0,
+   "tn": 4,
+   "precision": 0.6667,
+   "recall": 1.0,
+   "f1": 0.8,
+   "fpr": 0.3333,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.3,
+    0.9032
+   ],
+   "recall_ci95": [
+    0.5101,
+    1.0
+   ],
+   "fpr_ci95": [
+    0.0968,
+    0.7
+   ]
+  },
+  "lang:go": {
+   "n": 7,
+   "tp": 6,
+   "fp": 0,
+   "fn": 1,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 0.8571,
+   "f1": 0.9231,
+   "fpr": null,
+   "fnr": 0.1429,
+   "precision_ci95": [
+    0.6097,
+    1
+   ],
+   "recall_ci95": [
+    0.4869,
+    0.9743
+   ],
+   "fpr_ci95": null
+  },
+  "lang:java": {
+   "n": 247,
+   "tp": 138,
+   "fp": 0,
+   "fn": 2,
+   "tn": 107,
+   "precision": 1.0,
+   "recall": 0.9857,
+   "f1": 0.9928,
+   "fpr": 0.0,
+   "fnr": 0.0143,
+   "precision_ci95": [
+    0.9729,
+    1
+   ],
+   "recall_ci95": [
+    0.9494,
+    0.9961
+   ],
+   "fpr_ci95": [
+    0,
+    0.0347
+   ]
+  },
+  "lang:json": {
+   "n": 9,
+   "tp": 3,
+   "fp": 1,
+   "fn": 0,
+   "tn": 5,
+   "precision": 0.75,
+   "recall": 1.0,
+   "f1": 0.8571,
+   "fpr": 0.1667,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.3006,
+    0.9544
+   ],
+   "recall_ci95": [
+    0.4385,
+    1
+   ],
+   "fpr_ci95": [
+    0.0301,
+    0.5635
+   ]
+  },
+  "lang:php": {
+   "n": 7,
+   "tp": 6,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.6097,
+    1
+   ],
+   "recall_ci95": [
+    0.6097,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "lang:python": {
+   "n": 76,
+   "tp": 51,
+   "fp": 0,
+   "fn": 6,
+   "tn": 19,
+   "precision": 1.0,
+   "recall": 0.8947,
+   "f1": 0.9444,
+   "fpr": 0.0,
+   "fnr": 0.1053,
+   "precision_ci95": [
+    0.93,
+    1.0
+   ],
+   "recall_ci95": [
+    0.7888,
+    0.9509
+   ],
+   "fpr_ci95": [
+    0,
+    0.1682
+   ]
+  },
+  "lang:ruby": {
+   "n": 9,
+   "tp": 9,
+   "fp": 0,
+   "fn": 0,
+   "tn": 0,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": null,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.7009,
+    1
+   ],
+   "recall_ci95": [
+    0.7009,
+    1
+   ],
+   "fpr_ci95": null
+  },
+  "lang:terraform": {
+   "n": 32,
+   "tp": 12,
+   "fp": 0,
+   "fn": 8,
+   "tn": 12,
+   "precision": 1.0,
+   "recall": 0.6,
+   "f1": 0.75,
+   "fpr": 0.0,
+   "fnr": 0.4,
+   "precision_ci95": [
+    0.7575,
+    1
+   ],
+   "recall_ci95": [
+    0.3866,
+    0.7812
+   ],
+   "fpr_ci95": [
+    0,
+    0.2425
+   ]
+  },
+  "lang:yaml": {
+   "n": 16,
+   "tp": 9,
+   "fp": 0,
+   "fn": 0,
+   "tn": 7,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.7009,
+    1
+   ],
+   "recall_ci95": [
+    0.7009,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.3543
+   ]
+  }
+ },
+ "inventory_line_recall": {
+  "all": {
+   "found": 253,
+   "n": 256,
+   "recall": 0.9883,
+   "ci95": [
+    0.9661,
+    0.996
+   ]
+  },
+  "family:AES": {
+   "found": 53,
+   "n": 54,
+   "recall": 0.9815,
+   "ci95": [
+    0.9023,
+    0.9967
+   ]
+  },
+  "family:ChaCha20": {
+   "found": 4,
+   "n": 4,
+   "recall": 1.0,
+   "ci95": [
+    0.5101,
+    1.0
+   ]
+  },
+  "family:DES": {
+   "found": 8,
+   "n": 9,
+   "recall": 0.8889,
+   "ci95": [
+    0.565,
+    0.9801
+   ]
+  },
+  "family:DH": {
+   "found": 3,
+   "n": 4,
+   "recall": 0.75,
+   "ci95": [
+    0.3006,
+    0.9544
+   ]
+  },
+  "family:DSA": {
+   "found": 9,
+   "n": 9,
+   "recall": 1.0,
+   "ci95": [
+    0.7009,
+    1
+   ]
+  },
+  "family:ECC": {
+   "found": 61,
+   "n": 61,
+   "recall": 1.0,
+   "ci95": [
+    0.9408,
+    1
+   ]
+  },
+  "family:MD5": {
+   "found": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "family:ML-DSA": {
+   "found": 7,
+   "n": 7,
+   "recall": 1.0,
+   "ci95": [
+    0.6457,
+    1
+   ]
+  },
+  "family:ML-KEM": {
+   "found": 10,
+   "n": 10,
+   "recall": 1.0,
+   "ci95": [
+    0.7225,
+    1.0
+   ]
+  },
+  "family:RC4": {
+   "found": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "family:RSA": {
+   "found": 36,
+   "n": 36,
+   "recall": 1.0,
+   "ci95": [
+    0.9036,
+    1
+   ]
+  },
+  "family:SHA-1": {
+   "found": 1,
+   "n": 1,
+   "recall": 1.0,
+   "ci95": [
+    0.2065,
+    1
+   ]
+  },
+  "family:SHA-256": {
+   "found": 39,
+   "n": 39,
+   "recall": 1.0,
+   "ci95": [
+    0.9103,
+    1
+   ]
+  },
+  "family:SHA-384": {
+   "found": 4,
+   "n": 4,
+   "recall": 1.0,
+   "ci95": [
+    0.5101,
+    1.0
+   ]
+  },
+  "family:SHA-512": {
+   "found": 11,
+   "n": 11,
+   "recall": 1.0,
+   "ci95": [
+    0.7412,
+    1
+   ]
+  },
+  "family:SLH-DSA": {
+   "found": 5,
+   "n": 5,
+   "recall": 1.0,
+   "ci95": [
+    0.5655,
+    1
+   ]
+  },
+  "lang:go": {
+   "found": 34,
+   "n": 34,
+   "recall": 1.0,
+   "ci95": [
+    0.8985,
+    1.0
+   ]
+  },
+  "lang:java": {
+   "found": 167,
+   "n": 169,
+   "recall": 0.9882,
+   "ci95": [
+    0.9579,
+    0.9967
+   ]
+  },
+  "lang:python": {
+   "found": 52,
+   "n": 53,
+   "recall": 0.9811,
+   "ci95": [
+    0.9006,
+    0.9967
+   ]
+  }
+ },
+ "inventory_file_family": {
+  "truth": 154,
+  "reported": 171,
+  "matched": 153,
+  "recall": 0.9935,
+  "precision_lower_bound": 0.8947
+ },
+ "errors": [
+  {
+   "id": "semgrep:csharp/dotnet/security/use_deprecated_cipher_algorithm.cs#L38",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 38,
+     "start": 38,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:csharp/dotnet/security/use_deprecated_cipher_algorithm.cs#L43",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 28,
+     "start": 28,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 33,
+     "start": 33,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 38,
+     "start": 38,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    },
+    {
+     "line": 43,
+     "start": 43,
+     "algorithm": "DES",
+     "weak": true,
+     "why": "3DES is not acceptable for protecting data (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:go/lang/security/audit/crypto/ssl.go#L39",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 58,
+     "start": 58,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLS10 (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/crypto/weak-rsa.java#L13",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 7,
+     "start": 7,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 8,
+     "start": 8,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 512 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:java/lang/security/audit/weak-ssl-context.java#L16",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 11,
+     "start": 11,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol SSL (RFC 8996 / RFC 7568)"
+    },
+    {
+     "line": 21,
+     "start": 21,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLSV1 (RFC 8996 / RFC 7568)"
+    },
+    {
+     "line": 26,
+     "start": 26,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol SSLV3 (RFC 8996 / RFC 7568)"
+    },
+    {
+     "line": 31,
+     "start": 31,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLSV1.1 (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L26",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 18,
+     "start": 18,
+     "algorithm": "ECC",
+     "weak": true,
+     "why": "ECC key size 192 is below the 224-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 22,
+     "start": 22,
+     "algorithm": "ECC",
+     "weak": true,
+     "why": "ECC key size 163 is below the 224-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L30",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 18,
+     "start": 18,
+     "algorithm": "ECC",
+     "weak": true,
+     "why": "ECC key size 192 is below the 224-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 22,
+     "start": 22,
+     "algorithm": "ECC",
+     "weak": true,
+     "why": "ECC key size 163 is below the 224-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L34",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 18,
+     "start": 18,
+     "algorithm": "ECC",
+     "weak": true,
+     "why": "ECC key size 192 is below the 224-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 22,
+     "start": 22,
+     "algorithm": "ECC",
+     "weak": true,
+     "why": "ECC key size 163 is below the 224-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-ec-key-size.py#L37",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 18,
+     "start": 18,
+     "algorithm": "ECC",
+     "weak": true,
+     "why": "ECC key size 192 is below the 224-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 22,
+     "start": 22,
+     "algorithm": "ECC",
+     "weak": true,
+     "why": "ECC key size 163 is below the 224-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-rsa-key-size.py#L22",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 30,
+     "start": 30,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 32,
+     "start": 32,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 37,
+     "start": 37,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:python/cryptography/security/insufficient-rsa-key-size.py#L27",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 30,
+     "start": 30,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 32,
+     "start": 32,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 35,
+     "start": 35,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    },
+    {
+     "line": 37,
+     "start": 37,
+     "algorithm": "RSA",
+     "weak": true,
+     "why": "RSA key size 1024 is below the 2048-bit minimum (SP 800-131A)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:terraform/aws/security/aws-elasticsearch-insecure-tls-version.tf#L2",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLS-1 enabled (RFC 8996 / RFC 7568)"
+    },
+    {
+     "line": 15,
+     "start": 15,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLS-1 enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "semgrep:terraform/azure/security/azure-postgresql-min-tls-version.tf#L21",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/gcp/security/gcp-compute-ssl-policy.tf#L3",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/gcp/security/gcp-compute-ssl-policy.tf#L10",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "semgrep:terraform/gcp/security/gcp-insecure-load-balancer-tls-version.tf#L2",
+   "type": "FN",
+   "findings": [
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol TLS_1_0 enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "kics:assets/queries/azureResourceManager/web_app_not_using_tls_last_version/test/negative4.json",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 24,
+     "start": 24,
+     "algorithm": "Weak Configuration",
+     "weak": true,
+     "why": "Legacy protocol 1.1 enabled (RFC 8996 / RFC 7568)"
+    }
+   ]
+  },
+  {
+   "id": "kics:assets/queries/terraform/aws/cloudfront_without_minimum_protocol_tls_1.2/test/positive3.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/azure/app_service_not_using_latest_tls_encryption_version/test/positive3.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "kics:assets/queries/terraform/nifcloud/load_balancer_use_insecure_tls_policy_name/test/positive2.tf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/bc/mac/BcGMacTestFile.java#L39@AES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:java/src/test/files/rules/detection/crossfile/KeyGeneratorCaller.java#L25@DES",
+   "type": "INV_MISS"
+  },
+  {
+   "id": "sonar-cryptography:python/src/test/files/rules/detection/pyca/asymmetric/DiffieHellman/PycaDiffieHellmanGenerateTestFile.py#L6@DH",
+   "type": "INV_MISS"
+  }
+ ]
+}

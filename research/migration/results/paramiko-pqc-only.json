@@ -1,0 +1,310 @@
+{
+ "name": "paramiko-pqc-only",
+ "mode": "pqc-only",
+ "source": {
+  "url": "https://github.com/paramiko/paramiko",
+  "commit": "710cc5c02e2ded370d8d24e261e2baa8317a20fa",
+  "tag": "5.0.0",
+  "source_files": 82,
+  "product_files": 52,
+  "product_lines": 19066
+ },
+ "recipes": [
+  {
+   "id": "ssh-mlkem768x25519",
+   "title": "Hybrid ML-KEM-768 + X25519 key exchange for SSH",
+   "operation": "key-establishment",
+   "replaces": "X25519 / ECDH / DH as sole key exchange",
+   "introduces": "ML-KEM-768 combined with X25519",
+   "standards": [
+    "FIPS 203",
+    "RFC 10042",
+    "RFC 8731"
+   ],
+   "wire_change": "A new key-exchange method is offered first; message layout follows RFC 10042 (client share 1216 bytes, server share 1120 bytes).",
+   "compatibility": "Negotiated: peers without the method continue with a classical one.",
+   "residual": "Host and user keys keep their type unless the key recipe is applied too. Peers without the hybrid exchange cannot connect.",
+   "required_tests": [
+    "project test suite",
+    "hybrid handshake with an independent SSH implementation, both roles",
+    "file transfer over the hybrid channel",
+    "tampered share is rejected",
+    "rekey",
+    "a peer that offers only classical algorithms is refused"
+   ],
+   "dependency": "cryptography built with ML-KEM support (OpenSSL 3.5 or later)",
+   "language": "python",
+   "can_retire_classical": true,
+   "mode": "pqc-only",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "paramiko/kex_curve25519.py",
+    "paramiko/kex_ecdh_nist.py",
+    "paramiko/kex_gex.py",
+    "paramiko/kex_group14.py",
+    "paramiko/kex_group16.py",
+    "paramiko/kex_hybrid_mlkem.py",
+    "paramiko/transport.py"
+   ],
+   "operations": [
+    {
+     "file": "paramiko/transport.py",
+     "class": "Transport",
+     "change": "registered and preferred the hybrid key exchange"
+    },
+    {
+     "file": "paramiko/transport.py",
+     "class": "Transport",
+     "change": "key derivation accepts an octet-string secret"
+    }
+   ],
+   "classical_fallback": "None: the replaced classical algorithms are removed.",
+   "removed": [
+    {
+     "file": "paramiko/transport.py",
+     "change": "removed KexCurve25519, KexGexSHA256, KexGroup14SHA256, KexGroup16SHA512, KexNistp256, KexNistp384, KexNistp521"
+    },
+    {
+     "file": "paramiko/kex_curve25519.py",
+     "change": "removed the file"
+    },
+    {
+     "file": "paramiko/kex_ecdh_nist.py",
+     "change": "removed the file"
+    },
+    {
+     "file": "paramiko/kex_gex.py",
+     "change": "removed the file"
+    },
+    {
+     "file": "paramiko/kex_group14.py",
+     "change": "removed the file"
+    },
+    {
+     "file": "paramiko/kex_group16.py",
+     "change": "removed the file"
+    }
+   ]
+  },
+  {
+   "id": "ssh-mldsa44-ed25519",
+   "title": "Composite ML-DSA-44 + Ed25519 keys for SSH",
+   "operation": "signature",
+   "replaces": "RSA / ECDSA / Ed25519 host keys and user keys",
+   "introduces": "ML-DSA-44 combined with Ed25519",
+   "standards": [
+    "FIPS 204",
+    "draft-ietf-sshm-composite-sigs (Internet-Draft)",
+    "draft-ietf-lamps-pq-composite-sigs (Internet-Draft)"
+   ],
+   "wire_change": "A new key type is offered first; a public key has 1344 bytes and a signature 2484 bytes.",
+   "compatibility": "Negotiated: peers without the key type continue with a classical one. OpenSSH 10.7 implements it.",
+   "residual": "The SSH use of composite signatures is still an Internet-Draft, so the identifier may change. Host and user keys must be generated anew and distributed. Certificates of this type are not supported.",
+   "required_tests": [
+    "project test suite",
+    "host key and user key accepted by an independent SSH implementation, both roles",
+    "altered signature halves are each rejected",
+    "encrypted private-key files exchanged with ssh-keygen",
+    "a peer that offers only classical algorithms is refused"
+   ],
+   "dependency": "cryptography built with ML-DSA support (OpenSSL 3.5 or later)",
+   "language": "python",
+   "can_retire_classical": true,
+   "mode": "pqc-only",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "paramiko/__init__.py",
+    "paramiko/client.py",
+    "paramiko/ecdsakey.py",
+    "paramiko/ed25519key.py",
+    "paramiko/mldsakey.py",
+    "paramiko/pkey.py",
+    "paramiko/rsakey.py",
+    "paramiko/sftp.py",
+    "paramiko/sftp_server.py",
+    "paramiko/transport.py"
+   ],
+   "operations": [
+    {
+     "file": "paramiko/transport.py",
+     "class": "Transport",
+     "change": "registered and preferred the composite key type for host keys and user authentication"
+    },
+    {
+     "file": "paramiko/__init__.py",
+     "change": "tries the composite key class first"
+    },
+    {
+     "file": "paramiko/client.py",
+     "change": "tries the composite key class first"
+    },
+    {
+     "file": "paramiko/pkey.py",
+     "change": "loads composite private-key files"
+    }
+   ],
+   "classical_fallback": "None: the replaced classical algorithms are removed.",
+   "removed": [
+    {
+     "file": "paramiko/transport.py",
+     "change": "removed 3DES, HMAC-MD5 and HMAC-SHA-1 and the classical key types ECDSAKey, Ed25519Key, RSAKey"
+    },
+    {
+     "file": "paramiko/__init__.py",
+     "change": "removed uses of classical keys and weak digests"
+    },
+    {
+     "file": "paramiko/client.py",
+     "change": "removed uses of classical keys and weak digests"
+    },
+    {
+     "file": "paramiko/ecdsakey.py",
+     "change": "removed the file: ECDSAKey"
+    },
+    {
+     "file": "paramiko/ed25519key.py",
+     "change": "removed the file: Ed25519Key"
+    },
+    {
+     "file": "paramiko/pkey.py",
+     "change": "removed uses of classical keys and weak digests"
+    },
+    {
+     "file": "paramiko/rsakey.py",
+     "change": "removed the file: RSAKey"
+    },
+    {
+     "file": "paramiko/sftp.py",
+     "change": "removed uses of classical keys and weak digests"
+    },
+    {
+     "file": "paramiko/sftp_server.py",
+     "change": "removed uses of classical keys and weak digests"
+    }
+   ]
+  }
+ ],
+ "patch_sha256": "69588fac9e558671ab833c651bcbb65375a0e52e6e4206ccccce158c99082939",
+ "patch_lines_added": 367,
+ "patch_lines_removed": 1782,
+ "scan_before": {
+  "readiness_score": 21.9,
+  "exposure_index": 35.6,
+  "exposure_counts": {
+   "disallowed_today": 13,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 22,
+   "quantum_signature": 10,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after": {
+  "readiness_score": 70.4,
+  "exposure_index": 4.2,
+  "exposure_counts": {
+   "disallowed_today": 4,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 0,
+   "legacy_review": 1
+  },
+  "risk_level": "HIGH"
+ },
+ "scan_after_hybrids_counted_as_classical": {
+  "readiness_score": 59.5,
+  "exposure_index": 6.8,
+  "exposure_counts": {
+   "disallowed_today": 4,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 2,
+   "quantum_signature": 2,
+   "legacy_review": 1
+  },
+  "risk_level": "HIGH"
+ },
+ "whole_repository_with_tests_and_examples": {
+  "before": {
+   "readiness_score": 16.8,
+   "exposure_index": 49.4,
+   "exposure_counts": {
+    "disallowed_today": 19,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 31,
+    "quantum_signature": 10,
+    "legacy_review": 3
+   },
+   "risk_level": "CRITICAL"
+  },
+  "after": {
+   "readiness_score": 35.7,
+   "exposure_index": 18.0,
+   "exposure_counts": {
+    "disallowed_today": 10,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 9,
+    "quantum_signature": 0,
+    "legacy_review": 4
+   },
+   "risk_level": "CRITICAL"
+  }
+ },
+ "remaining": [
+  {
+   "file_name": "paramiko/config.py",
+   "line_number": 449,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": ": sha1(tohash.encode()).hexdigest(),"
+  },
+  {
+   "file_name": "paramiko/hostkeys.py",
+   "line_number": 294,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "salt = os.urandom(sha1().digest_size)"
+  },
+  {
+   "file_name": "paramiko/hostkeys.py",
+   "line_number": 299,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "assert len(salt) == sha1().digest_size"
+  },
+  {
+   "file_name": "paramiko/hostkeys.py",
+   "line_number": 300,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "hmac = HMAC(salt, b(hostname), sha1).digest()"
+  },
+  {
+   "file_name": "paramiko/mldsakey.py",
+   "line_number": 190,
+   "algorithm": "AES",
+   "finding": "CTR provides no authentication; prefer AES-GCM",
+   "detected_usage": "encryptor = Cipher(algorithms.AES(material[:32]), modes.CTR(material[32:])).encryptor()"
+  }
+ ],
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [
+  "ML-DSA paramiko/mldsakey.py",
+  "ML-KEM paramiko/kex_hybrid_mlkem.py"
+ ],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 4,
+   "MIGRATED_PQC": 1,
+   "PERSISTS": 8,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 32
+  },
+  "actionable_before": 45,
+  "still_present": 8,
+  "needs_review": 32
+ }
+}

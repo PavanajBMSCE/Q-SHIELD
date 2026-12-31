@@ -10,7 +10,7 @@ from datetime import datetime, timezone, date
 from pathlib import PurePosixPath
 
 from flask import Blueprint, jsonify, request, current_app
-from scanner.crypto_detector import scan_file, SUPPORTED_EXTENSIONS
+from scanner.crypto_detector import build_context, scan_file, SUPPORTED_EXTENSIONS
 from archive_validation import (
     MAX_ARCHIVE_BYTES, MAX_ARCHIVE_ENTRIES, MAX_EXPANDED_BYTES, open_validated_zip,
 )
@@ -127,6 +127,7 @@ def _safe_zip_scan(file_bytes):
     archive = open_validated_zip(file_bytes)
     findings = []
     scanned_files = []
+    sources = {}
     try:
         for entry in archive.infolist():
             if entry.is_dir():
@@ -139,8 +140,10 @@ def _safe_zip_scan(file_bytes):
                 continue
             if path.suffix.lower() not in SUPPORTED_EXTENSIONS:
                 continue
-            content = archive.read(entry)
-            file_findings = scan_file(name, content)
+            sources[name] = archive.read(entry)
+        context = build_context(sources)
+        for name, content in sources.items():
+            file_findings = scan_file(name, content, context)
             scanned_files.append(name)
             for item in file_findings:
                 findings.append({
@@ -152,6 +155,11 @@ def _safe_zip_scan(file_bytes):
                     "severity": item.get("severity", "INFO"),
                     "finding": item.get("finding", ""),
                     "recommendation": item.get("recommendation", ""),
+                    "confidence": item.get("confidence"),
+                    "is_weak": item.get("is_weak"),
+                    "quantum_vulnerable": item.get("quantum_vulnerable"),
+                    "variant": item.get("variant"),
+                    "evidence_kind": item.get("evidence_kind"),
                 })
         return scanned_files, findings
     finally:

@@ -1,0 +1,15 @@
+{"note": "Severity that each vendor publishes for its own rule, copied from the rule source at the given commit. scale = the vendor's scale from lowest to highest. A class is left out where the vendor has no rule for it.",
+ "raters": [
+  {"rater": "CodeQL (security-severity)", "commit": "6ac21f7c2c54f5b6a5202c13180d6503446c1a01", "scale": [0, 10],
+   "ratings": {"exposed_secret": [9.8, "*/hardcoded-credentials (go, java, js, py, rb)"], "disallowed_today": [7.5, "*/weak-cryptographic-algorithm, */insufficient-key-size, py/insecure-protocol, swift/ecb-encryption"]}},
+  {"rater": "SonarSource analyzers", "commit": "sonar-java 05a3371e876f9905da051897546759b7d6b9854c", "scale": ["INFO", "LOW", "MEDIUM", "HIGH", "BLOCKER"],
+   "ratings": {"exposed_secret": ["BLOCKER", "S6418, S6437 (S2068, a broader name-based rule, is MEDIUM)"], "disallowed_today": ["HIGH", "S4790, S5547, S4426, S4423"], "legacy_review": ["HIGH", "S5542 (rejects CBC and PKCS#1 v1.5 together with ECB)"]}},
+  {"rater": "Sonar Cryptography plugin (PQCA)", "commit": "fe1530d116f6a129a9cf6704fc582f03ae8314d7", "scale": ["INFO", "LOW", "MEDIUM", "HIGH", "BLOCKER"],
+   "ratings": {"quantum_signature": ["LOW", "ReviewNistP256"], "quantum_key_establishment": ["LOW", "ReviewNistP256 (the rule does not separate the two uses)"]}},
+  {"rater": "gosec", "commit": "c86fdfeb2a5213665d482b0debe0b44d586a8903", "scale": ["LOW", "MEDIUM", "HIGH"],
+   "ratings": {"exposed_secret": ["HIGH", "G101"], "disallowed_today": ["MEDIUM", "G401, G403, G405, G406, G501-G507 (G402, TLS version, is HIGH)"], "quantum_key_establishment": ["LOW", "G402, CurvePreferences disables post-quantum key exchange"]}},
+  {"rater": "Bandit", "commit": "ed5626eb6027579df2567aefb35c5f78df13ee45", "scale": ["LOW", "MEDIUM", "HIGH"],
+   "ratings": {"exposed_secret": ["LOW", "B105 (name-based rule)"], "disallowed_today": ["HIGH", "B304, B324, B502, B505"]}},
+  {"rater": "KICS", "commit": "535abc54eb2aa5e09b2800e0a008b10e2bf2296b", "scale": ["INFO", "LOW", "MEDIUM", "HIGH", "CRITICAL"],
+   "ratings": {"exposed_secret": ["HIGH", "Passwords And Secrets"], "disallowed_today": ["MEDIUM", "TLS version and cipher queries (ELB Using Weak Ciphers is HIGH)"]}}
+ ]}

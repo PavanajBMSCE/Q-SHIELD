@@ -1,0 +1,522 @@
+{
+ "name": "paramiko-coexist",
+ "mode": "coexist",
+ "source": {
+  "url": "https://github.com/paramiko/paramiko",
+  "commit": "710cc5c02e2ded370d8d24e261e2baa8317a20fa",
+  "tag": "5.0.0",
+  "source_files": 82,
+  "product_files": 52,
+  "product_lines": 19066
+ },
+ "recipes": [
+  {
+   "id": "ssh-mlkem768x25519",
+   "title": "Hybrid ML-KEM-768 + X25519 key exchange for SSH",
+   "operation": "key-establishment",
+   "replaces": "X25519 / ECDH / DH as sole key exchange",
+   "introduces": "ML-KEM-768 combined with X25519",
+   "standards": [
+    "FIPS 203",
+    "RFC 10042",
+    "RFC 8731"
+   ],
+   "wire_change": "A new key-exchange method is offered first; message layout follows RFC 10042 (client share 1216 bytes, server share 1120 bytes).",
+   "compatibility": "Negotiated: peers without the method continue with a classical one.",
+   "residual": "Host keys and user authentication stay classical (Ed25519/ECDSA/RSA). A downgrade to classical exchange remains possible until classical methods are disabled.",
+   "required_tests": [
+    "project test suite",
+    "hybrid handshake with an independent SSH implementation, both roles",
+    "file transfer over the hybrid channel",
+    "tampered share is rejected",
+    "classical-only peer still connects",
+    "rekey"
+   ],
+   "dependency": "cryptography built with ML-KEM support (OpenSSL 3.5 or later)",
+   "language": "python",
+   "can_retire_classical": true,
+   "mode": "coexist",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "paramiko/kex_hybrid_mlkem.py",
+    "paramiko/transport.py"
+   ],
+   "operations": [
+    {
+     "file": "paramiko/transport.py",
+     "class": "Transport",
+     "change": "registered and preferred the hybrid key exchange"
+    },
+    {
+     "file": "paramiko/transport.py",
+     "class": "Transport",
+     "change": "key derivation accepts an octet-string secret"
+    }
+   ],
+   "classical_fallback": "Classical methods remain registered, after the hybrid one, for peers without ML-KEM."
+  },
+  {
+   "id": "ssh-mldsa44-ed25519",
+   "title": "Composite ML-DSA-44 + Ed25519 keys for SSH",
+   "operation": "signature",
+   "replaces": "RSA / ECDSA / Ed25519 host keys and user keys",
+   "introduces": "ML-DSA-44 combined with Ed25519",
+   "standards": [
+    "FIPS 204",
+    "draft-ietf-sshm-composite-sigs (Internet-Draft)",
+    "draft-ietf-lamps-pq-composite-sigs (Internet-Draft)"
+   ],
+   "wire_change": "A new key type is offered first; a public key has 1344 bytes and a signature 2484 bytes.",
+   "compatibility": "Negotiated: peers without the key type continue with a classical one. OpenSSH 10.7 implements it.",
+   "residual": "The SSH use of composite signatures is still an Internet-Draft, so the identifier may change. Host and user keys must be generated anew and distributed. Certificates of this type are not supported.",
+   "required_tests": [
+    "project test suite",
+    "host key and user key accepted by an independent SSH implementation, both roles",
+    "altered signature halves are each rejected",
+    "encrypted private-key files exchanged with ssh-keygen"
+   ],
+   "dependency": "cryptography built with ML-DSA support (OpenSSL 3.5 or later)",
+   "language": "python",
+   "can_retire_classical": true,
+   "mode": "coexist",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "paramiko/__init__.py",
+    "paramiko/client.py",
+    "paramiko/mldsakey.py",
+    "paramiko/pkey.py",
+    "paramiko/transport.py"
+   ],
+   "operations": [
+    {
+     "file": "paramiko/transport.py",
+     "class": "Transport",
+     "change": "registered and preferred the composite key type for host keys and user authentication"
+    },
+    {
+     "file": "paramiko/__init__.py",
+     "change": "tries the composite key class first"
+    },
+    {
+     "file": "paramiko/client.py",
+     "change": "tries the composite key class first"
+    },
+    {
+     "file": "paramiko/pkey.py",
+     "change": "loads composite private-key files"
+    }
+   ],
+   "classical_fallback": "Ed25519, ECDSA and RSA keys remain usable, after the composite type."
+  }
+ ],
+ "patch_sha256": "42bf433591b731c059d3b3a1a6f65168936ecf3320de8d21e3b698b03a10ba05",
+ "patch_lines_added": 344,
+ "patch_lines_removed": 4,
+ "scan_before": {
+  "readiness_score": 21.9,
+  "exposure_index": 35.6,
+  "exposure_counts": {
+   "disallowed_today": 13,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 22,
+   "quantum_signature": 10,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after": {
+  "readiness_score": 21.8,
+  "exposure_index": 35.8,
+  "exposure_counts": {
+   "disallowed_today": 13,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 22,
+   "quantum_signature": 10,
+   "legacy_review": 1
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after_hybrids_counted_as_classical": {
+  "readiness_score": 20.7,
+  "exposure_index": 38.4,
+  "exposure_counts": {
+   "disallowed_today": 13,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 24,
+   "quantum_signature": 12,
+   "legacy_review": 1
+  },
+  "risk_level": "CRITICAL"
+ },
+ "whole_repository_with_tests_and_examples": {
+  "before": {
+   "readiness_score": 16.8,
+   "exposure_index": 49.4,
+   "exposure_counts": {
+    "disallowed_today": 19,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 31,
+    "quantum_signature": 10,
+    "legacy_review": 3
+   },
+   "risk_level": "CRITICAL"
+  },
+  "after": {
+   "readiness_score": 16.8,
+   "exposure_index": 49.6,
+   "exposure_counts": {
+    "disallowed_today": 19,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 31,
+    "quantum_signature": 10,
+    "legacy_review": 4
+   },
+   "risk_level": "CRITICAL"
+  }
+ },
+ "remaining": [
+  {
+   "file_name": "paramiko/config.py",
+   "line_number": 449,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": ": sha1(tohash.encode()).hexdigest(),"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 105,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "_ECDSACurve(ec.SECP256R1,           ),"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 106,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "_ECDSACurve(ec.SECP384R1,           ),"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 107,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "_ECDSACurve(ec.SECP521R1,           ),"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 167,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "key = ec.EllipticCurvePublicKey.from_encoded_point("
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 224,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "ecdsa = ec.ECDSA(self.ecdsa_curve.hash_object())"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 242,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "signature, data, ec.ECDSA(self.ecdsa_curve.hash_object())"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 250,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "def private_key(self) -> Optional[ec.EllipticCurvePrivateKey]:"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 254,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "def generate(cls, curve=ec.SECP256R1(), progress_func=None, bits=None):"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 268,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "private_key = ec.generate_private_key(curve, backend=default_backend())"
+  },
+  {
+   "file_name": "paramiko/ecdsakey.py",
+   "line_number": 305,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "key = ec.derive_private_key( sigkey, curve.curve_class(), default_backend() )"
+  },
+  {
+   "file_name": "paramiko/ed25519key.py",
+   "line_number": 57,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "self._verifying_key = nacl.signing.VerifyKey(msg.get_binary())"
+  },
+  {
+   "file_name": "paramiko/ed25519key.py",
+   "line_number": 150,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "signing_key = nacl.signing.SigningKey(key_data[:32])"
+  },
+  {
+   "file_name": "paramiko/hostkeys.py",
+   "line_number": 294,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "salt = os.urandom(sha1().digest_size)"
+  },
+  {
+   "file_name": "paramiko/hostkeys.py",
+   "line_number": 299,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "assert len(salt) == sha1().digest_size"
+  },
+  {
+   "file_name": "paramiko/hostkeys.py",
+   "line_number": 300,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "hmac = HMAC(salt, b(hostname), sha1).digest()"
+  },
+  {
+   "file_name": "paramiko/kex_curve25519.py",
+   "line_number": 30,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "X25519PrivateKey.generate()"
+  },
+  {
+   "file_name": "paramiko/kex_curve25519.py",
+   "line_number": 45,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "self.key = X25519PrivateKey.generate()"
+  },
+  {
+   "file_name": "paramiko/kex_curve25519.py",
+   "line_number": 71,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "peer_key = X25519PublicKey.from_public_bytes(peer_key_bytes)"
+  },
+  {
+   "file_name": "paramiko/kex_curve25519.py",
+   "line_number": 109,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "peer_key = X25519PublicKey.from_public_bytes(peer_key_bytes)"
+  },
+  {
+   "file_name": "paramiko/kex_ecdh_nist.py",
+   "line_number": 23,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "curve = ec.SECP256R1()"
+  },
+  {
+   "file_name": "paramiko/kex_ecdh_nist.py",
+   "line_number": 59,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "self.P = ec.generate_private_key(self.curve, default_backend())"
+  },
+  {
+   "file_name": "paramiko/kex_ecdh_nist.py",
+   "line_number": 67,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "self.Q_C = ec.EllipticCurvePublicKey.from_encoded_point("
+  },
+  {
+   "file_name": "paramiko/kex_ecdh_nist.py",
+   "line_number": 71,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "K = self.P.exchange(ec.ECDH(), self.Q_C)"
+  },
+  {
+   "file_name": "paramiko/kex_ecdh_nist.py",
+   "line_number": 113,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "self.Q_S = ec.EllipticCurvePublicKey.from_encoded_point("
+  },
+  {
+   "file_name": "paramiko/kex_ecdh_nist.py",
+   "line_number": 117,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "K = self.P.exchange(ec.ECDH(), self.Q_S)"
+  },
+  {
+   "file_name": "paramiko/kex_ecdh_nist.py",
+   "line_number": 145,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "curve = ec.SECP384R1()"
+  },
+  {
+   "file_name": "paramiko/kex_ecdh_nist.py",
+   "line_number": 151,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "curve = ec.SECP521R1()"
+  },
+  {
+   "file_name": "paramiko/mldsakey.py",
+   "line_number": 190,
+   "algorithm": "AES",
+   "finding": "CTR provides no authentication; prefer AES-GCM",
+   "detected_usage": "encryptor = Cipher(algorithms.AES(material[:32]), modes.CTR(material[32:])).encryptor()"
+  },
+  {
+   "file_name": "paramiko/pkey.py",
+   "line_number": 103,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "PrivateKey = Union[RSAPrivateKey, EllipticCurvePrivateKey, Ed25519PrivateKey]"
+  },
+  {
+   "file_name": "paramiko/pkey.py",
+   "line_number": 220,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "elif isinstance(loaded, asymmetric.ec.EllipticCurvePrivateKey):"
+  },
+  {
+   "file_name": "paramiko/pkey.py",
+   "line_number": 394,
+   "algorithm": "MD5",
+   "finding": "MD5 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "return md5(self.asbytes()).digest()"
+  },
+  {
+   "file_name": "paramiko/pkey.py",
+   "line_number": 657,
+   "algorithm": "MD5",
+   "finding": "MD5 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "key = util.generate_key_bytes(md5, salt, password, keysize)"
+  },
+  {
+   "file_name": "paramiko/rsakey.py",
+   "line_number": 78,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "self.key = rsa.RSAPublicNumbers("
+  },
+  {
+   "file_name": "paramiko/rsakey.py",
+   "line_number": 139,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "padding=padding.PKCS1v15(),"
+  },
+  {
+   "file_name": "paramiko/rsakey.py",
+   "line_number": 167,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "sign, data, padding.PKCS1v15(), self.HASHES[sig_algorithm]()"
+  },
+  {
+   "file_name": "paramiko/rsakey.py",
+   "line_number": 184,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "key = rsa.generate_private_key("
+  },
+  {
+   "file_name": "paramiko/rsakey.py",
+   "line_number": 210,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "public_numbers = rsa.RSAPublicNumbers(e=e, n=n)"
+  },
+  {
+   "file_name": "paramiko/rsakey.py",
+   "line_number": 211,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "key = rsa.RSAPrivateNumbers("
+  },
+  {
+   "file_name": "paramiko/sftp_server.py",
+   "line_number": 83,
+   "algorithm": "MD5",
+   "finding": "MD5 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "_hash_class = {      : sha1,      : md5}"
+  },
+  {
+   "file_name": "paramiko/sftp_server.py",
+   "line_number": 83,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "_hash_class = {      : sha1,      : md5}"
+  },
+  {
+   "file_name": "paramiko/transport.py",
+   "line_number": 288,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": ": {       : sha1,       : 20},"
+  },
+  {
+   "file_name": "paramiko/transport.py",
+   "line_number": 289,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": ": {       : sha1,       : 12},"
+  },
+  {
+   "file_name": "paramiko/transport.py",
+   "line_number": 294,
+   "algorithm": "MD5",
+   "finding": "MD5 is not collision resistant and is unsuitable for security use",
+   "detected_usage": ": {       : md5,       : 16},"
+  },
+  {
+   "file_name": "paramiko/transport.py",
+   "line_number": 295,
+   "algorithm": "MD5",
+   "finding": "MD5 is not collision resistant and is unsuitable for security use",
+   "detected_usage": ": {       : md5,       : 12},"
+  },
+  {
+   "file_name": "paramiko/transport.py",
+   "line_number": 1890,
+   "algorithm": "SHA-1",
+   "finding": "SHA-1 is not collision resistant and is unsuitable for security use",
+   "detected_usage": "hash_algo = sha1"
+  }
+ ],
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [
+  "ML-DSA paramiko/mldsakey.py",
+  "ML-KEM paramiko/kex_hybrid_mlkem.py"
+ ],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 45,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "actionable_before": 45,
+  "still_present": 45,
+  "needs_review": 0
+ }
+}

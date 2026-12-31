@@ -1,0 +1,619 @@
+{
+ "weights": {
+  "disallowed_today": 1.0,
+  "exposed_secret": 1.0,
+  "quantum_key_establishment": 0.8,
+  "quantum_signature": 0.5,
+  "legacy_review": 0.2
+ },
+ "scale": 10.0,
+ "labelled_bundles": {
+  "bundles": 400,
+  "source_files": 507,
+  "unsafe_files_range": [
+   0,
+   80
+  ],
+  "exposure_spearman": 0.978,
+  "exposure_ci95": [
+   0.971,
+   0.984
+  ],
+  "eq1_spearman": 0.682,
+  "eq1_ci95": [
+   0.617,
+   0.737
+  ],
+  "eq1_saturated_fraction": 0.797,
+  "subset_5_or_more_unsafe": {
+   "n": 273,
+   "exposure_spearman": 0.97,
+   "eq1_spearman": 0.486
+  }
+ },
+ "real_repositories": {
+  "n": 32,
+  "with_semgrep": 32,
+  "disallowed_vs_semgrep_spearman": 0.668,
+  "disallowed_ci95": [
+   0.38,
+   0.832
+  ],
+  "exposure_vs_semgrep_spearman": 0.674,
+  "exposure_ci95": [
+   0.377,
+   0.809
+  ],
+  "eq1_vs_semgrep_spearman": 0.558,
+  "eq1_ci95": [
+   0.221,
+   0.768
+  ],
+  "table": [
+   {
+    "repository": "WordPress",
+    "kloc": 1459.2,
+    "readiness": 6.6,
+    "exposure": 142.3,
+    "per_kloc": 0.1,
+    "counts": {
+     "disallowed_today": 137,
+     "exposed_secret": 3,
+     "quantum_key_establishment": 1,
+     "quantum_signature": 3,
+     "legacy_review": 0
+    },
+    "eq1_score": 5,
+    "semgrep": 134
+   },
+   {
+    "repository": "age",
+    "kloc": 12.5,
+    "readiness": 33.9,
+    "exposure": 19.5,
+    "per_kloc": 1.56,
+    "counts": {
+     "disallowed_today": 1,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 20,
+     "quantum_signature": 5,
+     "legacy_review": 0
+    },
+    "eq1_score": 60,
+    "semgrep": 0
+   },
+   {
+    "repository": "caddy",
+    "kloc": 146.7,
+    "readiness": 36.0,
+    "exposure": 17.8,
+    "per_kloc": 0.12,
+    "counts": {
+     "disallowed_today": 10,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 1,
+     "quantum_signature": 14,
+     "legacy_review": 0
+    },
+    "eq1_score": 25,
+    "semgrep": 10
+   },
+   {
+    "repository": "commons-codec",
+    "kloc": 61.7,
+    "readiness": 9.4,
+    "exposure": 96.8,
+    "per_kloc": 1.57,
+    "counts": {
+     "disallowed_today": 93,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 0,
+     "legacy_review": 19
+    },
+    "eq1_score": 70,
+    "semgrep": 0
+   },
+   {
+    "repository": "curl",
+    "kloc": 356.4,
+    "readiness": 14.1,
+    "exposure": 60.7,
+    "per_kloc": 0.17,
+    "counts": {
+     "disallowed_today": 45,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 14,
+     "quantum_signature": 9,
+     "legacy_review": 0
+    },
+    "eq1_score": 15,
+    "semgrep": 0
+   },
+   {
+    "repository": "devise",
+    "kloc": 17.8,
+    "readiness": 100.0,
+    "exposure": 0.0,
+    "per_kloc": 0.0,
+    "counts": {
+     "disallowed_today": 0,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 0,
+     "legacy_review": 0
+    },
+    "eq1_score": 100,
+    "semgrep": 0
+   },
+   {
+    "repository": "django",
+    "kloc": 567.8,
+    "readiness": 22.6,
+    "exposure": 34.2,
+    "per_kloc": 0.06,
+    "counts": {
+     "disallowed_today": 34,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 0,
+     "legacy_review": 1
+    },
+    "eq1_score": 70,
+    "semgrep": 2
+   },
+   {
+    "repository": "express",
+    "kloc": 23.3,
+    "readiness": 100.0,
+    "exposure": 0.0,
+    "per_kloc": 0.0,
+    "counts": {
+     "disallowed_today": 0,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 0,
+     "legacy_review": 0
+    },
+    "eq1_score": 100,
+    "semgrep": 0
+   },
+   {
+    "repository": "golang-jwt",
+    "kloc": 7.0,
+    "readiness": 69.9,
+    "exposure": 4.3,
+    "per_kloc": 0.62,
+    "counts": {
+     "disallowed_today": 0,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 1,
+     "quantum_signature": 7,
+     "legacy_review": 0
+    },
+    "eq1_score": 60,
+    "semgrep": 2
+   },
+   {
+    "repository": "grpc",
+    "kloc": 1467.0,
+    "readiness": 32.3,
+    "exposure": 21.0,
+    "per_kloc": 0.01,
+    "counts": {
+     "disallowed_today": 11,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 10,
+     "quantum_signature": 4,
+     "legacy_review": 0
+    },
+    "eq1_score": 15,
+    "semgrep": 0
+   },
+   {
+    "repository": "itsdangerous",
+    "kloc": 2.1,
+    "readiness": 71.4,
+    "exposure": 4.0,
+    "per_kloc": 1.89,
+    "counts": {
+     "disallowed_today": 4,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 0,
+     "legacy_review": 0
+    },
+    "eq1_score": 70,
+    "semgrep": 0
+   },
+   {
+    "repository": "jellyfin",
+    "kloc": 407.5,
+    "readiness": 55.6,
+    "exposure": 8.0,
+    "per_kloc": 0.02,
+    "counts": {
+     "disallowed_today": 7,
+     "exposed_secret": 1,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 0,
+     "legacy_review": 0
+    },
+    "eq1_score": 65,
+    "semgrep": 0
+   },
+   {
+    "repository": "jjwt",
+    "kloc": 45.9,
+    "readiness": 82.6,
+    "exposure": 2.1,
+    "per_kloc": 0.05,
+    "counts": {
+     "disallowed_today": 0,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 2,
+     "quantum_signature": 1,
+     "legacy_review": 0
+    },
+    "eq1_score": 60,
+    "semgrep": 0
+   },
+   {
+    "repository": "jose",
+    "kloc": 32.0,
+    "readiness": 19.2,
+    "exposure": 42.1,
+    "per_kloc": 1.32,
+    "counts": {
+     "disallowed_today": 0,
+     "exposed_secret": 9,
+     "quantum_key_establishment": 25,
+     "quantum_signature": 25,
+     "legacy_review": 3
+    },
+    "eq1_score": 45,
+    "semgrep": 0
+   },
+   {
+    "repository": "jwt-dotnet",
+    "kloc": 12.9,
+    "readiness": 29.8,
+    "exposure": 23.6,
+    "per_kloc": 1.83,
+    "counts": {
+     "disallowed_today": 9,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 12,
+     "quantum_signature": 10,
+     "legacy_review": 0
+    },
+    "eq1_score": 60,
+    "semgrep": 0
+   },
+   {
+    "repository": "keycloak",
+    "kloc": 1781.2,
+    "readiness": 3.5,
+    "exposure": 275.9,
+    "per_kloc": 0.15,
+    "counts": {
+     "disallowed_today": 71,
+     "exposed_secret": 2,
+     "quantum_key_establishment": 188,
+     "quantum_signature": 95,
+     "legacy_review": 25
+    },
+    "eq1_score": 5,
+    "semgrep": 18
+   },
+   {
+    "repository": "kubernetes",
+    "kloc": 6702.1,
+    "readiness": 6.2,
+    "exposure": 150.6,
+    "per_kloc": 0.02,
+    "counts": {
+     "disallowed_today": 46,
+     "exposed_secret": 4,
+     "quantum_key_establishment": 65,
+     "quantum_signature": 96,
+     "legacy_review": 3
+    },
+    "eq1_score": 0,
+    "semgrep": 26
+   },
+   {
+    "repository": "nextcloud",
+    "kloc": 1698.7,
+    "readiness": 3.8,
+    "exposure": 252.6,
+    "per_kloc": 0.15,
+    "counts": {
+     "disallowed_today": 227,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 30,
+     "quantum_signature": 2,
+     "legacy_review": 3
+    },
+    "eq1_score": 15,
+    "semgrep": 116
+   },
+   {
+    "repository": "node-jsonwebtoken",
+    "kloc": 4.8,
+    "readiness": 24.3,
+    "exposure": 31.1,
+    "per_kloc": 6.42,
+    "counts": {
+     "disallowed_today": 4,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 2,
+     "quantum_signature": 51,
+     "legacy_review": 0
+    },
+    "eq1_score": 60,
+    "semgrep": 0
+   },
+   {
+    "repository": "paramiko",
+    "kloc": 28.2,
+    "readiness": 16.6,
+    "exposure": 50.2,
+    "per_kloc": 1.78,
+    "counts": {
+     "disallowed_today": 19,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 32,
+     "quantum_signature": 10,
+     "legacy_review": 3
+    },
+    "eq1_score": 25,
+    "semgrep": 0
+   },
+   {
+    "repository": "php-jwt",
+    "kloc": 4.0,
+    "readiness": 68.0,
+    "exposure": 4.7,
+    "per_kloc": 1.16,
+    "counts": {
+     "disallowed_today": 1,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 4,
+     "quantum_signature": 1,
+     "legacy_review": 0
+    },
+    "eq1_score": 60,
+    "semgrep": 0
+   },
+   {
+    "repository": "phpseclib",
+    "kloc": 101.6,
+    "readiness": 4.0,
+    "exposure": 239.6,
+    "per_kloc": 2.36,
+    "counts": {
+     "disallowed_today": 75,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 174,
+     "quantum_signature": 48,
+     "legacy_review": 7
+    },
+    "eq1_score": 15,
+    "semgrep": 9
+   },
+   {
+    "repository": "pyjwt",
+    "kloc": 10.4,
+    "readiness": 11.7,
+    "exposure": 75.5,
+    "per_kloc": 7.26,
+    "counts": {
+     "disallowed_today": 10,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 60,
+     "quantum_signature": 35,
+     "legacy_review": 0
+    },
+    "eq1_score": 55,
+    "semgrep": 0
+   },
+   {
+    "repository": "python-tuf",
+    "kloc": 15.3,
+    "readiness": 95.2,
+    "exposure": 0.5,
+    "per_kloc": 0.03,
+    "counts": {
+     "disallowed_today": 0,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 1,
+     "legacy_review": 0
+    },
+    "eq1_score": 80,
+    "semgrep": 0
+   },
+   {
+    "repository": "rails",
+    "kloc": 667.6,
+    "readiness": 9.8,
+    "exposure": 92.1,
+    "per_kloc": 0.14,
+    "counts": {
+     "disallowed_today": 87,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 5,
+     "legacy_review": 13
+    },
+    "eq1_score": 15,
+    "semgrep": 11
+   },
+   {
+    "repository": "redis",
+    "kloc": 481.1,
+    "readiness": 5.2,
+    "exposure": 184.0,
+    "per_kloc": 0.38,
+    "counts": {
+     "disallowed_today": 184,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 0,
+     "legacy_review": 0
+    },
+    "eq1_score": 70,
+    "semgrep": 10
+   },
+   {
+    "repository": "requests",
+    "kloc": 12.8,
+    "readiness": 62.5,
+    "exposure": 6.0,
+    "per_kloc": 0.47,
+    "counts": {
+     "disallowed_today": 6,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 0,
+     "quantum_signature": 0,
+     "legacy_review": 0
+    },
+    "eq1_score": 65,
+    "semgrep": 0
+   },
+   {
+    "repository": "ruby-jwt",
+    "kloc": 14.5,
+    "readiness": 12.8,
+    "exposure": 68.3,
+    "per_kloc": 4.72,
+    "counts": {
+     "disallowed_today": 15,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 61,
+     "quantum_signature": 9,
+     "legacy_review": 0
+    },
+    "eq1_score": 50,
+    "semgrep": 38
+   },
+   {
+    "repository": "securesystemslib",
+    "kloc": 12.4,
+    "readiness": 19.8,
+    "exposure": 40.4,
+    "per_kloc": 3.25,
+    "counts": {
+     "disallowed_today": 6,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 30,
+     "quantum_signature": 20,
+     "legacy_review": 2
+    },
+    "eq1_score": 40,
+    "semgrep": 0
+   },
+   {
+    "repository": "spring-security",
+    "kloc": 614.9,
+    "readiness": 7.0,
+    "exposure": 132.4,
+    "per_kloc": 0.22,
+    "counts": {
+     "disallowed_today": 18,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 40,
+     "quantum_signature": 164,
+     "legacy_review": 2
+    },
+    "eq1_score": 15,
+    "semgrep": 4
+   },
+   {
+    "repository": "strapi",
+    "kloc": 1051.8,
+    "readiness": 24.0,
+    "exposure": 31.6,
+    "per_kloc": 0.03,
+    "counts": {
+     "disallowed_today": 18,
+     "exposed_secret": 0,
+     "quantum_key_establishment": 7,
+     "quantum_signature": 16,
+     "legacy_review": 0
+    },
+    "eq1_score": 15,
+    "semgrep": 0
+   },
+   {
+    "repository": "vault",
+    "kloc": 1121.1,
+    "readiness": 3.8,
+    "exposure": 256.0,
+    "per_kloc": 0.23,
+    "counts": {
+     "disallowed_today": 107,
+     "exposed_secret": 11,
+     "quantum_key_establishment": 76,
+     "quantum_signature": 148,
+     "legacy_review": 16
+    },
+    "eq1_score": 0,
+    "semgrep": 34
+   }
+  ]
+ },
+ "discrimination": {
+  "pairs_with_different_exposure": 495,
+  "eq1_ties": 46,
+  "eq1_tie_rate": 0.093,
+  "exposure_ties": 0,
+  "eq1_distinct_scores": 13,
+  "exposure_distinct_values": 31,
+  "eq1_minimum_score": 0,
+  "projects_at_eq1_minimum": 2
+ },
+ "sensitivity": {
+  "+/-25%": {
+   "draws": 1000,
+   "kendall_tau_median": 0.984,
+   "kendall_tau_p2.5": 0.952,
+   "band_change_rate": 0.015
+  },
+  "+/-50%": {
+   "draws": 1000,
+   "kendall_tau_median": 0.956,
+   "kendall_tau_p2.5": 0.891,
+   "band_change_rate": 0.051
+  },
+  "any order-preserving weights": {
+   "draws": 1000,
+   "kendall_tau_median": 0.96,
+   "kendall_tau_p2.5": 0.863
+  },
+  "scale K": {
+   "5": {
+    "kendall_tau": 1.0,
+    "band_change_rate": 0.188
+   },
+   "20": {
+    "kendall_tau": 1.0,
+    "band_change_rate": 0.25
+   }
+  },
+  "band thresholds": {
+   "-10": 0.156,
+   "-5": 0.062,
+   "+5": 0.062,
+   "+10": 0.125
+  },
+  "class removed (kendall tau)": {
+   "disallowed_today": 0.559,
+   "exposed_secret": 0.988,
+   "quantum_key_establishment": 0.843,
+   "quantum_signature": 0.905,
+   "legacy_review": 1.0
+  }
+ }
+}

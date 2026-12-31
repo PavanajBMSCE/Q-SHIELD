@@ -1,0 +1,308 @@
+{
+ "tool": "qshield",
+ "backend": "/home/user/qshield/backend_iter1",
+ "split": "heldout",
+ "seconds": 0.143,
+ "weak": {
+  "all": {
+   "n": 74,
+   "tp": 59,
+   "fp": 2,
+   "fn": 6,
+   "tn": 7,
+   "precision": 0.9672,
+   "recall": 0.9077,
+   "f1": 0.9365,
+   "fpr": 0.2222,
+   "fnr": 0.0923,
+   "precision_ci95": [
+    0.8881,
+    0.991
+   ],
+   "recall_ci95": [
+    0.8129,
+    0.957
+   ],
+   "fpr_ci95": [
+    0.0632,
+    0.5474
+   ]
+  },
+  "dataset:bearer": {
+   "n": 74,
+   "tp": 59,
+   "fp": 2,
+   "fn": 6,
+   "tn": 7,
+   "precision": 0.9672,
+   "recall": 0.9077,
+   "f1": 0.9365,
+   "fpr": 0.2222,
+   "fnr": 0.0923,
+   "precision_ci95": [
+    0.8881,
+    0.991
+   ],
+   "recall_ci95": [
+    0.8129,
+    0.957
+   ],
+   "fpr_ci95": [
+    0.0632,
+    0.5474
+   ]
+  },
+  "lang:go": {
+   "n": 6,
+   "tp": 4,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.5101,
+    1.0
+   ],
+   "recall_ci95": [
+    0.5101,
+    1.0
+   ],
+   "fpr_ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "lang:java": {
+   "n": 9,
+   "tp": 8,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.6756,
+    1
+   ],
+   "recall_ci95": [
+    0.6756,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "lang:javascript": {
+   "n": 11,
+   "tp": 10,
+   "fp": 0,
+   "fn": 0,
+   "tn": 1,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.7225,
+    1.0
+   ],
+   "recall_ci95": [
+    0.7225,
+    1.0
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  },
+  "lang:php": {
+   "n": 6,
+   "tp": 4,
+   "fp": 2,
+   "fn": 0,
+   "tn": 0,
+   "precision": 0.6667,
+   "recall": 1.0,
+   "f1": 0.8,
+   "fpr": 1.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.3,
+    0.9032
+   ],
+   "recall_ci95": [
+    0.5101,
+    1.0
+   ],
+   "fpr_ci95": [
+    0.3424,
+    1
+   ]
+  },
+  "lang:python": {
+   "n": 14,
+   "tp": 12,
+   "fp": 0,
+   "fn": 0,
+   "tn": 2,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.7575,
+    1
+   ],
+   "recall_ci95": [
+    0.7575,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.6576
+   ]
+  },
+  "lang:ruby": {
+   "n": 28,
+   "tp": 21,
+   "fp": 0,
+   "fn": 6,
+   "tn": 1,
+   "precision": 1.0,
+   "recall": 0.7778,
+   "f1": 0.875,
+   "fpr": 0.0,
+   "fnr": 0.2222,
+   "precision_ci95": [
+    0.8454,
+    1
+   ],
+   "recall_ci95": [
+    0.5924,
+    0.8939
+   ],
+   "fpr_ci95": [
+    0,
+    0.7935
+   ]
+  }
+ },
+ "inventory_line_recall": {},
+ "inventory_file_family": {
+  "truth": 0,
+  "reported": 0,
+  "matched": 0,
+  "recall": 0.0,
+  "precision_lower_bound": 0.0
+ },
+ "errors": [
+  {
+   "id": "bearer:php/lang/weak_hash_md/safe.php",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 3,
+     "start": 3,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "MD5 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 5,
+     "start": 5,
+     "algorithm": "MD4",
+     "weak": true,
+     "why": "MD4 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "MD5",
+     "weak": true,
+     "why": "Deprecated / weak"
+    }
+   ]
+  },
+  {
+   "id": "bearer:php/lang/weak_hash_sha1/safe.php",
+   "type": "FP",
+   "findings": [
+    {
+     "line": 3,
+     "start": 3,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 4,
+     "start": 4,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    },
+    {
+     "line": 5,
+     "start": 5,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "Deprecated / weak"
+    },
+    {
+     "line": 6,
+     "start": 6,
+     "algorithm": "SHA-1",
+     "weak": true,
+     "why": "SHA-1 is not collision resistant and is unsuitable for security use"
+    }
+   ]
+  },
+  {
+   "id": "bearer:ruby/lang/weak_encryption_blowfish/blowfish.rb",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "bearer:ruby/lang/weak_encryption_blowfish/blowfish_data.rb",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "bearer:ruby/lang/weak_encryption_rc4/rc4_data.rb",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "bearer:ruby/lang/weak_encryption_rc4/rc4_encrypt.rb",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "bearer:ruby/lang/weak_password_encryption_blowfish/blowfish_data.rb",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "bearer:ruby/lang/weak_password_encryption_rc4/rc4_data.rb",
+   "type": "FN",
+   "findings": []
+  }
+ ]
+}

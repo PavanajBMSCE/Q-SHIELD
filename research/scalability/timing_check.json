@@ -1,0 +1,63 @@
+{
+ "paramiko": {
+  "scan_s": {
+   "before": 1.2221,
+   "after": 1.3408,
+   "ratio": 1.097
+  },
+  "verify_s": {
+   "before": 1.3279,
+   "after": 1.3628,
+   "ratio": 1.026
+  }
+ },
+ "jose": {
+  "scan_s": {
+   "before": 1.294,
+   "after": 1.2138,
+   "ratio": 0.938
+  },
+  "verify_s": {
+   "before": 1.3816,
+   "after": 1.3146,
+   "ratio": 0.952
+  }
+ },
+ "caddy": {
+  "scan_s": {
+   "before": 4.6963,
+   "after": 4.1628,
+   "ratio": 0.886
+  },
+  "verify_s": {
+   "before": 5.5074,
+   "after": 4.8807,
+   "ratio": 0.886
+  }
+ },
+ "redis": {
+  "scan_s": {
+   "before": 21.8491,
+   "after": 15.5011,
+   "ratio": 0.709
+  },
+  "verify_s": {
+   "before": 24.1876,
+   "after": 17.3414,
+   "ratio": 0.717
+  }
+ },
+ "rails": {
+  "scan_s": {
+   "before": 23.7534,
+   "after": 20.3812,
+   "ratio": 0.858
+  },
+  "verify_s": {
+   "before": 27.5655,
+   "after": 23.9445,
+   "ratio": 0.869
+  }
+ },
+ "median_ratio_scan": 0.886
+}

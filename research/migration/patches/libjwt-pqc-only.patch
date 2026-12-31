@@ -1,0 +1,5775 @@
+--- a/include/jwt.h
++++ b/include/jwt.h
+@@ -72,6 +72,9 @@
+ 	JWT_ALG_PS512,		/**< RSASSA-PSS using SHA-512 and MGF1 with SHA-512 */
+ 	JWT_ALG_ES256K,		/**< ECDSA using secp256k1 and SHA-256 */
+ 	JWT_ALG_EDDSA,		/**< EdDSA using Ed25519 */
++	JWT_ALG_ML_DSA_44,	/**< ML-DSA-44, FIPS 204 and RFC 9964 */
++	JWT_ALG_ML_DSA_65,	/**< ML-DSA-65, FIPS 204 and RFC 9964 */
++	JWT_ALG_ML_DSA_87,	/**< ML-DSA-87, FIPS 204 and RFC 9964 */
+ 	JWT_ALG_INVAL,		/**< An invalid algorithm from the caller or the token */
+ } jwt_alg_t;
+ 
+@@ -170,6 +173,7 @@
+ 	JWK_KEY_TYPE_RSA,		/**< RSA keys (RSA and RSA-PSS) */
+ 	JWK_KEY_TYPE_OKP,		/**< Octet Key Pair (e.g. EdDSA) */
+ 	JWK_KEY_TYPE_OCT,		/**< Octet sequence (e.g. HS256) */
++	JWK_KEY_TYPE_AKP,		/**< Algorithm Key Pair (e.g. ML-DSA) */
+ } jwk_key_type_t;
+ 
+ /** @ingroup jwks_item_grp
+--- a/libjwt/gnutls/jwe.c
++++ b/libjwt/gnutls/jwe.c
+@@ -600,21 +600,6 @@
+ 	return kw_unwrap_raw(kek, kek_len, in, in_len, cek, cek_len);
+ }
+ 
+-/* AES Key Wrap / Unwrap with a raw KEK (ECDH-ES+A*KW agreed key). */
+-int gnutls_wrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-			   const unsigned char *cek, size_t cek_len,
+-			   unsigned char **out, size_t *out_len)
+-{
+-	return kw_wrap_raw(kek, kek_len, cek, cek_len, out, out_len);
+-}
+-
+-int gnutls_unwrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-			     const unsigned char *in, size_t in_len,
+-			     unsigned char **cek, size_t *cek_len)
+-{
+-	return kw_unwrap_raw(kek, kek_len, in, in_len, cek, cek_len);
+-}
+-
+ #if JWT_GNUTLS_NATIVE_JWE
+ 
+ #include <gnutls/abstract.h>
+@@ -622,502 +607,6 @@
+ 
+ /* ============== RSA-OAEP (RFC 7518 4.3), GnuTLS >= 3.8.4 ============== */
+ 
+-/* The OAEP digest for the alg. RSA-OAEP-256 uses SHA-256. RSA-OAEP uses SHA-1,
+- * which GnuTLS/nettle's OAEP does NOT implement (its OAEP accepts only SHA-256/
+- * 384/512); that alg is handled via the OpenSSL fallback below. In GnuTLS the
+- * SPKI OAEP digest also drives MGF1, matching the JWE requirement. */
+-static gnutls_digest_algorithm_t oaep_dig(jwe_key_alg_t alg)
+-{
+-	if (alg == JWE_ALG_RSA_OAEP_256)
+-		return GNUTLS_DIG_SHA256;
+-
+-	/* RSA-OAEP (SHA-1) is not GnuTLS-native; signalled to the caller. */
+-	return GNUTLS_DIG_UNKNOWN;
+-}
+-
+-/* @rfc{7518,4.3} RSAES-OAEP encryption of the CEK to the recipient public key.
+- *
+- * RSA-OAEP-256 is native: set the OAEP SPKI (SHA-256) directly on the
+- * raw-imported pubkey and encrypt — no usage flags or key round-trips needed.
+- * RSA-OAEP (SHA-1) is unsupported by GnuTLS/nettle, so it falls back to OpenSSL
+- * via the JWK's PEM. */
+-int gnutls_encrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-			   const unsigned char *cek, size_t cek_len,
+-			   unsigned char **out, size_t *out_len)
+-{
+-	const gnutls_jwk_t *jk = key->provider_data;
+-	gnutls_digest_algorithm_t dig = oaep_dig(alg);
+-	gnutls_x509_spki_t spki = NULL;
+-	gnutls_pubkey_t pub = NULL;
+-	gnutls_datum_t der = { NULL, 0 }, pt, ct = { NULL, 0 };
+-	unsigned char *buf = NULL;
+-	int ret = 1;
+-
+-	if (jk == NULL || jk->kty != JWK_KEY_TYPE_RSA)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	/* SHA-1 RSA-OAEP: GnuTLS cannot; delegate to OpenSSL via the PEM. */
+-	if (dig == GNUTLS_DIG_UNKNOWN)
+-		return openssl_encrypt_cek_rsa_pem(alg, jwks_item_pem(key), cek,
+-						   cek_len, out, out_len);
+-
+-	if (gnutls_x509_spki_init(&spki))
+-		return 1; // LCOV_EXCL_LINE
+-	if (gnutls_pubkey_init(&pub))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	/* Work on a private copy so the SPKI override doesn't mutate the JWK's
+-	 * stored handle. */
+-	if (gnutls_pubkey_export2(jk->pub, GNUTLS_X509_FMT_DER, &der) ||
+-	    gnutls_pubkey_import(pub, &der, GNUTLS_X509_FMT_DER))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (gnutls_x509_spki_set_rsa_oaep_params(spki, dig, NULL) ||
+-	    gnutls_pubkey_set_spki(pub, spki, 0))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	pt.data = (unsigned char *)cek;
+-	pt.size = (unsigned int)cek_len;
+-
+-	if (gnutls_pubkey_encrypt_data(pub, 0, &pt, &ct))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	buf = jwt_malloc(ct.size);
+-	if (buf == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	memcpy(buf, ct.data, ct.size);
+-
+-	*out = buf;
+-	*out_len = ct.size;
+-	buf = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_freemem(buf);
+-	if (der.data)
+-		gnutls_free(der.data);
+-	gnutls_free(ct.data);
+-	if (pub)
+-		gnutls_pubkey_deinit(pub);
+-	gnutls_x509_spki_deinit(spki);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,4.3} RSAES-OAEP decryption of the JWE Encrypted Key. A failure
+- * here is funnelled by the caller into the uniform random-CEK path (11.5).
+- *
+- * RSA-OAEP-256 is native: set the OAEP SPKI (SHA-256) directly on the
+- * raw-imported privkey and decrypt. RSA-OAEP (SHA-1) falls back to OpenSSL. */
+-int gnutls_decrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-			   const unsigned char *in, size_t in_len,
+-			   unsigned char **cek, size_t *cek_len)
+-{
+-	const gnutls_jwk_t *jk = key->provider_data;
+-	gnutls_datum_t ct, pt = { NULL, 0 };
+-	unsigned char *buf = NULL;
+-	int ret = 1;
+-
+-	if (jk == NULL || jk->kty != JWK_KEY_TYPE_RSA || jk->priv == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	/* SHA-1 RSA-OAEP: GnuTLS cannot; delegate to OpenSSL via the PEM. */
+-	if (oaep_dig(alg) == GNUTLS_DIG_UNKNOWN)
+-		return openssl_decrypt_cek_rsa_pem(alg, jwks_item_pem(key), in,
+-						   in_len, cek, cek_len);
+-
+-	/* The RSA-OAEP-256 SPKI was attached to jk->priv once at parse time
+-	 * (gnutls_jwk_rsa_set_oaep), so decrypt does not mutate the shared key
+-	 * here — keeping concurrent decrypts with one key race-free. */
+-	ct.data = (unsigned char *)in;
+-	ct.size = (unsigned int)in_len;
+-
+-	/* A decryption/padding failure returns non-zero here. */
+-	if (gnutls_privkey_decrypt_data(jk->priv, 0, &ct, &pt))
+-		goto out;
+-
+-	buf = jwt_malloc(pt.size ? pt.size : 1);
+-	if (buf == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	memcpy(buf, pt.data, pt.size);
+-
+-	*cek = buf;
+-	*cek_len = pt.size;
+-	buf = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_freemem(buf);
+-	if (pt.data) {
+-		/* Scrub the recovered CEK before releasing the GnuTLS buffer. */
+-		gnutls_memset(pt.data, 0, pt.size);
+-		gnutls_free(pt.data);
+-	}
+-
+-	return ret;
+-}
+-
+ /* ================== ECDH-ES (RFC 7518 4.6), GnuTLS >= 3.8.2 ================== */
+ 
+-/* The derived-key length (octets) and ASCII AlgorithmID for the Concat KDF
+- * (Direct: enc/CEK-len; +A*KW: alg/AES-KW size). */
+-static int ecdh_keydatalen(jwe_key_alg_t alg, jwe_enc_t enc,
+-			   size_t *len, const char **algid)
+-{
+-	switch (alg) {
+-	case JWE_ALG_ECDH_ES:
+-		*len = jwe_enc_cek_len(enc);
+-		*algid = jwe_enc_str(enc);
+-		return (*len && *algid) ? 0 : 1;
+-	case JWE_ALG_ECDH_ES_A128KW:
+-		*len = 16; *algid = jwe_alg_str(alg); return 0;
+-	case JWE_ALG_ECDH_ES_A192KW:
+-		*len = 24; *algid = jwe_alg_str(alg); return 0;
+-	case JWE_ALG_ECDH_ES_A256KW:
+-		*len = 32; *algid = jwe_alg_str(alg); return 0;
+-	// LCOV_EXCL_START
+-	default:
+-		return 1;
+-	// LCOV_EXCL_STOP
+-	}
+-}
+-
+-/* Append a length-prefixed (32-bit big-endian) datum to a buffer. */
+-static void concat_put_data(unsigned char *buf, size_t *off,
+-			    const unsigned char *data, size_t len)
+-{
+-	buf[(*off)++] = (unsigned char)((len >> 24) & 0xff);
+-	buf[(*off)++] = (unsigned char)((len >> 16) & 0xff);
+-	buf[(*off)++] = (unsigned char)((len >> 8) & 0xff);
+-	buf[(*off)++] = (unsigned char)(len & 0xff);
+-	if (len) {
+-		memcpy(buf + *off, data, len);
+-		*off += len;
+-	}
+-}
+-
+-/* @rfc{7518,4.6.2} Concat KDF (SHA-256, single round; JWE needs <= 32 bytes). */
+-static int concat_kdf(const unsigned char *z, size_t z_len, const char *algid,
+-		      const unsigned char *apu, size_t apu_len,
+-		      const unsigned char *apv, size_t apv_len,
+-		      size_t keydatalen, unsigned char *out)
+-{
+-	unsigned char hash[32];
+-	unsigned char *buf;
+-	size_t algid_len = strlen(algid);
+-	size_t buf_len, off = 0;
+-	uint32_t bits = (uint32_t)(keydatalen * 8);
+-	unsigned char counter[4] = { 0, 0, 0, 1 };
+-	unsigned char supppub[4];
+-	int ret = 1;
+-
+-	if (keydatalen > sizeof(hash))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	supppub[0] = (unsigned char)((bits >> 24) & 0xff);
+-	supppub[1] = (unsigned char)((bits >> 16) & 0xff);
+-	supppub[2] = (unsigned char)((bits >> 8) & 0xff);
+-	supppub[3] = (unsigned char)(bits & 0xff);
+-
+-	buf_len = 4 + z_len + (4 + algid_len) + (4 + apu_len) + (4 + apv_len) + 4;
+-	buf = jwt_malloc(buf_len);
+-	if (buf == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	memcpy(buf + off, counter, 4); off += 4;
+-	memcpy(buf + off, z, z_len); off += z_len;
+-	concat_put_data(buf, &off, (const unsigned char *)algid, algid_len);
+-	concat_put_data(buf, &off, apu, apu_len);
+-	concat_put_data(buf, &off, apv, apv_len);
+-	memcpy(buf + off, supppub, 4); off += 4;
+-
+-	if (gnutls_hash_fast(GNUTLS_DIG_SHA256, buf, off, hash) == 0) {
+-		memcpy(out, hash, keydatalen);
+-		ret = 0;
+-	}
+-
+-	jwt_scrub_and_free(buf, buf_len);
+-
+-	return ret;
+-}
+-
+-/* Is this an OKP X-curve? */
+-static int crv_is_okp_x(const char *crv)
+-{
+-	return !strcmp(crv, "X25519") || !strcmp(crv, "X448");
+-}
+-
+-/* NIST coordinate length (octets) for a curve, for fixed-width epk encoding. */
+-static size_t nist_fieldlen(const char *crv)
+-{
+-	if (!strcmp(crv, "P-256"))
+-		return 32;
+-	if (!strcmp(crv, "P-384"))
+-		return 48;
+-	if (!strcmp(crv, "P-521"))
+-		return 66;
+-	return 0; // LCOV_EXCL_LINE
+-}
+-
+-/* base64url-encode a coordinate normalized to exactly @fieldlen octets. GnuTLS
+- * may return a coordinate either SHORTER than the field width (leading zero
+- * bytes dropped, e.g. P-521 y as 65) or LONGER by one (a leading 0x00 sign/pad
+- * byte, e.g. P-256 x as 33). JWE peers expect the fixed field width, so strip
+- * leading zeros down to fieldlen and left-pad up to it. @fieldlen 0 means "use
+- * the datum as-is" (OKP raw keys). */
+-static int encode_coord(char **b64, const gnutls_datum_t *d, size_t fieldlen)
+-{
+-	unsigned char buf[66];
+-	const unsigned char *data = d->data;
+-	size_t size = d->size;
+-
+-	if (fieldlen == 0 || size == fieldlen)
+-		return jwt_base64uri_encode(b64, (char *)data, (int)size);
+-
+-	/* Drop leading zero bytes if longer than the field width. */
+-	while (size > fieldlen && data[0] == 0) {
+-		data++;
+-		size--;
+-	}
+-
+-	if (size > fieldlen || fieldlen > sizeof(buf))
+-		return -1; // LCOV_EXCL_LINE
+-
+-	memset(buf, 0, fieldlen);
+-	memcpy(buf + (fieldlen - size), data, size);
+-
+-	return jwt_base64uri_encode(b64, (char *)buf, (int)fieldlen);
+-}
+-
+-/* Build an "epk" JWK object from an ephemeral public key. EC emits {x,y} with
+- * fixed-width coordinates; OKP emits {x}. NIST coordinates are big-endian; the
+- * OKP raw key is RFC 7748 little-endian — gnutls handles the OKP format. */
+-static jwt_json_t *epk_to_json(gnutls_pubkey_t eph, const char *crv, int is_okp)
+-{
+-	jwt_json_t *epk = NULL;
+-	char_auto *x_b64 = NULL, *y_b64 = NULL;
+-	gnutls_datum_t x = { NULL, 0 }, y = { NULL, 0 };
+-	size_t fieldlen = is_okp ? 0 : nist_fieldlen(crv);
+-
+-	if (gnutls_pubkey_export_ecc_raw(eph, NULL, &x, is_okp ? NULL : &y))
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	if (encode_coord(&x_b64, &x, fieldlen) <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-	if (!is_okp && encode_coord(&y_b64, &y, fieldlen) <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	epk = jwt_json_create();
+-	if (epk == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	jwt_json_obj_set(epk, "kty", jwt_json_create_str(is_okp ? "OKP" : "EC"));
+-	jwt_json_obj_set(epk, "crv", jwt_json_create_str(crv));
+-	jwt_json_obj_set(epk, "x", jwt_json_create_str(x_b64));
+-	if (!is_okp)
+-		jwt_json_obj_set(epk, "y", jwt_json_create_str(y_b64));
+-
+-out:
+-	gnutls_free(x.data);
+-	gnutls_free(y.data);
+-
+-	return epk;
+-}
+-
+-/* Build a peer public key from an "epk" JWK object. The crv must match. */
+-static int epk_from_json(jwt_json_t *epk, const char *want_crv,
+-			 gnutls_ecc_curve_t curve, int is_okp,
+-			 gnutls_pubkey_t *out)
+-{
+-	jwt_json_t *jkty, *jcrv, *jx, *jy;
+-	const char *kty, *crv;
+-	gnutls_datum_t x = { NULL, 0 }, y = { NULL, 0 };
+-	gnutls_pubkey_t pub = NULL;
+-	int xlen = 0, ylen = 0, ret = 1;
+-
+-	jkty = jwt_json_obj_get(epk, "kty");
+-	jcrv = jwt_json_obj_get(epk, "crv");
+-	jx = jwt_json_obj_get(epk, "x");
+-	jy = jwt_json_obj_get(epk, "y");
+-	if (!jkty || !jcrv || !jx || !jwt_json_is_string(jkty) ||
+-	    !jwt_json_is_string(jcrv) || !jwt_json_is_string(jx) ||
+-	    (!is_okp && (!jy || !jwt_json_is_string(jy))))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	kty = jwt_json_str_val(jkty);
+-	crv = jwt_json_str_val(jcrv);
+-	if (strcmp(kty, is_okp ? "OKP" : "EC") || strcmp(crv, want_crv))
+-		return 1;
+-
+-	x.data = jwt_base64uri_decode(jwt_json_str_val(jx), &xlen);
+-	if (x.data == NULL || xlen <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-	x.size = (unsigned int)xlen;
+-
+-	if (!is_okp) {
+-		y.data = jwt_base64uri_decode(jwt_json_str_val(jy), &ylen);
+-		if (y.data == NULL || ylen <= 0)
+-			goto out; // LCOV_EXCL_LINE
+-		y.size = (unsigned int)ylen;
+-	}
+-
+-	if (gnutls_pubkey_init(&pub))
+-		goto out; // LCOV_EXCL_LINE
+-	if (gnutls_pubkey_import_ecc_raw(pub, curve, &x, is_okp ? NULL : &y)) {
+-		// LCOV_EXCL_START
+-		gnutls_pubkey_deinit(pub);
+-		goto out;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	*out = pub;
+-	ret = 0;
+-
+-out:
+-	jwt_freemem(x.data);
+-	jwt_freemem(y.data);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,4.6} ECDH-ES key agreement using native GnuTLS. On encrypt an
+- * ephemeral keypair is generated on the recipient's curve, "epk" is written to
+- * @hdr, and the agreed key derived; on decrypt "epk" is read from @hdr. The raw
+- * shared secret Z (gnutls_privkey_derive_secret, nonce=NULL) feeds the Concat
+- * KDF. The derived key (CEK for ECDH-ES, KEK for +A*KW) is returned in @dk. */
+-int gnutls_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc,
+-		       const jwk_item_t *key, int for_encrypt, jwt_json_t *hdr,
+-		       unsigned char **dk, size_t *dk_len)
+-{
+-	const gnutls_jwk_t *jk = key->provider_data;
+-	const char *crv = jwks_item_curve(key);
+-	gnutls_ecc_curve_t curve;
+-	gnutls_privkey_t eph = NULL;
+-	gnutls_pubkey_t eph_pub = NULL, peer = NULL;
+-	gnutls_datum_t z = { NULL, 0 };
+-	unsigned char *apu = NULL, *apv = NULL, *out = NULL;
+-	unsigned char *z_buf = NULL, zpad[66];
+-	size_t z_len = 0;
+-	int apu_len = 0, apv_len = 0, is_okp, ret = 1;
+-	size_t keydatalen = 0;
+-	const char *algid = NULL;
+-	jwt_json_t *japu, *japv, *jepk;
+-
+-	if (jk == NULL || crv == NULL || crv[0] == '\0')
+-		return 1; // LCOV_EXCL_LINE
+-
+-	is_okp = crv_is_okp_x(crv);
+-	curve = is_okp ? (!strcmp(crv, "X25519") ? GNUTLS_ECC_CURVE_X25519
+-						 : GNUTLS_ECC_CURVE_X448)
+-		       : (!strcmp(crv, "P-256") ? GNUTLS_ECC_CURVE_SECP256R1 :
+-			  !strcmp(crv, "P-384") ? GNUTLS_ECC_CURVE_SECP384R1 :
+-			  !strcmp(crv, "P-521") ? GNUTLS_ECC_CURVE_SECP521R1 :
+-						  GNUTLS_ECC_CURVE_INVALID);
+-	if (curve == GNUTLS_ECC_CURVE_INVALID)
+-		return 1; // LCOV_EXCL_LINE (callers gate the curve before deriving)
+-
+-	if (ecdh_keydatalen(alg, enc, &keydatalen, &algid))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	out = jwt_malloc(keydatalen);
+-	if (out == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	if (for_encrypt) {
+-		gnutls_pk_algorithm_t pk = gnutls_ecc_curve_get_pk(curve);
+-
+-		/* Ephemeral keypair on the recipient's curve. */
+-		if (gnutls_privkey_init(&eph) ||
+-		    gnutls_privkey_generate(eph, pk, GNUTLS_CURVE_TO_BITS(curve),
+-					    0))
+-			goto out; // LCOV_EXCL_LINE
+-		if (gnutls_pubkey_init(&eph_pub) ||
+-		    gnutls_pubkey_import_privkey(eph_pub, eph, 0, 0))
+-			goto out; // LCOV_EXCL_LINE
+-
+-		/* Z = ECDH(eph_priv, recipient_pub). */
+-		if (gnutls_privkey_derive_secret(eph, jk->pub, NULL, &z, 0))
+-			goto out; // LCOV_EXCL_LINE
+-
+-		jepk = epk_to_json(eph_pub, crv, is_okp);
+-		if (jepk == NULL)
+-			goto out; // LCOV_EXCL_LINE
+-		jwt_json_obj_set(hdr, "epk", jepk);
+-	} else {
+-		if (jk->priv == NULL)
+-			goto out; // LCOV_EXCL_LINE
+-		jepk = jwt_json_obj_get(hdr, "epk");
+-		if (jepk == NULL)
+-			goto out;
+-		if (epk_from_json(jepk, crv, curve, is_okp, &peer))
+-			goto out;
+-		/* Z = ECDH(recipient_priv, eph_pub). */
+-		if (gnutls_privkey_derive_secret(jk->priv, peer, NULL, &z, 0))
+-			goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	/* The Concat KDF consumes Z at the curve's fixed field width. GnuTLS may
+-	 * return a NIST Z either shorter (leading zeros dropped) or longer by one
+-	 * (a leading 0x00 byte) than the field; normalize to exactly the width in
+-	 * zpad (OpenSSL/MbedTLS always use the full width — required for
+-	 * cross-backend interop). OKP X-curve secrets are already fixed-width. */
+-	z_buf = z.data;
+-	z_len = z.size;
+-	if (!is_okp) {
+-		size_t fl = nist_fieldlen(crv);
+-		const unsigned char *zd = z.data;
+-		size_t zs = z.size;
+-
+-		/* Only runs when GnuTLS returns an over-length NIST Z (a leading
+-		 * 0x00 byte); not reproducible deterministically from a test. */
+-		while (zs > fl && zd[0] == 0) {
+-			// LCOV_EXCL_START
+-			zd++;
+-			zs--;
+-			// LCOV_EXCL_STOP
+-		}
+-		if (fl && zs <= fl && fl <= sizeof(zpad)) {
+-			memset(zpad, 0, fl - zs);
+-			memcpy(zpad + (fl - zs), zd, zs);
+-			z_buf = zpad;
+-			z_len = fl;
+-		}
+-	}
+-
+-	/* apu/apv (optional), fed to the Concat KDF as-is. */
+-	japu = jwt_json_obj_get(hdr, "apu");
+-	if (japu && jwt_json_is_string(japu))
+-		apu = jwt_base64uri_decode(jwt_json_str_val(japu), &apu_len);
+-	japv = jwt_json_obj_get(hdr, "apv");
+-	if (japv && jwt_json_is_string(japv))
+-		apv = jwt_base64uri_decode(jwt_json_str_val(japv), &apv_len);
+-
+-	if (concat_kdf(z_buf, z_len, algid,
+-		       apu, apu_len < 0 ? 0 : (size_t)apu_len,
+-		       apv, apv_len < 0 ? 0 : (size_t)apv_len, keydatalen, out))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	*dk = out;
+-	*dk_len = keydatalen;
+-	out = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_scrub_and_free(out, keydatalen);
+-	jwt_freemem(apu);
+-	jwt_freemem(apv);
+-	gnutls_memset(zpad, 0, sizeof(zpad));
+-	if (z.data) {
+-		gnutls_memset(z.data, 0, z.size);
+-		gnutls_free(z.data);
+-	}
+-	if (eph)
+-		gnutls_privkey_deinit(eph);
+-	if (eph_pub)
+-		gnutls_pubkey_deinit(eph_pub);
+-	if (peer)
+-		gnutls_pubkey_deinit(peer);
+-
+-	return ret;
+-}
+-
+ #endif /* JWT_GNUTLS_NATIVE_JWE */
+--- a/libjwt/gnutls/jwk-parse.c
++++ b/libjwt/gnutls/jwk-parse.c
+@@ -20,110 +20,6 @@
+ 
+ #if JWT_GNUTLS_NATIVE_JWE
+ 
+-/* base64url-decode a JWK string member into a gnutls_datum_t. The datum's
+- * data is a jwt_malloc'd buffer the caller frees with jwt_freemem(d->data). */
+-static int decode_member(jwt_json_t *jwk, const char *name, gnutls_datum_t *d)
+-{
+-	jwt_json_t *val = jwt_json_obj_get(jwk, name);
+-	const char *str;
+-	int len = 0;
+-
+-	d->data = NULL;
+-	d->size = 0;
+-
+-	if (val == NULL || !jwt_json_is_string(val))
+-		return 1;
+-
+-	str = jwt_json_str_val(val);
+-	if (str == NULL || !strlen(str))
+-		return 1;
+-
+-	d->data = jwt_base64uri_decode(str, &len);
+-	if (d->data == NULL || len <= 0) {
+-		jwt_freemem(d->data);
+-		d->data = NULL;
+-		return 1;
+-	}
+-	d->size = (unsigned int)len;
+-
+-	return 0;
+-}
+-
+-/* Map a JWK "crv" to a GnuTLS ECC curve id (NIST + OKP). */
+-static gnutls_ecc_curve_t ec_crv_to_curve(const char *crv)
+-{
+-	if (!strcmp(crv, "P-256"))
+-		return GNUTLS_ECC_CURVE_SECP256R1;
+-	if (!strcmp(crv, "P-384"))
+-		return GNUTLS_ECC_CURVE_SECP384R1;
+-	if (!strcmp(crv, "P-521"))
+-		return GNUTLS_ECC_CURVE_SECP521R1;
+-	/* GnuTLS does not support secp256k1 (ES256K). */
+-	if (!strcmp(crv, "X25519"))
+-		return GNUTLS_ECC_CURVE_X25519;
+-	if (!strcmp(crv, "X448"))
+-		return GNUTLS_ECC_CURVE_X448;
+-	if (!strcmp(crv, "Ed25519"))
+-		return GNUTLS_ECC_CURVE_ED25519;
+-	if (!strcmp(crv, "Ed448"))
+-		return GNUTLS_ECC_CURVE_ED448;
+-
+-	return GNUTLS_ECC_CURVE_INVALID;
+-}
+-
+-/* Attach the RSA-OAEP-256 (SHA-256) SPKI to a private key. Done once at parse
+- * time so the native RSA-OAEP-256 decrypt op can use the key without mutating
+- * it per call (avoiding a data race when one key decrypts concurrently). The
+- * SPKI is idempotent and does not affect JWS, which re-imports from item->pem.
+- * Best effort: a failure here just leaves decrypt to surface the error. */
+-static void set_rsa_oaep_spki(gnutls_privkey_t priv)
+-{
+-	gnutls_x509_spki_t spki = NULL;
+-
+-	if (gnutls_x509_spki_init(&spki))
+-		return; // LCOV_EXCL_LINE
+-	if (!gnutls_x509_spki_set_rsa_oaep_params(spki, GNUTLS_DIG_SHA256, NULL))
+-		gnutls_privkey_set_spki(priv, spki, 0);
+-	gnutls_x509_spki_deinit(spki);
+-}
+-
+-/* Export item->pem from the parsed key (public PEM for public keys, private
+- * PEM otherwise). Failure is non-fatal: pem is an optional convenience exposed
+- * via jwks_item_pem() and used by the jwk2key tool. */
+-static void set_pem(jwk_item_t *item, gnutls_jwk_t *key, int priv)
+-{
+-	gnutls_datum_t out = { NULL, 0 };
+-	char *dest;
+-
+-	if (priv) {
+-		gnutls_x509_privkey_t x509 = NULL;
+-
+-		if (gnutls_privkey_export_x509(key->priv, &x509))
+-			return; // LCOV_EXCL_LINE
+-		/* PKCS#8 ("BEGIN PRIVATE KEY") round-trips for every key type,
+-		 * including EdDSA/OKP — the plain PKCS#1/SEC1 export emits a
+-		 * "BEGIN UNKNOWN" blob for OKP that cannot be re-imported. */
+-		if (gnutls_x509_privkey_export2_pkcs8(x509, GNUTLS_X509_FMT_PEM,
+-						      NULL, 0, &out)) {
+-			gnutls_x509_privkey_deinit(x509); // LCOV_EXCL_LINE
+-			return; // LCOV_EXCL_LINE
+-		}
+-		gnutls_x509_privkey_deinit(x509);
+-	} else {
+-		if (gnutls_pubkey_export2(key->pub, GNUTLS_X509_FMT_PEM, &out))
+-			return; // LCOV_EXCL_LINE
+-	}
+-
+-	dest = jwt_malloc(out.size + 1);
+-	if (dest != NULL) {
+-		memcpy(dest, out.data, out.size);
+-		dest[out.size] = '\0';
+-		item->pem = dest;
+-	}
+-
+-	gnutls_free(out.data);
+-}
+-
+ /* Canonical key bit length. EC/OKP curves report their defined size (e.g.
+  * P-521 is 521, not the 528 GnuTLS rounds to); RSA uses the modulus size.
+  * jwt.c validates these exact values for the EC/EdDSA signing algs. */
+@@ -131,382 +27,10 @@
+ {
+ 	unsigned int bits = 0;
+ 
+-	if (key->kty == JWK_KEY_TYPE_EC || key->kty == JWK_KEY_TYPE_OKP) {
+-		const char *crv = item->curve;
+-
+-		if (!strcmp(crv, "P-256"))
+-			return 256;
+-		if (!strcmp(crv, "P-384"))
+-			return 384;
+-		if (!strcmp(crv, "P-521"))
+-			return 521;
+-		if (!strcmp(crv, "Ed25519") || !strcmp(crv, "X25519"))
+-			return 256;
+-		if (!strcmp(crv, "Ed448"))
+-			return 456;
+-		if (!strcmp(crv, "X448"))
+-			return 448;
+-	}
+-
++	(void)item;
+ 	gnutls_pubkey_get_pk_algorithm(key->pub, &bits);
+ 
+ 	return bits;
+-}
+-
+-/* Validate, then finalize a parsed key onto the item: set the bit length and
+- * (best effort) the convenience PEM. Returns 0 on success. The validation step
+- * (gnutls_pubkey_verify_params) rejects, e.g., an EC point not on the curve or
+- * a malformed coordinate that GnuTLS's import accepts but OpenSSL rejects. */
+-static int finalize(jwk_item_t *item, gnutls_jwk_t *key, int priv)
+-{
+-	/* Validate EC/RSA public params (rejects an off-curve EC point or a
+-	 * malformed coordinate that import accepts but OpenSSL would reject). OKP
+-	 * keys (both Ed and X curves) are skipped: gnutls_pubkey_verify_params
+-	 * does not support the X-curve ECDH keys, and the OKP import itself
+-	 * already validates the key structure. */
+-	if (key->kty != JWK_KEY_TYPE_OKP && gnutls_pubkey_verify_params(key->pub))
+-		return 1;
+-
+-	item->bits = key_bits(item, key);
+-
+-	item->provider = JWT_CRYPTO_OPS_GNUTLS;
+-	item->provider_data = key;
+-
+-	set_pem(item, key, priv);
+-
+-	return 0;
+-}
+-
+-/* @rfc{7518,6.3} Native GnuTLS RSA JWK. */
+-JWT_NO_EXPORT
+-int gnutls_process_rsa(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	gnutls_datum_t m = {0}, e = {0}, d = {0}, p = {0}, q = {0},
+-		       u = {0}, e1 = {0}, e2 = {0};
+-	gnutls_jwk_t *key = NULL;
+-	jwt_json_t *jd, *jp, *jq, *jdp, *jdq, *jqi;
+-	int priv = 0, ret = -1;
+-
+-	if (jwt_json_obj_get(jwk, "n") == NULL ||
+-	    jwt_json_obj_get(jwk, "e") == NULL) {
+-		jwt_write_error(item, "Missing required RSA component: n or e");
+-		goto out;
+-	}
+-
+-	jd = jwt_json_obj_get(jwk, "d");
+-	jp = jwt_json_obj_get(jwk, "p");
+-	jq = jwt_json_obj_get(jwk, "q");
+-	jdp = jwt_json_obj_get(jwk, "dp");
+-	jdq = jwt_json_obj_get(jwk, "dq");
+-	jqi = jwt_json_obj_get(jwk, "qi");
+-
+-	if (jd && jp && jq && jdp && jdq && jqi) {
+-		priv = 1;
+-	} else if (jd || jp || jq || jdp || jdq || jqi) {
+-		jwt_write_error(item,
+-			"Some priv key components exist, but some are missing");
+-		goto out;
+-	}
+-
+-	if (decode_member(jwk, "n", &m) || decode_member(jwk, "e", &e)) {
+-		jwt_write_error(item, "Error decoding pub components");
+-		goto out;
+-	}
+-
+-	key = jwt_malloc(sizeof(*key));
+-	if (key == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	memset(key, 0, sizeof(*key));
+-	key->kty = JWK_KEY_TYPE_RSA;
+-
+-	if (gnutls_pubkey_init(&key->pub)) {
+-		jwt_write_error(item, "Error initializing pubkey"); // LCOV_EXCL_LINE
+-		goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	if (priv) {
+-		/* GnuTLS RSA priv order: m, e, d, p, q, u, e1, e2 — where
+-		 * u = JWK qi, e1 = JWK dp, e2 = JWK dq. */
+-		if (decode_member(jwk, "d", &d) || decode_member(jwk, "p", &p) ||
+-		    decode_member(jwk, "q", &q) || decode_member(jwk, "qi", &u) ||
+-		    decode_member(jwk, "dp", &e1) ||
+-		    decode_member(jwk, "dq", &e2)) {
+-			jwt_write_error(item, "Error decoding priv components");
+-			goto out;
+-		}
+-		if (gnutls_privkey_init(&key->priv) ||
+-		    gnutls_privkey_import_rsa_raw(key->priv, &m, &e, &d, &p, &q,
+-						  &u, &e1, &e2)) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error importing RSA private key");
+-			goto out;
+-			// LCOV_EXCL_STOP
+-		}
+-		if (gnutls_pubkey_import_privkey(key->pub, key->priv, 0, 0)) {
+-			jwt_write_error(item, "Error deriving RSA public key"); // LCOV_EXCL_LINE
+-			goto out; // LCOV_EXCL_LINE
+-		}
+-		item->is_private_key = 1;
+-	} else {
+-		if (gnutls_pubkey_import_rsa_raw(key->pub, &m, &e)) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error importing RSA public key");
+-			goto out;
+-			// LCOV_EXCL_STOP
+-		}
+-	}
+-
+-	/* finalize()'s gnutls_pubkey_verify_params accepts any RSA key that
+-	 * imports above, so this never fails for RSA: a defensive guard. */
+-	if (finalize(item, key, priv)) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error generating pub key from components");
+-		goto out;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	/* Attach the RSA-OAEP-256 SPKI to the private key AFTER finalize() has
+-	 * exported the (unrestricted) item->pem, so JWS sign/verify and the
+-	 * SHA-1 RSA-OAEP OpenSSL fallback still get a plain RSA PEM. Doing it
+-	 * once here keeps the native RSA-OAEP-256 decrypt from mutating the
+-	 * shared key per call (race-free concurrent decrypts). */
+-	if (priv)
+-		set_rsa_oaep_spki(key->priv);
+-
+-	key = NULL;
+-	ret = 0;
+-
+-out:
+-	if (key != NULL) {
+-		// LCOV_EXCL_START
+-		if (key->priv)
+-			gnutls_privkey_deinit(key->priv);
+-		if (key->pub)
+-			gnutls_pubkey_deinit(key->pub);
+-		jwt_freemem(key);
+-		// LCOV_EXCL_STOP
+-	}
+-	jwt_freemem(m.data);
+-	jwt_freemem(e.data);
+-	jwt_scrub_and_free(d.data, d.size);
+-	jwt_scrub_and_free(p.data, p.size);
+-	jwt_scrub_and_free(q.data, q.size);
+-	jwt_scrub_and_free(u.data, u.size);
+-	jwt_scrub_and_free(e1.data, e1.size);
+-	jwt_scrub_and_free(e2.data, e2.size);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,6.2} Native GnuTLS EC JWK (P-256/384/521, secp256k1). */
+-JWT_NO_EXPORT
+-int gnutls_process_ec(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	gnutls_datum_t x = {0}, y = {0}, k = {0};
+-	gnutls_jwk_t *key = NULL;
+-	jwt_json_t *jcrv, *jx, *jy, *jd;
+-	const char *crv;
+-	gnutls_ecc_curve_t curve;
+-	int priv = 0, ret = -1;
+-
+-	jcrv = jwt_json_obj_get(jwk, "crv");
+-	jx = jwt_json_obj_get(jwk, "x");
+-	jy = jwt_json_obj_get(jwk, "y");
+-	jd = jwt_json_obj_get(jwk, "d");
+-
+-	if (jcrv == NULL || jx == NULL || jy == NULL ||
+-	    !jwt_json_is_string(jcrv) || !jwt_json_is_string(jx) ||
+-	    !jwt_json_is_string(jy)) {
+-		jwt_write_error(item,
+-			"Missing or invalid type for one of crv, x, or y for pub key");
+-		goto out;
+-	}
+-
+-	crv = jwt_json_str_val(jcrv);
+-	strncpy(item->curve, crv, sizeof(item->curve) - 1);
+-	item->curve[sizeof(item->curve) - 1] = '\0';
+-
+-	curve = ec_crv_to_curve(crv);
+-	if (curve == GNUTLS_ECC_CURVE_INVALID) {
+-		jwt_write_error(item,
+-			"Error generating pub key from components");
+-		goto out;
+-	}
+-
+-	if (decode_member(jwk, "x", &x) || decode_member(jwk, "y", &y)) {
+-		jwt_write_error(item,
+-			"Error generating pub key from components");
+-		goto out;
+-	}
+-
+-	key = jwt_malloc(sizeof(*key));
+-	if (key == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	memset(key, 0, sizeof(*key));
+-	key->kty = JWK_KEY_TYPE_EC;
+-
+-	if (gnutls_pubkey_init(&key->pub)) {
+-		jwt_write_error(item, "Error initializing pubkey"); // LCOV_EXCL_LINE
+-		goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	if (jd != NULL && jwt_json_is_string(jd)) {
+-		if (decode_member(jwk, "d", &k)) {
+-			jwt_write_error(item, "Error decoding priv component"); // LCOV_EXCL_LINE
+-			goto out; // LCOV_EXCL_LINE
+-		}
+-		if (gnutls_privkey_init(&key->priv) ||
+-		    gnutls_privkey_import_ecc_raw(key->priv, curve, &x, &y,
+-						  &k)) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error importing EC private key");
+-			goto out;
+-			// LCOV_EXCL_STOP
+-		}
+-		if (gnutls_pubkey_import_privkey(key->pub, key->priv, 0, 0)) {
+-			jwt_write_error(item, "Error deriving EC public key"); // LCOV_EXCL_LINE
+-			goto out; // LCOV_EXCL_LINE
+-		}
+-		item->is_private_key = priv = 1;
+-	} else {
+-		if (gnutls_pubkey_import_ecc_raw(key->pub, curve, &x, &y)) {
+-			jwt_write_error(item,
+-				"Error generating pub key from components");
+-			goto out;
+-		}
+-	}
+-
+-	if (finalize(item, key, priv)) {
+-		jwt_write_error(item, "Error generating pub key from components");
+-		goto out;
+-	}
+-	key = NULL;
+-	ret = 0;
+-
+-out:
+-	if (key != NULL) {
+-		if (key->priv)
+-			gnutls_privkey_deinit(key->priv); // LCOV_EXCL_LINE
+-		if (key->pub)
+-			gnutls_pubkey_deinit(key->pub);
+-		jwt_freemem(key);
+-	}
+-	jwt_freemem(x.data);
+-	jwt_freemem(y.data);
+-	jwt_scrub_and_free(k.data, k.size);
+-
+-	return ret;
+-}
+-
+-/* @rfc{8037} Native GnuTLS OKP JWK (Ed25519/Ed448 for signing; X25519/X448 for
+- * ECDH). GnuTLS imports these via import_ecc_raw with y = NULL and x = the raw
+- * native key. */
+-JWT_NO_EXPORT
+-int gnutls_process_eddsa(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	gnutls_datum_t x = {0}, k = {0};
+-	gnutls_jwk_t *key = NULL;
+-	jwt_json_t *jcrv, *jx, *jd;
+-	const char *crv;
+-	gnutls_ecc_curve_t curve;
+-	int priv = 0, ret = -1;
+-
+-	jcrv = jwt_json_obj_get(jwk, "crv");
+-	jx = jwt_json_obj_get(jwk, "x");
+-	jd = jwt_json_obj_get(jwk, "d");
+-
+-	if (jcrv == NULL || !jwt_json_is_string(jcrv)) {
+-		jwt_write_error(item, "No curve component found for OKP key");
+-		goto out;
+-	}
+-	if (jx == NULL && jd == NULL) {
+-		jwt_write_error(item,
+-			"Need an 'x' or 'd' component and found neither");
+-		goto out;
+-	}
+-
+-	crv = jwt_json_str_val(jcrv);
+-	strncpy(item->curve, crv, sizeof(item->curve) - 1);
+-	item->curve[sizeof(item->curve) - 1] = '\0';
+-
+-	curve = ec_crv_to_curve(crv);
+-	if (curve == GNUTLS_ECC_CURVE_INVALID) {
+-		jwt_write_error(item, "Unknown curve [%s]", crv);
+-		goto out;
+-	}
+-
+-	if (jx != NULL && jwt_json_is_string(jx) && decode_member(jwk, "x", &x)) {
+-		jwt_write_error(item, "Error decoding OKP x"); // LCOV_EXCL_LINE
+-		goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	key = jwt_malloc(sizeof(*key));
+-	if (key == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	memset(key, 0, sizeof(*key));
+-	key->kty = JWK_KEY_TYPE_OKP;
+-
+-	if (gnutls_pubkey_init(&key->pub)) {
+-		jwt_write_error(item, "Error initializing pubkey"); // LCOV_EXCL_LINE
+-		goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	if (jd != NULL && jwt_json_is_string(jd)) {
+-		if (decode_member(jwk, "d", &k)) {
+-			jwt_write_error(item, "Error decoding OKP d"); // LCOV_EXCL_LINE
+-			goto out; // LCOV_EXCL_LINE
+-		}
+-		/* OKP: y is NULL; x is the raw public key (may be absent). */
+-		if (gnutls_privkey_init(&key->priv) ||
+-		    gnutls_privkey_import_ecc_raw(key->priv, curve,
+-						  x.data ? &x : NULL, NULL,
+-						  &k)) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error importing OKP private key");
+-			goto out;
+-			// LCOV_EXCL_STOP
+-		}
+-		if (gnutls_pubkey_import_privkey(key->pub, key->priv, 0, 0)) {
+-			jwt_write_error(item, "Error deriving OKP public key"); // LCOV_EXCL_LINE
+-			goto out; // LCOV_EXCL_LINE
+-		}
+-		item->is_private_key = priv = 1;
+-	} else {
+-		if (gnutls_pubkey_import_ecc_raw(key->pub, curve, &x, NULL)) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error importing OKP public key");
+-			goto out;
+-			// LCOV_EXCL_STOP
+-		}
+-	}
+-
+-	/* finalize() skips gnutls_pubkey_verify_params for OKP (X-curve keys are
+-	 * ECDH-only and rejected by it), so it always succeeds here. */
+-	if (finalize(item, key, priv)) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error generating pub key from components");
+-		goto out;
+-		// LCOV_EXCL_STOP
+-	}
+-	key = NULL;
+-	ret = 0;
+-
+-out:
+-	/* Reached with key != NULL only on a post-allocation error path, all of
+-	 * which are defensive (init/import failures). */
+-	if (key != NULL) {
+-		// LCOV_EXCL_START
+-		if (key->priv)
+-			gnutls_privkey_deinit(key->priv);
+-		if (key->pub)
+-			gnutls_pubkey_deinit(key->pub);
+-		jwt_freemem(key);
+-		// LCOV_EXCL_STOP
+-	}
+-	jwt_freemem(x.data);
+-	jwt_scrub_and_free(k.data, k.size);
+-
+-	return ret;
+ }
+ 
+ JWT_NO_EXPORT
+--- a/libjwt/gnutls/jwt-gnutls.h
++++ b/libjwt/gnutls/jwt-gnutls.h
+@@ -38,49 +38,14 @@
+  * otherwise the ops table uses openssl_process_* (declared below). */
+ #if JWT_GNUTLS_NATIVE_JWE
+ JWT_NO_EXPORT
+-int gnutls_process_eddsa(jwt_json_t *jwk, jwk_item_t *item);
+-JWT_NO_EXPORT
+-int gnutls_process_rsa(jwt_json_t *jwk, jwk_item_t *item);
+-JWT_NO_EXPORT
+-int gnutls_process_ec(jwt_json_t *jwk, jwk_item_t *item);
+-JWT_NO_EXPORT
+ void gnutls_process_item_free(jwk_item_t *item);
+ #endif
+ 
+-/* OpenSSL fallbacks: JWK parsing and RSA-OAEP/ECDH-ES, used when the GnuTLS
+- * version predates the native path. Declared unconditionally so the ops table
+- * can select them under the version #if. Backend internals; keep out of ABI. */
+-JWT_NO_EXPORT
+-int openssl_process_eddsa(jwt_json_t *jwk, jwk_item_t *item);
+-JWT_NO_EXPORT
+-int openssl_process_rsa(jwt_json_t *jwk, jwk_item_t *item);
+-JWT_NO_EXPORT
+-int openssl_process_ec(jwt_json_t *jwk, jwk_item_t *item);
+ JWT_NO_EXPORT
+ void openssl_process_item_free(jwk_item_t *item);
+ JWT_NO_EXPORT
+ int openssl_key2jwk(const char *key, size_t len, unsigned int flags,
+ 	jwt_json_t *out_array);
+-JWT_NO_EXPORT
+-int openssl_encrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int openssl_encrypt_cek_rsa_pem(jwe_key_alg_t alg, const char *pem,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int openssl_decrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int openssl_decrypt_cek_rsa_pem(jwe_key_alg_t alg, const char *pem,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int openssl_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc,
+-	const jwk_item_t *key, int for_encrypt, jwt_json_t *hdr,
+-	unsigned char **dk, size_t *dk_len);
+ 
+ /* JWE (RFC 7516/7518) — native GnuTLS implementations. Backend internals
+  * reached only through the jwt_crypto_ops table; keep out of ABI. */
+@@ -120,28 +85,8 @@
+ JWT_NO_EXPORT
+ int gnutls_unwrap_aes_kw(const jwk_item_t *key, const unsigned char *in,
+ 	size_t in_len, unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int gnutls_wrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int gnutls_unwrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+ 
+ #if JWT_GNUTLS_NATIVE_JWE
+-JWT_NO_EXPORT
+-int gnutls_encrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int gnutls_decrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int gnutls_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc,
+-	const jwk_item_t *key, int for_encrypt, jwt_json_t *hdr,
+-	unsigned char **dk, size_t *dk_len);
+ #endif
+ 
+ #endif /* JWT_GNUTLS_H */
+--- a/libjwt/gnutls/sign-verify.c
++++ b/libjwt/gnutls/sign-verify.c
+@@ -67,348 +67,7 @@
+ 
+ #define SIGN_ERROR(_msg) { jwt_write_error(jwt, "JWT[GnuTLS]: " _msg); goto sign_clean_privkey; }
+ 
+-static int gnutls_sign_sha_pem(jwt_t *jwt, char **out, unsigned int *len,
+-			       const char *str, unsigned int str_len)
+-{
+-	/* For EC handling. */
+-	int r_padding = 0, s_padding = 0, r_out_padding = 0,
+-		s_out_padding = 0;
+-	gnutls_privkey_t privkey;
+-	size_t out_size;
+-	gnutls_datum_t sig_dat, r, s;
+-	gnutls_digest_algorithm_t alg;
+-	int pk_alg, flags = 0;
+-	unsigned int adj = 0;
+-
+-	if (gnutls_privkey_init(&privkey))
+-		SIGN_ERROR("Error initializing privkey"); // LCOV_EXCL_LINE
+-
+-	if (jwt->alg == JWT_ALG_ES256K)
+-		SIGN_ERROR("ES256K not supported"); // LCOV_EXCL_LINE
+-
+-	if (jwt->key->pem == NULL)
+-		SIGN_ERROR("No PEM to load"); // LCOV_EXCL_LINE
+-
+-	gnutls_datum_t key_dat = {
+-		(unsigned char *)jwt->key->pem,
+-		strlen(jwt->key->pem)
+-	};
+-	gnutls_datum_t body_dat = {
+-		(unsigned char *)str,
+-		str_len
+-	};
+-
+-	/* Try loading as a private key, and extracting the pubkey */
+-	if (gnutls_privkey_import_x509_raw(privkey, &key_dat,
+-					   GNUTLS_X509_FMT_PEM,
+-					   NULL, 0)) {
+-		SIGN_ERROR("Could not import private key"); // LCOV_EXCL_LINE
+-	}
+-
+-	/* Initialize for checking later. */
+-	*out = NULL;
+-
+-	switch (jwt->alg) {
+-	/* RSA */
+-	case JWT_ALG_RS256:
+-		alg = GNUTLS_DIG_SHA256;
+-		pk_alg = GNUTLS_PK_RSA;
+-		break;
+-	case JWT_ALG_RS384:
+-		alg = GNUTLS_DIG_SHA384;
+-		pk_alg = GNUTLS_PK_RSA;
+-		break;
+-	case JWT_ALG_RS512:
+-		alg = GNUTLS_DIG_SHA512;
+-		pk_alg = GNUTLS_PK_RSA;
+-		break;
+-
+-	/* RSA-PSS */
+-	case JWT_ALG_PS256:
+-		alg = GNUTLS_DIG_SHA256;
+-		pk_alg = GNUTLS_PK_RSA_PSS;
+-		break;
+-	case JWT_ALG_PS384:
+-		alg = GNUTLS_DIG_SHA384;
+-		pk_alg = GNUTLS_PK_RSA_PSS;
+-		break;
+-	case JWT_ALG_PS512:
+-		alg = GNUTLS_DIG_SHA512;
+-		pk_alg = GNUTLS_PK_RSA_PSS;
+-		break;
+-
+-	/* EC */
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-		alg = GNUTLS_DIG_SHA256;
+-		pk_alg = GNUTLS_PK_EC;
+-		break;
+-	case JWT_ALG_ES384:
+-		alg = GNUTLS_DIG_SHA384;
+-		pk_alg = GNUTLS_PK_EC;
+-		break;
+-	case JWT_ALG_ES512:
+-		alg = GNUTLS_DIG_SHA512;
+-		pk_alg = GNUTLS_PK_EC;
+-		break;
+-
+-	/* EdDSA */
+-	case JWT_ALG_EDDSA:
+-		pk_alg = gnutls_privkey_get_pk_algorithm(privkey, NULL);
+-		if (pk_alg == GNUTLS_PK_EDDSA_ED25519)
+-			alg = GNUTLS_DIG_SHA512;
+-		else if (pk_alg == GNUTLS_PK_EDDSA_ED448) {
+-			alg = GNUTLS_DIG_SHAKE_256;
+-		} else {
+-			SIGN_ERROR("Unknown EdDSA key"); // LCOV_EXCL_LINE
+-		}
+-		break;
+-	// LCOV_EXCL_START
+-	default:
+-		SIGN_ERROR("Unknown signing alg");
+-	// LCOV_EXCL_STOP
+-	}
+-
+-	if (pk_alg == GNUTLS_PK_RSA_PSS) {
+-		int ck = gnutls_privkey_get_pk_algorithm(privkey, NULL);
+-		if (ck != GNUTLS_PK_RSA_PSS && ck != GNUTLS_PK_RSA)
+-			SIGN_ERROR("RSASSA-PSS alg mismatch"); // LCOV_EXCL_LINE
+-
+-		flags |= GNUTLS_PRIVKEY_SIGN_FLAG_RSA_PSS;
+-	} else if (pk_alg != gnutls_privkey_get_pk_algorithm(privkey, NULL)) {
+-		SIGN_ERROR("Alg mismatch with signing key"); // LCOV_EXCL_LINE
+-	}
+-
+-	if (gnutls_privkey_sign_data(privkey, alg, flags,
+-                                &body_dat, &sig_dat))
+-		SIGN_ERROR("Failed to sign token"); // LCOV_EXCL_LINE
+-
+-	if (pk_alg == GNUTLS_PK_EC) {
+-		/* Start EC handling. */
+-		if (gnutls_decode_rs_value(&sig_dat, &r, &s))
+-			SIGN_ERROR("Error decoding EC key"); // LCOV_EXCL_LINE
+-
+-		/* Check r and s size */
+-		if (jwt->alg == JWT_ALG_ES256 || jwt->alg == JWT_ALG_ES256K)
+-			adj = 32;
+-		else if (jwt->alg == JWT_ALG_ES384)
+-			adj = 48;
+-		else if (jwt->alg == JWT_ALG_ES512)
+-			adj = 66;
+-		else
+-			SIGN_ERROR("Unknown EC algorithm");
+-
+-		if (r.size > adj)
+-			r_padding = r.size - adj;
+-		else if (r.size < adj)
+-			r_out_padding = adj - r.size;
+-
+-		if (s.size > adj)
+-			s_padding = s.size - adj;
+-		else if (s.size < adj)
+-			s_out_padding = adj - s.size;
+-
+-		out_size = adj << 1;
+-
+-		*out = jwt_malloc(out_size);
+-		if (*out == NULL)
+-			SIGN_ERROR("Out of memory"); // LCOV_EXCL_LINE
+-
+-		memset(*out, 0, out_size);
+-
+-		memcpy(*out + r_out_padding, r.data + r_padding, r.size - r_padding);
+-		memcpy(*out + (r.size - r_padding + r_out_padding) + s_out_padding,
+-		       s.data + s_padding, (s.size - s_padding));
+-
+-		*len = (r.size - r_padding + r_out_padding) +
+-			(s.size - s_padding + s_out_padding);
+-		gnutls_free(r.data);
+-		gnutls_free(s.data);
+-	} else {
+-		/* All others that aren't EC */
+-		*out = jwt_malloc(sig_dat.size);
+-		if (*out == NULL)
+-			SIGN_ERROR("Out of memory"); // LCOV_EXCL_LINE
+-
+-		/* Copy signature to out */
+-		memcpy(*out, sig_dat.data, sig_dat.size);
+-		*len = sig_dat.size;
+-	}
+-
+-	/* Clean and exit */
+-	gnutls_free(sig_dat.data);
+-
+-sign_clean_privkey:
+-	gnutls_privkey_deinit(privkey);
+-
+-	if (jwt->error)
+-		jwt_freemem(*out); // LCOV_EXCL_LINE
+-
+-	return jwt->error;
+-}
+-
+ #define VERIFY_ERROR(_msg) { jwt_write_error(jwt, "JWT[GnuTLS]: " _msg); goto verify_clean_sig; }
+-
+-static int gnutls_verify_sha_pem(jwt_t *jwt, const char *head,
+-				 unsigned int head_len, unsigned char *sig,
+-				 int sig_len)
+-{
+-	gnutls_datum_t r, s;
+-	gnutls_datum_t data = {
+-		(unsigned char *)head,
+-		head_len
+-	};
+-	gnutls_datum_t sig_dat = { NULL, 0 };
+-	gnutls_pubkey_t pubkey;
+-	int alg, ret = 0;
+-
+-	if (gnutls_pubkey_init(&pubkey))
+-		VERIFY_ERROR("Failed initializing pubkey"); // LCOV_EXCL_LINE
+-
+-	if (jwt->key->pem == NULL)
+-		VERIFY_ERROR("No PEM to load"); // LCOV_EXCL_LINE
+-
+-	gnutls_datum_t cert_dat = {
+-		(unsigned char *)jwt->key->pem,
+-		strlen(jwt->key->pem)
+-	};
+-
+-	if (jwt->alg == JWT_ALG_ES256K)
+-		VERIFY_ERROR("ES256K not supported"); // LCOV_EXCL_LINE
+-
+-	ret = gnutls_pubkey_import(pubkey, &cert_dat, GNUTLS_X509_FMT_PEM);
+-	if (ret) {
+-		gnutls_privkey_t privkey;
+-
+-		/* Try loading as a private key, and extracting the pubkey.
+-		 * This is perfectly legit. A JWK can have a private key with
+-		 * key_ops of SIGN and VERIFY. */
+-		if (gnutls_privkey_init(&privkey))
+-			VERIFY_ERROR("Failed initializing privkey"); // LCOV_EXCL_LINE
+-
+-		/* Try loading as a private key, and extracting the pubkey */
+-		if (gnutls_privkey_import_x509_raw(privkey, &cert_dat,
+-						   GNUTLS_X509_FMT_PEM,
+-						   NULL, 0)) {
+-			VERIFY_ERROR("Failed importing key"); // LCOV_EXCL_LINE
+-		}
+-
+-		ret = gnutls_pubkey_import_privkey(pubkey, privkey, 0, 0);
+-		gnutls_privkey_deinit(privkey);
+-
+-		if (ret)
+-			VERIFY_ERROR("Failed to import key"); // LCOV_EXCL_LINE
+-	}
+-
+-	switch (jwt->alg) {
+-	/* RSA */
+-	case JWT_ALG_RS256:
+-		alg = GNUTLS_SIGN_RSA_SHA256;
+-		break;
+-	case JWT_ALG_RS384:
+-		alg = GNUTLS_SIGN_RSA_SHA384;
+-		break;
+-	case JWT_ALG_RS512:
+-		alg = GNUTLS_SIGN_RSA_SHA512;
+-		break;
+-
+-	/* RSA-PSS */
+-	case JWT_ALG_PS256:
+-		alg = GNUTLS_SIGN_RSA_PSS_SHA256;
+-		break;
+-	case JWT_ALG_PS384:
+-		alg = GNUTLS_SIGN_RSA_PSS_SHA384;
+-		break;
+-	case JWT_ALG_PS512:
+-		alg = GNUTLS_SIGN_RSA_PSS_SHA512;
+-		break;
+-
+-	/* EC */
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-		alg = GNUTLS_SIGN_ECDSA_SHA256;
+-		break;
+-	case JWT_ALG_ES384:
+-		alg = GNUTLS_SIGN_ECDSA_SHA384;
+-		break;
+-	case JWT_ALG_ES512:
+-		alg = GNUTLS_SIGN_ECDSA_SHA512;
+-		break;
+-
+-	/* EdDSA */
+-	case JWT_ALG_EDDSA:
+-		alg = gnutls_pubkey_get_pk_algorithm(pubkey, NULL);
+-		if (alg == GNUTLS_PK_EDDSA_ED25519)
+-			alg = GNUTLS_SIGN_EDDSA_ED25519;
+-		else if (alg == GNUTLS_PK_EDDSA_ED448) {
+-			alg = GNUTLS_SIGN_EDDSA_ED448;
+-		} else {
+-			VERIFY_ERROR("Unknown EdDSA key type"); // LCOV_EXCL_LINE
+-		}
+-		break;
+-	// LCOV_EXCL_START
+-	default:
+-		VERIFY_ERROR("Unknown alg");
+-	// LCOV_EXCL_STOP
+-	}
+-
+-	/* Rebuild signature using r and s extracted from sig when jwt->alg
+-	 * is ESxxx. */
+-	switch (jwt->alg) {
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-	case JWT_ALG_ES384:
+-	case JWT_ALG_ES512:
+-		/* XXX Gotta be a better way. */
+-		if (sig_len == 64) {
+-			r.size = 32;
+-			r.data = sig;
+-			s.size = 32;
+-			s.data = sig + 32;
+-		} else if (sig_len == 96) {
+-			r.size = 48;
+-			r.data = sig;
+-			s.size = 48;
+-			s.data = sig + 48;
+-		} else if (sig_len == 132) {
+-			r.size = 66;
+-			r.data = sig;
+-			s.size = 66;
+-			s.data = sig + 66;
+-		} else {
+-			VERIFY_ERROR("Irregular sig_len for ECDHA"); // LCOV_EXCL_LINE
+-		}
+-
+-		if (gnutls_encode_rs_value(&sig_dat, &r, &s) ||
+-		    gnutls_pubkey_verify_data2(pubkey, alg, 0, &data, &sig_dat))
+-			ret = 1; // LCOV_EXCL_LINE
+-
+-		if (sig_dat.data != NULL)
+-			gnutls_free(sig_dat.data);
+-
+-		if (ret)
+-			VERIFY_ERROR("Could not encode R/S values for ECDHA"); // LCOV_EXCL_LINE
+-		break;
+-
+-	default:
+-		/* Use simple signature verification. */
+-		sig_dat.size = sig_len;
+-		sig_dat.data = sig;
+-
+-		if (gnutls_pubkey_verify_data2(pubkey, alg, 0, &data, &sig_dat))
+-			VERIFY_ERROR("Failed to verify signature"); // LCOV_EXCL_LINE
+-	}
+-
+-verify_clean_sig:
+-	gnutls_pubkey_deinit(pubkey);
+-
+-	/* Return the error flag, not ret: the default (RSA/RSA-PSS/EdDSA) branch
+-	 * reaches VERIFY_ERROR without setting ret, so returning ret would report
+-	 * a failed verification as success (0). jwt_write_error() always sets
+-	 * jwt->error, so this reflects failure for every algorithm and matches
+-	 * the OpenSSL and MbedTLS verify paths. */
+-	return jwt->error;
+-}
+ 
+ /* Export our ops */
+ struct jwt_crypto_ops jwt_gnutls_ops = {
+@@ -416,22 +75,14 @@
+ 	.provider		= JWT_CRYPTO_OPS_GNUTLS,
+ 
+ 	.sign_sha_hmac		= gnutls_sign_sha_hmac,
+-	.sign_sha_pem		= gnutls_sign_sha_pem,
+-	.verify_sha_pem		= gnutls_verify_sha_pem,
+ 
+ 	.jwk_implemented	= 1,
+ #if JWT_GNUTLS_NATIVE_JWE
+ 	/* Native GnuTLS JWK parsing + RSA-OAEP + ECDH-ES (GnuTLS >= 3.8.4). */
+-	.process_eddsa		= gnutls_process_eddsa,
+-	.process_rsa		= gnutls_process_rsa,
+-	.process_ec		= gnutls_process_ec,
+ 	.process_item_free	= gnutls_process_item_free,
+ #else
+ 	/* Older GnuTLS lacks the SPKI-OAEP / derive-secret APIs, so JWK parsing
+ 	 * and RSA-OAEP/ECDH-ES fall back to OpenSSL (EVP_PKEY on the JWK). */
+-	.process_eddsa		= openssl_process_eddsa,
+-	.process_rsa		= openssl_process_rsa,
+-	.process_ec		= openssl_process_ec,
+ 	.process_item_free	= openssl_process_item_free,
+ #endif
+ 	/* Native-key -> JWK conversion is always done by OpenSSL. */
+@@ -445,15 +96,7 @@
+ 	.decrypt_aes_cbc_hmac	= gnutls_decrypt_aes_cbc_hmac,
+ 	.wrap_aes_kw		= gnutls_wrap_aes_kw,
+ 	.unwrap_aes_kw		= gnutls_unwrap_aes_kw,
+-	.wrap_aes_kw_raw	= gnutls_wrap_aes_kw_raw,
+-	.unwrap_aes_kw_raw	= gnutls_unwrap_aes_kw_raw,
+ #if JWT_GNUTLS_NATIVE_JWE
+-	.encrypt_cek_rsa	= gnutls_encrypt_cek_rsa,
+-	.decrypt_cek_rsa	= gnutls_decrypt_cek_rsa,
+-	.ecdh_derive		= gnutls_ecdh_derive,
+ #else
+-	.encrypt_cek_rsa	= openssl_encrypt_cek_rsa,
+-	.decrypt_cek_rsa	= openssl_decrypt_cek_rsa,
+-	.ecdh_derive		= openssl_ecdh_derive,
+ #endif
+ };
+--- a/libjwt/jwe-common.c
++++ b/libjwt/jwe-common.c
+@@ -622,46 +622,6 @@
+ 	if (jwt_json_obj_set(kmhdr, "alg",
+ 			     jwt_json_create_str(jwe_alg_str(r->key_alg))))
+ 		return 1; // LCOV_EXCL_LINE
+-
+-	/* @rfc{7518,4.6.2} For ECDH-ES, emit apu/apv into the key-management
+-	 * header before the agreement, so they bind into the Concat KDF. */
+-	if (jwe_alg_is_ecdh(r->key_alg)) {
+-		if (r->apu &&
+-		    jwt_json_obj_set(kmhdr, "apu", jwt_json_create_str(r->apu)))
+-			return 1; // LCOV_EXCL_LINE
+-		if (r->apv &&
+-		    jwt_json_obj_set(kmhdr, "apv", jwt_json_create_str(r->apv)))
+-			return 1; // LCOV_EXCL_LINE
+-	}
+-
+-	if (jwe_alg_is_ecdh(r->key_alg)) {
+-		/* @rfc{7518,4.6} Derive the agreed key and write "epk" into the
+-		 * key-management header. Direct: the agreed key is the CEK.
+-		 * +A*KW: it is the KEK that wraps the shared CEK. */
+-		unsigned char *agreed = NULL;
+-		size_t agreed_len = 0;
+-
+-		if (jwe_ecdh_derive(r->key_alg, __cmd->c.enc, r->key, 1, kmhdr,
+-				    &agreed, &agreed_len)) {
+-			jwt_write_error(__cmd, "ECDH-ES key agreement failed");
+-			return 1;
+-		}
+-
+-		if (jwe_alg_is_ecdh_direct(r->key_alg)) {
+-			*cek_out = agreed;
+-			*cek_out_len = agreed_len;
+-			return 0;
+-		}
+-
+-		ret = jwe_aeskw_wrap_raw(agreed, agreed_len, cek, cek_len,
+-					 &r->enckey, &r->enckey_len);
+-		jwt_scrub_and_free(agreed, agreed_len);
+-		if (ret) {
+-			jwt_write_error(__cmd, "ECDH-ES key wrap failed"); // LCOV_EXCL_LINE
+-			return 1; // LCOV_EXCL_LINE
+-		}
+-		return 0;
+-	}
+ 
+ 	if (r->key_alg == JWE_ALG_DIR) {
+ 		/* dir: the CEK is the shared symmetric key; no Encrypted Key. */
+@@ -1023,64 +983,8 @@
+ 	const unsigned char *k;
+ 
+ 	/* @rfc{7516,5.2} CEK per the key management algorithm. */
+-	if (jwe_alg_is_ecdh(alg)) {
+-		/* @rfc{7518,4.6} Derive the agreed key from the recipient
+-		 * private key and the effective header's "epk". */
+-		unsigned char *agreed = NULL;
+-		size_t agreed_len = 0, need = jwe_enc_cek_len(enc);
+-
+-		if (jwe_alg_is_ecdh_direct(alg) && have_ek) {
+-			jwt_write_error(__cmd,
+-				"ECDH-ES (Direct) must have an empty Encrypted Key");
+-			return NULL;
+-		}
+-		if (!jwe_alg_is_ecdh_direct(alg) && !have_ek) {
+-			jwt_write_error(__cmd,
+-				"ECDH-ES+A*KW requires an Encrypted Key");
+-			return NULL;
+-		}
+-
+-		/* A failed agreement (bad/missing epk, curve mismatch) is a
+-		 * structural error, not a key-recovery oracle. */
+-		if (jwe_ecdh_derive(alg, enc, recip->key, 0, eff_hdr,
+-				    &agreed, &agreed_len)) {
+-			jwt_write_error(__cmd, "ECDH-ES key agreement failed");
+-			goto fail;
+-		}
+-
+-		if (jwe_alg_is_ecdh_direct(alg)) {
+-			cek = agreed;
+-			cek_len = agreed_len;
+-			if (cek_len != need) {
+-				jwt_write_error(__cmd, "Derived CEK length wrong"); // LCOV_EXCL_LINE
+-				goto fail; // LCOV_EXCL_LINE
+-			}
+-		} else {
+-			/* +A*KW: unwrap the CEK with the agreed KEK. @rfc{7516,11.5}
+-			 * On any unwrap failure, substitute a random CEK and let
+-			 * the AEAD tag fail uniformly. */
+-			int bad = 0;
+-
+-			enckey = jwt_base64uri_decode(ek_b64, &ek_len);
+-			if (enckey == NULL || ek_len <= 0)
+-				bad = 1;
+-			else if (jwe_aeskw_unwrap_raw(agreed, agreed_len, enckey,
+-						      ek_len, &cek, &cek_len))
+-				bad = 1;
+-			else if (cek_len != need)
+-				bad = 1; // LCOV_EXCL_LINE
+-
+-			jwt_scrub_and_free(agreed, agreed_len);
+-
+-			if (bad) {
+-				jwt_scrub_and_free(cek, cek_len);
+-				cek = NULL;
+-				cek_len = 0;
+-				if (jwe_generate_cek(enc, &cek, &cek_len))
+-					goto oom; // LCOV_EXCL_LINE
+-			}
+-		}
+-	} else if (alg == JWE_ALG_DIR) {
++	(void)eff_hdr;
++	if (alg == JWE_ALG_DIR) {
+ 		size_t need = jwe_enc_cek_len(enc);
+ 
+ 		if (have_ek) {
+--- a/libjwt/jwe-setget.c
++++ b/libjwt/jwe-setget.c
+@@ -25,18 +25,6 @@
+ 		return "A192KW";
+ 	case JWE_ALG_A256KW:
+ 		return "A256KW";
+-	case JWE_ALG_RSA_OAEP:
+-		return "RSA-OAEP";
+-	case JWE_ALG_RSA_OAEP_256:
+-		return "RSA-OAEP-256";
+-	case JWE_ALG_ECDH_ES:
+-		return "ECDH-ES";
+-	case JWE_ALG_ECDH_ES_A128KW:
+-		return "ECDH-ES+A128KW";
+-	case JWE_ALG_ECDH_ES_A192KW:
+-		return "ECDH-ES+A192KW";
+-	case JWE_ALG_ECDH_ES_A256KW:
+-		return "ECDH-ES+A256KW";
+ 	default:
+ 		return NULL;
+ 	}
+@@ -55,18 +43,6 @@
+ 		return JWE_ALG_A192KW;
+ 	else if (!strcmp(alg, "A256KW"))
+ 		return JWE_ALG_A256KW;
+-	else if (!strcmp(alg, "RSA-OAEP"))
+-		return JWE_ALG_RSA_OAEP;
+-	else if (!strcmp(alg, "RSA-OAEP-256"))
+-		return JWE_ALG_RSA_OAEP_256;
+-	else if (!strcmp(alg, "ECDH-ES"))
+-		return JWE_ALG_ECDH_ES;
+-	else if (!strcmp(alg, "ECDH-ES+A128KW"))
+-		return JWE_ALG_ECDH_ES_A128KW;
+-	else if (!strcmp(alg, "ECDH-ES+A192KW"))
+-		return JWE_ALG_ECDH_ES_A192KW;
+-	else if (!strcmp(alg, "ECDH-ES+A256KW"))
+-		return JWE_ALG_ECDH_ES_A256KW;
+ 
+ 	return JWE_ALG_INVAL;
+ }
+--- a/libjwt/jwe.c
++++ b/libjwt/jwe.c
+@@ -115,64 +115,12 @@
+ 	return jwt_ops->unwrap_aes_kw(key, in, in_len, cek, cek_len);
+ }
+ 
+-/* @rfc{7518,4.3} Is this an RSAES-OAEP key management algorithm? */
+-static int alg_is_rsa(jwe_key_alg_t alg)
+-{
+-	return alg == JWE_ALG_RSA_OAEP || alg == JWE_ALG_RSA_OAEP_256;
+-}
+-
+-/* @rfc{7518,4.6} Is this an ECDH-ES key management algorithm? */
+-int jwe_alg_is_ecdh(jwe_key_alg_t alg)
+-{
+-	return alg == JWE_ALG_ECDH_ES || alg == JWE_ALG_ECDH_ES_A128KW ||
+-	       alg == JWE_ALG_ECDH_ES_A192KW || alg == JWE_ALG_ECDH_ES_A256KW;
+-}
+-
+-/* Is this ECDH-ES in Direct Key Agreement mode (the agreed key IS the CEK,
+- * no wrapping, empty Encrypted Key)? */
+-int jwe_alg_is_ecdh_direct(jwe_key_alg_t alg)
+-{
+-	return alg == JWE_ALG_ECDH_ES;
+-}
+-
+ /* @rfc{7516,7.2.1} Does this algorithm dictate the CEK from the recipient key
+  * (dir or ECDH-ES Direct)? Such an algorithm constrains the single shared CEK,
+  * so it cannot be combined with other recipients. */
+ int jwe_alg_is_direct(jwe_key_alg_t alg)
+ {
+-	return alg == JWE_ALG_DIR || jwe_alg_is_ecdh_direct(alg);
+-}
+-
+-/* @rfc{7518,4.6} Run ECDH-ES agreement to derive the agreed key: the CEK in
+- * Direct mode, or the KEK that wraps the CEK in +A*KW mode. On encrypt this
+- * also writes "epk" into @hdr. */
+-int jwe_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc, const jwk_item_t *key,
+-		    int for_encrypt, jwt_json_t *hdr,
+-		    unsigned char **dk, size_t *dk_len)
+-{
+-	if (jwt_ops->ecdh_derive == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-	return jwt_ops->ecdh_derive(alg, enc, key, for_encrypt, hdr, dk, dk_len);
+-}
+-
+-/* @rfc{7518,4.4} AES Key Wrap / Unwrap with a raw KEK (the ECDH-ES agreed
+- * key in +A*KW mode). Returns 0 on success. */
+-int jwe_aeskw_wrap_raw(const unsigned char *kek, size_t kek_len,
+-		       const unsigned char *cek, size_t cek_len,
+-		       unsigned char **out, size_t *out_len)
+-{
+-	if (jwt_ops->wrap_aes_kw_raw == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-	return jwt_ops->wrap_aes_kw_raw(kek, kek_len, cek, cek_len, out, out_len);
+-}
+-
+-int jwe_aeskw_unwrap_raw(const unsigned char *kek, size_t kek_len,
+-			 const unsigned char *in, size_t in_len,
+-			 unsigned char **cek, size_t *cek_len)
+-{
+-	if (jwt_ops->unwrap_aes_kw_raw == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-	return jwt_ops->unwrap_aes_kw_raw(kek, kek_len, in, in_len, cek, cek_len);
++	return alg == JWE_ALG_DIR;
+ }
+ 
+ /* Encrypt the CEK to the recipient for a key management alg that wraps or
+@@ -183,13 +131,6 @@
+ {
+ 	if (alg_is_aeskw(alg))
+ 		return jwe_wrap_cek(alg, key, cek, cek_len, out, out_len);
+-
+-	if (alg_is_rsa(alg)) {
+-		if (jwt_ops->encrypt_cek_rsa == NULL)
+-			return 1; // LCOV_EXCL_LINE
+-		return jwt_ops->encrypt_cek_rsa(alg, key, cek, cek_len,
+-						out, out_len);
+-	}
+ 
+ 	return 1; // LCOV_EXCL_LINE
+ }
+@@ -203,13 +144,6 @@
+ {
+ 	if (alg_is_aeskw(alg))
+ 		return jwe_unwrap_cek(alg, key, in, in_len, cek, cek_len);
+-
+-	if (alg_is_rsa(alg)) {
+-		if (jwt_ops->decrypt_cek_rsa == NULL)
+-			return 1; // LCOV_EXCL_LINE
+-		return jwt_ops->decrypt_cek_rsa(alg, key, in, in_len,
+-						cek, cek_len);
+-	}
+ 
+ 	return 1; // LCOV_EXCL_LINE
+ }
+@@ -291,20 +225,7 @@
+ 	/* @rfc{7518,4.6} ECDH-ES accepts an EC key (P-256/384/521) or an OKP
+ 	 * key on an X-curve (X25519/X448). An OKP Ed-curve key is for signing
+ 	 * only and must be rejected. */
+-	if (jwe_alg_is_ecdh(alg)) {
+-		jwk_key_type_t kty = jwks_item_kty(key);
+-		const char *crv = jwks_item_curve(key);
+-
+-		if (kty == JWK_KEY_TYPE_EC) {
+-			/* Any supported EC curve is fine; the derive validates
+-			 * the specific curve. */
+-		} else if (kty == JWK_KEY_TYPE_OKP && crv != NULL &&
+-			   (!strcmp(crv, "X25519") || !strcmp(crv, "X448"))) {
+-			/* OKP X-curve: usable for key agreement. */
+-		} else {
+-			return "Key type/curve does not match ECDH-ES";
+-		}
+-	} else if (jwks_item_kty(key) != need) {
++	if (jwks_item_kty(key) != need) {
+ 		/* The key's actual type must match what the alg requires. This
+ 		 * is the authoritative gate and ignores optional JWK hints. */
+ 		return "Key type does not match JWE algorithm";
+@@ -329,18 +250,6 @@
+ 		case JWE_ALG_A256KW:
+ 			want = for_encrypt ? JWK_KEY_OP_WRAP : JWK_KEY_OP_UNWRAP;
+ 			break;
+-		case JWE_ALG_RSA_OAEP:
+-		case JWE_ALG_RSA_OAEP_256:
+-			want = for_encrypt ? JWK_KEY_OP_ENCRYPT
+-					   : JWK_KEY_OP_DECRYPT;
+-			break;
+-		case JWE_ALG_ECDH_ES:
+-		case JWE_ALG_ECDH_ES_A128KW:
+-		case JWE_ALG_ECDH_ES_A192KW:
+-		case JWE_ALG_ECDH_ES_A256KW:
+-			/* Key agreement derives a key from the static key. */
+-			want = JWK_KEY_OP_DERIVE_KEY;
+-			break;
+ 		// LCOV_EXCL_START
+ 		default:
+ 			return "Unknown JWE key management algorithm";
+--- a/libjwt/jwks.c
++++ b/libjwt/jwks.c
+@@ -179,15 +179,13 @@
+ 
+ 	kty = jwt_json_str_val(val);
+ 
+-	if (!strcmp(kty, "EC")) {
+-		item->kty = JWK_KEY_TYPE_EC;
+-		jwt_ops->process_ec(item->json, item);
+-	} else if (!strcmp(kty, "RSA")) {
+-		item->kty = JWK_KEY_TYPE_RSA;
+-		jwt_ops->process_rsa(item->json, item);
+-	} else if (!strcmp(kty, "OKP")) {
+-		item->kty = JWK_KEY_TYPE_OKP;
+-		jwt_ops->process_eddsa(item->json, item);
++	if (!strcmp(kty, "AKP")) {
++		item->kty = JWK_KEY_TYPE_AKP;
++		if (jwt_ops->process_akp == NULL)
++			jwt_write_error(item,
++				"Crypto backend has no ML-DSA");
++		else
++			jwt_ops->process_akp(item->json, item);
+ 	} else if (!strcmp(kty, "oct")) {
+ 		item->kty = JWK_KEY_TYPE_OCT;
+ 		process_octet(item->json, item);
+@@ -694,17 +692,13 @@
+  * public form. The returned array is NULL-terminated. */
+ static const char **jwk_priv_members(jwk_key_type_t kty)
+ {
+-	static const char *rsa[] = { "d", "p", "q", "dp", "dq", "qi", NULL };
+-	static const char *ec_okp[] = { "d", NULL };
++	static const char *akp[] = { "priv", NULL };
+ 	static const char *oct[] = { "k", NULL };
+ 	static const char *none[] = { NULL };
+ 
+ 	switch (kty) {
+-	case JWK_KEY_TYPE_RSA:
+-		return rsa;
+-	case JWK_KEY_TYPE_EC:
+-	case JWK_KEY_TYPE_OKP:
+-		return ec_okp;
++	case JWK_KEY_TYPE_AKP:
++		return akp;
+ 	case JWK_KEY_TYPE_OCT:
+ 		return oct;
+ 	// LCOV_EXCL_START
+--- a/libjwt/jwt-private.h
++++ b/libjwt/jwt-private.h
+@@ -242,19 +242,17 @@
+ 	/* Signing/Verifying */
+ 	int (*sign_sha_hmac)(jwt_t *jwt, char **out, unsigned int *len,
+ 		const char *str, unsigned int str_len);
+-	/* Verifying hmac is basically signing the current token and cmparing
+-	 * the signatures. */
+-	int (*sign_sha_pem)(jwt_t *jwt, char **out, unsigned int *len,
++
++	/* Parsing a JWK to prepare it for use */
++	int jwk_implemented;
++	int (*process_akp)(jwt_json_t *jwk, jwk_item_t *item);
++
++	/* ML-DSA; NULL when the backend does not provide it */
++	int (*sign_mldsa)(jwt_t *jwt, char **out, unsigned int *len,
+ 		const char *str, unsigned int str_len);
+-	int (*verify_sha_pem)(jwt_t *jwt, const char *head,
++	int (*verify_mldsa)(jwt_t *jwt, const char *head,
+ 		unsigned int head_len, unsigned char *sig,
+ 		int sig_len);
+-
+-	/* Parsing a JWK to prepare it for use */
+-	int jwk_implemented;
+-	int (*process_eddsa)(jwt_json_t *jwk, jwk_item_t *item);
+-	int (*process_rsa)(jwt_json_t *jwk, jwk_item_t *item);
+-	int (*process_ec)(jwt_json_t *jwk, jwk_item_t *item);
+ 	void (*process_item_free)(jwk_item_t *item);
+ 
+ 	/* Inverse of the process_* ops: convert a native key (PEM, DER, or raw
+@@ -309,29 +307,8 @@
+ 	int (*unwrap_aes_kw)(const jwk_item_t *key, const unsigned char *in,
+ 		size_t in_len, unsigned char **cek, size_t *cek_len);
+ 
+-	/* AES Key Wrap with a raw KEK (the agreed key in ECDH-ES+A*KW). */
+-	int (*wrap_aes_kw_raw)(const unsigned char *kek, size_t kek_len,
+-		const unsigned char *cek, size_t cek_len,
+-		unsigned char **out, size_t *out_len);
+-	int (*unwrap_aes_kw_raw)(const unsigned char *kek, size_t kek_len,
+-		const unsigned char *in, size_t in_len,
+-		unsigned char **cek, size_t *cek_len);
+-
+-	/* Key management: RSAES-OAEP (and OAEP-256). */
+-	int (*encrypt_cek_rsa)(jwe_key_alg_t alg, const jwk_item_t *key,
+-		const unsigned char *cek, size_t cek_len,
+-		unsigned char **out, size_t *out_len);
+-	int (*decrypt_cek_rsa)(jwe_key_alg_t alg, const jwk_item_t *key,
+-		const unsigned char *in, size_t in_len,
+-		unsigned char **cek, size_t *cek_len);
+-
+-	/* ECDH-ES (RFC 7518 4.6). On encrypt, generates an ephemeral keypair,
+-	 * writes the "epk" into the header, and derives the agreed key via the
+-	 * Concat KDF. On decrypt, reads "epk" from the header and derives the
+-	 * same key. The derived key is the CEK (ECDH-ES) or a KEK (ECDH-ES+KW). */
+-	int (*ecdh_derive)(jwe_key_alg_t alg, jwe_enc_t enc,
+-		const jwk_item_t *key, int for_encrypt, jwt_json_t *hdr,
+-		unsigned char **dk, size_t *dk_len);
++
++
+ };
+ 
+ #ifdef HAVE_OPENSSL
+@@ -442,22 +419,10 @@
+ 	case JWT_ALG_HS512:
+ 		return JWK_KEY_TYPE_OCT;
+ 
+-	case JWT_ALG_RS256:
+-	case JWT_ALG_RS384:
+-	case JWT_ALG_RS512:
+-	case JWT_ALG_PS256:
+-	case JWT_ALG_PS384:
+-	case JWT_ALG_PS512:
+-		return JWK_KEY_TYPE_RSA;
+-
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-	case JWT_ALG_ES384:
+-	case JWT_ALG_ES512:
+-		return JWK_KEY_TYPE_EC;
+-
+-	case JWT_ALG_EDDSA:
+-		return JWK_KEY_TYPE_OKP;
++	case JWT_ALG_ML_DSA_44:
++	case JWT_ALG_ML_DSA_65:
++	case JWT_ALG_ML_DSA_87:
++		return JWK_KEY_TYPE_AKP;
+ 
+ 	// LCOV_EXCL_START
+ 	default:
+@@ -520,18 +485,6 @@
+ 	case JWE_ALG_A256KW:
+ 		return JWK_KEY_TYPE_OCT;
+ 
+-	case JWE_ALG_RSA_OAEP:
+-	case JWE_ALG_RSA_OAEP_256:
+-		return JWK_KEY_TYPE_RSA;
+-
+-	case JWE_ALG_ECDH_ES:
+-	case JWE_ALG_ECDH_ES_A128KW:
+-	case JWE_ALG_ECDH_ES_A192KW:
+-	case JWE_ALG_ECDH_ES_A256KW:
+-		/* ECDH-ES uses an EC (or, in a later release, OKP X25519/X448)
+-		 * key. EC is the required type for the supported curves. */
+-		return JWK_KEY_TYPE_EC;
+-
+ 	// LCOV_EXCL_START
+ 	default:
+ 		return JWK_KEY_TYPE_NONE;
+@@ -571,27 +524,9 @@
+ 		    const unsigned char *in, size_t in_len,
+ 		    unsigned char **cek, size_t *cek_len);
+ 
+-/* ECDH-ES (RFC 7518 4.6). Direct mode derives the CEK directly. */
+-JWT_NO_EXPORT
+-int jwe_alg_is_ecdh(jwe_key_alg_t alg);
+-JWT_NO_EXPORT
+-int jwe_alg_is_ecdh_direct(jwe_key_alg_t alg);
+ JWT_NO_EXPORT
+ int jwe_alg_is_direct(jwe_key_alg_t alg);
+-JWT_NO_EXPORT
+-int jwe_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc, const jwk_item_t *key,
+-		    int for_encrypt, jwt_json_t *hdr,
+-		    unsigned char **dk, size_t *dk_len);
+-
+-/* AES Key Wrap / Unwrap with a raw KEK (ECDH-ES+A*KW agreed key). */
+-JWT_NO_EXPORT
+-int jwe_aeskw_wrap_raw(const unsigned char *kek, size_t kek_len,
+-		       const unsigned char *cek, size_t cek_len,
+-		       unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int jwe_aeskw_unwrap_raw(const unsigned char *kek, size_t kek_len,
+-			 const unsigned char *in, size_t in_len,
+-			 unsigned char **cek, size_t *cek_len);
++
+ 
+ /* Dispatch JWE content encryption/decryption to the active backend for the
+  * given enc. Return 0 on success. Decrypt verifies the AEAD tag. */
+--- a/libjwt/jwt.c
++++ b/libjwt/jwt.c
+@@ -31,28 +31,12 @@
+ 		return "HS384";
+ 	case JWT_ALG_HS512:
+ 		return "HS512";
+-	case JWT_ALG_RS256:
+-		return "RS256";
+-	case JWT_ALG_RS384:
+-		return "RS384";
+-	case JWT_ALG_RS512:
+-		return "RS512";
+-	case JWT_ALG_ES256:
+-		return "ES256";
+-	case JWT_ALG_ES256K:
+-		return "ES256K";
+-	case JWT_ALG_ES384:
+-		return "ES384";
+-	case JWT_ALG_ES512:
+-		return "ES512";
+-	case JWT_ALG_PS256:
+-		return "PS256";
+-	case JWT_ALG_PS384:
+-		return "PS384";
+-	case JWT_ALG_PS512:
+-		return "PS512";
+-	case JWT_ALG_EDDSA:
+-		return "EdDSA";
++	case JWT_ALG_ML_DSA_44:
++		return "ML-DSA-44";
++	case JWT_ALG_ML_DSA_65:
++		return "ML-DSA-65";
++	case JWT_ALG_ML_DSA_87:
++		return "ML-DSA-87";
+ 	default:
+ 		return NULL;
+ 	}
+@@ -71,28 +55,12 @@
+ 		return JWT_ALG_HS384;
+ 	else if (!strcmp(alg, "HS512"))
+ 		return JWT_ALG_HS512;
+-	else if (!strcmp(alg, "RS256"))
+-		return JWT_ALG_RS256;
+-	else if (!strcmp(alg, "RS384"))
+-		return JWT_ALG_RS384;
+-	else if (!strcmp(alg, "RS512"))
+-		return JWT_ALG_RS512;
+-	else if (!strcmp(alg, "ES256"))
+-		return JWT_ALG_ES256;
+-	else if (!strcmp(alg, "ES256K"))
+-		return JWT_ALG_ES256K;
+-	else if (!strcmp(alg, "ES384"))
+-		return JWT_ALG_ES384;
+-	else if (!strcmp(alg, "ES512"))
+-		return JWT_ALG_ES512;
+-	else if (!strcmp(alg, "PS256"))
+-		return JWT_ALG_PS256;
+-	else if (!strcmp(alg, "PS384"))
+-		return JWT_ALG_PS384;
+-	else if (!strcmp(alg, "PS512"))
+-		return JWT_ALG_PS512;
+-	else if (!strcmp(alg, "EdDSA"))
+-		return JWT_ALG_EDDSA;
++	else if (!strcmp(alg, "ML-DSA-44"))
++		return JWT_ALG_ML_DSA_44;
++	else if (!strcmp(alg, "ML-DSA-65"))
++		return JWT_ALG_ML_DSA_65;
++	else if (!strcmp(alg, "ML-DSA-87"))
++		return JWT_ALG_ML_DSA_87;
+ 
+ 	return JWT_ALG_INVAL;
+ }
+@@ -182,61 +150,6 @@
+ 	}
+ 
+ 	return 1;
+-}
+-
+-static int __check_key_bits(jwt_t *jwt)
+-{
+-	int key_bits = jwt->key->bits;
+-
+-	switch (jwt->alg) {
+-	case JWT_ALG_RS256:
+-	case JWT_ALG_RS384:
+-	case JWT_ALG_RS512:
+-
+-	case JWT_ALG_PS256:
+-	case JWT_ALG_PS384:
+-	case JWT_ALG_PS512:
+-		if (key_bits >= 2048)
+-			return 0;
+-		jwt_write_error(jwt, "Key too short for RSA algs: %d bits",
+-				key_bits);
+-		break;
+-
+-	case JWT_ALG_EDDSA:
+-		if (key_bits == 256 || key_bits == 456)
+-			return 0;
+-		jwt_write_error(jwt, "Key needs to be 256 or 456 bits: %d bits",
+-				key_bits);
+-		break;
+-
+-	case JWT_ALG_ES256K:
+-	case JWT_ALG_ES256:
+-		if (key_bits == 256)
+-			return 0;
+-		jwt_write_error(jwt, "Key needs to be 256 bits: %d bits",
+-				key_bits);
+-		break;
+-
+-	case JWT_ALG_ES384:
+-		if (key_bits == 384)
+-			return 0;
+-		jwt_write_error(jwt, "Key needs to be 384 bits: %d bits",
+-				key_bits);
+-		break;
+-
+-	case JWT_ALG_ES512:
+-		if (key_bits == 521)
+-			return 0;
+-		jwt_write_error(jwt, "Key needs to be 521 bits: %d bits",
+-				key_bits);
+-		break;
+-	// LCOV_EXCL_START
+-	default:
+-		break;
+-	// LCOV_EXCL_STOP
+-	}
+-
+-	return 1; // LCOV_EXCL_LINE
+ }
+ 
+ static int sign_sha_hmac(jwt_t *jwt, char **out, unsigned int *len,
+@@ -323,32 +236,19 @@
+ 			return 0;
+ 		}
+ 
+-	/* RSA */
+-	case JWT_ALG_RS256:
+-	case JWT_ALG_RS384:
+-	case JWT_ALG_RS512:
+-
+-	/* RSA-PSS */
+-	case JWT_ALG_PS256:
+-	case JWT_ALG_PS384:
+-	case JWT_ALG_PS512:
+-
+-	/* ECC */
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-	case JWT_ALG_ES384:
+-	case JWT_ALG_ES512:
+-
+-	/* EdDSA */
+-	case JWT_ALG_EDDSA:
+-		if (__check_key_bits(jwt))
++	/* ML-DSA */
++	case JWT_ALG_ML_DSA_44:
++	case JWT_ALG_ML_DSA_65:
++	case JWT_ALG_ML_DSA_87:
++		if (jwt_ops->sign_mldsa == NULL) {
++			jwt_write_error(jwt, "Crypto backend has no ML-DSA");
+ 			return 1;
+-		if (jwt_ops->sign_sha_pem(jwt, out, len, str, str_len)) {
++		}
++		if (jwt_ops->sign_mldsa(jwt, out, len, str, str_len)) {
+ 			jwt_write_error(jwt, "Token failed signing");
+ 			return 1;
+-		} else {
+-			return 0;
+-		}
++		}
++		return 0;
+ 
+ 	/* You wut, mate? */
+ 	// LCOV_EXCL_START
+@@ -423,26 +323,14 @@
+ 			jwt_write_error(jwt, "Token failed verification");
+ 		break;
+ 
+-	/* RSA */
+-	case JWT_ALG_RS256:
+-	case JWT_ALG_RS384:
+-	case JWT_ALG_RS512:
+-
+-	/* RSA-PSS */
+-	case JWT_ALG_PS256:
+-	case JWT_ALG_PS384:
+-	case JWT_ALG_PS512:
+-
+-	/* ECC */
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-	case JWT_ALG_ES384:
+-	case JWT_ALG_ES512:
+-
+-	/* EdDSA */
+-	case JWT_ALG_EDDSA:
+-		if (__check_key_bits(jwt))
+-			break;
++	/* ML-DSA */
++	case JWT_ALG_ML_DSA_44:
++	case JWT_ALG_ML_DSA_65:
++	case JWT_ALG_ML_DSA_87:
++		if (jwt_ops->verify_mldsa == NULL) {
++			jwt_write_error(jwt, "Crypto backend has no ML-DSA");
++			break;
++		}
+ 
+ 		sig = jwt_base64uri_decode(sig_b64, &sig_len);
+ 		if (sig == NULL) {
+@@ -450,8 +338,8 @@
+ 			break;
+ 		}
+ 
+-		if (jwt_ops->verify_sha_pem(jwt, head, head_len,
+-					    (unsigned char *)sig, sig_len))
++		if (jwt_ops->verify_mldsa(jwt, head, head_len,
++					  (unsigned char *)sig, sig_len))
+ 			jwt_write_error(jwt, "Token failed verification");
+ 		break;
+ 
+--- a/libjwt/mbedtls/jwe.c
++++ b/libjwt/mbedtls/jwe.c
+@@ -480,546 +480,5 @@
+ 	return kw_unwrap_raw(kek, kek_len, in, in_len, cek, cek_len);
+ }
+ 
+-/* @rfc{7518,4.4} AES Key Wrap / Unwrap with a raw KEK (ECDH-ES+A*KW). */
+-int mbedtls_wrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-			    const unsigned char *cek, size_t cek_len,
+-			    unsigned char **out, size_t *out_len)
+-{
+-	return kw_wrap_raw(kek, kek_len, cek, cek_len, out, out_len);
+-}
+-
+-int mbedtls_unwrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-			      const unsigned char *in, size_t in_len,
+-			      unsigned char **cek, size_t *cek_len)
+-{
+-	return kw_unwrap_raw(kek, kek_len, in, in_len, cek, cek_len);
+-}
+-
+-/* Map an RSA-OAEP alg to its MbedTLS digest. In MbedTLS the same hash is used
+- * for the OAEP encoding AND the MGF1 (mbedtls_rsa_set_padding has no separate
+- * MGF1 setter), exactly what JWE requires. */
+-static mbedtls_md_type_t oaep_md(jwe_key_alg_t alg)
+-{
+-	if (alg == JWE_ALG_RSA_OAEP)
+-		return MBEDTLS_MD_SHA1;
+-	if (alg == JWE_ALG_RSA_OAEP_256)
+-		return MBEDTLS_MD_SHA256;
+-
+-	return MBEDTLS_MD_NONE; // LCOV_EXCL_LINE
+-}
+-
+-/* @rfc{7518,4.3} RSAES-OAEP encryption of the CEK to the recipient public key.
+- * The recipient's native MbedTLS RSA key is on the JWK. */
+-int mbedtls_encrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-			    const unsigned char *cek, size_t cek_len,
+-			    unsigned char **out, size_t *out_len)
+-{
+-	const mbedtls_jwk_t *jk = key->provider_data;
+-	mbedtls_rsa_context *rsa;
+-	mbedtls_entropy_context entropy;
+-	mbedtls_ctr_drbg_context drbg;
+-	mbedtls_md_type_t md = oaep_md(alg);
+-	unsigned char *buf = NULL;
+-	size_t rsa_len;
+-	int ret = 1;
+-
+-	if (jk == NULL || jk->kty != JWK_KEY_TYPE_RSA || md == MBEDTLS_MD_NONE)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	rsa = (mbedtls_rsa_context *)&jk->rsa;
+-	rsa_len = mbedtls_rsa_get_len(rsa);
+-
+-	if (drbg_init(&entropy, &drbg))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	buf = jwt_malloc(rsa_len);
+-	if (buf == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21, md))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (mbedtls_rsa_rsaes_oaep_encrypt(rsa, mbedtls_ctr_drbg_random, &drbg,
+-					   NULL, 0, cek_len, cek, buf))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	*out = buf;
+-	*out_len = rsa_len;
+-	buf = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_freemem(buf);
+-	drbg_free(&entropy, &drbg);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,4.3} RSAES-OAEP decryption of the JWE Encrypted Key. A failure
+- * here is funnelled by the caller into the uniform random-CEK path (11.5). */
+-int mbedtls_decrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-			    const unsigned char *in, size_t in_len,
+-			    unsigned char **cek, size_t *cek_len)
+-{
+-	const mbedtls_jwk_t *jk = key->provider_data;
+-	mbedtls_rsa_context *rsa;
+-	mbedtls_entropy_context entropy;
+-	mbedtls_ctr_drbg_context drbg;
+-	mbedtls_md_type_t md = oaep_md(alg);
+-	unsigned char *buf = NULL;
+-	size_t rsa_len, olen = 0;
+-	int ret = 1;
+-
+-	if (jk == NULL || jk->kty != JWK_KEY_TYPE_RSA || md == MBEDTLS_MD_NONE)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	rsa = (mbedtls_rsa_context *)&jk->rsa;
+-	rsa_len = mbedtls_rsa_get_len(rsa);
+-
+-	if (in_len != rsa_len)
+-		return 1;
+-
+-	if (drbg_init(&entropy, &drbg))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	buf = jwt_malloc(rsa_len);
+-	if (buf == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21, md))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	/* A decryption/padding failure returns non-zero here. */
+-	if (mbedtls_rsa_rsaes_oaep_decrypt(rsa, mbedtls_ctr_drbg_random, &drbg,
+-					   NULL, 0, &olen, in, buf, rsa_len))
+-		goto out;
+-
+-	*cek = buf;
+-	*cek_len = olen;
+-	buf = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_scrub_and_free(buf, rsa_len);
+-	drbg_free(&entropy, &drbg);
+-
+-	return ret;
+-}
+-
+ /* ======================== ECDH-ES (RFC 7518 4.6) ======================== */
+ 
+-/* The derived-key length (octets) and ASCII AlgorithmID for the Concat KDF.
+- * ECDH-ES (Direct): AlgorithmID = "enc", length = enc CEK length. ECDH-ES+A*KW:
+- * AlgorithmID = "alg", length = the AES-KW key size. */
+-static int ecdh_keydatalen(jwe_key_alg_t alg, jwe_enc_t enc,
+-			   size_t *len, const char **algid)
+-{
+-	switch (alg) {
+-	case JWE_ALG_ECDH_ES:
+-		*len = jwe_enc_cek_len(enc);
+-		*algid = jwe_enc_str(enc);
+-		return (*len && *algid) ? 0 : 1;
+-	case JWE_ALG_ECDH_ES_A128KW:
+-		*len = 16; *algid = jwe_alg_str(alg); return 0;
+-	case JWE_ALG_ECDH_ES_A192KW:
+-		*len = 24; *algid = jwe_alg_str(alg); return 0;
+-	case JWE_ALG_ECDH_ES_A256KW:
+-		*len = 32; *algid = jwe_alg_str(alg); return 0;
+-	// LCOV_EXCL_START
+-	default:
+-		return 1;
+-	// LCOV_EXCL_STOP
+-	}
+-}
+-
+-/* Append a length-prefixed (32-bit big-endian) datum to a buffer. */
+-static void concat_put_data(unsigned char *buf, size_t *off,
+-			    const unsigned char *data, size_t len)
+-{
+-	buf[(*off)++] = (unsigned char)((len >> 24) & 0xff);
+-	buf[(*off)++] = (unsigned char)((len >> 16) & 0xff);
+-	buf[(*off)++] = (unsigned char)((len >> 8) & 0xff);
+-	buf[(*off)++] = (unsigned char)(len & 0xff);
+-	if (len) {
+-		memcpy(buf + *off, data, len);
+-		*off += len;
+-	}
+-}
+-
+-/* @rfc{7518,4.6.2} Concat KDF (NIST SP 800-56A 5.8.1) with SHA-256. JWE needs
+- * <= 32 octets (one SHA-256 block), so a single round suffices. */
+-static int concat_kdf(const unsigned char *z, size_t z_len,
+-		      const char *algid, const unsigned char *apu, size_t apu_len,
+-		      const unsigned char *apv, size_t apv_len,
+-		      size_t keydatalen, unsigned char *out)
+-{
+-	unsigned char hash[32];
+-	unsigned char *buf;
+-	size_t algid_len = strlen(algid);
+-	size_t buf_len, off = 0;
+-	uint32_t bits = (uint32_t)(keydatalen * 8);
+-	unsigned char counter[4] = { 0, 0, 0, 1 };
+-	unsigned char supppub[4];
+-	int ret = 1;
+-
+-	if (keydatalen > sizeof(hash))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	supppub[0] = (unsigned char)((bits >> 24) & 0xff);
+-	supppub[1] = (unsigned char)((bits >> 16) & 0xff);
+-	supppub[2] = (unsigned char)((bits >> 8) & 0xff);
+-	supppub[3] = (unsigned char)(bits & 0xff);
+-
+-	/* counter || Z || OtherInfo (each length-prefixed) || SuppPubInfo */
+-	buf_len = 4 + z_len + (4 + algid_len) + (4 + apu_len) + (4 + apv_len) + 4;
+-	buf = jwt_malloc(buf_len);
+-	if (buf == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	memcpy(buf + off, counter, 4); off += 4;
+-	memcpy(buf + off, z, z_len); off += z_len;
+-	concat_put_data(buf, &off, (const unsigned char *)algid, algid_len);
+-	concat_put_data(buf, &off, apu, apu_len);
+-	concat_put_data(buf, &off, apv, apv_len);
+-	memcpy(buf + off, supppub, 4); off += 4;
+-
+-	if (mbedtls_md(mbedtls_md_info_from_type(MBEDTLS_MD_SHA256),
+-		       buf, off, hash) == 0) {
+-		memcpy(out, hash, keydatalen);
+-		ret = 0;
+-	}
+-
+-	jwt_scrub_and_free(buf, buf_len);
+-
+-	return ret;
+-}
+-
+-/* NIST curve coordinate length in octets, and the JWK "crv" name. */
+-static int nist_crv_info(mbedtls_ecp_group_id gid, size_t *fieldlen,
+-			 const char **crv)
+-{
+-	switch (gid) {
+-	case MBEDTLS_ECP_DP_SECP256R1:
+-		*fieldlen = 32; *crv = "P-256"; return 0;
+-	case MBEDTLS_ECP_DP_SECP384R1:
+-		*fieldlen = 48; *crv = "P-384"; return 0;
+-	case MBEDTLS_ECP_DP_SECP521R1:
+-		*fieldlen = 66; *crv = "P-521"; return 0;
+-	// LCOV_EXCL_START
+-	default:
+-		return 1;
+-	// LCOV_EXCL_STOP
+-	}
+-}
+-
+-/* Is this a Montgomery X-curve (X25519/X448)? */
+-static int gid_is_montgomery(mbedtls_ecp_group_id gid)
+-{
+-	return gid == MBEDTLS_ECP_DP_CURVE25519 ||
+-	       gid == MBEDTLS_ECP_DP_CURVE448;
+-}
+-
+-/* X25519/X448 raw key length and JWK "crv" name. */
+-static int okp_crv_info(mbedtls_ecp_group_id gid, size_t *keylen,
+-			const char **crv)
+-{
+-	if (gid == MBEDTLS_ECP_DP_CURVE25519) {
+-		*keylen = 32; *crv = "X25519"; return 0;
+-	}
+-	if (gid == MBEDTLS_ECP_DP_CURVE448) {
+-		*keylen = 56; *crv = "X448"; return 0;
+-	}
+-	return 1; // LCOV_EXCL_LINE
+-}
+-
+-/* Build an "epk" {kty:EC,crv,x,y} JWK from an ephemeral NIST public point. */
+-static jwt_json_t *epk_ec_to_json(const mbedtls_ecp_point *Q, const char *crv,
+-				  size_t fieldlen)
+-{
+-	jwt_json_t *epk = NULL;
+-	char_auto *x_b64 = NULL, *y_b64 = NULL;
+-	unsigned char xb[66], yb[66];
+-
+-	if (mbedtls_mpi_write_binary(&Q->MBEDTLS_PRIVATE(X), xb, fieldlen) ||
+-	    mbedtls_mpi_write_binary(&Q->MBEDTLS_PRIVATE(Y), yb, fieldlen))
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	if (jwt_base64uri_encode(&x_b64, (char *)xb, (int)fieldlen) <= 0 ||
+-	    jwt_base64uri_encode(&y_b64, (char *)yb, (int)fieldlen) <= 0)
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	epk = jwt_json_create();
+-	if (epk == NULL)
+-		return NULL; // LCOV_EXCL_LINE
+-	jwt_json_obj_set(epk, "kty", jwt_json_create_str("EC"));
+-	jwt_json_obj_set(epk, "crv", jwt_json_create_str(crv));
+-	jwt_json_obj_set(epk, "x", jwt_json_create_str(x_b64));
+-	jwt_json_obj_set(epk, "y", jwt_json_create_str(y_b64));
+-
+-	return epk;
+-}
+-
+-/* Read a peer NIST public point from an "epk" {kty:EC,crv,x,y} JWK. */
+-static int epk_ec_from_json(jwt_json_t *epk, const char *want_crv,
+-			    const mbedtls_ecp_group *grp,
+-			    mbedtls_ecp_point *Q, size_t fieldlen)
+-{
+-	jwt_json_t *jkty, *jcrv, *jx, *jy;
+-	const char *kty, *crv;
+-	unsigned char *xb = NULL, *yb = NULL, *point = NULL;
+-	int xlen = 0, ylen = 0, ret = 1;
+-	size_t ptlen;
+-
+-	jkty = jwt_json_obj_get(epk, "kty");
+-	jcrv = jwt_json_obj_get(epk, "crv");
+-	jx = jwt_json_obj_get(epk, "x");
+-	jy = jwt_json_obj_get(epk, "y");
+-	if (!jkty || !jcrv || !jx || !jy || !jwt_json_is_string(jkty) ||
+-	    !jwt_json_is_string(jcrv) || !jwt_json_is_string(jx) ||
+-	    !jwt_json_is_string(jy))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	kty = jwt_json_str_val(jkty);
+-	crv = jwt_json_str_val(jcrv);
+-	if (strcmp(kty, "EC") || strcmp(crv, want_crv))
+-		return 1;
+-
+-	xb = jwt_base64uri_decode(jwt_json_str_val(jx), &xlen);
+-	yb = jwt_base64uri_decode(jwt_json_str_val(jy), &ylen);
+-	if (xb == NULL || yb == NULL || (size_t)xlen > fieldlen ||
+-	    (size_t)ylen > fieldlen)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	/* Uncompressed point: 0x04 || X || Y, each left-padded to fieldlen. */
+-	ptlen = 1 + fieldlen * 2;
+-	point = jwt_malloc(ptlen);
+-	if (point == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	memset(point, 0, ptlen);
+-	point[0] = 0x04;
+-	memcpy(point + 1 + (fieldlen - (size_t)xlen), xb, (size_t)xlen);
+-	memcpy(point + 1 + fieldlen + (fieldlen - (size_t)ylen), yb,
+-	       (size_t)ylen);
+-
+-	if (mbedtls_ecp_point_read_binary(grp, Q, point, ptlen) == 0 &&
+-	    mbedtls_ecp_check_pubkey(grp, Q) == 0)
+-		ret = 0;
+-
+-out: // LCOV_EXCL_LINE (gcov mis-counts the bare label)
+-	jwt_freemem(xb);
+-	jwt_freemem(yb);
+-	jwt_freemem(point);
+-
+-	return ret;
+-}
+-
+-/* Build an "epk" {kty:OKP,crv,x} JWK from an ephemeral X-curve public point.
+- * The Montgomery U-coordinate is emitted little-endian (RFC 7748/JWE wire). */
+-static jwt_json_t *epk_okp_to_json(const mbedtls_ecp_point *Q, const char *crv,
+-				   size_t keylen)
+-{
+-	jwt_json_t *epk = NULL;
+-	char_auto *x_b64 = NULL;
+-	unsigned char xb[56];
+-
+-	if (mbedtls_mpi_write_binary_le(&Q->MBEDTLS_PRIVATE(X), xb, keylen))
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	if (jwt_base64uri_encode(&x_b64, (char *)xb, (int)keylen) <= 0)
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	epk = jwt_json_create();
+-	if (epk == NULL)
+-		return NULL; // LCOV_EXCL_LINE
+-	jwt_json_obj_set(epk, "kty", jwt_json_create_str("OKP"));
+-	jwt_json_obj_set(epk, "crv", jwt_json_create_str(crv));
+-	jwt_json_obj_set(epk, "x", jwt_json_create_str(x_b64));
+-
+-	return epk;
+-}
+-
+-/* Read a peer X-curve public point from an "epk" {kty:OKP,crv,x} JWK. The
+- * Montgomery U-coordinate "x" is little-endian on the wire. */
+-static int epk_okp_from_json(jwt_json_t *epk, const char *want_crv,
+-			     mbedtls_ecp_point *Q, size_t keylen)
+-{
+-	jwt_json_t *jkty, *jcrv, *jx;
+-	const char *kty, *crv;
+-	unsigned char *xb = NULL;
+-	int xlen = 0, ret = 1;
+-
+-	jkty = jwt_json_obj_get(epk, "kty");
+-	jcrv = jwt_json_obj_get(epk, "crv");
+-	jx = jwt_json_obj_get(epk, "x");
+-	if (!jkty || !jcrv || !jx || !jwt_json_is_string(jkty) ||
+-	    !jwt_json_is_string(jcrv) || !jwt_json_is_string(jx))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	kty = jwt_json_str_val(jkty);
+-	crv = jwt_json_str_val(jcrv);
+-	if (strcmp(kty, "OKP") || strcmp(crv, want_crv))
+-		return 1;
+-
+-	xb = jwt_base64uri_decode(jwt_json_str_val(jx), &xlen);
+-	if (xb == NULL || (size_t)xlen != keylen)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (mbedtls_mpi_read_binary_le(&Q->MBEDTLS_PRIVATE(X), xb, keylen) == 0 &&
+-	    mbedtls_mpi_lset(&Q->MBEDTLS_PRIVATE(Z), 1) == 0)
+-		ret = 0;
+-
+-out: // LCOV_EXCL_LINE (gcov mis-counts the bare label)
+-	jwt_freemem(xb);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,4.6} ECDH-ES key agreement using the native MbedTLS EC key. On
+- * encrypt an ephemeral keypair is generated on the recipient's curve, its "epk"
+- * public half is written to @hdr, and the agreed key derived. On decrypt the
+- * "epk" is read from @hdr. The derived key (CEK for ECDH-ES, KEK for +A*KW) is
+- * returned in @dk. */
+-int mbedtls_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc,
+-			const jwk_item_t *key, int for_encrypt, jwt_json_t *hdr,
+-			unsigned char **dk, size_t *dk_len)
+-{
+-	const mbedtls_jwk_t *jk = key->provider_data;
+-	mbedtls_ecp_group grp;
+-	mbedtls_ecp_point eph_Q, peer_Q;
+-	mbedtls_mpi eph_d, z;
+-	mbedtls_entropy_context entropy;
+-	mbedtls_ctr_drbg_context drbg;
+-	unsigned char *apu = NULL, *apv = NULL, *out = NULL;
+-	unsigned char zbuf[66];
+-	int apu_len = 0, apv_len = 0, drbg_ok = 0, ret = 1;
+-	size_t z_len = 0, keydatalen = 0, fieldlen = 0;
+-	const char *algid = NULL, *crv = NULL;
+-	mbedtls_ecp_group_id gid;
+-	int is_okp;
+-	jwt_json_t *japu, *japv, *jepk;
+-
+-	/* The recipient is an EC key (NIST) or an OKP X-curve key; both are held
+-	 * as a native ecp keypair. An OKP Ed-curve wrapper has no ecp keypair
+-	 * and is rejected (mbedtls has no Ed support anyway). */
+-	if (jk == NULL ||
+-	    (jk->kty != JWK_KEY_TYPE_EC &&
+-	     !(jk->kty == JWK_KEY_TYPE_OKP && !jk->okp_is_ed)))
+-		return 1; // LCOV_EXCL_LINE  (gating rejects non-ECDH keys first)
+-
+-	mbedtls_ecp_group_init(&grp);
+-	mbedtls_ecp_point_init(&eph_Q);
+-	mbedtls_ecp_point_init(&peer_Q);
+-	mbedtls_mpi_init(&eph_d);
+-	mbedtls_mpi_init(&z);
+-
+-	gid = mbedtls_ecp_keypair_get_group_id(&jk->ec);
+-	is_okp = gid_is_montgomery(gid);
+-
+-	if (ecdh_keydatalen(alg, enc, &keydatalen, &algid))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (is_okp) {
+-		size_t keylen;
+-		if (okp_crv_info(gid, &keylen, &crv))
+-			goto out; // LCOV_EXCL_LINE
+-		fieldlen = keylen;
+-	} else {
+-		if (nist_crv_info(gid, &fieldlen, &crv))
+-			goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	if (mbedtls_ecp_group_load(&grp, gid))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	out = jwt_malloc(keydatalen);
+-	if (out == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (for_encrypt) {
+-		if (drbg_init(&entropy, &drbg))
+-			goto out; // LCOV_EXCL_LINE
+-		drbg_ok = 1;
+-
+-		/* Ephemeral keypair on the recipient's curve. */
+-		if (mbedtls_ecdh_gen_public(&grp, &eph_d, &eph_Q,
+-					    mbedtls_ctr_drbg_random, &drbg))
+-			goto out; // LCOV_EXCL_LINE
+-
+-		/* Z = ECDH(eph_priv, recipient_pub). */
+-		if (mbedtls_ecdh_compute_shared(&grp, &z,
+-				(mbedtls_ecp_point *)&jk->ec.MBEDTLS_PRIVATE(Q),
+-				&eph_d, mbedtls_ctr_drbg_random, &drbg))
+-			goto out; // LCOV_EXCL_LINE
+-
+-		jepk = is_okp ? epk_okp_to_json(&eph_Q, crv, fieldlen)
+-			      : epk_ec_to_json(&eph_Q, crv, fieldlen);
+-		if (jepk == NULL)
+-			goto out; // LCOV_EXCL_LINE
+-		jwt_json_obj_set(hdr, "epk", jepk);
+-	} else {
+-		jepk = jwt_json_obj_get(hdr, "epk");
+-		if (jepk == NULL)
+-			goto out;
+-		if (is_okp) {
+-			if (epk_okp_from_json(jepk, crv, &peer_Q, fieldlen))
+-				goto out;
+-		} else {
+-			if (epk_ec_from_json(jepk, crv, &grp, &peer_Q, fieldlen))
+-				goto out;
+-		}
+-
+-		if (drbg_init(&entropy, &drbg))
+-			goto out; // LCOV_EXCL_LINE
+-		drbg_ok = 1;
+-
+-		/* Z = ECDH(recipient_priv, eph_pub). */
+-		if (mbedtls_ecdh_compute_shared(&grp, &z, &peer_Q,
+-				&jk->ec.MBEDTLS_PRIVATE(d),
+-				mbedtls_ctr_drbg_random, &drbg))
+-			goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	/* Z must be fixed field-length (left-padded). NIST Z is big-endian;
+-	 * X-curve Z is the raw little-endian shared secret. */
+-	z_len = fieldlen;
+-	if (is_okp) {
+-		if (mbedtls_mpi_write_binary_le(&z, zbuf, z_len))
+-			goto out; // LCOV_EXCL_LINE
+-	} else {
+-		if (mbedtls_mpi_write_binary(&z, zbuf, z_len))
+-			goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	/* apu/apv (optional PartyU/PartyV info), fed to the KDF as-is. */
+-	japu = jwt_json_obj_get(hdr, "apu");
+-	if (japu && jwt_json_is_string(japu))
+-		apu = jwt_base64uri_decode(jwt_json_str_val(japu), &apu_len);
+-	japv = jwt_json_obj_get(hdr, "apv");
+-	if (japv && jwt_json_is_string(japv))
+-		apv = jwt_base64uri_decode(jwt_json_str_val(japv), &apv_len);
+-
+-	if (concat_kdf(zbuf, z_len, algid,
+-		       apu, apu_len < 0 ? 0 : (size_t)apu_len,
+-		       apv, apv_len < 0 ? 0 : (size_t)apv_len, keydatalen, out))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	*dk = out;
+-	*dk_len = keydatalen;
+-	out = NULL;
+-	ret = 0;
+-
+-out:
+-	mbedtls_platform_zeroize(zbuf, sizeof(zbuf));
+-	jwt_scrub_and_free(out, keydatalen);
+-	jwt_freemem(apu);
+-	jwt_freemem(apv);
+-	if (drbg_ok)
+-		drbg_free(&entropy, &drbg);
+-	mbedtls_mpi_free(&eph_d);
+-	mbedtls_mpi_free(&z);
+-	mbedtls_ecp_point_free(&eph_Q);
+-	mbedtls_ecp_point_free(&peer_Q);
+-	mbedtls_ecp_group_free(&grp);
+-
+-	return ret;
+-}
+--- a/libjwt/mbedtls/jwk-parse.c
++++ b/libjwt/mbedtls/jwk-parse.c
+@@ -19,498 +19,6 @@
+ #include "jwt-private.h"
+ #include "jwt-mbedtls.h"
+ 
+-/* Allocate and zero a native key wrapper for provider_data. */
+-static mbedtls_jwk_t *jwk_new(jwk_key_type_t kty)
+-{
+-	mbedtls_jwk_t *k = jwt_malloc(sizeof(*k));
+-
+-	if (k == NULL)
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	memset(k, 0, sizeof(*k));
+-	k->kty = kty;
+-
+-	return k;
+-}
+-
+-/* base64url-decode a JWK string member into a freshly allocated buffer. */
+-static unsigned char *decode_member(jwt_json_t *jwk, const char *name, int *len)
+-{
+-	jwt_json_t *val = jwt_json_obj_get(jwk, name);
+-	const char *str;
+-
+-	*len = 0;
+-
+-	if (val == NULL || !jwt_json_is_string(val))
+-		return NULL;
+-
+-	str = jwt_json_str_val(val);
+-	if (str == NULL || !strlen(str))
+-		return NULL;
+-
+-	return jwt_base64uri_decode(str, len);
+-}
+-
+-/* Map a JWK "crv" to a MbedTLS EC group id (NIST + Montgomery X-curves). */
+-static mbedtls_ecp_group_id ec_crv_to_group(const char *crv)
+-{
+-	if (!strcmp(crv, "P-256"))
+-		return MBEDTLS_ECP_DP_SECP256R1;
+-	if (!strcmp(crv, "P-384"))
+-		return MBEDTLS_ECP_DP_SECP384R1;
+-	if (!strcmp(crv, "P-521"))
+-		return MBEDTLS_ECP_DP_SECP521R1;
+-	if (!strcmp(crv, "secp256k1"))
+-		return MBEDTLS_ECP_DP_SECP256K1;
+-	if (!strcmp(crv, "X25519"))
+-		return MBEDTLS_ECP_DP_CURVE25519;
+-	if (!strcmp(crv, "X448"))
+-		return MBEDTLS_ECP_DP_CURVE448;
+-
+-	return MBEDTLS_ECP_DP_NONE;
+-}
+-
+-/* Export a PEM string from a native RSA/EC key into item->pem (a convenience
+- * exposed via jwks_item_pem and used by the jwk2key tool). Failure is
+- * non-fatal: pem is optional, so we just leave it NULL. */
+-static void set_pem_from_pk(jwk_item_t *item, mbedtls_pk_context *pk, int priv)
+-{
+-	unsigned char buf[8192];
+-	char *dest;
+-	size_t len;
+-	int ret;
+-
+-	if (priv)
+-		ret = mbedtls_pk_write_key_pem(pk, buf, sizeof(buf));
+-	else
+-		ret = mbedtls_pk_write_pubkey_pem(pk, buf, sizeof(buf));
+-
+-	if (ret != 0)
+-		return; // LCOV_EXCL_LINE
+-
+-	len = strlen((char *)buf);
+-	dest = jwt_malloc(len + 1);
+-	if (dest == NULL)
+-		return; // LCOV_EXCL_LINE
+-
+-	memcpy(dest, buf, len + 1);
+-	item->pem = dest;
+-
+-	mbedtls_platform_zeroize(buf, sizeof(buf));
+-}
+-
+-/* @rfc{7518,6.3} Build a native RSA key from the JWK components. The same path
+- * serves RSA and RSA-PSS; the PSS padding is applied at sign/verify, so we keep
+- * a plain RSA context and never round-trip through an id-RSASSA-PSS PEM (which
+- * mbedtls_pk_parse_key would reject). */
+-JWT_NO_EXPORT
+-int mbedtls_process_rsa(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	unsigned char *n = NULL, *e = NULL, *d = NULL, *p = NULL, *q = NULL,
+-		      *dp = NULL, *dq = NULL, *qi = NULL;
+-	int n_l, e_l, d_l, p_l, q_l, dp_l, dq_l, qi_l;
+-	jwt_json_t *jd, *jp, *jq, *jdp, *jdq, *jqi;
+-	mbedtls_jwk_t *key = NULL;
+-	mbedtls_pk_context pk;
+-	int priv = 0, have_pem = 0, ret = -1;
+-
+-	mbedtls_pk_init(&pk);
+-
+-	/* Presence of the JSON members first (matches the OpenSSL parser's
+-	 * "missing" vs "decode error" distinction the error-path tests rely on). */
+-	if (jwt_json_obj_get(jwk, "n") == NULL ||
+-	    jwt_json_obj_get(jwk, "e") == NULL) {
+-		jwt_write_error(item, "Missing required RSA component: n or e");
+-		goto cleanup;
+-	}
+-
+-	jd = jwt_json_obj_get(jwk, "d");
+-	jp = jwt_json_obj_get(jwk, "p");
+-	jq = jwt_json_obj_get(jwk, "q");
+-	jdp = jwt_json_obj_get(jwk, "dp");
+-	jdq = jwt_json_obj_get(jwk, "dq");
+-	jqi = jwt_json_obj_get(jwk, "qi");
+-
+-	if (jd && jp && jq && jdp && jdq && jqi) {
+-		priv = 1;
+-	} else if (jd || jp || jq || jdp || jdq || jqi) {
+-		jwt_write_error(item,
+-			"Some priv key components exist, but some are missing");
+-		goto cleanup;
+-	}
+-
+-	n = decode_member(jwk, "n", &n_l);
+-	e = decode_member(jwk, "e", &e_l);
+-	if (n == NULL || e == NULL) {
+-		jwt_write_error(item, "Error decoding pub components");
+-		goto cleanup;
+-	}
+-
+-	key = jwk_new(JWK_KEY_TYPE_RSA);
+-	if (key == NULL)
+-		goto cleanup; // LCOV_EXCL_LINE
+-	mbedtls_rsa_init(&key->rsa);
+-
+-	if (priv) {
+-		d = decode_member(jwk, "d", &d_l);
+-		p = decode_member(jwk, "p", &p_l);
+-		q = decode_member(jwk, "q", &q_l);
+-		dp = decode_member(jwk, "dp", &dp_l);
+-		dq = decode_member(jwk, "dq", &dq_l);
+-		qi = decode_member(jwk, "qi", &qi_l);
+-		if (!d || !p || !q || !dp || !dq || !qi) {
+-			jwt_write_error(item, "Error decoding priv components");
+-			goto cleanup;
+-		}
+-		if (mbedtls_rsa_import_raw(&key->rsa, n, n_l, p, p_l, q, q_l,
+-					   d, d_l, e, e_l) ||
+-		    mbedtls_rsa_complete(&key->rsa) ||
+-		    mbedtls_rsa_check_privkey(&key->rsa)) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error importing RSA private key");
+-			goto cleanup;
+-			// LCOV_EXCL_STOP
+-		}
+-		item->is_private_key = key->is_private = 1;
+-	} else {
+-		/* Public key: import n,e only. We deliberately skip
+-		 * mbedtls_rsa_complete()/check_pubkey() — they enforce minimum
+-		 * sizes and reject structurally-odd keys that OpenSSL's loose
+-		 * fromdata accepts; matching OpenSSL keeps cross-backend parsing
+-		 * consistent (the RSA error-path tests rely on this). */
+-		if (mbedtls_rsa_import_raw(&key->rsa, n, n_l, NULL, 0, NULL, 0,
+-					   NULL, 0, e, e_l)) {
+-			jwt_write_error(item, "Error importing RSA public key"); // LCOV_EXCL_LINE
+-			goto cleanup; // LCOV_EXCL_LINE
+-		}
+-	}
+-
+-	item->bits = mbedtls_rsa_get_bitlen(&key->rsa);
+-
+-	/* Wrap in a temporary pk_context only to export the convenience PEM. */
+-	if (mbedtls_pk_setup(&pk, mbedtls_pk_info_from_type(MBEDTLS_PK_RSA)) == 0 &&
+-	    mbedtls_rsa_copy(mbedtls_pk_rsa(pk), &key->rsa) == 0)
+-		have_pem = 1;
+-
+-	item->provider = JWT_CRYPTO_OPS_MBEDTLS;
+-	item->provider_data = key;
+-	key = NULL;
+-	ret = 0;
+-
+-	if (have_pem)
+-		set_pem_from_pk(item, &pk, priv);
+-
+-cleanup: // LCOV_EXCL_LINE (gcov mis-counts the bare label)
+-	mbedtls_pk_free(&pk);
+-	if (key != NULL) {
+-		mbedtls_rsa_free(&key->rsa);
+-		jwt_freemem(key);
+-	}
+-	jwt_freemem(n);
+-	jwt_freemem(e);
+-	jwt_scrub_and_free(d, d ? (size_t)d_l : 0);
+-	jwt_scrub_and_free(p, p ? (size_t)p_l : 0);
+-	jwt_scrub_and_free(q, q ? (size_t)q_l : 0);
+-	jwt_scrub_and_free(dp, dp ? (size_t)dp_l : 0);
+-	jwt_scrub_and_free(dq, dq ? (size_t)dq_l : 0);
+-	jwt_scrub_and_free(qi, qi ? (size_t)qi_l : 0);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,6.2} Build a native EC keypair from the JWK crv/x/y[/d]. */
+-JWT_NO_EXPORT
+-int mbedtls_process_ec(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	unsigned char *x = NULL, *y = NULL, *d = NULL, *point = NULL;
+-	int x_l, y_l, d_l = 0;
+-	jwt_json_t *jcrv, *jx, *jy, *jd;
+-	const char *crv;
+-	mbedtls_ecp_group_id gid;
+-	mbedtls_jwk_t *key = NULL;
+-	mbedtls_pk_context pk;
+-	size_t fieldlen, ptlen;
+-	int priv = 0, have_pem = 0, ret = -1;
+-
+-	mbedtls_pk_init(&pk);
+-
+-	jcrv = jwt_json_obj_get(jwk, "crv");
+-	jx = jwt_json_obj_get(jwk, "x");
+-	jy = jwt_json_obj_get(jwk, "y");
+-	jd = jwt_json_obj_get(jwk, "d");
+-
+-	if (jcrv == NULL || jx == NULL || jy == NULL ||
+-	    !jwt_json_is_string(jcrv) || !jwt_json_is_string(jx) ||
+-	    !jwt_json_is_string(jy)) {
+-		jwt_write_error(item,
+-			"Missing or invalid type for one of crv, x, or y for pub key");
+-		goto cleanup;
+-	}
+-
+-	crv = jwt_json_str_val(jcrv);
+-	strncpy(item->curve, crv, sizeof(item->curve) - 1);
+-	item->curve[sizeof(item->curve) - 1] = '\0';
+-
+-	/* An unknown curve and bad x/y points are both pub-key construction
+-	 * failures, sharing one message to mirror the OpenSSL parser. */
+-	gid = ec_crv_to_group(crv);
+-	if (gid == MBEDTLS_ECP_DP_NONE) {
+-		jwt_write_error(item,
+-			"Error generating pub key from components");
+-		goto cleanup;
+-	}
+-
+-	key = jwk_new(JWK_KEY_TYPE_EC);
+-	if (key == NULL)
+-		goto cleanup; // LCOV_EXCL_LINE
+-	mbedtls_ecp_keypair_init(&key->ec);
+-
+-	if (mbedtls_ecp_group_load(&key->ec.MBEDTLS_PRIVATE(grp), gid)) {
+-		jwt_write_error(item, "Error loading EC group"); // LCOV_EXCL_LINE
+-		goto cleanup; // LCOV_EXCL_LINE
+-	}
+-
+-	/* Field length from the loaded group. JWK coordinates are big-endian
+-	 * and may have had leading zero bytes stripped (e.g. P-521 often
+-	 * decodes to 65 bytes, not 66), so left-pad each into the fixed field
+-	 * width that mbedtls_ecp_point_read_binary expects. */
+-	fieldlen = (key->ec.MBEDTLS_PRIVATE(grp).nbits + 7) / 8;
+-
+-	x = decode_member(jwk, "x", &x_l);
+-	y = decode_member(jwk, "y", &y_l);
+-	if (x == NULL || y == NULL ||
+-	    (size_t)x_l > fieldlen || (size_t)y_l > fieldlen) {
+-		jwt_write_error(item,
+-			"Error generating pub key from components");
+-		goto cleanup;
+-	}
+-
+-	/* Uncompressed point: 0x04 || X || Y, each left-padded to fieldlen. */
+-	ptlen = 1 + fieldlen * 2;
+-	point = jwt_malloc(ptlen);
+-	if (point == NULL)
+-		goto cleanup; // LCOV_EXCL_LINE
+-	memset(point, 0, ptlen);
+-	point[0] = 0x04;
+-	memcpy(point + 1 + (fieldlen - (size_t)x_l), x, (size_t)x_l);
+-	memcpy(point + 1 + fieldlen + (fieldlen - (size_t)y_l), y, (size_t)y_l);
+-
+-	if (mbedtls_ecp_point_read_binary(&key->ec.MBEDTLS_PRIVATE(grp),
+-					  &key->ec.MBEDTLS_PRIVATE(Q),
+-					  point, ptlen) ||
+-	    mbedtls_ecp_check_pubkey(&key->ec.MBEDTLS_PRIVATE(grp),
+-				     &key->ec.MBEDTLS_PRIVATE(Q))) {
+-		jwt_write_error(item,
+-			"Error generating pub key from components");
+-		goto cleanup;
+-	}
+-
+-	if (jd != NULL && jwt_json_is_string(jd)) {
+-		d = decode_member(jwk, "d", &d_l);
+-		if (d == NULL) {
+-			jwt_write_error(item, "Error decoding EC d"); // LCOV_EXCL_LINE
+-			goto cleanup; // LCOV_EXCL_LINE
+-		}
+-		if (mbedtls_mpi_read_binary(&key->ec.MBEDTLS_PRIVATE(d),
+-					    d, (size_t)d_l) ||
+-		    mbedtls_ecp_check_privkey(&key->ec.MBEDTLS_PRIVATE(grp),
+-					      &key->ec.MBEDTLS_PRIVATE(d))) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error importing EC private key");
+-			goto cleanup;
+-			// LCOV_EXCL_STOP
+-		}
+-		item->is_private_key = key->is_private = priv = 1;
+-	}
+-
+-	item->bits = key->ec.MBEDTLS_PRIVATE(grp).nbits;
+-
+-	/* Wrap a copy of the native keypair in a pk_context for the PEM export.
+-	 * mbedtls_pk_setup(ECKEY) gives an initialized-but-empty keypair, so we
+-	 * load the group and copy Q (and d for private keys) into it. */
+-	if (mbedtls_pk_setup(&pk, mbedtls_pk_info_from_type(MBEDTLS_PK_ECKEY)) == 0) {
+-		mbedtls_ecp_keypair *kp = mbedtls_pk_ec(pk);
+-
+-		if (mbedtls_ecp_group_load(&kp->MBEDTLS_PRIVATE(grp), gid) == 0 &&
+-		    mbedtls_ecp_copy(&kp->MBEDTLS_PRIVATE(Q),
+-				     &key->ec.MBEDTLS_PRIVATE(Q)) == 0 &&
+-		    (!priv || mbedtls_mpi_copy(&kp->MBEDTLS_PRIVATE(d),
+-					       &key->ec.MBEDTLS_PRIVATE(d)) == 0))
+-			have_pem = 1;
+-	}
+-
+-	item->provider = JWT_CRYPTO_OPS_MBEDTLS;
+-	item->provider_data = key;
+-	key = NULL;
+-	ret = 0;
+-
+-	if (have_pem)
+-		set_pem_from_pk(item, &pk, priv);
+-
+-cleanup: // LCOV_EXCL_LINE (gcov mis-counts the bare label)
+-	mbedtls_pk_free(&pk);
+-	if (key != NULL) {
+-		mbedtls_ecp_keypair_free(&key->ec);
+-		jwt_freemem(key);
+-	}
+-	jwt_freemem(x);
+-	jwt_freemem(y);
+-	jwt_freemem(point);
+-	jwt_scrub_and_free(d, d ? (size_t)d_l : 0);
+-
+-	return ret;
+-}
+-
+-/* @rfc{8037} OKP keys. MbedTLS supports the X-curves (X25519/X448) for ECDH but
+- * has no EdDSA at all. We retain the native ECP keypair for X-curves and only
+- * the raw material for Ed-curves; an Ed key parses cleanly so a keyring still
+- * loads, but any sign/verify/JWE op on it fails with a clear error. */
+-JWT_NO_EXPORT
+-int mbedtls_process_eddsa(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	unsigned char *x = NULL, *d = NULL;
+-	int x_l = 0, d_l = 0;
+-	jwt_json_t *jcrv, *jx, *jd;
+-	const char *crv;
+-	mbedtls_jwk_t *key = NULL;
+-	int is_ed, ret = -1;
+-
+-	jcrv = jwt_json_obj_get(jwk, "crv");
+-	jx = jwt_json_obj_get(jwk, "x");
+-	jd = jwt_json_obj_get(jwk, "d");
+-
+-	if (jcrv == NULL || !jwt_json_is_string(jcrv)) {
+-		jwt_write_error(item, "No curve component found for OKP key");
+-		goto cleanup;
+-	}
+-	if (jx == NULL && jd == NULL) {
+-		jwt_write_error(item,
+-			"Need an 'x' or 'd' component and found neither");
+-		goto cleanup;
+-	}
+-
+-	crv = jwt_json_str_val(jcrv);
+-	strncpy(item->curve, crv, sizeof(item->curve) - 1);
+-	item->curve[sizeof(item->curve) - 1] = '\0';
+-
+-	is_ed = !strcmp(crv, "Ed25519") || !strcmp(crv, "Ed448");
+-
+-	if (!is_ed && strcmp(crv, "X25519") && strcmp(crv, "X448")) {
+-		jwt_write_error(item, "Unknown curve [%s]", crv);
+-		goto cleanup;
+-	}
+-
+-	/* Bit sizes (matches the JWS key-length validation in jwt.c). Ed448 is
+-	 * conventionally reported as 456. */
+-	if (!strcmp(crv, "Ed25519") || !strcmp(crv, "X25519"))
+-		item->bits = 256;
+-	else if (!strcmp(crv, "Ed448"))
+-		item->bits = 456;
+-	else
+-		item->bits = 448; /* X448 */
+-
+-	key = jwk_new(JWK_KEY_TYPE_OKP);
+-	if (key == NULL)
+-		goto cleanup; // LCOV_EXCL_LINE
+-	key->okp_is_ed = is_ed;
+-
+-	if (jd != NULL)
+-		item->is_private_key = key->is_private = 1;
+-
+-	if (is_ed) {
+-		/* Ed-curves: store raw material only (mbedtls has no EdDSA). */
+-		if (jx != NULL && jwt_json_is_string(jx)) {
+-			key->okp_ed.pub = decode_member(jwk, "x", &x_l);
+-			key->okp_ed.pub_len = key->okp_ed.pub ? (size_t)x_l : 0;
+-		}
+-		if (jd != NULL && jwt_json_is_string(jd)) {
+-			key->okp_ed.priv = decode_member(jwk, "d", &d_l);
+-			key->okp_ed.priv_len = key->okp_ed.priv ? (size_t)d_l : 0;
+-		}
+-	} else {
+-		/* X-curves: a native ECP keypair usable for ECDH. The JWK "x"/
+-		 * "d" are RFC 7748 little-endian; mbedtls Montgomery points read
+-		 * little-endian via the *_le MPI helpers. */
+-		mbedtls_ecp_group_id gid = ec_crv_to_group(crv);
+-		/* Field width: X25519 = 32 bytes, X448 = 56 bytes. The decoded
+-		 * "x"/"d" must be exactly this length. Without the check an
+-		 * over/undersized attacker-supplied value would be accepted here
+-		 * (mbedtls grows the MPI dynamically), where OpenSSL/GnuTLS and the
+-		 * mbedtls "epk" reader reject it. */
+-		size_t keylen = !strcmp(crv, "X25519") ? 32 : 56;
+-
+-		mbedtls_ecp_keypair_init(&key->ec);
+-		if (mbedtls_ecp_group_load(&key->ec.MBEDTLS_PRIVATE(grp), gid)) {
+-			jwt_write_error(item, "Error loading OKP group"); // LCOV_EXCL_LINE
+-			goto cleanup; // LCOV_EXCL_LINE
+-		}
+-
+-		if (jx != NULL && jwt_json_is_string(jx)) {
+-			x = decode_member(jwk, "x", &x_l);
+-			if (x == NULL) {
+-				jwt_write_error(item, "Error decoding OKP x"); // LCOV_EXCL_LINE
+-				goto cleanup; // LCOV_EXCL_LINE
+-			}
+-			if ((size_t)x_l != keylen) {
+-				jwt_write_error(item, "Invalid OKP x length");
+-				goto cleanup;
+-			}
+-			if (mbedtls_mpi_read_binary_le(
+-				    &key->ec.MBEDTLS_PRIVATE(Q).MBEDTLS_PRIVATE(X),
+-				    x, (size_t)x_l) ||
+-			    mbedtls_mpi_lset(
+-				    &key->ec.MBEDTLS_PRIVATE(Q).MBEDTLS_PRIVATE(Z),
+-				    1)) {
+-				jwt_write_error(item, "Error importing OKP x"); // LCOV_EXCL_LINE
+-				goto cleanup; // LCOV_EXCL_LINE
+-			}
+-		}
+-		if (jd != NULL && jwt_json_is_string(jd)) {
+-			d = decode_member(jwk, "d", &d_l);
+-			if (d == NULL) {
+-				jwt_write_error(item, "Error decoding OKP d"); // LCOV_EXCL_LINE
+-				goto cleanup; // LCOV_EXCL_LINE
+-			}
+-			if ((size_t)d_l != keylen) {
+-				jwt_write_error(item, "Invalid OKP d length");
+-				goto cleanup;
+-			}
+-			if (mbedtls_mpi_read_binary_le(
+-				    &key->ec.MBEDTLS_PRIVATE(d), d,
+-				    (size_t)d_l)) {
+-				jwt_write_error(item, "Error importing OKP d"); // LCOV_EXCL_LINE
+-				goto cleanup; // LCOV_EXCL_LINE
+-			}
+-		}
+-	}
+-
+-	item->provider = JWT_CRYPTO_OPS_MBEDTLS;
+-	item->provider_data = key;
+-	key = NULL;
+-	ret = 0;
+-
+-cleanup:
+-	/* Only reached with key != NULL on a post-allocation error path, all of
+-	 * which are defensive (decode/group-load failures). */
+-	// LCOV_EXCL_START
+-	if (key != NULL) {
+-		/* okp_ed and ec overlap in a union; free only the one in use. */
+-		if (is_ed) {
+-			jwt_scrub_and_free(key->okp_ed.pub, key->okp_ed.pub_len);
+-			jwt_scrub_and_free(key->okp_ed.priv,
+-					   key->okp_ed.priv_len);
+-		} else {
+-			mbedtls_ecp_keypair_free(&key->ec);
+-		}
+-		jwt_freemem(key);
+-	}
+-	// LCOV_EXCL_STOP
+-	jwt_freemem(x);
+-	jwt_scrub_and_free(d, d ? (size_t)d_l : 0);
+-
+-	return ret;
+-}
+-
+ JWT_NO_EXPORT
+ void mbedtls_process_item_free(jwk_item_t *item)
+ {
+@@ -522,24 +30,6 @@
+ 	key = item->provider_data;
+ 	if (key != NULL) {
+ 		switch (key->kty) {
+-		case JWK_KEY_TYPE_RSA:
+-			mbedtls_rsa_free(&key->rsa);
+-			break;
+-		case JWK_KEY_TYPE_EC:
+-			mbedtls_ecp_keypair_free(&key->ec);
+-			break;
+-		case JWK_KEY_TYPE_OKP:
+-			/* okp_ed and ec overlap in a union; free only the one in
+-			 * use. Ed-curves kept raw buffers; X-curves an ecp pair. */
+-			if (key->okp_is_ed) {
+-				jwt_scrub_and_free(key->okp_ed.pub,
+-						   key->okp_ed.pub_len);
+-				jwt_scrub_and_free(key->okp_ed.priv,
+-						   key->okp_ed.priv_len);
+-			} else {
+-				mbedtls_ecp_keypair_free(&key->ec);
+-			}
+-			break;
+ 		// LCOV_EXCL_START
+ 		default:
+ 			break;
+--- a/libjwt/mbedtls/jwt-mbedtls.h
++++ b/libjwt/mbedtls/jwt-mbedtls.h
+@@ -41,12 +41,6 @@
+ 	};
+ } mbedtls_jwk_t;
+ 
+-JWT_NO_EXPORT
+-int mbedtls_process_eddsa(jwt_json_t *jwk, jwk_item_t *item);
+-JWT_NO_EXPORT
+-int mbedtls_process_rsa(jwt_json_t *jwk, jwk_item_t *item);
+-JWT_NO_EXPORT
+-int mbedtls_process_ec(jwt_json_t *jwk, jwk_item_t *item);
+ JWT_NO_EXPORT
+ void mbedtls_process_item_free(jwk_item_t *item);
+ 
+@@ -93,25 +87,5 @@
+ JWT_NO_EXPORT
+ int mbedtls_unwrap_aes_kw(const jwk_item_t *key, const unsigned char *in,
+ 	size_t in_len, unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int mbedtls_wrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int mbedtls_unwrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int mbedtls_encrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int mbedtls_decrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int mbedtls_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc,
+-	const jwk_item_t *key, int for_encrypt, jwt_json_t *hdr,
+-	unsigned char **dk, size_t *dk_len);
+ 
+ #endif /* JWT_MBEDTLS_H */
+--- a/libjwt/mbedtls/sign-verify.c
++++ b/libjwt/mbedtls/sign-verify.c
+@@ -94,315 +94,7 @@
+ 
+ #define SIGN_ERROR(_msg) { jwt_write_error(jwt, "JWT[MbedTLS]: " _msg); goto sign_clean_key; }
+ 
+-/* Map a signing alg to its MbedTLS message digest. Returns NULL for algs that
+- * do not use a PEM key here (HMAC) or are unsupported. */
+-static const mbedtls_md_info_t *sign_md_info(jwt_alg_t alg)
+-{
+-	switch (alg) {
+-	case JWT_ALG_RS256:
+-	case JWT_ALG_PS256:
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-		return mbedtls_md_info_from_type(MBEDTLS_MD_SHA256);
+-	case JWT_ALG_RS384:
+-	case JWT_ALG_PS384:
+-	case JWT_ALG_ES384:
+-		return mbedtls_md_info_from_type(MBEDTLS_MD_SHA384);
+-	case JWT_ALG_RS512:
+-	case JWT_ALG_PS512:
+-	case JWT_ALG_ES512:
+-		return mbedtls_md_info_from_type(MBEDTLS_MD_SHA512);
+-	// LCOV_EXCL_START
+-	default:
+-		return NULL;
+-	// LCOV_EXCL_STOP
+-	}
+-}
+-
+-/* Sign using the native MbedTLS key object stored on the JWK (provider_data),
+- * not a re-parsed PEM. This is required for RSA-PSS, whose OpenSSL-exported
+- * id-RSASSA-PSS PEM mbedtls_pk_parse_key rejects, and keeps every alg native. */
+-static int mbedtls_sign_sha_pem(jwt_t *jwt, char **out, unsigned int *len,
+-				const char *str, unsigned int str_len)
+-{
+-	size_t out_size;
+-	const mbedtls_md_info_t *md_info;
+-	const mbedtls_jwk_t *key;
+-	unsigned char hash[MBEDTLS_MD_MAX_SIZE];
+-	unsigned char sig[MBEDTLS_PK_SIGNATURE_MAX_SIZE];
+-	mbedtls_entropy_context entropy;
+-	mbedtls_ctr_drbg_context ctr_drbg;
+-	size_t sig_len = 0;
+-	const char *pers = "libjwt_ecdsa_sign";
+-
+-	/* MbedTLS has no EdDSA; reject cleanly rather than mis-signing. */
+-	if (jwt->alg == JWT_ALG_EDDSA)
+-		return jwt_write_error(jwt,
+-			"JWT[MbedTLS]: MbedTLS does not support EdDSA");
+-
+-	if (jwt->key == NULL ||
+-	    jwt->key->provider != JWT_CRYPTO_OPS_MBEDTLS ||
+-	    jwt->key->provider_data == NULL)
+-		return jwt_write_error(jwt, "JWT[MbedTLS]: Key is not compatible"); // LCOV_EXCL_LINE
+-
+-	key = jwt->key->provider_data;
+-
+-	md_info = sign_md_info(jwt->alg);
+-	if (md_info == NULL)
+-		return jwt_write_error(jwt, "JWT[MbedTLS]: Unsupported algorithm"); // LCOV_EXCL_LINE
+-
+-	mbedtls_entropy_init(&entropy);
+-	mbedtls_ctr_drbg_init(&ctr_drbg);
+-
+-	if (mbedtls_ctr_drbg_seed(&ctr_drbg, mbedtls_entropy_func,
+-			&entropy, (const unsigned char *)pers, strlen(pers)))
+-		SIGN_ERROR("Failed RNG setup"); // LCOV_EXCL_LINE
+-
+-	/* Compute the hash of the input string */
+-	if (mbedtls_md(md_info, (unsigned char *)str, str_len, hash))
+-		SIGN_ERROR("Error initializing md context"); // LCOV_EXCL_LINE
+-
+-	if (key->kty == JWK_KEY_TYPE_EC) {
+-		/* EC: produce a raw R||S JOSE signature. */
+-		mbedtls_ecp_keypair *kp = (mbedtls_ecp_keypair *)&key->ec;
+-		mbedtls_mpi r, s;
+-		int adj;
+-
+-		mbedtls_mpi_init(&r);
+-		mbedtls_mpi_init(&s);
+-
+-		if (mbedtls_ecdsa_sign(&kp->MBEDTLS_PRIVATE(grp), &r, &s,
+-				       &kp->MBEDTLS_PRIVATE(d), hash,
+-				       mbedtls_md_get_size(md_info),
+-				       mbedtls_ctr_drbg_random, &ctr_drbg)) {
+-			// LCOV_EXCL_START
+-			mbedtls_mpi_free(&r);
+-			mbedtls_mpi_free(&s);
+-			SIGN_ERROR("Error signing token");
+-			// LCOV_EXCL_STOP
+-		}
+-
+-		switch (jwt->alg) {
+-		case JWT_ALG_ES256:
+-		case JWT_ALG_ES256K:
+-			adj = 32;
+-			break;
+-		case JWT_ALG_ES384:
+-			adj = 48;
+-			break;
+-		case JWT_ALG_ES512:
+-			adj = 66;
+-			break;
+-		// LCOV_EXCL_START
+-		default:
+-			mbedtls_mpi_free(&r);
+-			mbedtls_mpi_free(&s);
+-			SIGN_ERROR("Unknown EC alg");
+-		// LCOV_EXCL_STOP
+-		}
+-
+-		out_size = adj * 2;
+-		*out = jwt_malloc(out_size);
+-		if (*out == NULL) {
+-			// LCOV_EXCL_START
+-			mbedtls_mpi_free(&r);
+-			mbedtls_mpi_free(&s);
+-			SIGN_ERROR("Out of memory");
+-			// LCOV_EXCL_STOP
+-		}
+-		memset(*out, 0, out_size);
+-
+-		mbedtls_mpi_write_binary(&r, (unsigned char *)(*out), adj);
+-		mbedtls_mpi_write_binary(&s, (unsigned char *)(*out) + adj, adj);
+-
+-		*len = out_size;
+-
+-		mbedtls_mpi_free(&r);
+-		mbedtls_mpi_free(&s);
+-	} else if (key->kty == JWK_KEY_TYPE_RSA) {
+-		mbedtls_rsa_context *rsa = (mbedtls_rsa_context *)&key->rsa;
+-
+-		switch (jwt->alg) {
+-		case JWT_ALG_PS256:
+-		case JWT_ALG_PS384:
+-		case JWT_ALG_PS512:
+-			if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21,
+-					mbedtls_md_get_type(md_info)))
+-				SIGN_ERROR("Failed setting RSASSA-PSS padding"); // LCOV_EXCL_LINE
+-
+-			if (mbedtls_rsa_rsassa_pss_sign(rsa,
+-					mbedtls_ctr_drbg_random, &ctr_drbg,
+-					mbedtls_md_get_type(md_info),
+-					mbedtls_md_get_size(md_info), hash, sig))
+-				SIGN_ERROR("Failed signing RSASSA-PSS"); // LCOV_EXCL_LINE
+-			break;
+-
+-		case JWT_ALG_RS256:
+-		case JWT_ALG_RS384:
+-		case JWT_ALG_RS512:
+-			/* Reset the shared context to PKCS1v1.5 padding: a prior
+-			 * PSS or RSA-OAEP op on the same key object leaves it at
+-			 * PKCS_V21, and the v1.5 signer rejects that state
+-			 * (MBEDTLS_ERR_RSA_BAD_INPUT_DATA). */
+-			if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V15,
+-						    MBEDTLS_MD_NONE))
+-				SIGN_ERROR("Failed setting PKCS1 padding"); // LCOV_EXCL_LINE
+-			if (mbedtls_rsa_rsassa_pkcs1_v15_sign(rsa,
+-					mbedtls_ctr_drbg_random, &ctr_drbg,
+-					mbedtls_md_get_type(md_info),
+-					mbedtls_md_get_size(md_info), hash, sig))
+-				SIGN_ERROR("Error signing token"); // LCOV_EXCL_LINE
+-			break;
+-
+-		// LCOV_EXCL_START
+-		default:
+-			SIGN_ERROR("Unexpected algorithm");
+-		// LCOV_EXCL_STOP
+-		}
+-
+-		sig_len = mbedtls_rsa_get_len(rsa);
+-
+-		*out = jwt_malloc(sig_len);
+-		if (*out == NULL)
+-			SIGN_ERROR("Out of memory"); // LCOV_EXCL_LINE
+-		memcpy(*out, sig, sig_len);
+-		*len = sig_len;
+-	} else {
+-		SIGN_ERROR("Key is not compatible"); // LCOV_EXCL_LINE
+-	}
+-
+-sign_clean_key:
+-	mbedtls_ctr_drbg_free(&ctr_drbg);
+-	mbedtls_entropy_free(&entropy);
+-
+-	return jwt->error;
+-}
+-
+ #define VERIFY_ERROR(_msg) { jwt_write_error(jwt, "JWT[MbedTLS]: " _msg); goto verify_clean_key; }
+-
+-/* Verify using the native MbedTLS key object on the JWK (provider_data). */
+-static int mbedtls_verify_sha_pem(jwt_t *jwt, const char *head,
+-				  unsigned int head_len,
+-				  unsigned char *sig, int sig_len)
+-{
+-	unsigned char hash[MBEDTLS_MD_MAX_SIZE];
+-	const mbedtls_md_info_t *md_info = NULL;
+-	const mbedtls_jwk_t *key;
+-	int ret = 1;
+-
+-	/* MbedTLS has no EdDSA; reject cleanly. */
+-	if (jwt->alg == JWT_ALG_EDDSA)
+-		return jwt_write_error(jwt,
+-			"JWT[MbedTLS]: MbedTLS does not support EdDSA");
+-
+-	if (jwt->key == NULL ||
+-	    jwt->key->provider != JWT_CRYPTO_OPS_MBEDTLS ||
+-	    jwt->key->provider_data == NULL)
+-		return jwt_write_error(jwt, "JWT[MbedTLS]: Key is not compatible"); // LCOV_EXCL_LINE
+-
+-	key = jwt->key->provider_data;
+-
+-	md_info = sign_md_info(jwt->alg);
+-	if (md_info == NULL)
+-		VERIFY_ERROR("Unsupported algorithm"); // LCOV_EXCL_LINE
+-
+-	/* Compute the hash of the input string */
+-	if ((ret = mbedtls_md(md_info, (const unsigned char *)head, head_len,
+-			      hash)))
+-		VERIFY_ERROR("Failed to compute hash"); // LCOV_EXCL_LINE
+-
+-	if (key->kty == JWK_KEY_TYPE_EC) {
+-		mbedtls_ecp_keypair *kp = (mbedtls_ecp_keypair *)&key->ec;
+-		mbedtls_mpi r, s;
+-		int exp_len;
+-
+-		/* Require the signature to be exactly the size dictated by the
+-		 * bound algorithm, not merely one of the three valid ECDSA sizes.
+-		 * This pins R||S to the alg/curve (ES256/ES256K=64, ES384=96,
+-		 * ES512=132), matching the OpenSSL backend's stricter check. */
+-		switch (jwt->alg) {
+-		case JWT_ALG_ES256:
+-		case JWT_ALG_ES256K:
+-			exp_len = 64;
+-			break;
+-		case JWT_ALG_ES384:
+-			exp_len = 96;
+-			break;
+-		case JWT_ALG_ES512:
+-			exp_len = 132;
+-			break;
+-		// LCOV_EXCL_START
+-		default:
+-			VERIFY_ERROR("Unexpected EC algorithm");
+-		// LCOV_EXCL_STOP
+-		}
+-
+-		mbedtls_mpi_init(&r);
+-		mbedtls_mpi_init(&s);
+-
+-		/* Split R/S from the JOSE signature. */
+-		if (sig_len == exp_len) {
+-			size_t r_size = sig_len / 2;
+-			mbedtls_mpi_read_binary(&r, sig, r_size);
+-			mbedtls_mpi_read_binary(&s, sig + r_size, r_size);
+-		} else {
+-			mbedtls_mpi_free(&r);
+-			mbedtls_mpi_free(&s);
+-			VERIFY_ERROR("Invalid ECDSA sig size");
+-		}
+-
+-		if (mbedtls_ecdsa_verify(&kp->MBEDTLS_PRIVATE(grp), hash,
+-				mbedtls_md_get_size(md_info),
+-				&kp->MBEDTLS_PRIVATE(Q), &r, &s))
+-			ret = 1;
+-
+-		mbedtls_mpi_free(&r);
+-		mbedtls_mpi_free(&s);
+-
+-		if (ret)
+-			VERIFY_ERROR("Failed to verify signature");
+-	} else if (key->kty == JWK_KEY_TYPE_RSA) {
+-		mbedtls_rsa_context *rsa = (mbedtls_rsa_context *)&key->rsa;
+-
+-		/* The MbedTLS RSA verify functions take no length argument and
+-		 * unconditionally read mbedtls_rsa_get_len(rsa) bytes from sig.
+-		 * Reject a signature that is not exactly the modulus length so a
+-		 * short attacker-controlled segment cannot cause an out-of-bounds
+-		 * read of the heap buffer (which is sized to the decoded length). */
+-		if (sig_len < 0 || (size_t)sig_len != mbedtls_rsa_get_len(rsa))
+-			VERIFY_ERROR("Invalid RSA signature size");
+-
+-		if (jwt->alg == JWT_ALG_PS256 || jwt->alg == JWT_ALG_PS384 ||
+-		    jwt->alg == JWT_ALG_PS512) {
+-			if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V21,
+-					mbedtls_md_get_type(md_info)))
+-				VERIFY_ERROR("Failed setting RSASSA-PSS padding"); // LCOV_EXCL_LINE
+-			if (mbedtls_rsa_rsassa_pss_verify(rsa,
+-					mbedtls_md_get_type(md_info),
+-					mbedtls_md_get_size(md_info),
+-					hash, sig))
+-				VERIFY_ERROR("Failed to verify signature");
+-		} else {
+-			/* Reset to PKCS1v1.5 padding before verifying (see the
+-			 * matching note in the sign path). */
+-			if (mbedtls_rsa_set_padding(rsa, MBEDTLS_RSA_PKCS_V15,
+-						    MBEDTLS_MD_NONE))
+-				VERIFY_ERROR("Failed setting PKCS1 padding"); // LCOV_EXCL_LINE
+-			if (mbedtls_rsa_rsassa_pkcs1_v15_verify(rsa,
+-					mbedtls_md_get_type(md_info),
+-					mbedtls_md_get_size(md_info),
+-					hash, sig))
+-				VERIFY_ERROR("Failed to verify signature");
+-		}
+-	} else {
+-		VERIFY_ERROR("Unexpected key type"); // LCOV_EXCL_LINE
+-	}
+-
+-	ret = 0;
+-
+-verify_clean_key:
+-	return jwt->error;
+-}
+ 
+ /* Export our ops */
+ struct jwt_crypto_ops jwt_mbedtls_ops = {
+@@ -410,13 +102,8 @@
+ 	.provider		= JWT_CRYPTO_OPS_MBEDTLS,
+ 
+ 	.sign_sha_hmac		= mbedtls_sign_sha_hmac,
+-	.sign_sha_pem		= mbedtls_sign_sha_pem,
+-	.verify_sha_pem		= mbedtls_verify_sha_pem,
+ 
+ 	.jwk_implemented	= 1,
+-	.process_eddsa		= mbedtls_process_eddsa,
+-	.process_rsa		= mbedtls_process_rsa,
+-	.process_ec		= mbedtls_process_ec,
+ 	.process_item_free	= mbedtls_process_item_free,
+ 	/* Native-key -> JWK conversion is always done by OpenSSL. */
+ 	.key2jwk		= openssl_key2jwk,
+@@ -429,9 +116,4 @@
+ 	.decrypt_aes_cbc_hmac	= mbedtls_decrypt_aes_cbc_hmac,
+ 	.wrap_aes_kw		= mbedtls_wrap_aes_kw,
+ 	.unwrap_aes_kw		= mbedtls_unwrap_aes_kw,
+-	.wrap_aes_kw_raw	= mbedtls_wrap_aes_kw_raw,
+-	.unwrap_aes_kw_raw	= mbedtls_unwrap_aes_kw_raw,
+-	.encrypt_cek_rsa	= mbedtls_encrypt_cek_rsa,
+-	.decrypt_cek_rsa	= mbedtls_decrypt_cek_rsa,
+-	.ecdh_derive		= mbedtls_ecdh_derive,
+ };
+--- a/libjwt/openssl/jwe.c
++++ b/libjwt/openssl/jwe.c
+@@ -512,673 +512,5 @@
+ 	return kw_unwrap_raw(kek, kek_len, in, in_len, cek, cek_len);
+ }
+ 
+-/* @rfc{7518,4.4} AES Key Wrap / Unwrap with a raw KEK (used by ECDH-ES+A*KW,
+- * where the KEK is the agreed key rather than a JWK). */
+-int openssl_wrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-			    const unsigned char *cek, size_t cek_len,
+-			    unsigned char **out, size_t *out_len)
+-{
+-	return kw_wrap_raw(kek, kek_len, cek, cek_len, out, out_len);
+-}
+-
+-int openssl_unwrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-			      const unsigned char *in, size_t in_len,
+-			      unsigned char **cek, size_t *cek_len)
+-{
+-	return kw_unwrap_raw(kek, kek_len, in, in_len, cek, cek_len);
+-}
+-
+-/* Configure an RSA-OAEP EVP_PKEY_CTX for the given JWE alg. RSA-OAEP uses
+- * SHA-1 + MGF1-SHA-1; RSA-OAEP-256 uses SHA-256 + MGF1-SHA-256. */
+-static int oaep_set_md(EVP_PKEY_CTX *pctx, jwe_key_alg_t alg)
+-{
+-	const EVP_MD *md;
+-
+-	if (alg == JWE_ALG_RSA_OAEP)
+-		md = EVP_sha1();
+-	else if (alg == JWE_ALG_RSA_OAEP_256)
+-		md = EVP_sha256();
+-	else
+-		return 1; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_CTX_set_rsa_padding(pctx, RSA_PKCS1_OAEP_PADDING) <= 0)
+-		return 1; // LCOV_EXCL_LINE
+-	if (EVP_PKEY_CTX_set_rsa_oaep_md(pctx, md) <= 0)
+-		return 1; // LCOV_EXCL_LINE
+-	if (EVP_PKEY_CTX_set_rsa_mgf1_md(pctx, md) <= 0)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	return 0;
+-}
+-
+-/* @rfc{7518,4.3} RSAES-OAEP encrypt the CEK to a recipient EVP_PKEY. Shared by
+- * the OpenSSL op (which uses the EVP_PKEY on the JWK) and the GnuTLS fallback
+- * (GnuTLS cannot OAEP-encrypt with a public-only key, so it builds an EVP_PKEY
+- * from the JWK's public PEM and calls this). */
+-static int rsa_oaep_encrypt_pkey(jwe_key_alg_t alg, EVP_PKEY *pkey,
+-				 const unsigned char *cek, size_t cek_len,
+-				 unsigned char **out, size_t *out_len)
+-{
+-	EVP_PKEY_CTX *pctx = NULL;
+-	unsigned char *buf = NULL;
+-	size_t buflen = 0;
+-	int ret = 1;
+-
+-	if (pkey == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	pctx = EVP_PKEY_CTX_new(pkey, NULL);
+-	if (pctx == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_encrypt_init(pctx) <= 0 || oaep_set_md(pctx, alg))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_encrypt(pctx, NULL, &buflen, cek, cek_len) <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	buf = jwt_malloc(buflen);
+-	if (buf == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_encrypt(pctx, buf, &buflen, cek, cek_len) <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	*out = buf;
+-	*out_len = buflen;
+-	buf = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_freemem(buf);
+-	EVP_PKEY_CTX_free(pctx);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,4.3} RSAES-OAEP encryption of the CEK. The recipient's EVP_PKEY is
+- * the OpenSSL key parsed from the JWK. */
+-int openssl_encrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-			    const unsigned char *cek, size_t cek_len,
+-			    unsigned char **out, size_t *out_len)
+-{
+-	return rsa_oaep_encrypt_pkey(alg, (EVP_PKEY *)key->provider_data,
+-				     cek, cek_len, out, out_len);
+-}
+-
+-/* RSAES-OAEP encryption from a PEM-encoded RSA public key. Used by the GnuTLS
+- * backend, whose pubkey path cannot OAEP-encrypt natively. */
+-int openssl_encrypt_cek_rsa_pem(jwe_key_alg_t alg, const char *pem,
+-				const unsigned char *cek, size_t cek_len,
+-				unsigned char **out, size_t *out_len)
+-{
+-	EVP_PKEY *pkey = NULL;
+-	BIO *bio = NULL;
+-	int ret = 1;
+-
+-	if (pem == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	bio = BIO_new_mem_buf(pem, -1);
+-	if (bio == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	/* The convenience PEM is a public key for a public-only JWK and a
+-	 * private key for a private JWK; both carry the public part needed to
+-	 * encrypt. Try public first, then private. */
+-	pkey = PEM_read_bio_PUBKEY(bio, NULL, NULL, NULL);
+-	if (pkey == NULL) {
+-		BIO_free(bio);
+-		bio = BIO_new_mem_buf(pem, -1);
+-		if (bio == NULL)
+-			return 1; // LCOV_EXCL_LINE
+-		pkey = PEM_read_bio_PrivateKey(bio, NULL, NULL, NULL);
+-	}
+-
+-	if (pkey != NULL)
+-		ret = rsa_oaep_encrypt_pkey(alg, pkey, cek, cek_len, out,
+-					    out_len);
+-
+-	EVP_PKEY_free(pkey);
+-	BIO_free(bio);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,4.3} RSAES-OAEP decrypt with a recipient private EVP_PKEY. Shared
+- * by the OpenSSL op and the GnuTLS fallback (see rsa_oaep_encrypt_pkey). */
+-static int rsa_oaep_decrypt_pkey(jwe_key_alg_t alg, EVP_PKEY *pkey,
+-				 const unsigned char *in, size_t in_len,
+-				 unsigned char **cek, size_t *cek_len)
+-{
+-	EVP_PKEY_CTX *pctx = NULL;
+-	unsigned char *buf = NULL;
+-	size_t buflen = 0;
+-	int ret = 1;
+-
+-	if (pkey == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	pctx = EVP_PKEY_CTX_new(pkey, NULL);
+-	if (pctx == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_decrypt_init(pctx) <= 0 || oaep_set_md(pctx, alg))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_decrypt(pctx, NULL, &buflen, in, in_len) <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	buf = jwt_malloc(buflen ? buflen : 1);
+-	if (buf == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	/* A decryption/padding failure returns <= 0 here. */
+-	if (EVP_PKEY_decrypt(pctx, buf, &buflen, in, in_len) <= 0)
+-		goto out;
+-
+-	*cek = buf;
+-	*cek_len = buflen;
+-	buf = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_scrub_and_free(buf, buflen ? buflen : 1);
+-	EVP_PKEY_CTX_free(pctx);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,4.3} RSAES-OAEP decryption of the JWE Encrypted Key. A failure
+- * here (wrong key, bad padding) is funnelled by the caller into the uniform
+- * random-CEK path (RFC 7516 11.5). */
+-int openssl_decrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-			    const unsigned char *in, size_t in_len,
+-			    unsigned char **cek, size_t *cek_len)
+-{
+-	return rsa_oaep_decrypt_pkey(alg, (EVP_PKEY *)key->provider_data,
+-				     in, in_len, cek, cek_len);
+-}
+-
+-/* RSAES-OAEP decryption from a PEM-encoded RSA private key. Used by the GnuTLS
+- * backend, whose native OAEP decrypt is unreliable on the supported versions. */
+-int openssl_decrypt_cek_rsa_pem(jwe_key_alg_t alg, const char *pem,
+-				const unsigned char *in, size_t in_len,
+-				unsigned char **cek, size_t *cek_len)
+-{
+-	EVP_PKEY *pkey = NULL;
+-	BIO *bio = NULL;
+-	int ret = 1;
+-
+-	if (pem == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	bio = BIO_new_mem_buf(pem, -1);
+-	if (bio == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	pkey = PEM_read_bio_PrivateKey(bio, NULL, NULL, NULL);
+-	if (pkey != NULL)
+-		ret = rsa_oaep_decrypt_pkey(alg, pkey, in, in_len, cek, cek_len);
+-
+-	EVP_PKEY_free(pkey);
+-	BIO_free(bio);
+-
+-	return ret;
+-}
+-
+ /* ======================== ECDH-ES (RFC 7518 4.6) ======================== */
+ 
+-/* The derived-key length (octets) and the ASCII AlgorithmID for the Concat
+- * KDF. For ECDH-ES (Direct), the AlgorithmID is the "enc" value and the
+- * length is the enc CEK length. For ECDH-ES+A*KW, the AlgorithmID is the
+- * "alg" value and the length is the AES-KW key size. */
+-static int ecdh_keydatalen(jwe_key_alg_t alg, jwe_enc_t enc,
+-			   size_t *len, const char **algid)
+-{
+-	switch (alg) {
+-	case JWE_ALG_ECDH_ES:
+-		/* Direct: the AlgorithmID is "enc" and the agreed key is the
+-		 * CEK of the content algorithm's length. */
+-		*len = jwe_enc_cek_len(enc);
+-		*algid = jwe_enc_str(enc);
+-		return (*len && *algid) ? 0 : 1;
+-	/* +A*KW: the AlgorithmID is "alg" and the agreed key is the KEK that
+-	 * wraps the CEK (the AES key size of the named wrap). */
+-	case JWE_ALG_ECDH_ES_A128KW:
+-		*len = 16; *algid = jwe_alg_str(alg); return 0;
+-	case JWE_ALG_ECDH_ES_A192KW:
+-		*len = 24; *algid = jwe_alg_str(alg); return 0;
+-	case JWE_ALG_ECDH_ES_A256KW:
+-		*len = 32; *algid = jwe_alg_str(alg); return 0;
+-	// LCOV_EXCL_START
+-	default:
+-		return 1;
+-	// LCOV_EXCL_STOP
+-	}
+-}
+-
+-/* Append a length-prefixed (32-bit big-endian) datum to a buffer. */
+-static void concat_put_data(unsigned char *buf, size_t *off,
+-			    const unsigned char *data, size_t len)
+-{
+-	buf[(*off)++] = (unsigned char)((len >> 24) & 0xff);
+-	buf[(*off)++] = (unsigned char)((len >> 16) & 0xff);
+-	buf[(*off)++] = (unsigned char)((len >> 8) & 0xff);
+-	buf[(*off)++] = (unsigned char)(len & 0xff);
+-	if (len) {
+-		memcpy(buf + *off, data, len);
+-		*off += len;
+-	}
+-}
+-
+-/* @rfc{7518,4.6.2} Concat KDF (NIST SP 800-56A 5.8.1) with SHA-256. JWE only
+- * ever needs <= 32 octets (one SHA-256 block), so a single round suffices.
+- * OtherInfo = AlgorithmID || PartyUInfo || PartyVInfo || SuppPubInfo, each
+- * length-prefixed; SuppPubInfo is the keydatalen in bits (32-bit BE). */
+-static int concat_kdf(const unsigned char *z, size_t z_len,
+-		      const char *algid, const unsigned char *apu, size_t apu_len,
+-		      const unsigned char *apv, size_t apv_len,
+-		      size_t keydatalen, unsigned char *out)
+-{
+-	unsigned char hash[SHA256_DIGEST_LENGTH];
+-	unsigned char *buf;
+-	size_t algid_len = strlen(algid);
+-	size_t buf_len, off = 0;
+-	uint32_t bits = (uint32_t)(keydatalen * 8);
+-	EVP_MD_CTX *mdctx = NULL;
+-	unsigned char counter[4] = { 0, 0, 0, 1 };
+-	unsigned char supppub[4];
+-	unsigned int hlen = 0;
+-	int ret = 1;
+-
+-	if (keydatalen > SHA256_DIGEST_LENGTH)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	supppub[0] = (unsigned char)((bits >> 24) & 0xff);
+-	supppub[1] = (unsigned char)((bits >> 16) & 0xff);
+-	supppub[2] = (unsigned char)((bits >> 8) & 0xff);
+-	supppub[3] = (unsigned char)(bits & 0xff);
+-
+-	/* counter || Z || OtherInfo */
+-	buf_len = 4 + z_len + (4 + algid_len) + (4 + apu_len) + (4 + apv_len) + 4;
+-	buf = jwt_malloc(buf_len);
+-	if (buf == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	memcpy(buf + off, counter, 4); off += 4;
+-	memcpy(buf + off, z, z_len); off += z_len;
+-	concat_put_data(buf, &off, (const unsigned char *)algid, algid_len);
+-	concat_put_data(buf, &off, apu, apu_len);
+-	concat_put_data(buf, &off, apv, apv_len);
+-	memcpy(buf + off, supppub, 4); off += 4;
+-
+-	mdctx = EVP_MD_CTX_new();
+-	if (mdctx != NULL &&
+-	    EVP_DigestInit_ex(mdctx, EVP_sha256(), NULL) == 1 &&
+-	    EVP_DigestUpdate(mdctx, buf, off) == 1 &&
+-	    EVP_DigestFinal_ex(mdctx, hash, &hlen) == 1) {
+-		memcpy(out, hash, keydatalen);
+-		ret = 0;
+-	}
+-
+-	EVP_MD_CTX_free(mdctx);
+-	jwt_scrub_and_free(buf, buf_len);
+-
+-	return ret;
+-}
+-
+-/* Build an "epk" JWK object {kty,crv,x,y} from an EC public EVP_PKEY. */
+-static jwt_json_t *epk_to_json(EVP_PKEY *pkey, const char *crv)
+-{
+-	jwt_json_t *epk = NULL;
+-	char_auto *x_b64 = NULL, *y_b64 = NULL;
+-	unsigned char *xb = NULL, *yb = NULL;
+-	BIGNUM *x = NULL, *y = NULL;
+-	size_t fieldlen;
+-	int xlen, ylen;
+-
+-	/* Coordinate size in octets from the curve. */
+-	if (!strcmp(crv, "P-256"))
+-		fieldlen = 32;
+-	else if (!strcmp(crv, "P-384"))
+-		fieldlen = 48;
+-	else if (!strcmp(crv, "P-521"))
+-		fieldlen = 66;
+-	else
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_get_bn_param(pkey, OSSL_PKEY_PARAM_EC_PUB_X, &x) != 1 ||
+-	    EVP_PKEY_get_bn_param(pkey, OSSL_PKEY_PARAM_EC_PUB_Y, &y) != 1)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	xb = jwt_malloc(fieldlen);
+-	yb = jwt_malloc(fieldlen);
+-	if (xb == NULL || yb == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	/* Left-pad to the fixed field length (BN_bn2binpad). */
+-	if (BN_bn2binpad(x, xb, (int)fieldlen) < 0 ||
+-	    BN_bn2binpad(y, yb, (int)fieldlen) < 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	xlen = jwt_base64uri_encode(&x_b64, (char *)xb, (int)fieldlen);
+-	ylen = jwt_base64uri_encode(&y_b64, (char *)yb, (int)fieldlen);
+-	if (xlen <= 0 || ylen <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	epk = jwt_json_create();
+-	if (epk == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	jwt_json_obj_set(epk, "kty", jwt_json_create_str("EC"));
+-	jwt_json_obj_set(epk, "crv", jwt_json_create_str(crv));
+-	jwt_json_obj_set(epk, "x", jwt_json_create_str(x_b64));
+-	jwt_json_obj_set(epk, "y", jwt_json_create_str(y_b64));
+-
+-out:
+-	BN_free(x);
+-	BN_free(y);
+-	jwt_freemem(xb);
+-	jwt_freemem(yb);
+-
+-	return epk;
+-}
+-
+-/* Build a public-key EVP_PKEY from an "epk" JWK object. The crv must match
+- * the recipient's. */
+-static EVP_PKEY *epk_from_json(jwt_json_t *epk, const char *want_crv)
+-{
+-	jwt_json_t *jkty, *jcrv, *jx, *jy;
+-	const char *kty, *crv, *ossl_crv;
+-	unsigned char *xb = NULL, *yb = NULL, *point = NULL;
+-	int xlen = 0, ylen = 0;
+-	size_t fieldlen, ptlen;
+-	EVP_PKEY_CTX *pctx = NULL;
+-	OSSL_PARAM_BLD *bld = NULL;
+-	OSSL_PARAM *params = NULL;
+-	EVP_PKEY *pkey = NULL;
+-
+-	jkty = jwt_json_obj_get(epk, "kty");
+-	jcrv = jwt_json_obj_get(epk, "crv");
+-	jx = jwt_json_obj_get(epk, "x");
+-	jy = jwt_json_obj_get(epk, "y");
+-	if (!jkty || !jcrv || !jx || !jy || !jwt_json_is_string(jkty) ||
+-	    !jwt_json_is_string(jcrv) || !jwt_json_is_string(jx) ||
+-	    !jwt_json_is_string(jy))
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	kty = jwt_json_str_val(jkty);
+-	crv = jwt_json_str_val(jcrv);
+-	if (strcmp(kty, "EC") || strcmp(crv, want_crv))
+-		return NULL;
+-
+-	if (!strcmp(crv, "P-256"))
+-		{ fieldlen = 32; ossl_crv = "prime256v1"; }
+-	else if (!strcmp(crv, "P-384"))
+-		{ fieldlen = 48; ossl_crv = "secp384r1"; }
+-	else if (!strcmp(crv, "P-521"))
+-		{ fieldlen = 66; ossl_crv = "secp521r1"; }
+-	else
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	xb = jwt_base64uri_decode(jwt_json_str_val(jx), &xlen);
+-	yb = jwt_base64uri_decode(jwt_json_str_val(jy), &ylen);
+-	if (xb == NULL || yb == NULL || (size_t)xlen != fieldlen ||
+-	    (size_t)ylen != fieldlen)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	/* Uncompressed point: 0x04 || X || Y */
+-	ptlen = 1 + fieldlen * 2;
+-	point = jwt_malloc(ptlen);
+-	if (point == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	point[0] = 0x04;
+-	memcpy(point + 1, xb, fieldlen);
+-	memcpy(point + 1 + fieldlen, yb, fieldlen);
+-
+-	bld = OSSL_PARAM_BLD_new();
+-	if (bld == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	OSSL_PARAM_BLD_push_utf8_string(bld, OSSL_PKEY_PARAM_GROUP_NAME,
+-					ossl_crv, 0);
+-	OSSL_PARAM_BLD_push_octet_string(bld, OSSL_PKEY_PARAM_PUB_KEY,
+-					 point, ptlen);
+-	params = OSSL_PARAM_BLD_to_param(bld);
+-	if (params == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	pctx = EVP_PKEY_CTX_new_from_name(NULL, "EC", NULL);
+-	if (pctx == NULL || EVP_PKEY_fromdata_init(pctx) <= 0 ||
+-	    EVP_PKEY_fromdata(pctx, &pkey, EVP_PKEY_PUBLIC_KEY, params) <= 0)
+-		pkey = NULL; // LCOV_EXCL_LINE
+-
+-out:
+-	jwt_freemem(xb);
+-	jwt_freemem(yb);
+-	jwt_freemem(point);
+-	OSSL_PARAM_free(params);
+-	OSSL_PARAM_BLD_free(bld);
+-	EVP_PKEY_CTX_free(pctx);
+-
+-	return pkey;
+-}
+-
+-/* Is this an OKP X-curve (X25519/X448) usable for ECDH? */
+-static int crv_is_okp_x(const char *crv)
+-{
+-	return !strcmp(crv, "X25519") || !strcmp(crv, "X448");
+-}
+-
+-/* Build an "epk" JWK object {kty:"OKP",crv,x} from an OKP public EVP_PKEY.
+- * OKP public keys are a single raw octet string, base64url'd as "x". */
+-static jwt_json_t *okp_epk_to_json(EVP_PKEY *pkey, const char *crv)
+-{
+-	jwt_json_t *epk = NULL;
+-	char_auto *x_b64 = NULL;
+-	unsigned char *raw = NULL;
+-	size_t rawlen = 0;
+-
+-	if (EVP_PKEY_get_raw_public_key(pkey, NULL, &rawlen) != 1)
+-		return NULL; // LCOV_EXCL_LINE
+-	raw = jwt_malloc(rawlen);
+-	if (raw == NULL)
+-		return NULL; // LCOV_EXCL_LINE
+-	if (EVP_PKEY_get_raw_public_key(pkey, raw, &rawlen) != 1)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (jwt_base64uri_encode(&x_b64, (char *)raw, (int)rawlen) <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	epk = jwt_json_create();
+-	if (epk == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-	jwt_json_obj_set(epk, "kty", jwt_json_create_str("OKP"));
+-	jwt_json_obj_set(epk, "crv", jwt_json_create_str(crv));
+-	jwt_json_obj_set(epk, "x", jwt_json_create_str(x_b64));
+-
+-out:
+-	jwt_freemem(raw);
+-
+-	return epk;
+-}
+-
+-/* Build a public OKP EVP_PKEY from an "epk" JWK object. */
+-static EVP_PKEY *okp_epk_from_json(jwt_json_t *epk, const char *want_crv)
+-{
+-	jwt_json_t *jkty, *jcrv, *jx;
+-	const char *kty, *crv;
+-	unsigned char *xb = NULL;
+-	int xlen = 0;
+-	EVP_PKEY *pkey = NULL;
+-
+-	jkty = jwt_json_obj_get(epk, "kty");
+-	jcrv = jwt_json_obj_get(epk, "crv");
+-	jx = jwt_json_obj_get(epk, "x");
+-	if (!jkty || !jcrv || !jx || !jwt_json_is_string(jkty) ||
+-	    !jwt_json_is_string(jcrv) || !jwt_json_is_string(jx))
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	kty = jwt_json_str_val(jkty);
+-	crv = jwt_json_str_val(jcrv);
+-	if (strcmp(kty, "OKP") || strcmp(crv, want_crv))
+-		return NULL;
+-
+-	xb = jwt_base64uri_decode(jwt_json_str_val(jx), &xlen);
+-	if (xb == NULL || xlen <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	pkey = EVP_PKEY_new_raw_public_key_ex(NULL, want_crv, NULL, xb,
+-					      (size_t)xlen);
+-
+-out:
+-	jwt_freemem(xb);
+-
+-	return pkey;
+-}
+-
+-/* Raw ECDH shared secret Z between a private and a peer public EVP_PKEY. */
+-static int ecdh_z(EVP_PKEY *priv, EVP_PKEY *peer, unsigned char **z,
+-		  size_t *z_len)
+-{
+-	EVP_PKEY_CTX *dctx = EVP_PKEY_CTX_new(priv, NULL);
+-	unsigned char *buf = NULL;
+-	size_t len = 0;
+-	int ret = 1;
+-
+-	if (dctx == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_derive_init(dctx) <= 0 ||
+-	    EVP_PKEY_derive_set_peer(dctx, peer) <= 0 ||
+-	    EVP_PKEY_derive(dctx, NULL, &len) <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	buf = jwt_malloc(len);
+-	if (buf == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	if (EVP_PKEY_derive(dctx, buf, &len) <= 0)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	*z = buf;
+-	*z_len = len;
+-	buf = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_scrub_and_free(buf, len);
+-	EVP_PKEY_CTX_free(dctx);
+-
+-	return ret;
+-}
+-
+-/* @rfc{7518,4.6} ECDH-ES key agreement. On encrypt (for_encrypt=1) an
+- * ephemeral keypair is generated on the recipient's curve, the "epk" public
+- * half is written to @hdr, and the agreed key is derived. On decrypt the
+- * "epk" is read from @hdr. @apu/@apv (base64url) are read from @hdr if
+- * present. The derived key (CEK for ECDH-ES, KEK for ECDH-ES+A*KW) is
+- * returned in @dk. */
+-int openssl_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc,
+-			const jwk_item_t *key, int for_encrypt, jwt_json_t *hdr,
+-			unsigned char **dk, size_t *dk_len)
+-{
+-	EVP_PKEY *stat = (EVP_PKEY *)key->provider_data;
+-	EVP_PKEY *eph = NULL, *peer = NULL;
+-	EVP_PKEY_CTX *gctx = NULL;
+-	unsigned char *z = NULL, *apu = NULL, *apv = NULL, *out = NULL;
+-	int apu_len = 0, apv_len = 0;
+-	size_t z_len = 0, keydatalen = 0;
+-	const char *algid = NULL;
+-	const char *crv = key->curve;
+-	jwt_json_t *japu, *japv, *jepk;
+-	int ret = 1;
+-
+-	if (stat == NULL || crv[0] == '\0')
+-		return 1; // LCOV_EXCL_LINE
+-
+-	if (ecdh_keydatalen(alg, enc, &keydatalen, &algid))
+-		return 1; // LCOV_EXCL_LINE
+-
+-	out = jwt_malloc(keydatalen);
+-	if (out == NULL)
+-		goto out; // LCOV_EXCL_LINE
+-
+-	int is_okp = crv_is_okp_x(crv);
+-
+-	if (for_encrypt) {
+-		/* Ephemeral keypair on the recipient's curve. OKP curves
+-		 * (X25519/X448) keygen directly by name; EC needs the group
+-		 * set on the context. */
+-		if (is_okp) {
+-			gctx = EVP_PKEY_CTX_new_from_name(NULL, crv, NULL);
+-			if (gctx == NULL || EVP_PKEY_keygen_init(gctx) <= 0)
+-				goto out; // LCOV_EXCL_LINE
+-		} else {
+-			const char *ossl_crv = crv;
+-
+-			if (!strcmp(crv, "P-256")) ossl_crv = "prime256v1";
+-			else if (!strcmp(crv, "P-384")) ossl_crv = "secp384r1";
+-			else if (!strcmp(crv, "P-521")) ossl_crv = "secp521r1";
+-			else goto out;
+-
+-			gctx = EVP_PKEY_CTX_new_from_name(NULL, "EC", NULL);
+-			if (gctx == NULL || EVP_PKEY_keygen_init(gctx) <= 0)
+-				goto out; // LCOV_EXCL_LINE
+-			if (EVP_PKEY_CTX_set_group_name(gctx, ossl_crv) <= 0)
+-				goto out; // LCOV_EXCL_LINE
+-		}
+-		if (EVP_PKEY_keygen(gctx, &eph) <= 0)
+-			goto out; // LCOV_EXCL_LINE
+-
+-		/* Z = ECDH(eph_priv, recipient_pub). */
+-		if (ecdh_z(eph, stat, &z, &z_len))
+-			goto out; // LCOV_EXCL_LINE
+-
+-		/* Emit the epk public half in the header. */
+-		jepk = is_okp ? okp_epk_to_json(eph, crv)
+-			      : epk_to_json(eph, crv);
+-		if (jepk == NULL)
+-			goto out; // LCOV_EXCL_LINE
+-		jwt_json_obj_set(hdr, "epk", jepk);
+-	} else {
+-		jepk = jwt_json_obj_get(hdr, "epk");
+-		if (jepk == NULL)
+-			goto out;
+-		peer = is_okp ? okp_epk_from_json(jepk, crv)
+-			      : epk_from_json(jepk, crv);
+-		if (peer == NULL)
+-			goto out;
+-		/* Z = ECDH(recipient_priv, eph_pub). */
+-		if (ecdh_z(stat, peer, &z, &z_len))
+-			goto out; // LCOV_EXCL_LINE
+-	}
+-
+-	/* apu/apv (optional PartyU/PartyV info) — fed to the Concat KDF as-is.
+-	 * (the builder emits them via jwe_builder_set_partyinfo). */
+-	japu = jwt_json_obj_get(hdr, "apu");
+-	if (japu && jwt_json_is_string(japu))
+-		apu = jwt_base64uri_decode(jwt_json_str_val(japu), &apu_len);
+-	japv = jwt_json_obj_get(hdr, "apv");
+-	if (japv && jwt_json_is_string(japv))
+-		apv = jwt_base64uri_decode(jwt_json_str_val(japv), &apv_len);
+-
+-	if (concat_kdf(z, z_len, algid, apu, apu_len < 0 ? 0 : (size_t)apu_len,
+-		       apv, apv_len < 0 ? 0 : (size_t)apv_len, keydatalen, out))
+-		goto out; // LCOV_EXCL_LINE
+-
+-	*dk = out;
+-	*dk_len = keydatalen;
+-	out = NULL;
+-	ret = 0;
+-
+-out:
+-	jwt_scrub_and_free(z, z_len);
+-	jwt_freemem(apu);
+-	jwt_freemem(apv);
+-	jwt_scrub_and_free(out, keydatalen);
+-	EVP_PKEY_free(eph);
+-	EVP_PKEY_free(peer);
+-	EVP_PKEY_CTX_free(gctx);
+-
+-	return ret;
+-}
+--- a/libjwt/openssl/jwk-export.c
++++ b/libjwt/openssl/jwk-export.c
+@@ -52,83 +52,12 @@
+ 	return 0;
+ }
+ 
+-/* Set the alg and crv for an EC key based on its size and group. Leaves both
+- * empty on an unknown curve. */
+-static void ec_alg_type(EVP_PKEY *pkey, char crv[32], char alg[32])
+-{
+-	char named_crv[32];
+-	const char *a = NULL, *c = NULL;
+-	size_t bits = 0;
+-
+-	crv[0] = alg[0] = '\0';
+-
+-	EVP_PKEY_get_size_t_param(pkey, OSSL_PKEY_PARAM_BITS, &bits);
+-	EVP_PKEY_get_group_name(pkey, named_crv, sizeof(named_crv), NULL);
+-
+-	switch (bits) {
+-	case 256:
+-		if (!strcmp(named_crv, "secp256k1")) {
+-			a = "ES256K";
+-			c = "secp256k1";
+-		} else {
+-			a = "ES256";
+-			c = "P-256";
+-		}
+-		break;
+-	case 384:
+-		a = "ES384";
+-		c = "P-384";
+-		break;
+-	case 521:
+-		a = "ES512";
+-		c = "P-521";
+-		break;
+-	}
+-
+-	if (a == NULL || c == NULL)
+-		return; // LCOV_EXCL_LINE
+-
+-	strcpy(crv, c);
+-	strcpy(alg, a);
+-}
+-
+-/* Retrieve and b64url-encode a single OSSL BIGNUM param and add it to the JWK
+- * as a string. */
+-static void get_one_bn(EVP_PKEY *pkey, const char *ossl_param,
+-		       jwt_json_t *jwk, const char *name)
+-{
+-	BIGNUM *bn = NULL;
+-	unsigned char *bin;
+-	char *b64;
+-	int len;
+-
+-	if (!EVP_PKEY_get_bn_param(pkey, ossl_param, &bn) || bn == NULL)
+-		return; // LCOV_EXCL_LINE
+-
+-	len = BN_num_bytes(bn);
+-	bin = OPENSSL_malloc(len);
+-	if (bin == NULL) {
+-		// LCOV_EXCL_START
+-		BN_free(bn);
+-		return;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	BN_bn2bin(bn, bin);
+-	BN_free(bn);
+-
+-	jwt_base64uri_encode(&b64, (char *)bin, len);
+-	OPENSSL_free(bin);
+-	jwt_json_obj_set(jwk, name, jwt_json_create_str(b64));
+-	jwt_freemem(b64);
+-}
+-
+ /* Retrieve and b64url-encode a single OSSL octet param and add it to the JWK
+  * as a string. */
+ static void get_one_octet(EVP_PKEY *pkey, const char *ossl_param,
+ 			  jwt_json_t *jwk, const char *name)
+ {
+-	unsigned char buf[256];
++	unsigned char buf[2592];
+ 	size_t len = 0;
+ 	char *b64;
+ 
+@@ -140,51 +69,6 @@
+ 	OPENSSL_cleanse(buf, len);
+ 	jwt_json_obj_set(jwk, name, jwt_json_create_str(b64));
+ 	jwt_freemem(b64);
+-}
+-
+-/* For EC keys (ES256, ES384, ES512, ES256K) */
+-static void process_ec_key(EVP_PKEY *pkey, int priv, jwt_json_t *jwk)
+-{
+-	char alg[32], crv[32];
+-
+-	ec_alg_type(pkey, crv, alg);
+-
+-	if (alg[0])
+-		jwt_json_obj_set(jwk, "alg", jwt_json_create_str(alg));
+-	if (crv[0])
+-		jwt_json_obj_set(jwk, "crv", jwt_json_create_str(crv));
+-
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_EC_PUB_X, jwk, "x");
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_EC_PUB_Y, jwk, "y");
+-	if (priv)
+-		get_one_bn(pkey, OSSL_PKEY_PARAM_PRIV_KEY, jwk, "d");
+-}
+-
+-/* For EdDSA keys (Ed25519, Ed448) */
+-static void process_eddsa_key(EVP_PKEY *pkey, int priv, jwt_json_t *jwk)
+-{
+-	if (priv)
+-		get_one_octet(pkey, OSSL_PKEY_PARAM_PRIV_KEY, jwk, "d");
+-	else
+-		get_one_octet(pkey, OSSL_PKEY_PARAM_PUB_KEY, jwk, "x");
+-}
+-
+-/* For RSA keys (RS256, RS384, RS512). Also works for RSA-PSS
+- * (PS256, PS384, PS512) */
+-static void process_rsa_key(EVP_PKEY *pkey, int priv, jwt_json_t *jwk)
+-{
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_RSA_N, jwk, "n");
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_RSA_E, jwk, "e");
+-
+-	if (!priv)
+-		return;
+-
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_RSA_D, jwk, "d");
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_RSA_FACTOR1, jwk, "p");
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_RSA_FACTOR2, jwk, "q");
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_RSA_EXPONENT1, jwk, "dp");
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_RSA_EXPONENT2, jwk, "dq");
+-	get_one_bn(pkey, OSSL_PKEY_PARAM_RSA_COEFFICIENT1, jwk, "qi");
+ }
+ 
+ /* For HMAC keys (treat the raw bytes as an "oct" key). The alg is guessed
+@@ -242,6 +126,40 @@
+ 	return pkey;
+ }
+ 
++/* ML-DSA (RFC 9964): "pub" is the raw public key and "priv" the 32-byte seed.
++ * Returns 1 for an ML-DSA key. A private key without its seed has no private
++ * JWK form, so *priv is cleared. With a jwk, the members are written to it. */
++static int process_mldsa_key(EVP_PKEY *pkey, int *priv, jwt_json_t *jwk)
++{
++#if OPENSSL_VERSION_NUMBER >= 0x30500000L
++	static const char *names[] = { "ML-DSA-44", "ML-DSA-65", "ML-DSA-87" };
++	unsigned char seed[32];
++	size_t i, len = 0;
++
++	for (i = 0; i < sizeof(names) / sizeof(names[0]); i++) {
++		if (EVP_PKEY_is_a(pkey, names[i]) != 1)
++			continue;
++		if (*priv && (EVP_PKEY_get_octet_string_param(pkey,
++			      OSSL_PKEY_PARAM_ML_DSA_SEED, seed, sizeof(seed),
++			      &len) != 1 || len != sizeof(seed)))
++			*priv = 0;
++		OPENSSL_cleanse(seed, sizeof(seed));
++		if (jwk == NULL)
++			return 1;
++		jwt_json_obj_set(jwk, "kty", jwt_json_create_str("AKP"));
++		jwt_json_obj_set(jwk, "alg", jwt_json_create_str(names[i]));
++		get_one_octet(pkey, OSSL_PKEY_PARAM_PUB_KEY, jwk, "pub");
++		if (*priv)
++			get_one_octet(pkey, OSSL_PKEY_PARAM_ML_DSA_SEED, jwk,
++				      "priv");
++		return 1;
++	}
++#else
++	(void)pkey; (void)priv; (void)jwk;
++#endif
++	return 0;
++}
++
+ /* Convert a single native key (in memory) to a JWK JSON object and append it
+  * to the out_array. Returns 0 if a key (or HMAC fallback) was produced, or -1
+  * if the input could not be parsed as any key. */
+@@ -273,6 +191,10 @@
+ 		// LCOV_EXCL_STOP
+ 	}
+ 
++	/* An ML-DSA key without its seed is exported as a public key */
++	if (pkey != NULL)
++		process_mldsa_key(pkey, &priv, NULL);
++
+ 	if (pkey != NULL && !priv) {
+ 		jwt_json_obj_set(jwk, "use", jwt_json_create_str("sig"));
+ 	} else {
+@@ -291,38 +213,13 @@
+ 		return 0;
+ 	}
+ 
++	if (process_mldsa_key(pkey, &priv, jwk)) {
++		EVP_PKEY_free(pkey);
++		jwt_json_arr_append(out_array, jwk);
++		return 0;
++	}
++
+ 	switch (EVP_PKEY_get_base_id(pkey)) {
+-	case EVP_PKEY_RSA:
+-		jwt_json_obj_set(jwk, "kty", jwt_json_create_str("RSA"));
+-		process_rsa_key(pkey, priv, jwk);
+-		break;
+-
+-	case EVP_PKEY_EC:
+-		jwt_json_obj_set(jwk, "kty", jwt_json_create_str("EC"));
+-		process_ec_key(pkey, priv, jwk);
+-		break;
+-
+-	case EVP_PKEY_ED25519:
+-		jwt_json_obj_set(jwk, "kty", jwt_json_create_str("OKP"));
+-		jwt_json_obj_set(jwk, "crv", jwt_json_create_str("Ed25519"));
+-		jwt_json_obj_set(jwk, "alg", jwt_json_create_str("EdDSA"));
+-		process_eddsa_key(pkey, priv, jwk);
+-		break;
+-
+-	case EVP_PKEY_ED448:
+-		jwt_json_obj_set(jwk, "kty", jwt_json_create_str("OKP"));
+-		jwt_json_obj_set(jwk, "crv", jwt_json_create_str("Ed448"));
+-		jwt_json_obj_set(jwk, "alg", jwt_json_create_str("EdDSA"));
+-		process_eddsa_key(pkey, priv, jwk);
+-		break;
+-
+-	case EVP_PKEY_RSA_PSS:
+-		/* An RSA-PSS key is only valid for the PS* algorithms. There is
+-		 * no in-key way to pick the hash, so default to PS256. */
+-		jwt_json_obj_set(jwk, "kty", jwt_json_create_str("RSA"));
+-		jwt_json_obj_set(jwk, "alg", jwt_json_create_str("PS256"));
+-		process_rsa_key(pkey, priv, jwk);
+-		break;
+ 
+ 	// LCOV_EXCL_START
+ 	default:
+--- a/libjwt/openssl/jwk-parse.c
++++ b/libjwt/openssl/jwk-parse.c
+@@ -24,533 +24,6 @@
+ 
+ #include "openssl/jwt-openssl.h"
+ 
+-/* Sets a param for the public EC key */
+-static void *set_ec_pub_key(OSSL_PARAM_BLD *build, jwt_json_t *jx, jwt_json_t *jy,
+-			   const char *curve_name)
+-{
+-	EC_GROUP *group = NULL;
+-	EC_POINT *point = NULL;
+-	unsigned char *bin_x = NULL, *bin_y = NULL;
+-	int len_x, len_y;
+-	const char *str_x, *str_y;
+-	BIGNUM *x = NULL, *y = NULL;
+-	int nid;
+-	size_t pub_key_len = 0;
+-	unsigned char *pub_key = NULL;
+-
+-	/* First, base64url decode */
+-	str_x = jwt_json_str_val(jx);
+-	str_y = jwt_json_str_val(jy);
+-
+-	bin_x = jwt_base64uri_decode(str_x, &len_x);
+-	bin_y = jwt_base64uri_decode(str_y, &len_y);
+-	if (bin_x == NULL || bin_y == NULL)
+-		goto ec_pub_key_cleanup;
+-
+-	/* Convert to BN */
+-	x = BN_bin2bn(bin_x, len_x, NULL);
+-	y = BN_bin2bn(bin_y, len_y, NULL);
+-
+-	if (x == NULL || y == NULL)
+-		goto ec_pub_key_cleanup; // LCOV_EXCL_LINE
+-
+-	/* Create the EC group and point */
+-	nid = OBJ_sn2nid(curve_name);
+-	group = EC_GROUP_new_by_curve_name(nid);
+-	if (group == NULL)
+-		goto ec_pub_key_cleanup;
+-
+-	point = EC_POINT_new(group);
+-	if (point == NULL)
+-		goto ec_pub_key_cleanup; // LCOV_EXCL_LINE
+-
+-	if (!EC_POINT_set_affine_coordinates(group, point, x, y, NULL))
+-		goto ec_pub_key_cleanup;
+-
+-	pub_key_len = EC_POINT_point2buf(group, point,
+-					 POINT_CONVERSION_UNCOMPRESSED,
+-					 &pub_key, NULL);
+-	if (pub_key_len == 0)
+-		goto ec_pub_key_cleanup; // LCOV_EXCL_LINE
+-
+-	OSSL_PARAM_BLD_push_octet_string(build, OSSL_PKEY_PARAM_PUB_KEY,
+-					 pub_key, pub_key_len);
+-
+-ec_pub_key_cleanup:
+-	EC_POINT_free(point);
+-	EC_GROUP_free(group);
+-	BN_free(x);
+-	BN_free(y);
+-	jwt_freemem(bin_x);
+-	jwt_freemem(bin_y);
+-
+-	/* Return this to be freed. */
+-	return pub_key;
+-}
+-
+-/* b64url-decodes a single OSSL BIGNUM and sets the OSSL param. */
+-static BIGNUM *set_one_bn(OSSL_PARAM_BLD *build, const char *ossl_name,
+-		       jwt_json_t *val)
+-{
+-	unsigned char *bin;
+-	const char *str;
+-	int len = 0;
+-	BIGNUM *bn;
+-
+-	/* decode it */
+-	str = jwt_json_str_val(val);
+-	if (str == NULL)
+-		return NULL;
+-	bin = jwt_base64uri_decode(str, &len);
+-
+-	if (bin == NULL || len <= 0)
+-		return NULL;
+-
+-	bn = BN_bin2bn(bin, len, NULL);
+-	jwt_freemem(bin);
+-
+-	if (bn == NULL)
+-		return NULL; // LCOV_EXCL_LINE
+-
+-	OSSL_PARAM_BLD_push_BN(build, ossl_name, bn);
+-
+-	return bn;
+-}
+-
+-/* Sets a single OSSL string param. */
+-static void set_one_string(OSSL_PARAM_BLD *build, const char *ossl_name,
+-			   const char *str)
+-{
+-	OSSL_PARAM_BLD_push_utf8_string(build, ossl_name, str, strlen(str));
+-}
+-
+-/* b64url-decodes a single octet and creates an OSSL param. */
+-static unsigned char *set_one_octet(OSSL_PARAM_BLD *build,
+-				    const char *ossl_name, jwt_json_t *val)
+-{
+-	unsigned char *bin;
+-	const char *str;
+-	int len = 0;
+-
+-	/* decode it */
+-	str = jwt_json_str_val(val);
+-	if (str == NULL)
+-		return NULL;
+-
+-	bin = jwt_base64uri_decode(str, &len);
+-	if (bin == NULL || len <= 0)
+-		return NULL;
+-
+-	OSSL_PARAM_BLD_push_octet_string(build, ossl_name, bin, len);
+-
+-	return bin;
+-}
+-
+-static int pctx_to_pem(EVP_PKEY_CTX *pctx, OSSL_PARAM *params,
+-		       jwk_item_t *item, int priv)
+-{
+-	BIO *bio = NULL;
+-	EVP_PKEY *pkey = NULL;
+-	char *src = NULL, *dest = NULL;
+-	long len;
+-	int ret = -1;
+-
+-	ret = EVP_PKEY_fromdata(pctx, &pkey, EVP_PKEY_KEYPAIR, params);
+-
+-	if (ret <= 0 || pkey == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Unable to create PEM from pkey");
+-		goto cleanup_pem;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	item->provider = JWT_CRYPTO_OPS_OPENSSL;
+-	item->provider_data = pkey;
+-
+-	EVP_PKEY_get_size_t_param(pkey, OSSL_PKEY_PARAM_BITS,
+-				  &item->bits);
+-
+-	/* From here after, we don't fail. PEM is optional. */
+-	ret = 0;
+-
+-	bio = BIO_new(BIO_s_mem());
+-	if (bio == NULL)
+-		goto cleanup_pem; // LCOV_EXCL_LINE
+-
+-	if (priv)
+-		ret = PEM_write_bio_PrivateKey(bio, pkey, NULL, NULL, 0,
+-					       NULL, NULL);
+-	else
+-		ret = PEM_write_bio_PUBKEY(bio, pkey);
+-
+-	if (!ret) {
+-		// LCOV_EXCL_START
+-		ret = 0;
+-		goto cleanup_pem;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	len = BIO_get_mem_data(bio, &src);
+-	dest = OPENSSL_malloc(len + 1);
+-	if (dest == NULL)
+-		goto cleanup_pem; // LCOV_EXCL_LINE
+-
+-	memcpy(dest, src, len);
+-	dest[len] = '\0';
+-	item->pem = dest;
+-	ret = 0;
+-
+-cleanup_pem:
+-	BIO_free(bio);
+-
+-	return ret;
+-}
+-
+-/* For EdDSA keys */
+-JWT_NO_EXPORT
+-int openssl_process_eddsa(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	unsigned char *pub_bin = NULL, *priv_bin = NULL;
+-	OSSL_PARAM *params = NULL;
+-	OSSL_PARAM_BLD *build = NULL;
+-	EVP_PKEY_CTX *pctx = NULL;
+-	jwt_json_t *x, *d, *crv;
+-	const char *crv_str;
+-	int priv = 0;
+-	int ret = -1;
+-
+-	/* EdDSA only need one or the other. */
+-	x = jwt_json_obj_get(jwk, "x");
+-	d = jwt_json_obj_get(jwk, "d");
+-	crv = jwt_json_obj_get(jwk, "crv");
+-
+-	if (x == NULL && d == NULL) {
+-		jwt_write_error(item,
+-			"Need an 'x' or 'd' component and found neither");
+-		goto cleanup_eddsa;
+-	}
+-	if (crv == NULL || !jwt_json_is_string(crv)) {
+-		jwt_write_error(item,
+-                        "No curve component found for EdDSA key");
+-		goto cleanup_eddsa;
+-	}
+-
+-	if (d != NULL)
+-		item->is_private_key = priv = 1;
+-
+-	crv_str = jwt_json_str_val(crv);
+-	if (!strcmp(crv_str, "Ed25519"))
+-		pctx = EVP_PKEY_CTX_new_from_name(NULL, "ED25519", NULL);
+-	else if (!strcmp(crv_str, "Ed448"))
+-		pctx = EVP_PKEY_CTX_new_from_name(NULL, "ED448", NULL);
+-	else if (!strcmp(crv_str, "X25519"))
+-		pctx = EVP_PKEY_CTX_new_from_name(NULL, "X25519", NULL);
+-	else if (!strcmp(crv_str, "X448"))
+-		pctx = EVP_PKEY_CTX_new_from_name(NULL, "X448", NULL);
+-	else {
+-		jwt_write_error(item,
+-                        "Unknown curve [%s] (note, curves are case sensitive)",
+-			crv_str);
+-		goto cleanup_eddsa;
+-	}
+-
+-	strncpy(item->curve, crv_str, sizeof(item->curve) - 1);
+-	item->curve[sizeof(item->curve) - 1] = '\0';
+-
+-	if (pctx == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error creating pkey context");
+-		goto cleanup_eddsa;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	if (EVP_PKEY_fromdata_init(pctx) <= 0) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error starting pkey init from data");
+-		goto cleanup_eddsa;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	build = OSSL_PARAM_BLD_new();
+-	if (build == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error allocating params build");
+-		goto cleanup_eddsa;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	if (!priv) {
+-		pub_bin = set_one_octet(build, OSSL_PKEY_PARAM_PUB_KEY, x);
+-		if (pub_bin == NULL) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error parsing pub key");
+-			goto cleanup_eddsa;
+-			// LCOV_EXCL_STOP
+-		}
+-	} else {
+-		priv_bin = set_one_octet(build, OSSL_PKEY_PARAM_PRIV_KEY, d);
+-		if (priv_bin == NULL) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error parsing private key");
+-			goto cleanup_eddsa;
+-			// LCOV_EXCL_STOP
+-		}
+-	}
+-
+-	params = OSSL_PARAM_BLD_to_param(build);
+-	if (params == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error creating build params");
+-		goto cleanup_eddsa;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	/* Create PEM from params */
+-	ret = pctx_to_pem(pctx, params, item, priv);
+-
+-cleanup_eddsa:
+-	OSSL_PARAM_free(params);
+-	OSSL_PARAM_BLD_free(build);
+-	EVP_PKEY_CTX_free(pctx);
+-	jwt_freemem(pub_bin);
+-	jwt_freemem(priv_bin);
+-
+-	return ret;
+-}
+-
+-/* For RSA keys (RS256, RS384, RS512). Also works for RSA-PSS
+- * (PS256, PS384, PS512) */
+-JWT_NO_EXPORT
+-int openssl_process_rsa(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	OSSL_PARAM_BLD *build = NULL;
+-	jwt_json_t *n, *e, *d, *p, *q, *dp, *dq, *qi, *alg;
+-	BIGNUM *bn_n = NULL, *bn_e = NULL, *bn_d = NULL, *bn_p = NULL,
+-		*bn_q = NULL, *bn_dp = NULL, *bn_dq = NULL, *bn_qi = NULL;
+-	int is_rsa_pss = 0, priv = 0, ret = -1;
+-	OSSL_PARAM *params = NULL;
+-	EVP_PKEY_CTX *pctx = NULL;
+-	const char *alg_str = NULL;
+-
+-	alg = jwt_json_obj_get(jwk, "alg");
+-	n = jwt_json_obj_get(jwk, "n");
+-	e = jwt_json_obj_get(jwk, "e");
+-	d = jwt_json_obj_get(jwk, "d");
+-	p = jwt_json_obj_get(jwk, "p");
+-	q = jwt_json_obj_get(jwk, "q");
+-	dp = jwt_json_obj_get(jwk, "dp");
+-	dq = jwt_json_obj_get(jwk, "dq");
+-	qi = jwt_json_obj_get(jwk, "qi");
+-
+-	if (n == NULL || e == NULL) {
+-		jwt_write_error(item,
+-			"Missing required RSA component: n or e");
+-		goto cleanup_rsa;
+-	}
+-
+-	/* Check alg to see if we can sniff RSA vs RSA-PSS */
+-	if (alg && jwt_json_is_string(alg)) {
+-		alg_str = jwt_json_str_val(alg);
+-
+-		if (alg_str && alg_str[0] == 'P')
+-			is_rsa_pss = 1;
+-	}
+-
+-	/* Priv vs PUB */
+-	if (d && p && q && dp && dq && qi) {
+-		item->is_private_key = priv = 1;
+-	} else if (!d && !p && !q && !dp && !dq && !qi) {
+-		priv = 0;
+-	} else {
+-		jwt_write_error(item,
+-			"Some priv key components exist, but some are missing");
+-		goto cleanup_rsa;
+-	}
+-
+-	pctx = EVP_PKEY_CTX_new_from_name(NULL, is_rsa_pss ? "RSA-PSS" : "RSA",
+-					  NULL);
+-	if (pctx == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error creating pkey context");
+-		goto cleanup_rsa;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	if (EVP_PKEY_fromdata_init(pctx) <= 0) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error preparing context for data");
+-		goto cleanup_rsa;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	/* Set params */
+-	build = OSSL_PARAM_BLD_new();
+-	if (build == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error creating param build");
+-		goto cleanup_rsa;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	bn_n = set_one_bn(build, OSSL_PKEY_PARAM_RSA_N, n);
+-	bn_e = set_one_bn(build, OSSL_PKEY_PARAM_RSA_E, e);
+-	if (!bn_n || !bn_e) {
+-		jwt_write_error(item, "Error decoding pub components");
+-		goto cleanup_rsa;
+-	}
+-
+-	if (priv) {
+-		bn_d = set_one_bn(build, OSSL_PKEY_PARAM_RSA_D, d);
+-		bn_p = set_one_bn(build, OSSL_PKEY_PARAM_RSA_FACTOR1, p);
+-		bn_q = set_one_bn(build, OSSL_PKEY_PARAM_RSA_FACTOR2, q);
+-		bn_dp = set_one_bn(build, OSSL_PKEY_PARAM_RSA_EXPONENT1, dp);
+-		bn_dq = set_one_bn(build, OSSL_PKEY_PARAM_RSA_EXPONENT2, dq);
+-		bn_qi = set_one_bn(build, OSSL_PKEY_PARAM_RSA_COEFFICIENT1, qi);
+-		if (!bn_d || !bn_p || !bn_q || !bn_dp || !bn_dq || !bn_qi) {
+-			jwt_write_error(item, "Error decoding priv components");
+-			goto cleanup_rsa;
+-		}
+-	}
+-
+-	params = OSSL_PARAM_BLD_to_param(build);
+-	if (params == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error building params");
+-		goto cleanup_rsa;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	/* Create PEM from params */
+-	ret = pctx_to_pem(pctx, params, item, priv);
+-
+-cleanup_rsa:
+-	OSSL_PARAM_free(params);
+-	OSSL_PARAM_BLD_free(build);
+-	EVP_PKEY_CTX_free(pctx);
+-
+-	BN_free(bn_n);
+-	BN_free(bn_e);
+-	BN_free(bn_d);
+-	BN_free(bn_p);
+-	BN_free(bn_q);
+-	BN_free(bn_dp);
+-	BN_free(bn_dq);
+-	BN_free(bn_qi);
+-
+-	return ret;
+-}
+-
+-static const char *ec_crv_to_ossl_name(const char *crv)
+-{
+-	const char *ret = crv;
+-
+-	if (!strcmp(crv, "P-256"))
+-		ret = "prime256v1";
+-	else if (!strcmp(crv, "P-384"))
+-		ret = "secp384r1";
+-	else if (!strcmp(crv, "P-521"))
+-		ret = "secp521r1";
+-
+-	return ret;
+-}
+-
+-/* For EC Keys (ES256, ES384, ES512) */
+-JWT_NO_EXPORT
+-int openssl_process_ec(jwt_json_t *jwk, jwk_item_t *item)
+-{
+-	OSSL_PARAM *params = NULL;
+-	OSSL_PARAM_BLD *build = NULL;
+-	jwt_json_t *crv, *x, *y, *d;
+-	EVP_PKEY_CTX *pctx = NULL;
+-	const char *crv_str;
+-	const char *ossl_crv;
+-	BIGNUM *bn = NULL;
+-	int priv = 0, ret = -1;
+-	void *pub_key = NULL;
+-
+-	crv = jwt_json_obj_get(jwk, "crv");
+-	x = jwt_json_obj_get(jwk, "x");
+-	y = jwt_json_obj_get(jwk, "y");
+-	d = jwt_json_obj_get(jwk, "d");
+-
+-	/* Check the minimal for pub key */
+-	if (crv == NULL || x == NULL || y == NULL ||
+-	    !jwt_json_is_string(crv) || !jwt_json_is_string(x) || !jwt_json_is_string(y)) {
+-		jwt_write_error(item, "Missing or invalid type for one of crv, x, or y for pub key");
+-		goto cleanup_ec;
+-	}
+-
+-	crv_str = jwt_json_str_val(crv);
+-	strncpy(item->curve, crv_str, sizeof(item->curve) - 1);
+-	item->curve[sizeof(item->curve) - 1] = '\0';
+-
+-	/* Only private keys contain this field */
+-	if (d != NULL)
+-		item->is_private_key = priv = 1;
+-
+-	pctx = EVP_PKEY_CTX_new_from_name(NULL, "EC", NULL);
+-	if (pctx == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error creating pkey context");
+-		goto cleanup_ec;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	if (EVP_PKEY_fromdata_init(pctx) <= 0) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error preparing context for data");
+-		goto cleanup_ec;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	/* Set params */
+-	build = OSSL_PARAM_BLD_new();
+-	if (build == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error allocating param build");
+-		goto cleanup_ec;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	ossl_crv = ec_crv_to_ossl_name(crv_str);
+-	set_one_string(build, OSSL_PKEY_PARAM_GROUP_NAME, ossl_crv);
+-	pub_key = set_ec_pub_key(build, x, y, ossl_crv);
+-	if (pub_key == NULL) {
+-		jwt_write_error(item, "Error generating pub key from components");
+-		goto cleanup_ec;
+-	}
+-
+-	if (priv) {
+-		bn = set_one_bn(build, OSSL_PKEY_PARAM_PRIV_KEY, d);
+-		if (bn == NULL) {
+-			// LCOV_EXCL_START
+-			jwt_write_error(item, "Error parsing component d");
+-			goto cleanup_ec;
+-			// LCOV_EXCL_STOP
+-		}
+-	}
+-
+-	params = OSSL_PARAM_BLD_to_param(build);
+-	if (params == NULL) {
+-		// LCOV_EXCL_START
+-		jwt_write_error(item, "Error build params");
+-		goto cleanup_ec;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	/* Create PEM from params */
+-	ret = pctx_to_pem(pctx, params, item, priv);
+-
+-cleanup_ec:
+-	OSSL_PARAM_free(params);
+-	OSSL_PARAM_BLD_free(build);
+-	OPENSSL_free(pub_key);
+-	EVP_PKEY_CTX_free(pctx);
+-	BN_free(bn);
+-
+-	return ret;
+-}
+-
+ JWT_NO_EXPORT
+ void openssl_process_item_free(jwk_item_t *item)
+ {
+--- a/libjwt/openssl/jwt-openssl.h
++++ b/libjwt/openssl/jwt-openssl.h
+@@ -9,9 +9,6 @@
+ #ifndef JWT_OPENSSL_H
+ #define JWT_OPENSSL_H
+ 
+-int openssl_process_eddsa(jwt_json_t *jwk, jwk_item_t *item);
+-int openssl_process_rsa(jwt_json_t *jwk, jwk_item_t *item);
+-int openssl_process_ec(jwt_json_t *jwk, jwk_item_t *item);
+ void openssl_process_item_free(jwk_item_t *item);
+ JWT_NO_EXPORT
+ int openssl_key2jwk(const char *key, size_t len, unsigned int flags,
+@@ -55,33 +52,5 @@
+ JWT_NO_EXPORT
+ int openssl_unwrap_aes_kw(const jwk_item_t *key, const unsigned char *in,
+ 	size_t in_len, unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int openssl_wrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int openssl_unwrap_aes_kw_raw(const unsigned char *kek, size_t kek_len,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int openssl_encrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int openssl_encrypt_cek_rsa_pem(jwe_key_alg_t alg, const char *pem,
+-	const unsigned char *cek, size_t cek_len,
+-	unsigned char **out, size_t *out_len);
+-JWT_NO_EXPORT
+-int openssl_decrypt_cek_rsa(jwe_key_alg_t alg, const jwk_item_t *key,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int openssl_decrypt_cek_rsa_pem(jwe_key_alg_t alg, const char *pem,
+-	const unsigned char *in, size_t in_len,
+-	unsigned char **cek, size_t *cek_len);
+-JWT_NO_EXPORT
+-int openssl_ecdh_derive(jwe_key_alg_t alg, jwe_enc_t enc,
+-	const jwk_item_t *key, int for_encrypt, jwt_json_t *hdr,
+-	unsigned char **dk, size_t *dk_len);
+ 
+ #endif /* JWT_OPENSSL_H */
+--- a/libjwt/openssl/sign-verify.c
++++ b/libjwt/openssl/sign-verify.c
+@@ -10,6 +10,8 @@
+ #include <string.h>
+ 
+ #include <openssl/bio.h>
++#include <openssl/core_names.h>
++#include <openssl/params.h>
+ #include <openssl/evp.h>
+ #include <openssl/hmac.h>
+ #include <openssl/buffer.h>
+@@ -72,350 +74,197 @@
+ 	return 0;
+ }
+ 
+-static int jwt_ec_d2i(jwt_t *jwt, char **out, unsigned int *len,
+-		      unsigned char *sig, unsigned int slen)
+-{
+-	unsigned int bn_len, r_len, s_len, buf_len;
+-	ECDSA_SIG *ec_sig = NULL;
+-	const BIGNUM *ec_sig_r;
+-	const BIGNUM *ec_sig_s;
+-	unsigned char *buf;
+-
+-	/* Get the sig from the DER encoded version. */
+-	ec_sig = d2i_ECDSA_SIG(NULL, (const unsigned char **)&sig, slen);
+-	if (ec_sig == NULL)
+-		return 1; // LCOV_EXCL_LINE
+-
+-	ECDSA_SIG_get0(ec_sig, &ec_sig_r, &ec_sig_s);
+-	r_len = BN_num_bytes(ec_sig_r);
+-	s_len = BN_num_bytes(ec_sig_s);
+-	bn_len = (jwt->key->bits + 7) / 8;
+-	if ((r_len > bn_len) || (s_len > bn_len)) {
+-		// LCOV_EXCL_START
+-		ECDSA_SIG_free(ec_sig);
+-		return 1;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	buf_len = 2 * bn_len;
+-	buf = jwt_malloc(buf_len);
+-	if (buf == NULL) {
+-		// LCOV_EXCL_START
+-		ECDSA_SIG_free(ec_sig);
+-		return 1;
+-		// LCOV_EXCL_STOP
+-	}
+-
+-	/* Pad the bignums with leading zeroes. Ends up looking sort
+-	 * of like this "0000rrrrrrrSSSSS". */
+-	memset(buf, 0, buf_len);
+-	BN_bn2bin(ec_sig_r, buf + (bn_len - r_len));
+-	BN_bn2bin(ec_sig_s, buf + (buf_len - s_len));
+-
+-	ECDSA_SIG_free(ec_sig);
+-
+-	*out = (char *)buf;
+-	*len = buf_len;
++#define SIGN_ERROR(_msg) { jwt_write_error(jwt, "JWT[OpenSSL]: " _msg); goto jwt_sign_sha_pem_done; }
++
++#define VERIFY_ERROR(_msg) { jwt_write_error(jwt, "JWT[OpenSSL]: " _msg); goto jwt_verify_sha_pem_done; }
++
++/* ML-DSA (FIPS 204) for JWS and JWK, RFC 9964: pure ML-DSA with an empty
++ * context. A key is accepted only for its own parameter set.
++ * Generated by the Q-SHIELD recipe `jose-mldsa-c`. */
++#if OPENSSL_VERSION_NUMBER >= 0x30500000L
++static const char *mldsa_name(jwt_alg_t alg)
++{
++	switch (alg) {
++	case JWT_ALG_ML_DSA_44:
++	case JWT_ALG_ML_DSA_65:
++	case JWT_ALG_ML_DSA_87:
++		return jwt_alg_str(alg);
++	default:
++		return NULL;
++	}
++}
++
++static int openssl_sign_mldsa(jwt_t *jwt, char **out, unsigned int *len,
++			      const char *str, unsigned int str_len)
++{
++	const char *name = mldsa_name(jwt->alg);
++	EVP_PKEY *pkey = jwt->key->provider_data;
++	EVP_MD_CTX *ctx = NULL;
++	unsigned char *sig = NULL;
++	size_t slen = 0;
++	int ret = 1;
++
++	if (name == NULL || pkey == NULL || EVP_PKEY_is_a(pkey, name) != 1) {
++		jwt_write_error(jwt, "JWT[OpenSSL]: Incompatible key for ML-DSA");
++		return 1;
++	}
++
++	ctx = EVP_MD_CTX_new();
++	if (ctx == NULL ||
++	    EVP_DigestSignInit(ctx, NULL, NULL, NULL, pkey) != 1 ||
++	    EVP_DigestSign(ctx, NULL, &slen, (const unsigned char *)str,
++			   str_len) != 1)
++		goto sign_mldsa_done;
++
++	sig = jwt_malloc(slen);
++	if (sig == NULL ||
++	    EVP_DigestSign(ctx, sig, &slen, (const unsigned char *)str,
++			   str_len) != 1)
++		goto sign_mldsa_done;
++
++	*out = (char *)sig;
++	*len = slen;
++	sig = NULL;
++	ret = 0;
++
++sign_mldsa_done:
++	if (ret)
++		jwt_write_error(jwt, "JWT[OpenSSL]: ML-DSA signing failed");
++	jwt_freemem(sig);
++	EVP_MD_CTX_free(ctx);
++
++	return ret;
++}
++
++static int openssl_verify_mldsa(jwt_t *jwt, const char *head,
++				unsigned int head_len, unsigned char *sig,
++				int slen)
++{
++	const char *name = mldsa_name(jwt->alg);
++	EVP_PKEY *pkey = jwt->key->provider_data;
++	EVP_MD_CTX *ctx;
++	int ok;
++
++	if (name == NULL || pkey == NULL || slen <= 0 ||
++	    EVP_PKEY_is_a(pkey, name) != 1) {
++		jwt_write_error(jwt, "JWT[OpenSSL]: Incompatible key for ML-DSA");
++		return 1;
++	}
++
++	ctx = EVP_MD_CTX_new();
++	ok = ctx != NULL &&
++	     EVP_DigestVerifyInit(ctx, NULL, NULL, NULL, pkey) == 1 &&
++	     EVP_DigestVerify(ctx, sig, slen, (const unsigned char *)head,
++			      head_len) == 1;
++	EVP_MD_CTX_free(ctx);
++	if (!ok)
++		jwt_write_error(jwt, "JWT[OpenSSL]: Failed to verify signature");
++
++	return ok ? 0 : 1;
++}
++
++/* Build a key from the "pub" (raw public key) or "priv" (32-byte seed) member.
++ * When both are present they must belong together. */
++static EVP_PKEY *mldsa_from_jwk(const char *name, const char *member,
++				jwt_json_t *val)
++{
++	const int priv = !strcmp(member, "priv");
++	EVP_PKEY_CTX *ctx = NULL;
++	EVP_PKEY *pkey = NULL;
++	unsigned char *bin = NULL;
++	OSSL_PARAM params[2];
++	int len = 0;
++
++	if (!jwt_json_is_string(val))
++		return NULL;
++	bin = jwt_base64uri_decode(jwt_json_str_val(val), &len);
++	if (bin == NULL || len <= 0 || (priv && len != 32))
++		goto from_jwk_done;
++
++	params[0] = OSSL_PARAM_construct_octet_string(
++		priv ? OSSL_PKEY_PARAM_ML_DSA_SEED : OSSL_PKEY_PARAM_PUB_KEY,
++		bin, len);
++	params[1] = OSSL_PARAM_construct_end();
++
++	ctx = EVP_PKEY_CTX_new_from_name(NULL, name, NULL);
++	if (ctx == NULL || EVP_PKEY_fromdata_init(ctx) != 1 ||
++	    EVP_PKEY_fromdata(ctx, &pkey, priv ? EVP_PKEY_KEYPAIR :
++			      EVP_PKEY_PUBLIC_KEY, params) != 1)
++		pkey = NULL;
++
++from_jwk_done:
++	if (bin != NULL && len > 0)
++		OPENSSL_cleanse(bin, len);
++	jwt_freemem(bin);
++	EVP_PKEY_CTX_free(ctx);
++
++	return pkey;
++}
++
++static int openssl_process_akp(jwt_json_t *jwk, jwk_item_t *item)
++{
++	jwt_json_t *alg = jwt_json_obj_get(jwk, "alg");
++	jwt_json_t *pub = jwt_json_obj_get(jwk, "pub");
++	jwt_json_t *priv = jwt_json_obj_get(jwk, "priv");
++	EVP_PKEY *pkey = NULL, *peer = NULL;
++	const char *name = NULL;
++	char *src = NULL;
++	BIO *bio;
++	long len;
++
++	if (alg != NULL && jwt_json_is_string(alg))
++		name = mldsa_name(jwt_str_alg(jwt_json_str_val(alg)));
++	if (name == NULL) {
++		jwt_write_error(item, "AKP key needs an ML-DSA `alg`");
++		return -1;
++	}
++	if (pub == NULL && priv == NULL) {
++		jwt_write_error(item, "Need a `pub` or `priv` component for ML-DSA");
++		return -1;
++	}
++
++	if (pub != NULL)
++		peer = mldsa_from_jwk(name, "pub", pub);
++	if (priv != NULL)
++		pkey = mldsa_from_jwk(name, "priv", priv);
++	if ((pub != NULL && peer == NULL) || (priv != NULL && pkey == NULL) ||
++	    (pub != NULL && priv != NULL && EVP_PKEY_eq(pkey, peer) != 1)) {
++		jwt_write_error(item, "Invalid ML-DSA key components");
++		EVP_PKEY_free(pkey);
++		EVP_PKEY_free(peer);
++		return -1;
++	}
++	if (pkey != NULL)
++		EVP_PKEY_free(peer);
++	else
++		pkey = peer;
++
++	item->is_private_key = priv != NULL;
++	item->provider = JWT_CRYPTO_OPS_OPENSSL;
++	item->provider_data = pkey;
++	EVP_PKEY_get_size_t_param(pkey, OSSL_PKEY_PARAM_BITS, &item->bits);
++
++	/* The PEM form is optional */
++	bio = BIO_new(BIO_s_mem());
++	if (bio != NULL && (priv != NULL ?
++	    PEM_write_bio_PrivateKey(bio, pkey, NULL, NULL, 0, NULL, NULL) :
++	    PEM_write_bio_PUBKEY(bio, pkey)) == 1) {
++		len = BIO_get_mem_data(bio, &src);
++		item->pem = OPENSSL_malloc(len + 1);
++		if (item->pem != NULL) {
++			memcpy(item->pem, src, len);
++			item->pem[len] = '\0';
++		}
++	}
++	BIO_free(bio);
+ 
+ 	return 0;
+ }
+-
+-#define SIGN_ERROR(_msg) { jwt_write_error(jwt, "JWT[OpenSSL]: " _msg); goto jwt_sign_sha_pem_done; }
+-
+-static int openssl_sign_sha_pem(jwt_t *jwt, char **out, unsigned int *len,
+-				const char *str, unsigned int str_len)
+-{
+-	EVP_MD_CTX *mdctx = NULL;
+-	EVP_PKEY_CTX *pkey_ctx = NULL;
+-	BIO *bufkey = NULL;
+-	const EVP_MD *alg;
+-	int type;
+-	EVP_PKEY *pkey = NULL;
+-	unsigned char *sig = NULL;
+-	size_t slen;
+-
+-	pkey = jwt->key->provider_data;
+-
+-	switch (jwt->alg) {
+-	/* RSA */
+-	case JWT_ALG_RS256:
+-		alg = EVP_sha256();
+-		type = EVP_PKEY_RSA;
+-		break;
+-	case JWT_ALG_RS384:
+-		alg = EVP_sha384();
+-		type = EVP_PKEY_RSA;
+-		break;
+-	case JWT_ALG_RS512:
+-		alg = EVP_sha512();
+-		type = EVP_PKEY_RSA;
+-		break;
+-
+-	/* RSA-PSS */
+-	case JWT_ALG_PS256:
+-		alg = EVP_sha256();
+-		type = EVP_PKEY_RSA_PSS;
+-		break;
+-	case JWT_ALG_PS384:
+-		alg = EVP_sha384();
+-		type = EVP_PKEY_RSA_PSS;
+-		break;
+-	case JWT_ALG_PS512:
+-		alg = EVP_sha512();
+-		type = EVP_PKEY_RSA_PSS;
+-		break;
+-
+-	/* ECC */
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-		alg = EVP_sha256();
+-		type = EVP_PKEY_EC;
+-		break;
+-	case JWT_ALG_ES384:
+-		alg = EVP_sha384();
+-		type = EVP_PKEY_EC;
+-		break;
+-	case JWT_ALG_ES512:
+-		alg = EVP_sha512();
+-		type = EVP_PKEY_EC;
+-		break;
+-
+-	/* EdDSA */
+-	case JWT_ALG_EDDSA:
+-		/* Technically this is sha512 for ED25519 and
+-		 * shake256 for ED448 */
+-		alg = EVP_md_null();
+-		type = EVP_PKEY_id(pkey);
+-		if (type != EVP_PKEY_ED25519 && type != EVP_PKEY_ED448)
+-			SIGN_ERROR("Unknown EdDSA curve"); // LCOV_EXCL_LINE
+-		break;
+-
+-	// LCOV_EXCL_START
+-	default:
+-		return 1;
+-	// LCOV_EXCL_STOP
+-	}
+-
+-	if (type == EVP_PKEY_RSA_PSS) {
+-	       if (EVP_PKEY_id(pkey) != EVP_PKEY_RSA &&
+-		   EVP_PKEY_id(pkey) != EVP_PKEY_RSA_PSS) {
+-			SIGN_ERROR("Incompatible key for RSASSA-PSS"); // LCOV_EXCL_LINE
+-	       }
+-	} else if (type != EVP_PKEY_id(pkey)) {
+-		SIGN_ERROR("Incompatible key"); // LCOV_EXCL_LINE
+-	}
+-
+-	mdctx = EVP_MD_CTX_create();
+-	if (mdctx == NULL)
+-		SIGN_ERROR("Error creating MD context"); // LCOV_EXCL_LINE
+-
+-	/* Initialize the DigestSign operation using alg */
+-	if (EVP_DigestSignInit(mdctx, &pkey_ctx, alg, NULL, pkey) != 1)
+-		SIGN_ERROR("Failued to initialize digest"); // LCOV_EXCL_LINE
+-
+-	/* Required for RSA-PSS */
+-	if (type == EVP_PKEY_RSA_PSS) {
+-		if (EVP_PKEY_CTX_set_rsa_padding(pkey_ctx,
+-						RSA_PKCS1_PSS_PADDING) < 0)
+-			SIGN_ERROR("Error setting RSASSA-PSS padding"); // LCOV_EXCL_LINE
+-		if (EVP_PKEY_CTX_set_rsa_pss_saltlen(pkey_ctx,
+-						RSA_PSS_SALTLEN_DIGEST) < 0)
+-			SIGN_ERROR("Error setting RSASSA-PSS salt length"); // LCOV_EXCL_LINE
+-	}
+-
+-	/* Get the size of sig first */
+-	if (EVP_DigestSign(mdctx, NULL, &slen, (const unsigned char *)str,
+-			   str_len) != 1)
+-		SIGN_ERROR("Error checking sig size"); // LCOV_EXCL_LINE
+-
+-	/* Allocate memory for signature based on returned size */
+-	sig = jwt_malloc(slen);
+-	if (sig == NULL)
+-		SIGN_ERROR("Out of memory"); // LCOV_EXCL_LINE
+-
+-	/* Actual signing */
+-	if (EVP_DigestSign(mdctx, sig, &slen, (const unsigned char *)str,
+-			   str_len) != 1)
+-		SIGN_ERROR("Error singing token") // LCOV_EXCL_LINE;
+-
+-	if (type == EVP_PKEY_EC) {
+-		/* For EC we need to convert to a raw format of R/S. */
+-		if (jwt_ec_d2i(jwt, out, len, sig, slen))
+-			SIGN_ERROR("ECDSA failed d2i"); // LCOV_EXCL_LINE
+-
+-		/* jwt_ec_d2i has updated the out and len pointers on
+-		 * success. Either way, we're done with this buffer. */
+-		jwt_freemem(sig);
+-		sig = NULL;
+-	} else {
+-		/* Everything else, just pass back the original sig. */
+-		*out = (char *)sig;
+-		*len = slen;
+-	}
+-
+-jwt_sign_sha_pem_done:
+-	if (jwt->error)
+-		jwt_freemem(sig); // LCOV_EXCL_LINE
+-
+-	BIO_free(bufkey);
+-	EVP_MD_CTX_destroy(mdctx);
+-
+-	return jwt->error;
+-}
+-
+-#define VERIFY_ERROR(_msg) { jwt_write_error(jwt, "JWT[OpenSSL]: " _msg); goto jwt_verify_sha_pem_done; }
+-
+-static int openssl_verify_sha_pem(jwt_t *jwt, const char *head,
+-				  unsigned int head_len,
+-				  unsigned char *sig, int slen)
+-{
+-	EVP_MD_CTX *mdctx = NULL;
+-	EVP_PKEY_CTX *pkey_ctx = NULL;
+-	ECDSA_SIG *ec_sig = NULL;
+-	BIGNUM *ec_sig_r = NULL;
+-	BIGNUM *ec_sig_s = NULL;
+-	EVP_PKEY *pkey = NULL;
+-	const EVP_MD *alg;
+-	int type;
+-	unsigned char *old_sig = NULL;
+-	BIO *bufkey = NULL;
+-
+-	pkey = jwt->key->provider_data;
+-
+-	switch (jwt->alg) {
+-	/* RSA */
+-	case JWT_ALG_RS256:
+-		alg = EVP_sha256();
+-		type = EVP_PKEY_RSA;
+-		break;
+-	case JWT_ALG_RS384:
+-		alg = EVP_sha384();
+-		type = EVP_PKEY_RSA;
+-		break;
+-	case JWT_ALG_RS512:
+-		alg = EVP_sha512();
+-		type = EVP_PKEY_RSA;
+-		break;
+-
+-	/* RSA-PSS */
+-	case JWT_ALG_PS256:
+-		alg = EVP_sha256();
+-		type = EVP_PKEY_RSA_PSS;
+-		break;
+-	case JWT_ALG_PS384:
+-		alg = EVP_sha384();
+-		type = EVP_PKEY_RSA_PSS;
+-		break;
+-	case JWT_ALG_PS512:
+-		alg = EVP_sha512();
+-		type = EVP_PKEY_RSA_PSS;
+-		break;
+-
+-	/* ECC */
+-	case JWT_ALG_ES256:
+-	case JWT_ALG_ES256K:
+-		alg = EVP_sha256();
+-		type = EVP_PKEY_EC;
+-		break;
+-	case JWT_ALG_ES384:
+-		alg = EVP_sha384();
+-		type = EVP_PKEY_EC;
+-		break;
+-	case JWT_ALG_ES512:
+-		alg = EVP_sha512();
+-		type = EVP_PKEY_EC;
+-		break;
+-
+-	/* EdDSA */
+-	case JWT_ALG_EDDSA:
+-		alg = NULL;
+-		if (EVP_PKEY_id(pkey) == EVP_PKEY_ED25519 ||
+-		    EVP_PKEY_id(pkey) == EVP_PKEY_ED448)
+-			type = EVP_PKEY_id(pkey);
+-		else
+-			VERIFY_ERROR("Unknown EdDSA curve"); // LCOV_EXCL_LINE
+-		break;
+-
+-	// LCOV_EXCL_START
+-	default:
+-		VERIFY_ERROR("Unknown algorithm");
+-	// LCOV_EXCL_STOP
+-	}
+-
+-	if (type == EVP_PKEY_RSA_PSS) {
+-		if (EVP_PKEY_id(pkey) != EVP_PKEY_RSA_PSS &&
+-		    EVP_PKEY_id(pkey) != EVP_PKEY_RSA)
+-			VERIFY_ERROR("Incompatible key for RSASSA-PSS"); // LCOV_EXCL_LINE
+-	} else if (type != EVP_PKEY_id(pkey))
+-		VERIFY_ERROR("Incompatible key for algorithm");
+-
+-        if (type == EVP_PKEY_EC) {
+-		/* Convert EC sigs back to ASN1. */
+-		unsigned int bn_len;
+-		unsigned char *p;
+-
+-		ec_sig = ECDSA_SIG_new();
+-		if (ec_sig == NULL)
+-			VERIFY_ERROR("Failed to allocate ECDSA sig"); // LCOV_EXCL_LINE
+-
+-		bn_len = (jwt->key->bits + 7) / 8;
+-		if ((bn_len * 2) != (unsigned int)slen)
+-			VERIFY_ERROR("ECDSA micmatch with sig len"); // LCOV_EXCL_LINE
+-
+-		ec_sig_r = BN_bin2bn(sig, bn_len, NULL);
+-		ec_sig_s = BN_bin2bn(sig + bn_len, bn_len, NULL);
+-		if (ec_sig_r  == NULL || ec_sig_s == NULL)
+-			VERIFY_ERROR("Error allocating R/S params"); // LCOV_EXCL_LINE
+-
+-		ECDSA_SIG_set0(ec_sig, ec_sig_r, ec_sig_s);
+-
+-		slen = i2d_ECDSA_SIG(ec_sig, NULL);
+-
+-		/* Reset this with the new information */
+-		old_sig = sig;
+-		sig = jwt_malloc(slen);
+-		if (sig == NULL)
+-			VERIFY_ERROR("Out of memory"); // LCOV_EXCL_LINE
+-
+-		p = sig;
+-		slen = i2d_ECDSA_SIG(ec_sig, &p);
+-
+-		if (slen == 0)
+-			VERIFY_ERROR("Error calculating ECDSA sig"); // LCOV_EXCL_LINE
+-	}
+-
+-	mdctx = EVP_MD_CTX_create();
+-	if (mdctx == NULL)
+-		VERIFY_ERROR("Error creatign MD context"); // LCOV_EXCL_LINE
+-
+-	/* Initialize the DigestVerify operation using alg */
+-	if (EVP_DigestVerifyInit(mdctx, &pkey_ctx, alg, NULL, pkey) != 1)
+-		VERIFY_ERROR("Error initializing mdctx"); // LCOV_EXCL_LINE
+-
+-	if (type == EVP_PKEY_RSA_PSS) {
+-		if (EVP_PKEY_CTX_set_rsa_padding(pkey_ctx,
+-						 RSA_PKCS1_PSS_PADDING) < 0)
+-			VERIFY_ERROR("Error setting RSASSA-PSS padding"); // LCOV_EXCL_LINE
+-		if (EVP_PKEY_CTX_set_rsa_pss_saltlen(pkey_ctx,
+-						     RSA_PSS_SALTLEN_AUTO) < 0)
+-			VERIFY_ERROR("Error setting RSASSA-PSS salt length"); // LCOV_EXCL_LINE
+-	}
+-
+-	/* One-shot update and verify */
+-	if (EVP_DigestVerify(mdctx, sig, slen, (const unsigned char *)head,
+-			     head_len) != 1)
+-		VERIFY_ERROR("Failed to verify signature");
+-
+-jwt_verify_sha_pem_done:
+-	if (old_sig != NULL)
+-		jwt_freemem(sig);
+-
+-	BIO_free(bufkey);
+-	EVP_MD_CTX_destroy(mdctx);
+-	ECDSA_SIG_free(ec_sig);
+-
+-	return jwt->error;
+-}
++#else
++#define openssl_sign_mldsa NULL
++#define openssl_verify_mldsa NULL
++#define openssl_process_akp NULL
++#endif
+ 
+ /* Export our ops */
+ struct jwt_crypto_ops jwt_openssl_ops = {
+@@ -423,13 +272,11 @@
+ 	.provider		= JWT_CRYPTO_OPS_OPENSSL,
+ 
+ 	.sign_sha_hmac		= openssl_sign_sha_hmac,
+-	.sign_sha_pem		= openssl_sign_sha_pem,
+-	.verify_sha_pem		= openssl_verify_sha_pem,
+ 
+ 	.jwk_implemented	= 1,
+-	.process_eddsa		= openssl_process_eddsa,
+-	.process_rsa		= openssl_process_rsa,
+-	.process_ec		= openssl_process_ec,
++	.process_akp		= openssl_process_akp,
++	.sign_mldsa		= openssl_sign_mldsa,
++	.verify_mldsa		= openssl_verify_mldsa,
+ 	.process_item_free	= openssl_process_item_free,
+ 	.key2jwk		= openssl_key2jwk,
+ 
+@@ -441,9 +288,4 @@
+ 	.decrypt_aes_cbc_hmac	= openssl_decrypt_aes_cbc_hmac,
+ 	.wrap_aes_kw		= openssl_wrap_aes_kw,
+ 	.unwrap_aes_kw		= openssl_unwrap_aes_kw,
+-	.wrap_aes_kw_raw	= openssl_wrap_aes_kw_raw,
+-	.unwrap_aes_kw_raw	= openssl_unwrap_aes_kw_raw,
+-	.encrypt_cek_rsa	= openssl_encrypt_cek_rsa,
+-	.decrypt_cek_rsa	= openssl_decrypt_cek_rsa,
+-	.ecdh_derive		= openssl_ecdh_derive,
+ };
+--- a/tools/jwk2key.c
++++ b/tools/jwk2key.c
+@@ -53,26 +53,9 @@
+ 		snprintf(bits, sizeof(bits), "%d", jwks_item_key_bits(item));
+ 		name = bits;
+ 		break;
+-	case JWK_KEY_TYPE_EC:
+-		pre = "ec";
+-		name = jwks_item_curve(item);
+-		break;
+-	case JWK_KEY_TYPE_RSA:
+-		snprintf(bits, sizeof(bits), "%d", jwks_item_key_bits(item));
+-		name = bits;
+-		switch (jwks_item_alg(item)) {
+-		case JWT_ALG_PS256:
+-		case JWT_ALG_PS384:
+-		case JWT_ALG_PS512:
+-			pre = "rsa_pss";
+-			break;
+-		default:
+-			pre = "rsa";
+-		}
+-		break;
+-	case JWK_KEY_TYPE_OKP:
+-		pre = "eddsa";
+-		name = "ED25519";
++	case JWK_KEY_TYPE_AKP:
++		pre = "mldsa";
++		name = jwt_alg_str(jwks_item_alg(item));
+ 		break;
+ 	default:
+ 		fprintf(stderr, "Unknown kty\n");

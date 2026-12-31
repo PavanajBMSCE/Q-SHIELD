@@ -1,0 +1,1675 @@
+{
+ "mode": "coexist",
+ "peers": {
+  "PyJWT": "2.15.1 migrated",
+  "jsonwebtoken": "migrated, Node 24.24.0",
+  "jwt-cpp": "16134c9 migrated",
+  "libjwt": "3.4.0 migrated",
+  "golang-jwt": "v5 fbcecfe98dc2, unmodified, Go 1.27.5 crypto/mldsa",
+  "OpenSSL": "3.5.10"
+ },
+ "pairs": [
+  {
+   "issuer": "PyJWT",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "PyJWT",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jsonwebtoken",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "jwt-cpp",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "libjwt",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID peer",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 4627
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-44",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 2420
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-65",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 3309
+  },
+  {
+   "issuer": "golang-jwt",
+   "verifier": "golang-jwt",
+   "alg": "ML-DSA-87",
+   "result": "VALID from-go",
+   "ok": true,
+   "signature_bytes": 4627
+  }
+ ],
+ "negative": [
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "payload changed",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "signature bit flipped",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "signature truncated",
+   "result": "INVALID DecodeError Invalid crypto padding",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "signature empty",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "another key of the same set",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "key of another set",
+   "result": "INVALID InvalidKeyError Expected a key for ML-DSA-44",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "verifier expects another set",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "header renamed to another set",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "alg none",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "elliptic-curve key",
+   "result": "INVALID InvalidKeyError Expected a key for ML-DSA-44",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-44",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "payload changed",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "signature bit flipped",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "signature truncated",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "signature empty",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "another key of the same set",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "key of another set",
+   "result": "INVALID InvalidKeyError Expected a key for ML-DSA-65",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "verifier expects another set",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "header renamed to another set",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "alg none",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "elliptic-curve key",
+   "result": "INVALID InvalidKeyError Expected a key for ML-DSA-65",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-65",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "payload changed",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "signature bit flipped",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "signature truncated",
+   "result": "INVALID DecodeError Invalid crypto padding",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "signature empty",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "another key of the same set",
+   "result": "INVALID InvalidSignatureError Signature verification failed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "key of another set",
+   "result": "INVALID InvalidKeyError Expected a key for ML-DSA-87",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "verifier expects another set",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "header renamed to another set",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "alg none",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "elliptic-curve key",
+   "result": "INVALID InvalidKeyError Expected a key for ML-DSA-87",
+   "ok": true
+  },
+  {
+   "verifier": "PyJWT",
+   "alg": "ML-DSA-87",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID InvalidAlgorithmError The specified alg value is not allowed",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "payload changed",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "signature bit flipped",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "signature truncated",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "signature empty",
+   "result": "INVALID jwt signature is required",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "another key of the same set",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "key of another set",
+   "result": "INVALID \"alg\" parameter for \"ml-dsa-65\" key type must be one of: ML-DSA-65.",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "verifier expects another set",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "header renamed to another set",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "alg none",
+   "result": "INVALID jwt signature is required",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "elliptic-curve key",
+   "result": "INVALID \"alg\" parameter for \"ec\" key type must be one of: ES256, ES384, ES512.",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-44",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "payload changed",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "signature bit flipped",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "signature truncated",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "signature empty",
+   "result": "INVALID jwt signature is required",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "another key of the same set",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "key of another set",
+   "result": "INVALID \"alg\" parameter for \"ml-dsa-87\" key type must be one of: ML-DSA-87.",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "verifier expects another set",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "header renamed to another set",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "alg none",
+   "result": "INVALID jwt signature is required",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "elliptic-curve key",
+   "result": "INVALID \"alg\" parameter for \"ec\" key type must be one of: ES256, ES384, ES512.",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-65",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "payload changed",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "signature bit flipped",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "signature truncated",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "signature empty",
+   "result": "INVALID jwt signature is required",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "another key of the same set",
+   "result": "INVALID invalid signature",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "key of another set",
+   "result": "INVALID \"alg\" parameter for \"ml-dsa-44\" key type must be one of: ML-DSA-44.",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "verifier expects another set",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "header renamed to another set",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "alg none",
+   "result": "INVALID jwt signature is required",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "elliptic-curve key",
+   "result": "INVALID \"alg\" parameter for \"ec\" key type must be one of: ES256, ES384, ES512.",
+   "ok": true
+  },
+  {
+   "verifier": "jsonwebtoken",
+   "alg": "ML-DSA-87",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID invalid algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "payload changed",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "signature bit flipped",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "signature truncated",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "signature empty",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "another key of the same set",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "key of another set",
+   "result": "INVALID invalid key",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "verifier expects another set",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "header renamed to another set",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "alg none",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "elliptic-curve key",
+   "result": "INVALID invalid key",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-44",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "payload changed",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "signature bit flipped",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "signature truncated",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "signature empty",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "another key of the same set",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "key of another set",
+   "result": "INVALID invalid key",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "verifier expects another set",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "header renamed to another set",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "alg none",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "elliptic-curve key",
+   "result": "INVALID invalid key",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-65",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "payload changed",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "signature bit flipped",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "signature truncated",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "signature empty",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "another key of the same set",
+   "result": "INVALID failed to verify signature: VerifyFinal failed",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "key of another set",
+   "result": "INVALID invalid key",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "verifier expects another set",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "header renamed to another set",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "alg none",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "elliptic-curve key",
+   "result": "INVALID invalid key",
+   "ok": true
+  },
+  {
+   "verifier": "jwt-cpp",
+   "alg": "ML-DSA-87",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID wrong algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "payload changed",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "signature bit flipped",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "signature truncated",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "signature empty",
+   "result": "INVALID Expected a signature, but JWT has none",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "another key of the same set",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "key of another set",
+   "result": "INVALID Alg mismatch",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "verifier expects another set",
+   "result": "INVALID JWT[OpenSSL]: Incompatible key for ML-DSA",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "header renamed to another set",
+   "result": "INVALID JWT[OpenSSL]: Incompatible key for ML-DSA",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "alg none",
+   "result": "INVALID Expected a signature, but JWT has none",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "elliptic-curve key",
+   "result": "INVALID Key type does not match algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-44",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID Key type does not match JWT alg",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "payload changed",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "signature bit flipped",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "signature truncated",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "signature empty",
+   "result": "INVALID Expected a signature, but JWT has none",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "another key of the same set",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "key of another set",
+   "result": "INVALID Alg mismatch",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "verifier expects another set",
+   "result": "INVALID JWT[OpenSSL]: Incompatible key for ML-DSA",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "header renamed to another set",
+   "result": "INVALID JWT[OpenSSL]: Incompatible key for ML-DSA",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "alg none",
+   "result": "INVALID Expected a signature, but JWT has none",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "elliptic-curve key",
+   "result": "INVALID Key type does not match algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-65",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID Key type does not match JWT alg",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "payload changed",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "signature bit flipped",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "signature truncated",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "signature empty",
+   "result": "INVALID Expected a signature, but JWT has none",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "another key of the same set",
+   "result": "INVALID JWT[OpenSSL]: Failed to verify signature",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "key of another set",
+   "result": "INVALID Alg mismatch",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "verifier expects another set",
+   "result": "INVALID JWT[OpenSSL]: Incompatible key for ML-DSA",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "header renamed to another set",
+   "result": "INVALID JWT[OpenSSL]: Incompatible key for ML-DSA",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "alg none",
+   "result": "INVALID Expected a signature, but JWT has none",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "elliptic-curve key",
+   "result": "INVALID Key type does not match algorithm",
+   "ok": true
+  },
+  {
+   "verifier": "libjwt",
+   "alg": "ML-DSA-87",
+   "case": "HS256 token keyed with the public key",
+   "result": "INVALID Key type does not match JWT alg",
+   "ok": true
+  }
+ ],
+ "other": [
+  {
+   "library": "PyJWT",
+   "case": "HS256 still works",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "PyJWT",
+   "case": "RS256 token still verified",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "PyJWT",
+   "case": "RS256 signing still works",
+   "result": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwZWVyIn0.l9W",
+   "ok": true
+  },
+  {
+   "library": "PyJWT",
+   "case": "ES256 token still verified",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "PyJWT",
+   "case": "ES256 signing still works",
+   "result": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwZWVyIn0.Z28",
+   "ok": true
+  },
+  {
+   "library": "jsonwebtoken",
+   "case": "HS256 still works",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "jsonwebtoken",
+   "case": "RS256 token still verified",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "jsonwebtoken",
+   "case": "RS256 signing still works",
+   "result": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwZWVyIn0.l9W",
+   "ok": true
+  },
+  {
+   "library": "jsonwebtoken",
+   "case": "ES256 token still verified",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "jsonwebtoken",
+   "case": "ES256 signing still works",
+   "result": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwZWVyIn0.lI0",
+   "ok": true
+  },
+  {
+   "library": "jwt-cpp",
+   "case": "HS256 still works",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "jwt-cpp",
+   "case": "RS256 token still verified",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "jwt-cpp",
+   "case": "RS256 signing still works",
+   "result": "eyJhbGciOiJSUzI1NiJ9.eyJzdWIiOiJwZWVyIn0.KACsZy6DBdbPz9ygtpY",
+   "ok": true
+  },
+  {
+   "library": "jwt-cpp",
+   "case": "ES256 token still verified",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "jwt-cpp",
+   "case": "ES256 signing still works",
+   "result": "eyJhbGciOiJFUzI1NiJ9.eyJzdWIiOiJwZWVyIn0.i5wm27haAqW5UtSfjCW",
+   "ok": true
+  },
+  {
+   "library": "libjwt",
+   "case": "HS256 still works",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "libjwt",
+   "case": "RS256 token still verified",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "libjwt",
+   "case": "RS256 signing still works",
+   "result": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwZWVyIn0.l9W",
+   "ok": true
+  },
+  {
+   "library": "libjwt",
+   "case": "ES256 token still verified",
+   "result": "VALID peer",
+   "ok": true
+  },
+  {
+   "library": "libjwt",
+   "case": "ES256 signing still works",
+   "result": "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiJwZWVyIn0.UwN",
+   "ok": true
+  }
+ ],
+ "summary": {
+  "pairs": {
+   "passed": 75,
+   "total": 75
+  },
+  "negative": {
+   "passed": 132,
+   "total": 132
+  },
+  "other": {
+   "passed": 20,
+   "total": 20
+  }
+ }
+}

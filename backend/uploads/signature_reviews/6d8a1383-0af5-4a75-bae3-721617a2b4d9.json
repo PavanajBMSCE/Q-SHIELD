@@ -1,0 +1,41 @@
+{
+  "product": "Q-SHIELD",
+  "module": "7.5",
+  "workflow": "ML_DSA_SIGNATURE_MIGRATION_REVIEW",
+  "job_id": "6d8a1383-0af5-4a75-bae3-721617a2b4d9",
+  "created_at": "2026-12-31T07:13:04.894097+00:00",
+  "original_filename": "sample.zip",
+  "source_files_scanned": 2,
+  "finding_count": 1,
+  "patchable_count": 0,
+  "guidance_only_count": 1,
+  "decisions": [
+    {
+      "finding_id": "F001",
+      "decision": "approve_migration_plan",
+      "recorded_at": "2026-12-31T07:13:04.894868+00:00",
+      "effect": "Human-approved migration planning only; no source patch applied."
+    }
+  ],
+  "findings": [
+    {
+      "finding_id": "F001",
+      "rule_id": "PY_RSA_SIGN",
+      "file": "signing.py",
+      "line": 1,
+      "title": "RSA/EC signing call",
+      "severity": "HIGH",
+      "status": "REVIEW_REQUIRED",
+      "recommended_design": "Determine the signature algorithm and protocol. For a post-quantum signature design, evaluate ML-DSA-65 (FIPS 204), including key distribution, signature format, verifier rollout and trust/certificate migration.",
+      "automatic_patch_available": false,
+      "reason": "Signature migration changes key formats and verifier interoperability; no generic source rewrite is safe."
+    }
+  ],
+  "limitations": [
+    "Uploaded source code is inspected but never executed.",
+    "Static matches are candidate locations, not proof of runtime signature use.",
+    "No RSA/ECDSA source is automatically rewritten.",
+    "ML-DSA-65 migration requires coordinated signer, verifier, key-format, certificate and protocol changes.",
+    "ML-DSA is for digital signatures; ML-KEM is for key establishment."
+  ]
+}

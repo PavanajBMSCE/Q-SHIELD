@@ -1,0 +1,47 @@
+{
+ "openssl": "OpenSSL 3.5.9 29 Sep 2026",
+ "runs": [
+  {
+   "client": "OpenSSL",
+   "server": "Go",
+   "offered": "X25519MLKEM768",
+   "negotiated": "X25519MLKEM768",
+   "ok": true
+  },
+  {
+   "client": "OpenSSL",
+   "server": "Go",
+   "offered": "X25519MLKEM768",
+   "case": "untrusted certificate is refused",
+   "ok": true
+  },
+  {
+   "client": "OpenSSL",
+   "server": "Go",
+   "offered": "X25519",
+   "negotiated": "X25519",
+   "ok": true
+  },
+  {
+   "client": "OpenSSL",
+   "server": "Go",
+   "offered": "X25519",
+   "case": "untrusted certificate is refused",
+   "ok": true
+  },
+  {
+   "client": "Go",
+   "server": "OpenSSL",
+   "offered": "X25519MLKEM768",
+   "negotiated": "X25519MLKEM768",
+   "ok": true
+  },
+  {
+   "client": "Go",
+   "server": "OpenSSL",
+   "offered": "X25519",
+   "negotiated": "X25519",
+   "ok": true
+  }
+ ]
+}

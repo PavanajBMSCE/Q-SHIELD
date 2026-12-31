@@ -1,0 +1,97 @@
+{
+ "name": "pyjwt-2.15.1",
+ "source": {
+  "url": "https://github.com/jpadilla/pyjwt",
+  "commit": "7d5ef55e42ce42221f58dc49943e92ccad1fa66a",
+  "tag": "2.15.1",
+  "source_files": 56,
+  "product_files": 24,
+  "product_lines": 3922
+ },
+ "recipes": [
+  {
+   "id": "jose-mldsa",
+   "title": "ML-DSA signatures for JSON Web Tokens",
+   "operation": "signature",
+   "replaces": "RS256 / ES256 / EdDSA token signatures",
+   "introduces": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
+   "standards": [
+    "FIPS 204",
+    "RFC 9964"
+   ],
+   "wire_change": "Tokens carry alg=ML-DSA-*; an ML-DSA-65 signature is 3309 bytes, so tokens grow by about 4.4 kB after base64url.",
+   "compatibility": "Verifiers must be upgraded before issuers switch. Existing algorithms continue to work.",
+   "residual": "Applications must select the new algorithm and rotate keys; key confusion is prevented by strict key-type checks. Large tokens can exceed HTTP header limits.",
+   "required_tests": [
+    "project test suite",
+    "tokens verified by an independent JOSE implementation, both directions",
+    "tampered token, wrong key, wrong parameter set and alg confusion are rejected",
+    "application login, refresh and access flows"
+   ],
+   "dependency": "cryptography built with ML-DSA support (OpenSSL 3.5 or later)",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "jwt/algorithms.py",
+    "jwt/api_jwk.py",
+    "jwt/mldsa.py"
+   ],
+   "operations": [
+    {
+     "file": "jwt/algorithms.py",
+     "function": "get_default_algorithms",
+     "change": "registered ML-DSA-44, ML-DSA-65, ML-DSA-87"
+    },
+    {
+     "file": "jwt/api_jwk.py",
+     "class": "PyJWK",
+     "change": "accepts AKP keys, taking the algorithm from the key"
+    }
+   ],
+   "classical_fallback": "Existing algorithms are unchanged; an application selects ML-DSA by name and key."
+  }
+ ],
+ "patch_sha256": "aa14453e012171bd9a75820c06cf47bc4fd3cc2b2ec68234b738f6063866ffbe",
+ "patch_lines_added": 104,
+ "patch_lines_removed": 0,
+ "scan_before": {
+  "readiness_score": 22.7,
+  "exposure_index": 34.0,
+  "exposure_counts": {
+   "disallowed_today": 2,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 30,
+   "quantum_signature": 16,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after": {
+  "readiness_score": 22.7,
+  "exposure_index": 34.0,
+  "exposure_counts": {
+   "disallowed_today": 2,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 30,
+   "quantum_signature": 16,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 48,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "actionable_before": 48,
+  "still_present": 48,
+  "needs_review": 0
+ }
+}

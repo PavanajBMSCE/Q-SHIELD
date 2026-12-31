@@ -1,0 +1,38 @@
+{
+ "imported_paramiko_tree": {
+  "original": "paramiko-before",
+  "migrated": "paramiko-coexist"
+ },
+ "application": {
+  "cryptography": "51.0.1",
+  "fabric": "3.2.3",
+  "invoke": "2.2.1",
+  "paramiko": "5.0.0"
+ },
+ "runs": {
+  "original / server offers curve25519-sha256@libssh.org": {
+   "exit": 0,
+   "remote_command": "ran:systemctl restart app",
+   "file_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+   "error": null
+  },
+  "original / server offers mlkem768x25519-sha256": {
+   "exit": 1,
+   "remote_command": null,
+   "file_sha256": null,
+   "error": "paramiko.ssh_exception.IncompatiblePeer: Incompatible ssh peer (no acceptable kex algorithm)"
+  },
+  "migrated / server offers curve25519-sha256@libssh.org": {
+   "exit": 0,
+   "remote_command": "ran:systemctl restart app",
+   "file_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+   "error": null
+  },
+  "migrated / server offers mlkem768x25519-sha256": {
+   "exit": 0,
+   "remote_command": "ran:systemctl restart app",
+   "file_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+   "error": null
+  }
+ }
+}

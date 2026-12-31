@@ -35,7 +35,7 @@ class Module710Tests(unittest.TestCase):
             findings=[],
             algorithm_inventory={"RSA": 1},
         )
-        self.assertEqual(readiness["score"], 80)
+        self.assertEqual(readiness["score"], 92.6)
         self.assertEqual(readiness["score_band_risk_level"], "LOW")
         self.assertEqual(readiness["risk_level"], "HIGH")
         self.assertTrue(readiness["risk_floor"]["applied"])

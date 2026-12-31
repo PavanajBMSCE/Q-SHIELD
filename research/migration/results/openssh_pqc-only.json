@@ -1,0 +1,77 @@
+{
+ "paramiko": "5.0.0",
+ "openssh": "OpenSSH_10.7p2, OpenSSL 3.5.10 1 Dec 2026",
+ "mode": "pqc-only",
+ "tests": [
+  {
+   "test": "Paramiko client to OpenSSH server: hybrid exchange, composite host key and user key, command",
+   "passed": true,
+   "detail": "Kex: mlkem768x25519-sha256 HostKey: ssh-mldsa44-ed25519"
+  },
+  {
+   "test": "Paramiko client to OpenSSH server with a passphrase-protected key written by ssh-keygen",
+   "passed": true,
+   "detail": "aes256-ctr, bcrypt"
+  },
+  {
+   "test": "4 MiB SFTP round trip against the OpenSSH sftp-server",
+   "passed": true,
+   "detail": "content identical"
+  },
+  {
+   "test": "rekey under the hybrid exchange with the composite host key",
+   "passed": true,
+   "detail": "2 exchanges"
+  },
+  {
+   "test": "OpenSSH client to Paramiko server: hybrid exchange, composite host key and user key, command",
+   "passed": true,
+   "detail": "kex=mlkem768x25519-sha256, host key=ssh-mldsa44-ed25519"
+  },
+  {
+   "test": "private key written by Paramiko is accepted by OpenSSH, plain and with a passphrase",
+   "passed": true,
+   "detail": "public halves identical"
+  },
+  {
+   "test": "an unknown composite user key is refused by the OpenSSH server",
+   "passed": true,
+   "detail": "AuthenticationException"
+  },
+  {
+   "test": "an unknown composite user key is refused by the Paramiko server",
+   "passed": true,
+   "detail": "Permission denied"
+  },
+  {
+   "test": "altered ML-DSA half: OpenSSH rejects the user signature and the host signature",
+   "passed": true,
+   "detail": "user signature: AuthenticationException; host signature: incorrect signature"
+  },
+  {
+   "test": "altered Ed25519 half: OpenSSH rejects the user signature and the host signature",
+   "passed": true,
+   "detail": "user signature: AuthenticationException; host signature: incorrect signature"
+  },
+  {
+   "test": "Paramiko rejects altered halves, a wrong length, trailing data and another key's signature",
+   "passed": true,
+   "detail": "11 variants"
+  },
+  {
+   "test": "a wrong passphrase and a corrupted key file are refused",
+   "passed": true,
+   "detail": "SSHException / PasswordRequiredException"
+  },
+  {
+   "test": "a peer that offers only classical key exchange or only an Ed25519 host key is refused, both roles",
+   "passed": true,
+   "detail": "IncompatiblePeer, IncompatiblePeer; client: no matching key exchange method found / no matching host key type found"
+  },
+  {
+   "test": "an Ed25519 user key can no longer be loaded",
+   "passed": true,
+   "detail": "UnknownKeyType"
+  }
+ ]
+}

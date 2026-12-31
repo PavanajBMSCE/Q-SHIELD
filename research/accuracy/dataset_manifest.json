@@ -1,0 +1,588 @@
+{
+ "cases": 2053,
+ "cases_sha256": "45acab15c2ccd74d73c5e2245d1dde682c93fe9e398c1a722a7098c22c99d12e",
+ "fully_held_out": [
+  "cryptoapi-bench",
+  "gosec",
+  "juliet",
+  "njsscan",
+  "owasp-python"
+ ],
+ "split_rule": "sha256(dataset|path)[0] % 2 == 0 -> dev",
+ "repositories": {
+  "bandit": {
+   "url": "https://github.com/PyCQA/bandit",
+   "commit": "ed5626eb6027579df2567aefb35c5f78df13ee45",
+   "commit_date": "2026-12-13T14:49:21-08:00"
+  },
+  "cambench": {
+   "url": "https://github.com/CROSSINGTUD/CamBench",
+   "commit": "3c5aeb7151fbee0074520a3730f71d299e18b20d",
+   "commit_date": "2026-06-05T16:11:21+02:00"
+  },
+  "codeql": {
+   "url": "https://github.com/github/codeql",
+   "commit": "6ac21f7c2c54f5b6a5202c13180d6503446c1a01",
+   "commit_date": "2026-12-30T14:59:24+01:00"
+  },
+  "cryptoapi-bench": {
+   "url": "https://github.com/CryptoAPI-Bench/CryptoAPI-Bench",
+   "commit": "e6b6b50fef6970151300c1ac2de62e188ba6de19",
+   "commit_date": "2021-08-26T13:50:26-04:00"
+  },
+  "gosec": {
+   "url": "https://github.com/securego/gosec",
+   "commit": "c86fdfeb2a5213665d482b0debe0b44d586a8903",
+   "commit_date": "2026-12-23T16:23:31+01:00"
+  },
+  "juliet": {
+   "url": "https://github.com/arichardson/juliet-test-suite-c",
+   "commit": "f88433e3443648a17671398797a04ea1f8e1a274",
+   "commit_date": "2025-03-27T14:25:16-07:00"
+  },
+  "kics": {
+   "url": "https://github.com/Checkmarx/kics",
+   "commit": "535abc54eb2aa5e09b2800e0a008b10e2bf2296b",
+   "commit_date": "2026-12-21T13:51:33+00:00"
+  },
+  "njsscan": {
+   "url": "https://github.com/ajinabraham/njsscan",
+   "commit": "7cf982f07d1b04f32951b532e296b705ba370a46",
+   "commit_date": "2026-10-26T19:09:53-07:00"
+  },
+  "owasp-java": {
+   "url": "https://github.com/OWASP-Benchmark/BenchmarkJava",
+   "commit": "86d670ff5ef683a73ba81926c7ba69412e77d364",
+   "commit_date": "2026-12-18T12:46:09-05:00"
+  },
+  "owasp-python": {
+   "url": "https://github.com/OWASP-Benchmark/BenchmarkPython",
+   "commit": "f1291485808b66e20ddb6b01b10dc71b3df8c8ba",
+   "commit_date": "2026-05-19T18:36:24-04:00"
+  },
+  "semgrep-rules": {
+   "url": "https://github.com/semgrep/semgrep-rules",
+   "commit": "bcee624f7732fd29d7fea9a3256a4aa9d3a9bbe3",
+   "commit_date": "2026-12-14T14:22:39-05:00"
+  },
+  "sonar-crypto": {
+   "url": "https://github.com/cbomkit/sonar-cryptography",
+   "commit": "fe1530d116f6a129a9cf6704fc582f03ae8314d7",
+   "commit_date": "2026-12-28T14:46:38+01:00"
+  }
+ },
+ "counts": [
+  {
+   "dataset": "codeql",
+   "language": "cpp",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 15
+  },
+  {
+   "dataset": "codeql",
+   "language": "cpp",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 24
+  },
+  {
+   "dataset": "codeql",
+   "language": "java",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 25
+  },
+  {
+   "dataset": "codeql",
+   "language": "java",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 27
+  },
+  {
+   "dataset": "codeql",
+   "language": "ruby",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 9
+  },
+  {
+   "dataset": "codeql",
+   "language": "ruby",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 16
+  },
+  {
+   "dataset": "cryptoapi-bench",
+   "language": "java",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "False",
+   "n": 13
+  },
+  {
+   "dataset": "cryptoapi-bench",
+   "language": "java",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "True",
+   "n": 56
+  },
+  {
+   "dataset": "gosec",
+   "language": "go",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "False",
+   "n": 8
+  },
+  {
+   "dataset": "gosec",
+   "language": "go",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "True",
+   "n": 20
+  },
+  {
+   "dataset": "juliet",
+   "language": "c",
+   "kind": "weak_region",
+   "split": "heldout",
+   "positive": "False",
+   "n": 108
+  },
+  {
+   "dataset": "juliet",
+   "language": "c",
+   "kind": "weak_region",
+   "split": "heldout",
+   "positive": "True",
+   "n": 108
+  },
+  {
+   "dataset": "kics",
+   "language": "json",
+   "kind": "weak_file",
+   "split": "dev",
+   "positive": "False",
+   "n": 6
+  },
+  {
+   "dataset": "kics",
+   "language": "json",
+   "kind": "weak_file",
+   "split": "dev",
+   "positive": "True",
+   "n": 3
+  },
+  {
+   "dataset": "kics",
+   "language": "json",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "False",
+   "n": 2
+  },
+  {
+   "dataset": "kics",
+   "language": "json",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "True",
+   "n": 4
+  },
+  {
+   "dataset": "kics",
+   "language": "terraform",
+   "kind": "weak_file",
+   "split": "dev",
+   "positive": "False",
+   "n": 9
+  },
+  {
+   "dataset": "kics",
+   "language": "terraform",
+   "kind": "weak_file",
+   "split": "dev",
+   "positive": "True",
+   "n": 13
+  },
+  {
+   "dataset": "kics",
+   "language": "terraform",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "False",
+   "n": 17
+  },
+  {
+   "dataset": "kics",
+   "language": "terraform",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "True",
+   "n": 7
+  },
+  {
+   "dataset": "kics",
+   "language": "yaml",
+   "kind": "weak_file",
+   "split": "dev",
+   "positive": "False",
+   "n": 7
+  },
+  {
+   "dataset": "kics",
+   "language": "yaml",
+   "kind": "weak_file",
+   "split": "dev",
+   "positive": "True",
+   "n": 9
+  },
+  {
+   "dataset": "kics",
+   "language": "yaml",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "False",
+   "n": 8
+  },
+  {
+   "dataset": "kics",
+   "language": "yaml",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "True",
+   "n": 6
+  },
+  {
+   "dataset": "njsscan",
+   "language": "javascript",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 8
+  },
+  {
+   "dataset": "owasp-java",
+   "language": "java",
+   "kind": "weak_file",
+   "split": "dev",
+   "positive": "False",
+   "n": 100
+  },
+  {
+   "dataset": "owasp-java",
+   "language": "java",
+   "kind": "weak_file",
+   "split": "dev",
+   "positive": "True",
+   "n": 123
+  },
+  {
+   "dataset": "owasp-java",
+   "language": "java",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "False",
+   "n": 123
+  },
+  {
+   "dataset": "owasp-java",
+   "language": "java",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "True",
+   "n": 136
+  },
+  {
+   "dataset": "owasp-python",
+   "language": "python",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "False",
+   "n": 80
+  },
+  {
+   "dataset": "owasp-python",
+   "language": "python",
+   "kind": "weak_file",
+   "split": "heldout",
+   "positive": "True",
+   "n": 71
+  },
+  {
+   "dataset": "semgrep",
+   "language": "conf",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 1
+  },
+  {
+   "dataset": "semgrep",
+   "language": "conf",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 1
+  },
+  {
+   "dataset": "semgrep",
+   "language": "csharp",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "False",
+   "n": 6
+  },
+  {
+   "dataset": "semgrep",
+   "language": "csharp",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "True",
+   "n": 4
+  },
+  {
+   "dataset": "semgrep",
+   "language": "csharp",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 4
+  },
+  {
+   "dataset": "semgrep",
+   "language": "go",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "True",
+   "n": 7
+  },
+  {
+   "dataset": "semgrep",
+   "language": "go",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 6
+  },
+  {
+   "dataset": "semgrep",
+   "language": "go",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 8
+  },
+  {
+   "dataset": "semgrep",
+   "language": "java",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "False",
+   "n": 7
+  },
+  {
+   "dataset": "semgrep",
+   "language": "java",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "True",
+   "n": 17
+  },
+  {
+   "dataset": "semgrep",
+   "language": "java",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 22
+  },
+  {
+   "dataset": "semgrep",
+   "language": "java",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 21
+  },
+  {
+   "dataset": "semgrep",
+   "language": "php",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "False",
+   "n": 1
+  },
+  {
+   "dataset": "semgrep",
+   "language": "php",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "True",
+   "n": 6
+  },
+  {
+   "dataset": "semgrep",
+   "language": "php",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 2
+  },
+  {
+   "dataset": "semgrep",
+   "language": "php",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 8
+  },
+  {
+   "dataset": "semgrep",
+   "language": "python",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "False",
+   "n": 19
+  },
+  {
+   "dataset": "semgrep",
+   "language": "python",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "True",
+   "n": 57
+  },
+  {
+   "dataset": "semgrep",
+   "language": "python",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 21
+  },
+  {
+   "dataset": "semgrep",
+   "language": "python",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 29
+  },
+  {
+   "dataset": "semgrep",
+   "language": "ruby",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "True",
+   "n": 9
+  },
+  {
+   "dataset": "semgrep",
+   "language": "ruby",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 9
+  },
+  {
+   "dataset": "semgrep",
+   "language": "ruby",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 30
+  },
+  {
+   "dataset": "semgrep",
+   "language": "terraform",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "False",
+   "n": 3
+  },
+  {
+   "dataset": "semgrep",
+   "language": "terraform",
+   "kind": "weak_line",
+   "split": "dev",
+   "positive": "True",
+   "n": 7
+  },
+  {
+   "dataset": "semgrep",
+   "language": "terraform",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "False",
+   "n": 17
+  },
+  {
+   "dataset": "semgrep",
+   "language": "terraform",
+   "kind": "weak_line",
+   "split": "heldout",
+   "positive": "True",
+   "n": 20
+  },
+  {
+   "dataset": "sonar-cryptography",
+   "language": "go",
+   "kind": "inventory",
+   "split": "dev",
+   "positive": "True",
+   "n": 34
+  },
+  {
+   "dataset": "sonar-cryptography",
+   "language": "go",
+   "kind": "inventory",
+   "split": "heldout",
+   "positive": "True",
+   "n": 50
+  },
+  {
+   "dataset": "sonar-cryptography",
+   "language": "java",
+   "kind": "inventory",
+   "split": "dev",
+   "positive": "True",
+   "n": 169
+  },
+  {
+   "dataset": "sonar-cryptography",
+   "language": "java",
+   "kind": "inventory",
+   "split": "heldout",
+   "positive": "True",
+   "n": 154
+  },
+  {
+   "dataset": "sonar-cryptography",
+   "language": "python",
+   "kind": "inventory",
+   "split": "dev",
+   "positive": "True",
+   "n": 53
+  },
+  {
+   "dataset": "sonar-cryptography",
+   "language": "python",
+   "kind": "inventory",
+   "split": "heldout",
+   "positive": "True",
+   "n": 90
+  }
+ ]
+}

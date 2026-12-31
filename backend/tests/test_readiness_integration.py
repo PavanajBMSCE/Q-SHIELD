@@ -57,7 +57,7 @@ def test_assessment_persists_effective_risk_level_and_score_band(tmp_path, monke
     result, error = readiness_module.calculate_readiness(1)
 
     assert error is None
-    assert result["readiness_score"] == 80
+    assert result["readiness_score"] == 92.6
     assert result["risk_level"] == "HIGH"
     assert result["summary"]["score_band_risk_level"] == "LOW"
     assert result["summary"]["risk_floor"]["applied"] is True
@@ -65,7 +65,7 @@ def test_assessment_persists_effective_risk_level_and_score_band(tmp_path, monke
     saved = connect().execute(
         "SELECT readiness_score, risk_level, summary FROM assessments WHERE project_id = 1"
     ).fetchone()
-    assert saved["readiness_score"] == 80
+    assert saved["readiness_score"] == 92.6
     assert saved["risk_level"] == "HIGH"
     persisted_summary = json.loads(saved["summary"])
     assert persisted_summary["score_band_risk_level"] == "LOW"

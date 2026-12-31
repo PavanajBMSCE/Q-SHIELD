@@ -1,8 +1,26 @@
 
+"""Q-SHIELD detector entry points: `scan_file` (one file) and `scan_project` (cross-file context).
+
+Detection is layered.  A parser-backed semantic pass (`scanner.semantic`) is
+authoritative for source code; the lexical pass below supplies leads, handles
+languages/files without a usable parse, structured configuration and secrets.
+A lexical hit the semantic pass cannot confirm is retained as an unconfirmed,
+low-confidence reference and is never reported as a weakness.
+"""
 import ast
+import bisect
 import io
+import itertools
+import os
 import re
 import tokenize
+
+from scanner import semantic as _semantic
+from scanner.hybrid import mark_hybrids as _mark_hybrids
+from scanner.algorithms import PQC, QUANTUM_VULNERABLE, classify as _classify
+from scanner.config_rules import analyze_config as _analyze_config
+from scanner.iac_rules import analyze as _analyze_iac, relevant as _iac_relevant
+from scanner.ir import LANGUAGE_OF as _LANGUAGE_OF
 
 
 SUPPORTED_EXTENSIONS = {
@@ -10,7 +28,7 @@ SUPPORTED_EXTENSIONS = {
     ".c", ".cpp", ".h", ".hpp", ".cs", ".go",
     ".php", ".rb", ".json", ".yaml", ".yml",
     ".toml", ".ini", ".cfg", ".conf", ".env",
-    ".properties", ".xml"
+    ".properties", ".xml", ".tf", ".cc", ".cnf", ".config", ".mjs", ".cjs"
 }
 
 ALGORITHM_PATTERNS = {
@@ -88,7 +106,7 @@ WEAK_PATTERNS = [
 SECRET_PATTERNS = [
     re.compile(
         r"""(?:api[_-]?key|secret[_-]?key|access[_-]?token|password)
-        \s*[:=]\s*["'][^"']{8,}["']""",
+        \s*[:=]\s*["'](?P<value>[^"']{8,})["']""",
         re.IGNORECASE | re.VERBOSE
     ),
     re.compile(
@@ -97,6 +115,40 @@ SECRET_PATTERNS = [
     ),
     re.compile(r"\bAKIA[0-9A-Z]{16}\b")
 ]
+
+_FIXTURE_PATH = re.compile(
+    r"(?:^|/)(?:tests?|__tests__|specs?|testing|testdata|test-data|fixtures?|mocks?|mirage|examples?|samples?|docs?|testsuite|e2e|[\w-]+-tests?)/"
+    r"|_test\.|[.-](?:test|spec)\.|_spec\.|Tests?\.(?:java|cs|php|kt)$", re.IGNORECASE)
+_PLACEHOLDER = re.compile(r"\$\{|\{\{|#\{|\$\(|%[sd({]|^<.*>$|^\$env:|^(.)\1+$|^(?:process\.env|os\.environ|getenv\(|env\()|change[_-]?me|replace[_-]?me|^your[_-]", re.IGNORECASE)
+_LABEL = re.compile(r"[\W_]*[A-Za-z]+(?:[ ._:/-]+[A-Za-z]+)*[\W_]*")
+_KEY_MATERIAL = re.compile(r"[A-Za-z0-9+/]{40}")
+
+
+def _secret_evidence(lines, index, patterns):
+    """None, "literal" (credential value) or "review" (only looks like one: a name, a label or a fixture).
+
+    A PEM header counts only when key material follows, because parsers and writers contain the bare header."""
+    line, best = lines[index], None
+    for pattern in patterns:
+        for match in pattern.finditer(line):
+            if "PRIVATE KEY" in match.group().upper():
+                rest = line[match.end():]
+                if any(_KEY_MATERIAL.search(text) for text in (rest, *lines[index + 1:index + 6])):
+                    return "literal"
+                continue
+            value = match.groupdict().get("value")
+            if value is None:
+                return "literal"                       # provider key format such as AKIA...
+            value = value.strip()[:200]
+            # `"&access_token=" + token + "` and minified code are not literals.
+            if len(value) < 8 or value[0] in "+.,)" or _PLACEHOLDER.search(value) or re.search(r"\s", value) and re.search(r"[(){};=]", value):
+                continue
+            if _LABEL.fullmatch(value):
+                best = "review"
+            else:
+                return "literal"
+    return best
+
 
 AST_CRYPTO_APIS = {
     "generate_private_key",
@@ -186,7 +238,7 @@ def _find_js_regex_end(source, start):
 
 def _looks_like_js_regex(source, index):
     """Heuristic for a regex literal position; avoids interpreting division as regex."""
-    prefix = source[:index].rstrip()
+    prefix = source[max(0, index - 200):index].rstrip()
     if not prefix:
         return True
     if prefix[-1] in "=(:,[!&|?{};\n":
@@ -205,6 +257,9 @@ def _find_heredoc_end(source, start, label):
     return match.end() if match else len(source)
 
 
+_LINE_END = re.compile(r"[\r\n]|\Z")
+
+
 def _preprocess_nonpython(source, extension):
     """Return (comment-free source, executable-code view), preserving offsets/lines.
 
@@ -220,10 +275,10 @@ def _preprocess_nonpython(source, extension):
     n = len(source)
     php = ext == ".php"
     ruby = ext == ".rb"
-    js_like = ext in {".js", ".jsx", ".ts", ".tsx"}
+    js_like = ext in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs"}
     xml_like = ext == ".xml"
-    hash_comments = php or ruby or ext in {".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".env", ".properties"}
-    slash_comments = ext in {".js", ".jsx", ".ts", ".tsx", ".java", ".c", ".cpp", ".h", ".hpp", ".cs", ".go", ".php", ".rb"}
+    hash_comments = php or ruby or ext in {".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf", ".env", ".properties", ".tf"}
+    slash_comments = ext in {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".tf", ".java", ".c", ".cc", ".cpp", ".h", ".hpp", ".cs", ".go", ".php", ".rb"}
 
     def blank_both(a, b):
         _blank_span(comment_chars, a, b)
@@ -231,6 +286,9 @@ def _preprocess_nonpython(source, extension):
 
     def blank_code(a, b):
         _blank_span(code_chars, a, b)
+
+    # Characters that can never start a construct handled below are skipped in bulk.
+    skip = re.compile(r"""[^"'`/#<$@{}R\n]*""" if ruby else r"""[^"'`/#<$@{}R]*""").match
 
     def process(start=0, stop_on_brace=False, brace_depth=0):
         i = start
@@ -284,7 +342,7 @@ def _preprocess_nonpython(source, extension):
                     continue
 
             # C++ raw string: R"delimiter(contents)delimiter".
-            if ext in {".c", ".cpp", ".h", ".hpp"} and source.startswith('R"', i):
+            if ext in {".c", ".cc", ".cpp", ".h", ".hpp"} and source.startswith('R"', i):
                 open_paren = source.find("(", i + 2, min(n, i + 20))
                 if open_paren >= 0:
                     delimiter = source[i + 2:open_paren]
@@ -339,8 +397,7 @@ def _preprocess_nonpython(source, extension):
                 continue
             if source.startswith("//", i) and slash_comments:
                 end = i
-                while end < n and source[end] not in "\r\n":
-                    end += 1
+                end = _LINE_END.search(source, i).start()
                 blank_both(i, end)
                 i = end
                 continue
@@ -352,8 +409,7 @@ def _preprocess_nonpython(source, extension):
                     pass
                 elif i == 0 or source[i - 1].isspace() or php or ruby:
                     end = i
-                    while end < n and source[end] not in "\r\n":
-                        end += 1
+                    end = _LINE_END.search(source, i).start()
                     blank_both(i, end)
                     i = end
                     continue
@@ -438,6 +494,8 @@ def _preprocess_nonpython(source, extension):
                 continue
 
             i += 1
+            if not (ruby and source[i - 1] == "\n"):      # Ruby needs a check at each line start
+                i = skip(source, i).end()
         return i
 
     process()
@@ -484,9 +542,19 @@ def _mask_strings(source, language):
     extension = language if isinstance(language, str) else ""
     return _preprocess_nonpython(source, extension)[1]
 
+# Lower-case substrings, at least one of which every match of the corresponding expression contains.
+_REQUIRED = {
+    "RSA": ("rsa",), "ECC": ("ecdsa", "ecdh", "ecc", "ec.", "25519", "448", "ellipticcurve", "ec_key_"), "AES": ("aes",),
+    "SHA-256": ("256",), "SHA-384": ("384",), "SHA-512": ("512",), "SHA-1": ("sha1", "sha-1", "sha_1"), "MD5": ("md5",), "DES": ("des",),
+    "ML-KEM": ("kem",), "ML-DSA": ("dsa",), "SLH-DSA": ("dsa",),
+}
+_WEAK_REQUIRED = (("des",), ("md5",), ("sha1", "sha-1", "sha_1"), ("ecb",), ("cbc",), ("tlsv1.", "tls1."), ("verify",))
+_SECRET_REQUIRED = (("api_key", "api-key", "apikey", "secret_key", "secret-key", "secretkey", "access_token", "access-token", "accesstoken", "password"),
+                    ("private key-----",), ("akia",))
+
 CONFIG_EXTENSIONS = {
     ".json", ".yaml", ".yml", ".toml", ".ini", ".cfg", ".conf",
-    ".env", ".properties", ".xml",
+    ".env", ".properties", ".xml", ".tf",
 }
 CONFIG_KEYS = (
     "algorithm|cipher|encryption|hash|tls_version|tlsversion|protocol|legacy_cipher"
@@ -544,9 +612,10 @@ def _extract_config_assignments(source, extension):
             re.IGNORECASE,
         )]
 
+    lines = None
     for match in (m for pattern in patterns for m in pattern.finditer(source)):
         line_number = source.count("\n", 0, match.start()) + 1
-        lines = source.splitlines()
+        lines = lines if lines is not None else source.splitlines()
         original_line = lines[line_number - 1] if line_number <= len(lines) else ""
         entries.append((line_number, match.group("key"), match.group("value"), original_line))
     return entries
@@ -675,6 +744,14 @@ def _add_finding(findings, seen, file_name, line_number,
 
 
 def get_algorithm_type(algorithm):
+    if algorithm in ("DH", "DSA"):
+        return "Asymmetric"
+    if algorithm in ("RC2", "RC4", "RC5", "IDEA", "Blowfish", "CAST5", "Skipjack", "XOR", "ChaCha20", "Camellia", "SEED", "SM4", "ARIA"):
+        return "Symmetric"
+    if algorithm in ("MD2", "MD4", "RIPEMD"):
+        return "Hashing"
+    if algorithm == "KDF":
+        return "Key derivation"
     if algorithm == "ML-KEM":
         return "Post-quantum key encapsulation"
     if algorithm in ("ML-DSA", "SLH-DSA"):
@@ -761,21 +838,11 @@ def _detect_ast_apis(source, file_name, findings, seen):
             )
 
 
-def scan_file(filename, content):
+def _lexical_scan(filename, source, extension):
     findings = []
     seen = set()
-
-    extension = (
-        "." + filename.rsplit(".", 1)[-1].lower()
-        if "." in filename else ""
-    )
     is_python = extension == ".py"
     is_config_file = extension in CONFIG_EXTENSIONS
-
-    if isinstance(content, bytes):
-        source = content.decode("utf-8", errors="replace")
-    else:
-        source = str(content)
 
     comment_free = (
         _remove_python_comments(source)
@@ -797,7 +864,33 @@ def scan_file(filename, content):
         config_by_line.setdefault(line_number, []).append((key, value, original_line))
 
 
-    for index, original_line in enumerate(original_lines):
+    # A pattern that matches nowhere in the file cannot match on any of its lines.
+    # Substring tests decide this cheaply; the exact expressions run only on candidate lines.
+    lowered = comment_free.lower()
+
+    def possible(required):
+        return any(token in lowered for token in required)
+
+    active = {name: rx for name, rx in ALGORITHM_PATTERNS.items() if possible(_REQUIRED[name])}
+    active_weak = [entry for entry, required in zip(WEAK_PATTERNS, _WEAK_REQUIRED) if possible(required)]
+    active_secrets = [rx for rx, required in zip(SECRET_PATTERNS, _SECRET_REQUIRED) if possible(required)]
+    env_like = extension in {".env", ".ini", ".conf", ".properties"}
+    if env_like:
+        candidates = range(len(original_lines))
+    else:
+        # Only lines on which some pattern, API argument or configuration key was located need inspection.
+        hits = {line - 1 for line in (*api_arguments_by_line, *config_by_line)}
+        for text, patterns in ((code_only, () if is_config_file else (*active.values(), *(entry[0] for entry in active_weak))), (comment_free, active_secrets)):
+            if not patterns:
+                continue
+            starts = [0, *itertools.accumulate(len(line) for line in text.splitlines(keepends=True))]
+            hits.update(bisect.bisect_right(starts, match.start()) - 1 for rx in patterns for match in rx.finditer(text))
+        candidates = sorted(hits)
+
+    for index in candidates:
+        if not 0 <= index < len(original_lines):
+            continue
+        original_line = original_lines[index]
         line_number = index + 1
         code_line = code_lines[index] if index < len(code_lines) else ""
         if not original_line.strip():
@@ -808,7 +901,7 @@ def scan_file(filename, content):
         # broad text matching, preventing descriptions from becoming findings.
         if not is_config_file:
             is_import = code_line.strip().startswith(("import ", "from "))
-            for algorithm, pattern in ALGORITHM_PATTERNS.items():
+            for algorithm, pattern in active.items():
                 if is_import and algorithm in (
                     "RSA", "ECC", "AES", "DES", "ML-KEM", "ML-DSA", "SLH-DSA"
                 ):
@@ -847,7 +940,7 @@ def scan_file(filename, content):
         # documentation strings as active cryptographic configuration.
         api_arguments = api_arguments_by_line.get(line_number, [])
         for value, api_usage in api_arguments:
-            for algorithm, pattern in ALGORITHM_PATTERNS.items():
+            for algorithm, pattern in active.items():
                 if not pattern.search(value):
                     continue
                 finding, severity, recommendation = get_algorithm_assessment(algorithm)
@@ -878,7 +971,7 @@ def scan_file(filename, content):
 
         # 3. Configuration detection only considers recognised cryptographic keys.
         for key, value, config_line in config_by_line.get(line_number, []):
-            for algorithm, pattern in ALGORITHM_PATTERNS.items():
+            for algorithm, pattern in active.items():
                 if not pattern.search(value):
                     continue
                 finding, severity, recommendation = get_algorithm_assessment(algorithm)
@@ -921,7 +1014,7 @@ def scan_file(filename, content):
             for _, value, config_line in config_by_line.get(line_number, [])
         )
         for candidate, evidence_kind, evidence_usage in weak_inputs:
-            for pattern, description, severity in WEAK_PATTERNS:
+            for pattern, description, severity in active_weak:
                 if not pattern.search(candidate):
                     continue
                 _add_finding(
@@ -933,8 +1026,8 @@ def scan_file(filename, content):
                 )
 
         # 4. Detect hardcoded secrets. Comments have already been removed.
-        secret_found = any(pattern.search(original_line) for pattern in SECRET_PATTERNS)
-        if not secret_found and extension in {".env", ".ini", ".conf", ".properties"}:
+        secret_found = _secret_evidence(original_lines, index, active_secrets) if active_secrets else None
+        if secret_found is None and env_like:
             env_match = re.match(
                 r"^\s*(?:api[_-]?key|secret[_-]?key|access[_-]?token|password)\s*[:=]\s*(?P<value>[^\s#]{12,})\s*$",
                 original_line,
@@ -942,19 +1035,20 @@ def scan_file(filename, content):
             )
             if env_match:
                 candidate = env_match.group("value").strip("'\"")
-                lowered = candidate.casefold()
-                external_reference = lowered.startswith((
-                    "process.env", "os.environ", "getenv(", "${", "$env:", "env(",
-                ))
-                placeholder = lowered in {"changeme", "change_me", "replace_me", "your_api_key", "<secret>"}
-                secret_found = not external_reference and not placeholder
+                if not _PLACEHOLDER.search(candidate):
+                    secret_found = "review" if _LABEL.fullmatch(candidate) else "literal"
         if secret_found:
+            fixture = _FIXTURE_PATH.search(filename) is not None
+            confirmed = secret_found == "literal" and not fixture
             _add_finding(
                 findings, seen, filename, line_number,
                 "Hardcoded Secret", "Secret", "[REDACTED]",
-                "Potential hardcoded credential or secret", "CRITICAL",
+                "Potential hardcoded credential or secret" if confirmed else
+                "Credential-like value in test, example or documentation code; confirm that it is not a live credential" if fixture else
+                "Credential-like name with a plain word as value; confirm that it is not a live credential",
+                "CRITICAL" if confirmed else "LOW",
                 "Remove the secret from source code, store it securely and rotate it",
-                evidence_kind="secret_assignment",
+                evidence_kind="secret_assignment" if confirmed else "secret_review",
             )
 
     # 5. Python AST API detection. This is supplementary evidence and does not
@@ -962,6 +1056,231 @@ def scan_file(filename, content):
     if is_python:
         _detect_ast_apis(comment_free, filename, findings, seen)
 
-    findings.sort(key=lambda item: (item["line_number"], item["algorithm"]))
-    return findings
+    return findings, comment_free
 
+
+# A file with none of these tokens cannot yield a finding, so the much slower parsers are skipped.
+# `_TOKENS` are looked up in lower-cased text; `_AMBIGUOUS` covers short names that also occur inside words.
+_TOKENS = (
+    "aes", "rijndael", "fernet", "sha1", "sha2", "sha3", "sha5", "sha-", "sha_", "shake", "keccak", "md5", "md4", "md2", "md_5", "md-5", "md_4", "md-4", "ripemd", "rmd160",
+    "3des", "des3", "tripledes", "triple_des", "triple-des", "tdes", "tdea", "desede", "des_", "des-", "des/", "arcfour", "arc4", "arc2", "rc4", "rc2", "rc5",
+    "blowfish", "cast5", "cast128", "skipjack", "chacha", "camellia", "ecdsa", "ecdh", "ecies", "eddsa", "ed25519", "ed448", "25519", "x448", "elliptic", "secp",
+    "prime192", "prime256", "mlkem", "ml-kem", "ml_kem", "mldsa", "ml-dsa", "ml_dsa", "slhdsa", "slh-dsa", "slh_dsa", "xwing", "x-wing", "ml kem", "ml dsa", "slh dsa",
+    "diffie", "ffdh", "pbkdf", "hkdf", "scrypt", "bcrypt", "argon2", "cipher", "crypto", "hashlib", "hmac", "digest", "openssl", "mcrypt", "getinstance", "createhash",
+    "createsign", "createverify", "generatekeypair", "subtle.", "hash(", "hash_", "sslcontext", "encrypt", "decrypt", "signature", "tls", "ssl",
+    "legacy_cipher", "api_key", "api-key", "apikey", "secret_key", "secret-key", "secretkey", "access_token", "access-token", "accesstoken", "password", "private key", "akia",
+)
+_AMBIGUOUS = re.compile(
+    r"(?<![a-z])rsa(?![a-z])|RSA|Rsa(?![a-z])|(?<![A-Za-z])(?:[dD][sS][aAsS]|[eE][cC][cC]?|[dD][hH][eE]?|[iI][dD][eE][aA]|[bB][fF]|[xX][oO][rR]|[mM][lL][kK][eE][mM])(?![a-z])|"
+    r"(?<![A-Za-z])[dD][eE][sS](?![A-Za-z])|D[eE][sS](?![A-Za-z])|(?<![A-Za-z])[sS][hH][aA](?![a-z])|DSA|XOR|IDEA|CAST|(?<![A-Z])[REP]S(?:256|384|512)|verify\s*=\s*[fF]alse|"
+    r"\b(?:algorithm|encryption|hash|protocol)\b['\"]?\s*(?::=|=|:)", )
+
+
+def _relevant(source):
+    lowered = source.lower()
+    for token in _TOKENS:
+        if token in lowered:
+            return True
+    return _AMBIGUOUS.search(source) is not None
+
+
+_UNCONFIRMED = "Unconfirmed textual reference; the parser found no matching cryptographic API call"
+
+
+def _severity_rank(value):
+    return {"CRITICAL": 4, "HIGH": 3, "MEDIUM": 2, "LOW": 1}.get(value, 0)
+
+
+def _to_finding(filename, detection):
+    asset = detection.asset
+    if asset.family == "TLS":
+        name, kind, title, advice = "Weak Configuration", "Configuration", asset.reason, "Require TLS 1.2 or later with AEAD cipher suites"
+    else:
+        name, kind = asset.family, get_algorithm_type(asset.family)
+        title, _, advice = get_algorithm_assessment(asset.family)
+        title = asset.reason or title
+    return {
+        "file_name": filename, "line_number": detection.line, "start_line": detection.start_line or detection.line, "algorithm": name, "algorithm_type": kind,
+        "detected_usage": detection.usage[:200], "evidence_kind": detection.evidence, "finding": title,
+        "severity": asset.severity, "recommendation": advice, "is_weak": asset.weak,
+        "quantum_vulnerable": asset.quantum_vulnerable, "confidence": detection.confidence, "detector": "semantic",
+        "variant": asset.variant, "mode": asset.mode, "key_bits": asset.key_bits, "resolution": detection.trace,
+    }
+
+
+def scan_file(filename, content, context=None, operations=None):
+    """Return the cryptographic findings of one source or configuration file.
+
+    `operations` may be a list that receives the call sites used for remediation verification."""
+    source = content.decode("utf-8", errors="replace") if isinstance(content, bytes) else str(content)
+    extension = "." + filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if extension in (".cnf", ".config"):         # same syntax under another name: OpenSSL/MySQL, .NET
+        extension = ".xml" if source.lstrip("\ufeff \r\n\t").startswith("<") else ".ini"
+    if not _relevant(source) and not (extension in (".tf", ".yaml", ".yml", ".json") and _iac_relevant(source)):
+        return []
+    lexical, comment_free = _lexical_scan(filename, source, extension)
+
+    try:
+        detections = _semantic.analyze(source, extension, context, operations) if extension in _LANGUAGE_OF else None
+    except RecursionError:      # pathologically nested input: fall back to the lexical layer
+        detections = None
+    merged = {}
+    for d in detections or []:
+        merged[(d.line, "Weak Configuration" if d.asset.family == "TLS" else d.family)] = _to_finding(filename, d)
+    confirmed = {}
+    for d in detections or []:
+        confirmed.setdefault(d.family, set()).add(d.line)
+
+    for item in lexical:
+        key = (item["line_number"], item["algorithm"])
+        item.setdefault("detector", "lexical")
+        item.setdefault("start_line", item["line_number"])
+        name = item["algorithm"]
+        structural = item["evidence_kind"] in ("configuration_value", "secret_assignment", "secret_review", "python_ast_call") or "certificate verification" in item["finding"]
+        if key in merged:
+            # Same asset seen by both layers: keep the richer literal evidence and the stricter severity.
+            best = merged[key]
+            if _severity_rank(item["severity"]) > _severity_rank(best["severity"]) and not best["resolution"] and name != "AES" and "usedforsecurity" not in best["finding"]:
+                best["severity"] = item["severity"]
+            if item["evidence_kind"] != "source_code_pattern":
+                best["detected_usage"] = item["detected_usage"] or best["detected_usage"]
+                best["evidence_kind"] = item["evidence_kind"]
+            continue
+        assets = _classify(name) if name not in ("Weak Configuration", "Hardcoded Secret", "Cryptographic API") else []
+        weak = bool(assets and assets[0].weak) or (name in ("Weak Configuration", "AES") and item["severity"] == "HIGH") or item["evidence_kind"] == "secret_assignment"
+        if name == "Weak Configuration" and re.match(r"(DES/3DES|MD5|SHA-1)", item["finding"]):
+            continue      # the algorithm finding on this line already carries the weakness
+        item["is_weak"] = weak
+        item["quantum_vulnerable"] = name in QUANTUM_VULNERABLE
+        item["confidence"] = "LOW" if item["evidence_kind"] == "secret_review" else "HIGH" if structural else "MEDIUM"
+        item["variant"], item["mode"], item["key_bits"], item["resolution"] = "", "", None, []
+        if detections is not None and not structural:
+            if name == "Weak Configuration" and item["finding"].startswith("AES") and any(
+                    d.line == item["line_number"] and d.asset.mode for d in detections):
+                item["confidence"] = "HIGH"     # confirmed companion record of the cipher mode
+                merged[key] = item
+                continue
+            if any(abs(line - item["line_number"]) <= 3 for line in confirmed.get(name, ())):
+                continue  # another physical line of a statement the semantic pass already reported
+            item.update(is_weak=False, confidence="LOW", severity="INFO", finding=_UNCONFIRMED,
+                        evidence_kind="source_reference" if name in PQC else "lexical_reference", quantum_vulnerable=False)
+        merged[key] = item
+
+    if extension in CONFIG_EXTENSIONS:
+        for line, asset, text in _analyze_config(comment_free, extension):
+            key = (line, "Weak Configuration" if asset.family == "TLS" else asset.family)
+            merged[key] = _to_finding(filename, _semantic.Detection(line, asset.family, asset, text.strip(), "configuration_value"))
+        lines = comment_free.splitlines()
+        for line, start, asset in _analyze_iac(comment_free, extension):
+            key = (line, "Weak Configuration" if asset.family == "TLS" else asset.family)
+            merged[key] = _to_finding(filename, _semantic.Detection(line, asset.family, asset, lines[line - 1].strip(), "resource_default" if asset.variant == "default" else "configuration_value", start_line=start))
+    _mark_hybrids(source, extension, merged.values())
+    return sorted(merged.values(), key=lambda item: (item["line_number"], item["algorithm"]))
+
+
+def build_context(files):
+    """Project-wide property/constant values used to resolve algorithm names across files."""
+    texts = {}
+    for name, raw in files.items():
+        text = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else str(raw)
+        if _relevant(text):
+            texts[name] = text
+    return _semantic.build_context(texts)
+
+
+_WORKER_CONTEXT = None
+
+
+def _init_worker(context):
+    global _WORKER_CONTEXT
+    _WORKER_CONTEXT = context
+
+
+def _scan_batch(batch):
+    return [scan_file(name, raw, _WORKER_CONTEXT) for name, raw in batch]
+
+
+def _worker_count(selected, workers):
+    if workers is not None:
+        return workers
+    configured = int(os.environ.get("QSHIELD_SCAN_WORKERS", "1") or 1)
+    return configured if sum(map(len, selected.values())) >= 2_000_000 else 1
+
+
+def _supported(files):
+    return {name: raw for name, raw in files.items()
+            if "." in name and "." + name.rsplit(".", 1)[-1].lower() in SUPPORTED_EXTENSIONS}
+
+
+class ProjectScan:
+    """Findings and cryptographic operations per file, reusable for a later version of the project."""
+
+    def __init__(self, sources, context, results):
+        self.sources, self.context, self.results = sources, context, results
+
+    @property
+    def findings(self):
+        return [finding for found, _ in self.results.values() for finding in found]
+
+
+def _scan_detailed(batch):
+    out = []
+    for name, raw in batch:
+        operations = []
+        out.append((name, scan_file(name, raw, _WORKER_CONTEXT, operations), operations))
+    return out
+
+
+def scan_detailed(files, previous=None, workers=None):
+    """Like scan_project, keeping operations.  `previous` is the ProjectScan of an earlier version.
+
+    An unchanged file is not scanned again unless a project constant it names has
+    changed; any change to a property value invalidates everything.  The result is
+    the same as scanning from scratch.
+    """
+    selected = _supported(files)
+    context = build_context(selected)
+    results = {}
+    if previous is not None and context.properties == previous.context.properties:
+        old, new = previous.context.constants, context.constants
+        changed = {key.rsplit(".", 1)[-1] for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
+        for name, raw in selected.items():
+            if previous.sources.get(name) == raw:
+                text = raw.decode("utf-8", errors="replace") if isinstance(raw, bytes) else str(raw)
+                if not any(key in text for key in changed):
+                    results[name] = previous.results[name]
+    todo = [(name, raw) for name, raw in selected.items() if name not in results]
+    workers = _worker_count(dict(todo), workers)
+    if workers <= 1:
+        for name, raw in todo:
+            operations = []
+            results[name] = (scan_file(name, raw, context, operations), operations)
+    else:
+        from concurrent.futures import ProcessPoolExecutor
+        import multiprocessing
+        batches = [todo[i:i + 16] for i in range(0, len(todo), 16)]
+        with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn"), initializer=_init_worker, initargs=(context,)) as pool:
+            for done in pool.map(_scan_detailed, batches):
+                for name, found, operations in done:
+                    results[name] = (found, operations)
+    return ProjectScan(selected, context, {name: results[name] for name in selected})
+
+
+def scan_project(files, workers=None):
+    """Scan ``{path: bytes|str}`` with cross-file constant and property resolution.
+
+    `workers` > 1 distributes files over processes.  By default (None) the
+    ``QSHIELD_SCAN_WORKERS`` setting applies, and only to projects large enough
+    to repay process start-up.  Results do not depend on the worker count.
+    """
+    selected = _supported(files)
+    context = build_context(selected)
+    workers = _worker_count(selected, workers)
+    if workers <= 1:
+        return [finding for name, raw in selected.items() for finding in scan_file(name, raw, context)]
+    from concurrent.futures import ProcessPoolExecutor
+    import multiprocessing
+    items = list(selected.items())
+    batches = [items[i:i + 16] for i in range(0, len(items), 16)]
+    with ProcessPoolExecutor(workers, mp_context=multiprocessing.get_context("spawn"), initializer=_init_worker, initargs=(context,)) as pool:
+        return [finding for result in pool.map(_scan_batch, batches) for found in result for finding in found]

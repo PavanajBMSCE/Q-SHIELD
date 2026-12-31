@@ -1,0 +1,410 @@
+{
+ "tool": "qshield",
+ "backend": "/home/user/qshield/backend_iter1",
+ "split": "heldout",
+ "seconds": 0.074,
+ "weak": {
+  "all": {
+   "n": 175,
+   "tp": 21,
+   "fp": 0,
+   "fn": 28,
+   "tn": 126,
+   "precision": 1.0,
+   "recall": 0.4286,
+   "f1": 0.6,
+   "fpr": 0.0,
+   "fnr": 0.5714,
+   "precision_ci95": [
+    0.8454,
+    1
+   ],
+   "recall_ci95": [
+    0.3002,
+    0.5673
+   ],
+   "fpr_ci95": [
+    0,
+    0.0296
+   ]
+  },
+  "dataset:executed-gitea": {
+   "n": 30,
+   "tp": 6,
+   "fp": 0,
+   "fn": 6,
+   "tn": 18,
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.6667,
+   "fpr": 0.0,
+   "fnr": 0.5,
+   "precision_ci95": [
+    0.6097,
+    1
+   ],
+   "recall_ci95": [
+    0.2538,
+    0.7462
+   ],
+   "fpr_ci95": [
+    0,
+    0.1759
+   ]
+  },
+  "dataset:executed-node": {
+   "n": 25,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "tn": 23,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.6576
+   ],
+   "fpr_ci95": [
+    0,
+    0.1431
+   ]
+  },
+  "dataset:executed-openssl": {
+   "n": 28,
+   "tp": 0,
+   "fp": 0,
+   "fn": 2,
+   "tn": 26,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.6576
+   ],
+   "fpr_ci95": [
+    0,
+    0.1287
+   ]
+  },
+  "dataset:executed-registry": {
+   "n": 19,
+   "tp": 3,
+   "fp": 0,
+   "fn": 0,
+   "tn": 16,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0,
+   "fpr": 0.0,
+   "fnr": 0.0,
+   "precision_ci95": [
+    0.4385,
+    1
+   ],
+   "recall_ci95": [
+    0.4385,
+    1
+   ],
+   "fpr_ci95": [
+    0,
+    0.1936
+   ]
+  },
+  "dataset:executed-tomcat": {
+   "n": 28,
+   "tp": 0,
+   "fp": 0,
+   "fn": 12,
+   "tn": 16,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.2425
+   ],
+   "fpr_ci95": [
+    0,
+    0.1936
+   ]
+  },
+  "dataset:executed-traefik": {
+   "n": 45,
+   "tp": 12,
+   "fp": 0,
+   "fn": 6,
+   "tn": 27,
+   "precision": 1.0,
+   "recall": 0.6667,
+   "f1": 0.8,
+   "fpr": 0.0,
+   "fnr": 0.3333,
+   "precision_ci95": [
+    0.7575,
+    1
+   ],
+   "recall_ci95": [
+    0.4375,
+    0.8372
+   ],
+   "fpr_ci95": [
+    0,
+    0.1246
+   ]
+  },
+  "lang:env": {
+   "n": 44,
+   "tp": 3,
+   "fp": 0,
+   "fn": 2,
+   "tn": 39,
+   "precision": 1.0,
+   "recall": 0.6,
+   "f1": 0.75,
+   "fpr": 0.0,
+   "fnr": 0.4,
+   "precision_ci95": [
+    0.4385,
+    1
+   ],
+   "recall_ci95": [
+    0.2307,
+    0.8824
+   ],
+   "fpr_ci95": [
+    0,
+    0.0897
+   ]
+  },
+  "lang:ini": {
+   "n": 58,
+   "tp": 6,
+   "fp": 0,
+   "fn": 8,
+   "tn": 44,
+   "precision": 1.0,
+   "recall": 0.4286,
+   "f1": 0.6,
+   "fpr": 0.0,
+   "fnr": 0.5714,
+   "precision_ci95": [
+    0.6097,
+    1
+   ],
+   "recall_ci95": [
+    0.2138,
+    0.6741
+   ],
+   "fpr_ci95": [
+    0,
+    0.0803
+   ]
+  },
+  "lang:toml": {
+   "n": 45,
+   "tp": 12,
+   "fp": 0,
+   "fn": 6,
+   "tn": 27,
+   "precision": 1.0,
+   "recall": 0.6667,
+   "f1": 0.8,
+   "fpr": 0.0,
+   "fnr": 0.3333,
+   "precision_ci95": [
+    0.7575,
+    1
+   ],
+   "recall_ci95": [
+    0.4375,
+    0.8372
+   ],
+   "fpr_ci95": [
+    0,
+    0.1246
+   ]
+  },
+  "lang:xml": {
+   "n": 28,
+   "tp": 0,
+   "fp": 0,
+   "fn": 12,
+   "tn": 16,
+   "precision": null,
+   "recall": 0.0,
+   "f1": 0.0,
+   "fpr": 0.0,
+   "fnr": 1.0,
+   "precision_ci95": null,
+   "recall_ci95": [
+    0,
+    0.2425
+   ],
+   "fpr_ci95": [
+    0,
+    0.1936
+   ]
+  }
+ },
+ "inventory_line_recall": {},
+ "inventory_file_family": {
+  "truth": 0,
+  "reported": 0,
+  "matched": 0,
+  "recall": 0.0,
+  "precision_lower_bound": 0.0
+ },
+ "errors": [
+  {
+   "id": "executed:traefik/001/dynamic.toml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:traefik/004/dynamic.toml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:traefik/005/dynamic.toml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:traefik/008/dynamic.toml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:traefik/012/dynamic.toml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:traefik/016/dynamic.toml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/064/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/067/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/074/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/075/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/076/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:gitea/078/app.ini",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:openssl/082/openssl.cnf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:openssl/086/openssl.cnf",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:node/131/server.env",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:node/135/server.env",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/156/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/157/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/162/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/163/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/164/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/167/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/169/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/176/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/177/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/178/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/179/server.xml",
+   "type": "FN",
+   "findings": []
+  },
+  {
+   "id": "executed:tomcat/183/server.xml",
+   "type": "FN",
+   "findings": []
+  }
+ ]
+}

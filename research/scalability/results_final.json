@@ -1,0 +1,194 @@
+{
+ "WordPress": {
+  "findings": 257,
+  "score": 6.6,
+  "secrets": 3,
+  "secrets_to_review": 0
+ },
+ "age": {
+  "findings": 126,
+  "score": 33.9,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "caddy": {
+  "findings": 90,
+  "score": 36.0,
+  "secrets": 0,
+  "secrets_to_review": 3
+ },
+ "commons-codec": {
+  "findings": 606,
+  "score": 9.4,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "curl": {
+  "findings": 1348,
+  "score": 14.1,
+  "secrets": 0,
+  "secrets_to_review": 4
+ },
+ "devise": {
+  "findings": 36,
+  "score": 100.0,
+  "secrets": 0,
+  "secrets_to_review": 34
+ },
+ "django": {
+  "findings": 272,
+  "score": 22.6,
+  "secrets": 0,
+  "secrets_to_review": 80
+ },
+ "express": {
+  "findings": 1,
+  "score": 100.0,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "golang-jwt": {
+  "findings": 115,
+  "score": 69.9,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "grpc": {
+  "findings": 571,
+  "score": 32.3,
+  "secrets": 0,
+  "secrets_to_review": 9
+ },
+ "itsdangerous": {
+  "findings": 24,
+  "score": 71.4,
+  "secrets": 0,
+  "secrets_to_review": 7
+ },
+ "jellyfin": {
+  "findings": 116,
+  "score": 55.6,
+  "secrets": 1,
+  "secrets_to_review": 14
+ },
+ "jjwt": {
+  "findings": 114,
+  "score": 82.6,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "jose": {
+  "findings": 190,
+  "score": 19.2,
+  "secrets": 9,
+  "secrets_to_review": 0
+ },
+ "jwt-dotnet": {
+  "findings": 258,
+  "score": 29.8,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "keycloak": {
+  "findings": 1800,
+  "score": 3.5,
+  "secrets": 2,
+  "secrets_to_review": 240
+ },
+ "kubernetes": {
+  "findings": 3113,
+  "score": 6.2,
+  "secrets": 4,
+  "secrets_to_review": 139
+ },
+ "nextcloud": {
+  "findings": 552,
+  "score": 3.8,
+  "secrets": 0,
+  "secrets_to_review": 36
+ },
+ "node-jsonwebtoken": {
+  "findings": 58,
+  "score": 24.3,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "paramiko": {
+  "findings": 315,
+  "score": 16.6,
+  "secrets": 0,
+  "secrets_to_review": 36
+ },
+ "php-jwt": {
+  "findings": 12,
+  "score": 68.0,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "phpseclib": {
+  "findings": 1177,
+  "score": 4.0,
+  "secrets": 0,
+  "secrets_to_review": 76
+ },
+ "pyjwt": {
+  "findings": 269,
+  "score": 11.7,
+  "secrets": 0,
+  "secrets_to_review": 2
+ },
+ "python-tuf": {
+  "findings": 6,
+  "score": 95.2,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "rails": {
+  "findings": 621,
+  "score": 9.8,
+  "secrets": 0,
+  "secrets_to_review": 26
+ },
+ "redis": {
+  "findings": 302,
+  "score": 5.2,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "requests": {
+  "findings": 15,
+  "score": 71.4,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "ruby-jwt": {
+  "findings": 264,
+  "score": 12.8,
+  "secrets": 0,
+  "secrets_to_review": 1
+ },
+ "securesystemslib": {
+  "findings": 490,
+  "score": 19.8,
+  "secrets": 0,
+  "secrets_to_review": 0
+ },
+ "spring-security": {
+  "findings": 742,
+  "score": 7.0,
+  "secrets": 0,
+  "secrets_to_review": 176
+ },
+ "strapi": {
+  "findings": 511,
+  "score": 24.0,
+  "secrets": 0,
+  "secrets_to_review": 402
+ },
+ "vault": {
+  "findings": 2574,
+  "score": 3.8,
+  "secrets": 11,
+  "secrets_to_review": 261
+ }
+}

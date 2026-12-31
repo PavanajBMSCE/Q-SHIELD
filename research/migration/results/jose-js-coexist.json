@@ -1,0 +1,209 @@
+{
+ "name": "jose-js-coexist",
+ "mode": "coexist",
+ "source": {
+  "url": "https://github.com/auth0/node-jwa node-jws node-jsonwebtoken",
+  "commit": "fe652576bd4dafcc72042e1f0e022098c713decd 44e90947915a238c5bca6bf66d5d7d36edb656a6 b924272f29192e12926b5414546f7c5bfcc9579d",
+  "tag": "",
+  "source_files": 98,
+  "product_files": 46,
+  "product_lines": 2236
+ },
+ "recipes": [
+  {
+   "id": "jose-mldsa-js",
+   "title": "ML-DSA signatures for JavaScript JWT packages",
+   "operation": "signature",
+   "replaces": "RS256 / PS256 / ES256 token signatures",
+   "introduces": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
+   "standards": [
+    "FIPS 204",
+    "RFC 9964"
+   ],
+   "wire_change": "Tokens carry alg=ML-DSA-*; an ML-DSA-65 signature is 3309 bytes, so tokens grow by about 4.4 kB after base64url.",
+   "compatibility": "Verifiers must be upgraded before issuers switch. Existing algorithms continue to work.",
+   "residual": "Applications must select the new algorithm and rotate keys. Large tokens can exceed HTTP header limits.",
+   "required_tests": [
+    "test suites of the packages",
+    "tokens verified by an independent JOSE implementation, both directions",
+    "tampered token, wrong key, wrong parameter set and alg confusion are rejected"
+   ],
+   "dependency": "Node.js 24.6 or later (OpenSSL 3.5, ML-DSA in node:crypto)",
+   "language": "javascript",
+   "can_retire_classical": true,
+   "mode": "coexist",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "packages/jsonwebtoken/lib/validateAsymmetricKey.js",
+    "packages/jsonwebtoken/sign.js",
+    "packages/jsonwebtoken/verify.js",
+    "packages/jwa/index.js",
+    "packages/jws/index.js"
+   ],
+   "operations": [
+    {
+     "file": "packages/jsonwebtoken/sign.js",
+     "change": "SUPPORTED_ALGS lists ML-DSA-44, ML-DSA-65, ML-DSA-87"
+    },
+    {
+     "file": "packages/jsonwebtoken/sign.js",
+     "change": "asymmetric-key check covers ML-DSA"
+    },
+    {
+     "file": "packages/jsonwebtoken/verify.js",
+     "change": "asymmetric-key check covers ML-DSA"
+    },
+    {
+     "file": "packages/jsonwebtoken/verify.js",
+     "change": "an ML-DSA key defaults to its own algorithm only"
+    },
+    {
+     "file": "packages/jsonwebtoken/lib/validateAsymmetricKey.js",
+     "change": "a key of one parameter set is accepted only for that parameter set"
+    },
+    {
+     "file": "packages/jwa/index.js",
+     "change": "signer and verifier for ML-DSA-44, ML-DSA-65, ML-DSA-87"
+    },
+    {
+     "file": "packages/jws/index.js",
+     "change": "ALGORITHMS lists ML-DSA-44, ML-DSA-65, ML-DSA-87"
+    }
+   ],
+   "classical_fallback": "Existing algorithms are unchanged; an application selects ML-DSA by name and key."
+  }
+ ],
+ "patch_sha256": "46f0e9af895b2853c1e69b7fbda369560de8153fdc0c54d269be009aaa6503f3",
+ "patch_lines_added": 40,
+ "patch_lines_removed": 6,
+ "scan_before": {
+  "readiness_score": 74.1,
+  "exposure_index": 3.5,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 7,
+   "legacy_review": 0
+  },
+  "risk_level": "HIGH"
+ },
+ "scan_after": {
+  "readiness_score": 74.1,
+  "exposure_index": 3.5,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 7,
+   "legacy_review": 0
+  },
+  "risk_level": "HIGH"
+ },
+ "scan_after_hybrids_counted_as_classical": {
+  "readiness_score": 74.1,
+  "exposure_index": 3.5,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 7,
+   "legacy_review": 0
+  },
+  "risk_level": "HIGH"
+ },
+ "whole_repository_with_tests_and_examples": {
+  "before": {
+   "readiness_score": 21.9,
+   "exposure_index": 35.6,
+   "exposure_counts": {
+    "disallowed_today": 4,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 2,
+    "quantum_signature": 60,
+    "legacy_review": 0
+   },
+   "risk_level": "CRITICAL"
+  },
+  "after": {
+   "readiness_score": 21.9,
+   "exposure_index": 35.6,
+   "exposure_counts": {
+    "disallowed_today": 4,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 2,
+    "quantum_signature": 60,
+    "legacy_review": 0
+   },
+   "risk_level": "CRITICAL"
+  }
+ },
+ "remaining": [
+  {
+   "file_name": "packages/jsonwebtoken/verify.js",
+   "line_number": 136,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "options.algorithms = RSA_KEY_ALGS"
+  },
+  {
+   "file_name": "packages/jsonwebtoken/verify.js",
+   "line_number": 140,
+   "algorithm": "ECC",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "options.algorithms = EC_KEY_ALGS"
+  },
+  {
+   "file_name": "packages/jsonwebtoken/verify.js",
+   "line_number": 142,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "options.algorithms = PUB_KEY_ALGS"
+  },
+  {
+   "file_name": "packages/jwa/index.js",
+   "line_number": 166,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "var signer = crypto.createSign('RSA-SHA' + bits);"
+  },
+  {
+   "file_name": "packages/jwa/index.js",
+   "line_number": 177,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "var verifier = crypto.createVerify('RSA-SHA' + bits);"
+  },
+  {
+   "file_name": "packages/jwa/index.js",
+   "line_number": 204,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "var signer = crypto.createSign('RSA-SHA' + bits);"
+  },
+  {
+   "file_name": "packages/jwa/index.js",
+   "line_number": 216,
+   "algorithm": "RSA",
+   "finding": "Quantum-vulnerable public-key algorithm; plan post-quantum migration",
+   "detected_usage": "var verifier = crypto.createVerify('RSA-SHA' + bits);"
+  }
+ ],
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 7,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 0
+  },
+  "actionable_before": 7,
+  "still_present": 7,
+  "needs_review": 0
+ }
+}

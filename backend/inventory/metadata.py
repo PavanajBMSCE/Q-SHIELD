@@ -10,7 +10,9 @@ PQC_ALGORITHMS = {"ML-KEM", "ML-DSA", "SLH-DSA"}
 
 INVENTORY_ALGORITHMS = {
     "RSA", "ECC", "AES", "DES",
-    "MD5", "SHA-1", "SHA-256", "SHA-384", "SHA-512",
+    "MD5", "SHA-1", "SHA-224", "SHA-256", "SHA-384", "SHA-512", "SHA-3",
+    "DH", "DSA", "MD2", "MD4", "RIPEMD", "RC2", "RC4", "RC5", "IDEA", "Blowfish", "CAST5",
+    "Skipjack", "XOR", "ChaCha20", "Camellia", "SEED", "SM4", "ARIA", "KDF",
     *PQC_ALGORITHMS,
 }
 

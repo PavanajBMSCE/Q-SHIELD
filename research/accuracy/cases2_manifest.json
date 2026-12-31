@@ -1,0 +1,464 @@
+{
+ "cases": 2013,
+ "cases_sha256": "59c2b42adfb8e4ddda4a5c0c8bd8c11a9750ab06f6b8f47364004cca7a9ac2cb",
+ "repositories": {
+  "checkov": {
+   "url": "https://github.com/bridgecrewio/checkov",
+   "commit": "3def99d2922cfd020760ef446dd5c346b03944a9",
+   "commit_date": "2026-12-28T14:16:44+00:00"
+  },
+  "sonar-dotnet": {
+   "url": "https://github.com/SonarSource/sonar-dotnet",
+   "commit": "2993a48731e3df9c6b5c7216727d636b6921af60",
+   "commit_date": "2026-12-31T00:28:11+00:00"
+  },
+  "sonar-iac": {
+   "url": "https://github.com/SonarSource/sonar-iac",
+   "commit": "d917db63198e2fb89fa4300419c8598234f2d7ff",
+   "commit_date": "2026-12-30T15:59:49+00:00"
+  },
+  "sonar-java": {
+   "url": "https://github.com/SonarSource/sonar-java",
+   "commit": "05a3371e876f9905da051897546759b7d6b9854c",
+   "commit_date": "2026-12-29T10:36:34+01:00"
+  },
+  "sonar-php": {
+   "url": "https://github.com/SonarSource/sonar-php",
+   "commit": "bf8fad04f422a1e13e2e038da9c41df89e80fb63",
+   "commit_date": "2026-12-30T13:19:37+00:00"
+  },
+  "sonar-python": {
+   "url": "https://github.com/SonarSource/sonar-python",
+   "commit": "9ae0129e3f7b41be37b3b128e4b6447b467c278a",
+   "commit_date": "2026-11-09T14:13:45+00:00"
+  },
+  "sonarjs": {
+   "url": "https://github.com/SonarSource/SonarJS",
+   "commit": "3869ace76b5b7a91726aa3f5cb0060838b580c5d",
+   "commit_date": "2026-12-29T11:26:24+01:00"
+  },
+  "trivy-checks": {
+   "url": "https://github.com/aquasecurity/trivy-checks",
+   "commit": "a4abb48fed7a8fb97111987be3a3ba2a018b2d79",
+   "commit_date": "2026-12-29T09:52:14+00:00"
+  }
+ },
+ "counts": [
+  {
+   "split": "dev",
+   "dataset": "trivy",
+   "language": "terraform",
+   "rule": "TLS policy",
+   "positive": false,
+   "n": 20
+  },
+  {
+   "split": "dev",
+   "dataset": "trivy",
+   "language": "terraform",
+   "rule": "TLS policy",
+   "positive": true,
+   "n": 13
+  },
+  {
+   "split": "dev",
+   "dataset": "trivy",
+   "language": "yaml",
+   "rule": "TLS policy",
+   "positive": false,
+   "n": 6
+  },
+  {
+   "split": "dev",
+   "dataset": "trivy",
+   "language": "yaml",
+   "rule": "TLS policy",
+   "positive": true,
+   "n": 4
+  },
+  {
+   "split": "heldout",
+   "dataset": "checkov",
+   "language": "terraform",
+   "rule": "TLS policy",
+   "positive": false,
+   "n": 47
+  },
+  {
+   "split": "heldout",
+   "dataset": "checkov",
+   "language": "terraform",
+   "rule": "TLS policy",
+   "positive": true,
+   "n": 47
+  },
+  {
+   "split": "heldout",
+   "dataset": "checkov",
+   "language": "yaml",
+   "rule": "TLS policy",
+   "positive": false,
+   "n": 11
+  },
+  {
+   "split": "heldout",
+   "dataset": "checkov",
+   "language": "yaml",
+   "rule": "TLS policy",
+   "positive": true,
+   "n": 9
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "csharp",
+   "rule": "S4423",
+   "positive": false,
+   "n": 13
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "csharp",
+   "rule": "S4423",
+   "positive": true,
+   "n": 27
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "csharp",
+   "rule": "S4426",
+   "positive": false,
+   "n": 200
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "csharp",
+   "rule": "S4426",
+   "positive": true,
+   "n": 102
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "csharp",
+   "rule": "S4790",
+   "positive": false,
+   "n": 45
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "csharp",
+   "rule": "S4790",
+   "positive": true,
+   "n": 114
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "csharp",
+   "rule": "S5547",
+   "positive": false,
+   "n": 7
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "csharp",
+   "rule": "S5547",
+   "positive": true,
+   "n": 23
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "java",
+   "rule": "S4426",
+   "positive": false,
+   "n": 91
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "java",
+   "rule": "S4426",
+   "positive": true,
+   "n": 36
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "java",
+   "rule": "S4790",
+   "positive": false,
+   "n": 112
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "java",
+   "rule": "S4790",
+   "positive": true,
+   "n": 98
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "java",
+   "rule": "S5547",
+   "positive": false,
+   "n": 14
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "java",
+   "rule": "S5547",
+   "positive": true,
+   "n": 46
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "php",
+   "rule": "S4423",
+   "positive": false,
+   "n": 26
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "php",
+   "rule": "S4423",
+   "positive": true,
+   "n": 26
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "php",
+   "rule": "S4426",
+   "positive": false,
+   "n": 7
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "php",
+   "rule": "S4426",
+   "positive": true,
+   "n": 2
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "php",
+   "rule": "S4790",
+   "positive": false,
+   "n": 35
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "php",
+   "rule": "S4790",
+   "positive": true,
+   "n": 65
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "php",
+   "rule": "S5547",
+   "positive": false,
+   "n": 3
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "php",
+   "rule": "S5547",
+   "positive": true,
+   "n": 66
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "properties",
+   "rule": "S4423",
+   "positive": false,
+   "n": 20
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "properties",
+   "rule": "S4423",
+   "positive": true,
+   "n": 36
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "python",
+   "rule": "S4423",
+   "positive": false,
+   "n": 60
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "python",
+   "rule": "S4423",
+   "positive": true,
+   "n": 51
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "python",
+   "rule": "S4426",
+   "positive": false,
+   "n": 33
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "python",
+   "rule": "S4426",
+   "positive": true,
+   "n": 34
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "python",
+   "rule": "S4790",
+   "positive": false,
+   "n": 42
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "python",
+   "rule": "S4790",
+   "positive": true,
+   "n": 53
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "python",
+   "rule": "S5547",
+   "positive": false,
+   "n": 20
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "python",
+   "rule": "S5547",
+   "positive": true,
+   "n": 42
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "terraform",
+   "rule": "S4423",
+   "positive": false,
+   "n": 32
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "terraform",
+   "rule": "S4423",
+   "positive": true,
+   "n": 34
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "typescript",
+   "rule": "S4423",
+   "positive": false,
+   "n": 5
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "typescript",
+   "rule": "S4423",
+   "positive": true,
+   "n": 11
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "typescript",
+   "rule": "S4426",
+   "positive": false,
+   "n": 5
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "typescript",
+   "rule": "S4426",
+   "positive": true,
+   "n": 6
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "typescript",
+   "rule": "S4790",
+   "positive": false,
+   "n": 26
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "typescript",
+   "rule": "S4790",
+   "positive": true,
+   "n": 35
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "typescript",
+   "rule": "S5547",
+   "positive": false,
+   "n": 5
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "typescript",
+   "rule": "S5547",
+   "positive": true,
+   "n": 3
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "yaml",
+   "rule": "S4423",
+   "positive": false,
+   "n": 85
+  },
+  {
+   "split": "heldout",
+   "dataset": "sonarsource",
+   "language": "yaml",
+   "rule": "S4423",
+   "positive": true,
+   "n": 60
+  }
+ ]
+}

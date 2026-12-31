@@ -11,6 +11,8 @@ from __future__ import annotations
 import os
 from urllib.parse import urlsplit
 
+from archive_validation import MAX_ARCHIVE_BYTES
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DEFAULT_CORS_ORIGINS = (
@@ -107,7 +109,7 @@ class Config:
 
     DATABASE_PATH = os.path.join(BASE_DIR, "database", "qshield.db")
     UPLOAD_FOLDER = os.path.join(BASE_DIR, "uploads")
-    MAX_CONTENT_LENGTH = 52 * 1024 * 1024
+    MAX_CONTENT_LENGTH = 2 * MAX_ARCHIVE_BYTES + 2 * 1024 * 1024      # two archives and the form fields
     ALLOWED_EXTENSIONS = {"zip"}
 
     SESSION_COOKIE_HTTPONLY = True

@@ -394,7 +394,7 @@ def run_audit():
     if not upload or not upload.filename: return jsonify(error="A project ZIP is required in multipart field 'file'"),400
     if profile not in {"TRANSITION","STRICT"}: return jsonify(error="policy_profile must be TRANSITION or STRICT"),400
     raw=upload.read(MAX_UPLOAD+1)
-    if len(raw)>MAX_UPLOAD: return jsonify(error="ZIP exceeds the 25 MiB upload limit"),400
+    if len(raw)>MAX_UPLOAD: return jsonify(error=f"ZIP exceeds the {MAX_UPLOAD // 1048576} MiB upload limit"),400
     try: files,raw_findings=_safe_zip_scan(raw)
     except ValueError as e: return jsonify(error=str(e)),400
     if not files: return jsonify(error="No supported source files were found in the ZIP"),400

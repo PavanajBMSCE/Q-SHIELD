@@ -147,7 +147,7 @@ PATTERNS = [
      "Hash function", "Review whether a safe automatic digest API substitution is available and check protocol compatibility."),
     ("TLS verification disabled", re.compile(r"(verify\s*=\s*False|rejectUnauthorized\s*:\s*false|InsecureSkipVerify\s*:\s*true)", re.I),
      "Transport security", "Enable certificate and hostname verification; install the correct trust chain."),
-    ("Hardcoded secret candidate", re.compile(r"(api[_-]?key|secret|password|token)\s*[:=]\s*['\"][^'\"]{6,}['\"]", re.I),
+    ("Hardcoded secret candidate", re.compile(r"(api[_-]?key|secret|password|token)\s*[:=]\s*['\"](?!\$\{|\{\{|\$\(|<|%\()[^'\"]{6,}['\"]", re.I),
      "Secret management", "Move credentials to a secret manager or protected environment configuration and rotate exposed values."),
 ]
 
@@ -670,6 +670,54 @@ def migrate_project_archive():
     except Exception:
         current_app.logger.exception("Project migration failed")
         return jsonify({"error": "Project migration failed. Check backend logs."}), 500
+
+
+@project_migration_bp.route("/api/project-migration/pqc-recipes", methods=["GET"])
+def list_pqc_recipes():
+    from project_migration.recipes import all_recipes
+    return jsonify({"recipes": [recipe.public() for recipe in all_recipes()]})
+
+
+@project_migration_bp.route("/api/project-migration/pqc-recipes/plan", methods=["POST"])
+def plan_pqc_recipes():
+    """Generate reviewable post-quantum patches.  Uploaded code is parsed, never executed."""
+    from assessment.scoring import calculate_readiness_metrics, is_product_code
+    from comparison.remediation_verifier import verify
+    from scanner.crypto_detector import scan_project
+    from project_migration.recipes import MODES, all_recipes, run
+    if "file" not in request.files:
+        return jsonify({"error": "Upload a project ZIP archive."}), 400
+    chosen = request.form.getlist("recipe") or None
+    known = {recipe.id for recipe in all_recipes()}
+    if chosen and not set(chosen) <= known:
+        return jsonify({"error": "Unknown recipe.", "available": sorted(known)}), 400
+    mode = request.form.get("mode", "coexist")
+    if mode not in MODES:
+        return jsonify({"error": "Unknown migration mode.", "available": list(MODES)}), 400
+    try:
+        raw = _read_archive(request.files["file"])
+    except (ValueError, zipfile.BadZipFile) as error:
+        return jsonify({"error": str(error)}), 400
+    files = {}
+    for path, content in raw.items():
+        if PurePosixPath(path).suffix.lower() in SOURCE_EXTENSIONS:
+            try:
+                files[path] = content.decode("utf-8")
+            except UnicodeDecodeError:
+                continue
+    plan = run(files, chosen, mode)
+    changed = plan.pop("files")
+    if changed:
+        patched = {path: text for path, text in {**files, **changed}.items() if text is not None}
+        checked = verify(files, patched)
+        found = {"before": scan_project(files), "after": scan_project(patched)}
+        def score(side, keep):
+            metrics = calculate_readiness_metrics([], [f for f in found[side] if keep(f["file_name"])])
+            return {key: metrics[key] for key in ("readiness_score", "exposure_counts")}
+        plan["readiness"] = {side: score(side, is_product_code) for side in found}
+        plan["readiness_all_files"] = {side: score(side, lambda path: True) for side in found}
+        plan["static_effect"] = {key: checked[key] for key in ("verdicts", "actionable_before", "still_present", "needs_review")}
+    return jsonify(plan)
 
 
 @project_migration_bp.route("/api/project-migration/report/<job_id>", methods=["GET"])

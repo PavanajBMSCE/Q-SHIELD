@@ -1,0 +1,3337 @@
+item,language,excerpt (>> marks the line to judge),label (UNACCEPTABLE / ACCEPTABLE / NOT_CRYPTO / UNSURE),algorithm,comment
+1,php,"   					assert(is_string($content));
+   
+   					if ($contentType === 'image/svg+xml' && $this->containsXslt($content)) {
+   						return;
+   					}
+   
+   					$reference->setImageContentType($contentType);
+   					$folder->newFile(md5($reference->getId()), $content);
+>> 					$reference->setImageUrl($this->urlGenerator->linkToRouteAbsolute('core.Reference.preview', ['referenceId' => md5($reference->getId())]));
+   				}
+   			} catch (\Exception $e) {
+   				$this->logger->debug('Failed to fetch and store the open graph image for ' . $reference->getId(), ['exception' => $e]);
+   			}
+   		}
+   	}
+   
+   	/**",,,
+2,cs,"           /// <exception cref=""ArgumentOutOfRangeException"" />
+           /// <exception cref=""FormatException"" />
+           /// <exception cref=""SignatureVerificationException"" />
+           /// <exception cref=""TokenNotYetValidException"" />
+           /// <exception cref=""TokenExpiredException"" />
+           public object DecodeToObject(Type type, JwtParts jwt, byte[][] keys, bool verify)
+           {
+               var payload = Decode(jwt, keys, verify);
+>>             return _jsonSerializer.Deserialize(type, payload);
+           }
+   
+           /// <summary>
+           /// Prepares data before calling <see cref=""IJwtValidator"" />
+           /// </summary>
+           /// <param name=""parts"">The array representation of a JWT</param>
+           /// <param name=""key"">The key that was used to sign the JWT</param>
+           /// <exception cref=""ArgumentNullException"" />",,,
+3,java,"   /**
+    * Creates a {@link SecureRandom} instance.
+    *
+    * @author Ben Alex
+    * @since 2.0.1
+    */
+   public class SecureRandomFactoryBean implements FactoryBean<SecureRandom> {
+   
+>> 	private String algorithm = ""SHA1PRNG"";
+   
+   	private @Nullable Resource seed;
+   
+   	@Override
+   	public SecureRandom getObject() throws Exception {
+   		SecureRandom random = SecureRandom.getInstance(this.algorithm);
+   		// Request the next bytes, thus eagerly incurring the expense of default
+   		// seeding and to prevent the see from replacing the entire state",,,
+4,py,"           return hashlib.blake2b(digest_size=32)
+   
+       return hashlib.new(algo)
+   
+   
+   def _hash_bytes(data: bytes, algo: str) -> str:
+       """"""Returns hexdigest for data using algo.""""""
+       digest = _get_digest(algo)
+>>     digest.update(data)
+   
+       return digest.hexdigest()
+   
+   
+   def _hash_file(f: IO[bytes], algo: str) -> str:
+       """"""Returns hexdigest for file using algo.""""""
+       f.seek(0)
+       digest = hashlib.file_digest(f, lambda: _get_digest(algo))  # type: ignore[call-overload]",,,
+5,go,"   	return nil
+   }
+   
+   func testTLSBadCipherSuites(ctx *HTTP2InteropCtx) error {
+   	config := buildTlsConfig(ctx)
+   	// These are the suites that Go supports, but are forbidden by http2.
+   	config.CipherSuites = []uint16{
+   		tls.TLS_RSA_WITH_RC4_128_SHA,
+>> 		tls.TLS_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_256_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,",,,
+6,rb,"   
+         # Returns the expected response for a request of `http_method` to `uri` with the
+         # decoded `credentials` and the expected `password` Optional parameter
+         # `password_is_ha1` is set to `true` by default, since best practice is to store
+         # ha1 digest instead of a plain-text password.
+         def expected_response(http_method, uri, credentials, password, password_is_ha1 = true)
+           ha1 = password_is_ha1 ? password : ha1(credentials, password)
+           ha2 = OpenSSL::Digest::MD5.hexdigest([http_method.to_s.upcase, uri].join("":""))
+>>         OpenSSL::Digest::MD5.hexdigest([ha1, credentials[:nonce], credentials[:nc], credentials[:cnonce], credentials[:qop], ha2].join("":""))
+         end
+   
+         def ha1(credentials, password)
+           OpenSSL::Digest::MD5.hexdigest([credentials[:username], credentials[:realm], password].join("":""))
+         end
+   
+         def encode_credentials(http_method, credentials, password, password_is_ha1)
+           credentials[:response] = expected_response(http_method, credentials[:uri], credentials, password, password_is_ha1)",,,
+7,py,"   
+           if kdfname == b(""bcrypt""):
+               if cipher == b(""aes256-cbc""):
+                   mode = modes.CBC
+               elif cipher == b(""aes256-ctr""):
+                   mode = modes.CTR
+               else:
+                   raise SSHException(
+>>                     ""unknown cipher `{}` used in private key file"".format(
+                           cipher.decode(""utf-8"")
+                       )
+                   )
+               # Encrypted private key.
+               # If no password was passed in, raise an exception pointing
+               # out that we need one
+               if password is None:
+                   raise PasswordRequiredException(",,,
+8,go,"   		hf = sha256.New224()
+   	case ""sha2-256"":
+   		hf = sha256.New()
+   	case ""sha2-384"":
+   		hf = sha512.New384()
+   	case ""sha2-512"":
+   		hf = sha512.New()
+   	case ""sha3-224"":
+>> 		hf = sha3.New224()
+   	case ""sha3-256"":
+   		hf = sha3.New256()
+   	case ""sha3-384"":
+   		hf = sha3.New384()
+   	case ""sha3-512"":
+   		hf = sha3.New512()
+   	default:
+   		return logical.ErrorResponse(fmt.Sprintf(""unsupported algorithm %s"", algorithm)), nil",,,
+9,php,"       }
+   
+       // from https://www.rfc-editor.org/rfc/rfc3217#section-3.1
+       public static function wrapDES(#[\SensitiveParameter] string $kek, #[\SensitiveParameter] string $cek): string
+       {
+           $icv = substr(sha1($cek, true), 0, 8);
+           $cekicv = $cek . $icv;
+           $iv = random_bytes(8);
+>>         $cipher = new TripleDES('cbc');
+           $cipher->disablePadding();
+           $cipher->setKey($kek);
+           $cipher->setIV($iv);
+           $temp1 = $cipher->encrypt($cekicv);
+           $temp2 = $iv . $temp1;
+           $temp3 = strrev($temp2);
+           $cipher->setIV(""\x4a\xdd\xa2\x2c\x79\xe8\x21\x05"");
+           return $cipher->encrypt($temp3);",,,
+10,php,"   	 * Utility function to build cache key for a given URL.
+   	 *
+   	 * @since 5.9.0
+   	 *
+   	 * @param string $url The URL for which to build a cache key.
+   	 * @return string The cache key.
+   	 */
+   	private function build_cache_key_for_url( $url ) {
+>> 		return 'g_url_details_response_' . md5( $url );
+   	}
+   
+   	/**
+   	 * Utility function to retrieve a value from the cache at a given key.
+   	 *
+   	 * @since 5.9.0
+   	 *
+   	 * @param string $key The cache key.",,,
+11,php,"   
+   					// Get hash of newly created file
+   					switch ($algorithm) {
+   						case 'md5':
+   							$this->info[$algorithm.'_data'] = md5_file($temp);
+   							break;
+   
+   						case 'sha1':
+>> 							$this->info[$algorithm.'_data'] = sha1_file($temp);
+   							break;
+   					}
+   				}
+   
+   				// Clean up
+   				unlink($empty);
+   				unlink($temp);
+   ",,,
+12,java,"   			catch (SecurityException ex) {
+   				throw new Saml2Exception(ex);
+   			}
+   			return this.components;
+   		}
+   
+   		private SignatureSigningParameters resolveSigningParameters() {
+   			List<Credential> credentials = resolveSigningCredentials();
+>> 			List<String> digests = Collections.singletonList(SignatureConstants.ALGO_ID_DIGEST_SHA256);
+   			String canonicalization = SignatureConstants.ALGO_ID_C14N_EXCL_OMIT_COMMENTS;
+   			SignatureSigningParametersResolver resolver = new SAMLMetadataSignatureSigningParametersResolver();
+   			BasicSignatureSigningConfiguration signingConfiguration = new BasicSignatureSigningConfiguration();
+   			signingConfiguration.setSigningCredentials(credentials);
+   			signingConfiguration.setSignatureAlgorithms(this.algs);
+   			signingConfiguration.setSignatureReferenceDigestMethods(digests);
+   			signingConfiguration.setSignatureCanonicalizationAlgorithm(canonicalization);
+   			signingConfiguration.setKeyInfoGeneratorManager(buildSignatureKeyInfoGeneratorManager());",,,
+13,py,"           self.assertIn(
+               ""The 5.2.4 tag points to commit ""
+               ""abc123def456abc123def456abc123def456abc1."",
+               result,
+           )
+   
+       def test_artifact_checksums(self):
+           result = self.generate_checksum_file()
+>>         for algo in (hashlib.md5, hashlib.sha1, hashlib.sha256):
+               expected_tarball = algo(self.TARBALL_CONTENT).hexdigest()
+               expected_wheel = algo(self.WHEEL_CONTENT).hexdigest()
+               self.assertIn(f""{expected_tarball}  django-5.2.4.tar.gz"", result)
+               self.assertIn(f""{expected_wheel}  Django-5.2.4-py3-none-any.whl"", result)
+   
+   
+   class FindReleaseArtifactsTests(unittest.TestCase):
+       def test_finds_wheel_and_tarball(self):",,,
+14,c,"   static CURLcode my_md5_init(void *pctx)
+   {
+     EVP_MD_CTX ** const ctx = pctx;
+   
+     *ctx = EVP_MD_CTX_new();
+     if(!*ctx)
+       return CURLE_OUT_OF_MEMORY;
+   
+>>   if(!EVP_DigestInit_ex(*ctx, EVP_md5(), NULL)) {
+       EVP_MD_CTX_free(*ctx);
+       *ctx = NULL;
+       return CURLE_FAILED_INIT;
+     }
+     return CURLE_OK;
+   }
+   
+   static CURLcode my_md5_update(void *pctx, const void *input, size_t input_len)",,,
+15,rb,"   
+           # RFC 9964 doesn't have a representation for the expanded private key
+           raise JWT::JWKError, ""The private key doesn't have a seed, so it can't be exported as a JWK"" unless exported[:priv]
+   
+           exported
+         end
+   
+         def key_digest
+>>         OpenSSL::Digest::SHA256.hexdigest(keypair.public_to_der)
+         end
+   
+         def []=(key, value)
+           raise ArgumentError, 'cannot overwrite cryptographic key attributes' if AKP_KEY_ELEMENTS.include?(key.to_sym)
+   
+           super
+         end
+   ",,,
+16,json,"               ""role"": ""Developer""
+           }
+       ],
+       ""license"": ""BSD-3-Clause"",
+       ""require"": {
+           ""php"": ""^8.0""
+       },
+       ""suggest"": {
+>>         ""paragonie/sodium_compat"": ""Support EdDSA (Ed25519) signatures when libsodium is not present"",
+           ""ext-sodium"": ""Support EdDSA (Ed25519) signatures"",
+           ""phpseclib/phpseclib"": ""Support PS256 (RSASSA-PSS) signatures""
+       },
+       ""autoload"": {
+           ""psr-4"": {
+               ""Firebase\\JWT\\"": ""src""
+           }
+       },",,,
+17,ts,"     sort: ['nonAttributesOperators', 'dynamicZones', 'morphRelations'],
+     field: ['scalarAttributes'],
+     filters: ['nonAttributesOperators', 'dynamicZones', 'morphRelations'],
+   };
+   
+   const { transformQueryParams } = createTransformer({ getModel });
+   
+   const hash = (value: unknown) =>
+>>   createHash('sha1').update(JSON.stringify(value)).digest('hex').slice(0, 12);
+   
+   const auth = { strategy: { name: 'users-permissions' }, credentials: null };
+   
+   /** Flattens a value into `path -> leaf` pairs. Array indices are written `[i]`. */
+   const flatten = (value: unknown, path = '', out = new Map<string, unknown>()) => {
+     if (Array.isArray(value) && value.length > 0) {
+       value.forEach((item, index) => flatten(item, `${path}[${index}]`, out));
+     } else if (isPlainObject(value) && Object.keys(value as object).length > 0) {",,,
+18,php,"   	$sample_ids    = $query->get( 'random_sample_ids' );
+   	$sample_clause = is_array( $sample_ids ) && $sample_ids ? _wp_random_content_sample_clause( $sample_ids ) : '';
+   
+   	/*
+   	 * The random post IDs can only be replaced, to look up other IDs or to select the
+   	 * pool, if another callback has not modified their clause.
+   	 */
+   	$can_resample = '' !== $sample_clause && 1 === substr_count( $request, $sample_clause );
+>> 	$cache_key    = $can_resample ? 'pool:' . md5( str_replace( $sample_clause, '', $request ) ) : '';
+   	$post_types   = (array) $query->get( 'post_type' );
+   
+   	/**
+   	 * Selects a random eligible post from post IDs.
+   	 *
+   	 * @param array<int|string> $post_ids Post IDs.
+   	 * @return WP_Post|null The selected post, or null if none of the posts are eligible.
+   	 */",,,
+19,py,"       :param json: (optional) A JSON serializable Python object to send in the body of the :class:`Request`.
+       :param headers: (optional) Dictionary of HTTP Headers to send with the :class:`Request`.
+       :param cookies: (optional) Dict or CookieJar object to send with the :class:`Request`.
+       :param files: (optional) Dictionary of ``'name': file-like-objects`` (or ``{'name': file-tuple}``) for multipart encoding upload.
+           ``file-tuple`` can be a 2-tuple ``('filename', fileobj)``, 3-tuple ``('filename', fileobj, 'content_type')``
+           or a 4-tuple ``('filename', fileobj, 'content_type', custom_headers)``, where ``'content_type'`` is a string
+           defining the content type of the given file and ``custom_headers`` a dict-like object containing additional headers
+           to add for the file.
+>>     :param auth: (optional) Auth tuple to enable Basic/Digest/Custom HTTP Auth.
+       :param timeout: (optional) How many seconds to wait for the server to send data
+           before giving up, as a float, or a :ref:`(connect timeout, read
+           timeout) <timeouts>` tuple.
+       :type timeout: float or tuple
+       :param allow_redirects: (optional) Boolean. Enable/disable GET/OPTIONS/POST/PUT/PATCH/DELETE/HEAD redirection. Defaults to ``True``.
+       :type allow_redirects: bool
+       :param proxies: (optional) Dictionary mapping protocol to the URL of the proxy.
+       :param verify: (optional) Either a boolean, in which case it controls whether we verify",,,
+20,c,"     CS_ENTRY(0xC02A, ECDH,RSA,AES256,SHA384,,,,),
+     CS_ENTRY(0xC02D, TLS,ECDH,ECDSA,WITH,AES,128,GCM,SHA256),
+     CS_ENTRY(0xC02D, ECDH,ECDSA,AES128,GCM,SHA256,,,),
+     CS_ENTRY(0xC02E, TLS,ECDH,ECDSA,WITH,AES,256,GCM,SHA384),
+     CS_ENTRY(0xC02E, ECDH,ECDSA,AES256,GCM,SHA384,,,),
+     CS_ENTRY(0xC031, TLS,ECDH,RSA,WITH,AES,128,GCM,SHA256),
+     CS_ENTRY(0xC031, ECDH,RSA,AES128,GCM,SHA256,,,),
+     CS_ENTRY(0xC032, TLS,ECDH,RSA,WITH,AES,256,GCM,SHA384),
+>>   CS_ENTRY(0xC032, ECDH,RSA,AES256,GCM,SHA384,,,),
+     CS_ENTRY(0x0001, TLS,RSA,WITH,NULL,MD5,,,),
+     CS_ENTRY(0x0001, NULL,MD5,,,,,,),
+     CS_ENTRY(0x0002, TLS,RSA,WITH,NULL,SHA,,,),
+     CS_ENTRY(0x0002, NULL,SHA,,,,,,),
+     CS_ENTRY(0x002C, TLS,PSK,WITH,NULL,SHA,,,),
+     CS_ENTRY(0x002C, PSK,NULL,SHA,,,,,),
+     CS_ENTRY(0x002D, TLS,DHE,PSK,WITH,NULL,SHA,,),
+     CS_ENTRY(0x002D, DHE,PSK,NULL,SHA,,,,),",,,
+21,go,"   			Description: strings.TrimSpace(sysHelp[""tune_mount_options""][0]),
+   		},
+   		""passthrough_request_headers"": {
+   			Type:        framework.TypeCommaStringSlice,
+   			Description: strings.TrimSpace(sysHelp[""passthrough_request_headers""][0]),
+   		},
+   		""path"": {
+   			Type:        framework.TypeString,
+>> 			Description: strings.TrimSpace(sysHelp[""auth_tune""][0]),
+   		},
+   		""plugin_version"": {
+   			Type:        framework.TypeString,
+   			Description: strings.TrimSpace(sysHelp[""plugin-catalog_version""][0]),
+   		},
+   		""seal_wrap"": {
+   			Type:        framework.TypeBool,
+   			Description: strings.TrimSpace(sysHelp[""seal_wrap""][0]),",,,
+22,py,"   import codecs
+   import os
+   
+   import pytest
+   
+   import ed25519
+   
+   
+>> def ed25519_known_answers():
+       # Known answers taken from: http://ed25519.cr.yp.to/python/sign.input
+       # File Format is a lined based file where each line has sk, pk, m, sm
+       #   - Each field hex
+       #   - Each field colon-terminated
+       #   - sk includes pk at end
+       #   - sm includes m at end
+       path = os.path.join(os.path.dirname(__file__), ""test_data"", ""ed25519"")
+       with codecs.open(path, ""r"", encoding=""utf-8"") as fp:",,,
+23,go,"   		case endpointInfo:
+   			id = strings.ToUpper(x.hnsID)
+   		case string:
+   			id = strings.ToUpper(x)
+   		}
+   		if len(id) > 0 {
+   			// We XOR the hashes of endpoints, since they are an unordered set.
+   			// This can cause collisions, but is sufficient since we are using other keys to identify the load balancer.
+>> 			hash = xor(hash, sha1.Sum(([]byte(id))))
+   		}
+   	}
+   	return
+   }
+   
+   func xor(b1 [20]byte, b2 [20]byte) (xorbytes [20]byte) {
+   	for i := 0; i < 20; i++ {
+   		xorbytes[i] = b1[i] ^ b2[i]",,,
+24,go,"   	}
+   	return nil
+   }
+   
+   func testTLSBadCipherSuites(ctx *HTTP2InteropCtx) error {
+   	config := buildTlsConfig(ctx)
+   	// These are the suites that Go supports, but are forbidden by http2.
+   	config.CipherSuites = []uint16{
+>> 		tls.TLS_RSA_WITH_RC4_128_SHA,
+   		tls.TLS_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_256_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA,",,,
+25,php,"               throw new InvalidStateException('Poly1305 key has not been set - call setPoly1305Key() first');
+           }
+   
+           if ($this->mode === self::MODE_GCM) {
+               $oldIV = $this->iv;
+               Strings::increment_str($this->iv);
+               $cipher = new static('ctr');
+               $cipher->setKey($this->key);
+>>             $cipher->setIV($this->iv);
+               $ciphertext = $cipher->encrypt($plaintext);
+   
+               $s = $this->ghash(
+                   self::nullPad128($this->aad) .
+                   self::nullPad128($ciphertext) .
+                   self::len64($this->aad) .
+                   self::len64($ciphertext)
+               );",,,
+26,go,"   				cp.ProtocolMax = args[1]
+   			}
+   
+   		case ""ciphers"":
+   			for h.NextArg() {
+   				if !caddytls.CipherSuiteNameSupported(h.Val()) {
+   					return nil, h.Errf(""wrong cipher suite name or cipher suite not supported: '%s'"", h.Val())
+   				}
+>> 				cp.CipherSuites = append(cp.CipherSuites, h.Val())
+   			}
+   
+   		case ""curves"":
+   			for h.NextArg() {
+   				if _, ok := caddytls.SupportedCurves[h.Val()]; !ok {
+   					return nil, h.Errf(""Wrong curve name or curve not supported: '%s'"", h.Val())
+   				}
+   				cp.Curves = append(cp.Curves, h.Val())",,,
+27,java,"   
+   		@Bean
+   		ContextSource contextSource(UnboundIdContainer container) {
+   			return new DefaultSpringSecurityContextSource(
+   					""ldap://127.0.0.1:"" + container.getPort() + ""/dc=springframework,dc=org"");
+   		}
+   
+   		@Override
+>> 		public void destroy() throws Exception {
+   			this.container.stop();
+   		}
+   
+   	}
+   
+   	@Configuration
+   	static class MalformedLdifConfig implements DisposableBean {
+   ",,,
+28,php,"               // In case of self::MODE_3CBC, we init as CRYPT_DES_MODE_CBC
+               // and additional flag us internally as 3CBC
+               case '3cbc':
+                   parent::__construct('cbc');
+                   $this->mode_3cbc = true;
+   
+                   // This three $des'es will do the 3CBC work (if $key > 64bits)
+                   $this->des = [
+>>                     new DES('cbc'),
+                       new DES('cbc'),
+                       new DES('cbc'),
+                   ];
+   
+                   // we're going to be doing the padding, ourselves, so disable it in the DES objects
+                   $this->des[0]->disablePadding();
+                   $this->des[1]->disablePadding();
+                   $this->des[2]->disablePadding();",,,
+29,java,"        * Returns the digest for the stream.
+        *
+        * @param valueToDigest The data to use.
+        *                      The InputStream must not be null and will not be closed.
+        * @return The digest as a hexadecimal String.
+        * @throws IOException Thrown if an I/O error occurs.
+        * @since 1.11
+        */
+>>     public String hmacHex(final InputStream valueToDigest) throws IOException {
+           return Hex.encodeHexString(hmac(valueToDigest));
+       }
+   
+       /**
+        * Returns the digest for the path.
+        *
+        * @param valueToDigest The path to use.
+        * @return The digest as a hexadecimal String.",,,
+30,php,"   		} catch (Exception $e) {
+   
+   			// close and remove dest file if created
+   			if (isset($fp_dest) && is_resource($fp_dest)) {
+   				fclose($fp_dest);
+   			}
+   
+   			if (isset($dest) && file_exists($dest)) {
+>> 				unlink($dest);
+   			}
+   
+   			// do not set any is case of error
+   			$attachment = null;
+   			$this->warning('Failed to extract attachment '.$name.': '.$e->getMessage());
+   
+   		}
+   ",,,
+31,php,"   							// cannot write, skip
+   							$this->warning('attachment at '.$frame_offset.' cannot be saved to ""'.$dir.'"" (not writable)');
+   							unset($parsedFrame['data']);
+   							break;
+   						}
+   					}
+   					// if we get this far, must be OK
+   					if (is_string($this->getid3->option_save_attachments)) {
+>> 						$destination_filename = $dir.DIRECTORY_SEPARATOR.md5($info['filenamepath']).'_'.$frame_offset;
+   						if (!file_exists($destination_filename) || getID3::is_writable($destination_filename)) {
+   							file_put_contents($destination_filename, $parsedFrame['data']);
+   						} else {
+   							$this->warning('attachment at '.$frame_offset.' cannot be saved to ""'.$destination_filename.'"" (not writable)');
+   						}
+   						$parsedFrame['data_filename'] = $destination_filename;
+   						unset($parsedFrame['data']);
+   					} else {",,,
+32,c,"                          ctxt->hashctxt1);
+     if(hashctxt2_initialized)
+       hashparams->hfinal((uint8_t *)ctxt->hashctxt2 + hashparams->ctxtsize,
+                          ctxt->hashctxt2);
+     curlx_free(ctxt);
+     return NULL;
+   }
+   
+>> CURLcode Curl_HMAC_update(struct HMAC_context *ctxt,
+                             const void *input, size_t input_len)
+   {
+     /* Update first hash calculation. */
+     return ctxt->hash->hupdate(ctxt->hashctxt1, input, input_len);
+   }
+   
+   CURLcode Curl_HMAC_final(struct HMAC_context *ctxt, uint8_t *mac)
+   {",,,
+33,py,"   def get_hashing_class(hash_algorithm_id):
+       """"""
+       <Purpose>
+         Return a pyca/cryptography hashing class reference for the passed RFC4880
+         hash algorithm ID.
+   
+       <Arguments>
+         hash_algorithm_id:
+>>               one of SHA1, SHA256, SHA512 (see securesystemslib._gpg.constants)
+   
+       <Exceptions>
+         ValueError
+                 if the passed hash_algorithm_id is not supported.
+   
+       <Returns>
+         A pyca/cryptography hashing class
+   ",,,
+34,py,"       This requires subclassing to provide a response mixin.
+       """"""
+   
+       context_object_name = ""latest""
+   
+       def get_dated_items(self):
+           """"""Return (date_list, items, extra_context) for this request.""""""
+           qs = self.get_dated_queryset()
+>>         date_list = self.get_date_list(qs, ordering=""DESC"")
+   
+           if not date_list:
+               qs = qs.none()
+   
+           return (date_list, qs, {})
+   
+   
+   class ArchiveIndexView(MultipleObjectTemplateResponseMixin, BaseArchiveIndexView):",,,
+35,cs,"   
+       internal static double[] ComputeEqualLengthSegments(int desiredSegmentLengthMs, long totalRuntimeTicks)
+       {
+           if (desiredSegmentLengthMs == 0 || totalRuntimeTicks == 0)
+           {
+               throw new InvalidOperationException($""Invalid segment length ({desiredSegmentLengthMs}) or runtime ticks ({totalRuntimeTicks})"");
+           }
+   
+>>         var desiredSegmentLength = TimeSpan.FromMilliseconds(desiredSegmentLengthMs);
+   
+           var segmentLengthTicks = desiredSegmentLength.Ticks;
+           var wholeSegments = totalRuntimeTicks / segmentLengthTicks;
+           var remainingTicks = totalRuntimeTicks % segmentLengthTicks;
+   
+           var segmentsLen = wholeSegments + (remainingTicks == 0 ? 0 : 1);
+           var segments = new double[segmentsLen];
+           for (int i = 0; i < wholeSegments; i++)",,,
+36,java,"   		return Mono.justOrEmpty(rawPassword)
+   			.map((password) -> getSha1Digest().digest(password.getBytes(StandardCharsets.UTF_8)))
+   			.subscribeOn(Schedulers.boundedElastic())
+   			.publishOn(Schedulers.parallel());
+   	}
+   
+   	private static MessageDigest getSha1Digest() {
+   		try {
+>> 			return MessageDigest.getInstance(""SHA-1"");
+   		}
+   		catch (NoSuchAlgorithmException ex) {
+   			throw new RuntimeException(ex.getMessage());
+   		}
+   	}
+   
+   }",,,
+37,h,"   // if a new container is produced, caller responsible for freeing the previous
+   // one
+   // container should not be a shared container
+   static inline bitset_container_t *container_to_bitset(container_t *c,
+                                                         uint8_t typecode) {
+       bitset_container_t *result = NULL;
+       switch (typecode) {
+           case BITSET_CONTAINER_TYPE:
+>>             return CAST_bitset(c);  // nothing to do
+           case ARRAY_CONTAINER_TYPE:
+               result = bitset_container_from_array(CAST_array(c));
+               return result;
+           case RUN_CONTAINER_TYPE:
+               result = bitset_container_from_run(CAST_run(c));
+               return result;
+           case SHARED_CONTAINER_TYPE:
+               assert(false);",,,
+38,php,"       {
+           $modes = '(CBC|ECB|CFB|OFB|CTR)';
+           switch (true) {
+               case preg_match(""#^AES-(128|192|256)-$modes$#"", $algo, $matches):
+                   $cipher = new AES(self::getEncryptionMode($matches[2]));
+                   $cipher->setKeyLength((int) $matches[1]);
+                   return $cipher;
+               case preg_match(""#^DES-EDE3-$modes$#"", $algo, $matches):
+>>                 return new TripleDES(self::getEncryptionMode($matches[1]));
+               case preg_match(""#^DES-$modes$#"", $algo, $matches):
+                   return new DES(self::getEncryptionMode($matches[1]));
+               default:
+                   throw new UnsupportedAlgorithmException($algo . ' is not a supported algorithm');
+           }
+       }
+   
+       /**",,,
+39,php,"               $components['isPublicKey'] ??= true;
+               $type = 'public';
+           }
+   
+           $result = $components + PKCS1::load((string) $key[$type . 'Key']);
+   
+           if (isset($key[$type . 'KeyAlgorithm']['parameters'])) {
+               $decoded = ASN1::decodeBER((string) $key[$type . 'KeyAlgorithm']['parameters']);
+>>             $params = ASN1::map($decoded, Maps\RSASSA_PSS_params::MAP);
+           } else {
+               /** @var array<string, mixed> $params */
+               $params = [];
+           }
+   
+           if (isset($params['maskGenAlgorithm']['parameters'])) {
+               $decoded = ASN1::decodeBER((string) $params['maskGenAlgorithm']['parameters']);
+               $params['maskGenAlgorithm']['parameters'] = ASN1::map($decoded, Maps\HashAlgorithm::MAP);",,,
+40,h,"   #define SSL_set_fd                      SSL_SET_FD
+   #define SSL_set_session                 SSL_SET_SESSION
+   #define SSL_shutdown                    SSL_SHUTDOWN
+   #define SSL_version                     SSL_VERSION
+   #define SSL_write                       SSL_WRITE
+   #define SSLeay                          SSLEAY
+   #define SSLv23_client_method            SSLV23_CLIENT_METHOD
+   #define SSLv3_client_method             SSLV3_CLIENT_METHOD
+>> #define TLSv1_client_method             TLSV1_CLIENT_METHOD
+   #define UI_create_method                UI_CREATE_METHOD
+   #define UI_destroy_method               UI_DESTROY_METHOD
+   #define UI_get0_user_data               UI_GET0_USER_DATA
+   #define UI_get_input_flags              UI_GET_INPUT_FLAGS
+   #define UI_get_string_type              UI_GET_STRING_TYPE
+   #define UI_create_method                UI_CREATE_METHOD
+   #define UI_destroy_method               UI_DESTROY_METHOD
+   #define UI_method_get_closer            UI_METHOD_GET_CLOSER",,,
+41,java,"                       + ""Set the certificate file or remove the password."");
+           }
+       }
+   
+       /**
+        * Hybrid key exchange exists only in TLS 1.3, so it cannot be used for incoming connections if the given options
+        * do not allow TLS 1.3. The feature still applies to the outgoing connections, so it is not an error.
+        */
+>>     private static void validateHybridKeyExchange(Option<?> protocolsOption, Option<String> cipherSuitesOption, Consumer<String> warn) {
+           String option = null;
+           if (Configuration.isSet(protocolsOption) && getOptionalKcValue(protocolsOption.getKey())
+                   .filter(protocols -> Stream.of(protocols.split("","")).map(String::trim).noneMatch(""TLSv1.3""::equals)).isPresent()) {
+               option = protocolsOption.getKey();
+           } else if (Configuration.isSet(cipherSuitesOption) && getOptionalKcValue(cipherSuitesOption.getKey())
+                   .filter(suites -> Stream.of(suites.split("","")).map(String::trim).noneMatch(HybridKeyExchange::isTls13CipherSuite)).isPresent()) {
+               option = cipherSuitesOption.getKey();
+           }",,,
+42,php,"   
+   	public function __construct(
+   		protected IAppData $appData,
+   		protected IURLGenerator $urlGenerator,
+   		protected ICacheFactory $cacheFactory,
+   		protected IConfig $config,
+   		protected LoggerInterface $logger,
+   	) {
+>> 		$this->depsCache = $this->cacheFactory->createDistributed('JS-' . md5($this->urlGenerator->getBaseUrl()));
+   	}
+   
+   	public function process(string $root, string $file, string $app): bool {
+   		if ($this->config->getSystemValueBool('debug') || !$this->config->getSystemValueBool('installed')) {
+   			return false;
+   		}
+   
+   		$path = explode('/', $root . '/' . $file);",,,
+43,go,"   
+   const ed25519Label = ""age-encryption.org/v1/ssh-ed25519""
+   
+   func (r *Ed25519Recipient) Wrap(fileKey []byte) ([]*age.Stanza, error) {
+   	ephemeral := make([]byte, curve25519.ScalarSize)
+   	if _, err := rand.Read(ephemeral); err != nil {
+   		return nil, err
+   	}
+>> 	ourPublicKey, err := curve25519.X25519(ephemeral, curve25519.Basepoint)
+   	if err != nil {
+   		return nil, err
+   	}
+   
+   	sharedSecret, err := curve25519.X25519(ephemeral, r.theirPublicKey)
+   	if err != nil {
+   		return nil, err
+   	}",,,
+44,py,"       num_bytes = (num_bits + 7) // 8
+   
+       if len(raw_sig) != 2 * num_bytes:
+           raise ValueError(""Invalid signature"")
+   
+       r = bytes_to_number(raw_sig[:num_bytes])
+       s = bytes_to_number(raw_sig[num_bytes:])
+   
+>>     return bytes(encode_dss_signature(r, s))
+   
+   
+   # Based on https://github.com/hynek/pem/blob/7ad94db26b0bc21d10953f5dbad3acfdfacf57aa/src/pem/_core.py#L224-L252
+   _PEMS = {
+       b""CERTIFICATE"",
+       b""TRUSTED CERTIFICATE"",
+       b""PRIVATE KEY"",
+       b""PUBLIC KEY"",",,,
+45,go,"   			DisplayAttrs: &framework.DisplayAttributes{
+   				Name:  ""Name of Object to bind (binddn)"",
+   				Group: ""Customize User Search"",
+   			},
+   		},
+   
+   		""bindpass"": {
+   			Type:        framework.TypeString,
+>> 			Description: ""LDAP password for searching for the user DN (optional)"",
+   			DisplayAttrs: &framework.DisplayAttributes{
+   				Sensitive: true,
+   				Group:     ""Customize User Search"",
+   			},
+   		},
+   
+   		""groupdn"": {
+   			Type:        framework.TypeString,",,,
+46,java,"        * @param key           The key for the keyed digest (must not be null).
+        * @param valueToDigest The value (data) which should to digest (maybe empty or null).
+        * @return HmacSHA256 MAC for the given key and value.
+        * @throws IllegalArgumentException Thrown if a {@link NoSuchAlgorithmException} is caught or key is null or key is invalid.
+        * @deprecated (1.11) Use {@code new HmacUtils(HmacAlgorithms.HMAC_SHA_256, String).hmac(String)}.
+        */
+       @Deprecated
+       public static byte[] hmacSha256(final String key, final String valueToDigest) {
+>>         return new HmacUtils(HmacAlgorithms.HMAC_SHA_256, key).hmac(valueToDigest);
+       }
+   
+       /**
+        * Returns a HmacSHA256 Message Authentication Code (MAC) as hexadecimal string (lowercase) for the given key and value.
+        *
+        * @param key           The key for the keyed digest (must not be null).
+        * @param valueToDigest The value (data) which should to digest (maybe empty or null).
+        * @return HmacSHA256 MAC for the given key and value as hexadecimal string (lowercase).",,,
+47,java,"               final byte[] buffer = new byte[8192];
+               int read;
+               while ((read = systemIn.read(buffer)) != -1) {
+                   for (final MessageDigest messageDigest : digests.values()) {
+                       messageDigest.update(buffer, 0, read);
+                   }
+               }
+               for (final Map.Entry<String, MessageDigest> entry : digests.entrySet()) {
+>>                 println(entry.getKey() + "" "", entry.getValue().digest());
+               }
+           } else {
+               for (final Map.Entry<String, MessageDigest> entry : digests.entrySet()) {
+                   run(systemIn, entry.getKey() + "" "", entry.getValue());
+               }
+           }
+       }
+   ",,,
+48,py,"   try:
+       import binascii
+   
+       from cryptography.hazmat.backends import default_backend
+       from cryptography.hazmat.primitives import hashes as _pyca_hashes
+   
+       # Dictionary of `pyca/cryptography` supported hash algorithms.
+       PYCA_DIGEST_OBJECTS_CACHE = {
+>>         ""sha224"": _pyca_hashes.SHA224,
+           ""sha256"": _pyca_hashes.SHA256,
+           ""sha384"": _pyca_hashes.SHA384,
+           ""sha512"": _pyca_hashes.SHA512,
+       }
+   
+       SUPPORTED_LIBRARIES.append(""pyca_crypto"")
+   
+       class PycaDiggestWrapper:",,,
+49,go,"   func testTLSBadCipherSuites(ctx *HTTP2InteropCtx) error {
+   	config := buildTlsConfig(ctx)
+   	// These are the suites that Go supports, but are forbidden by http2.
+   	config.CipherSuites = []uint16{
+   		tls.TLS_RSA_WITH_RC4_128_SHA,
+   		tls.TLS_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_256_CBC_SHA,
+>> 		tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,
+   	}
+   	conn, err := connectWithTls(ctx, config)",,,
+50,py,"   class HMACAlgorithm(SigningAlgorithm):
+       """"""Provides signature generation using HMACs.""""""
+   
+       #: The digest method to use with the MAC algorithm. This defaults to
+       #: SHA1, but can be changed to any other function in the hashlib
+       #: module.
+       default_digest_method: t.Any = staticmethod(_lazy_sha1)
+   
+>>     def __init__(self, digest_method: t.Any = None):
+           if digest_method is None:
+               digest_method = self.default_digest_method
+   
+           self.digest_method: t.Any = digest_method
+   
+       def get_signature(self, key: bytes, value: bytes) -> bytes:
+           mac = hmac.new(key, msg=value, digestmod=self.digest_method)
+           return mac.digest()",,,
+51,py,"   
+       if app_configs is None:
+           models = apps.get_models()
+       else:
+           models = chain.from_iterable(
+               app_config.get_models() for app_config in app_configs
+           )
+       errors = []
+>>     descriptors = (
+           obj
+           for model in models
+           for obj in vars(model).values()
+           if isinstance(obj, GenericForeignKeyDescriptor)
+       )
+       for descriptor in descriptors:
+           errors.extend(descriptor.field.check())
+       return errors",,,
+52,js,"   
+   app.get('/restricted', restrict, function (req, res) {
+     res.send('Wahoo! restricted area, click to <a href=""/logout"">logout</a>');
+   });
+   
+   app.get('/logout', function (req, res) {
+     // destroy the user's session to log them out
+     // will be re-created next request
+>>   req.session.destroy(function () {
+       res.redirect('/');
+     });
+   });
+   
+   app.get('/login', function (req, res) {
+     res.render('login');
+   });
+   ",,,
+53,cs,"               var metafile = Path.Combine(dir, MetafileName);
+               if (File.Exists(metafile))
+               {
+                   // Only path where this stays null is when File.ReadAllBytes throws an IOException
+                   byte[] data = null!;
+                   try
+                   {
+                       data = File.ReadAllBytes(metafile);
+>>                     manifest = JsonSerializer.Deserialize<PluginManifest>(data, _jsonOptions);
+                   }
+                   catch (IOException ex)
+                   {
+                       _logger.LogError(ex, ""Error reading file {Path}."", dir);
+                   }
+                   catch (JsonException ex)
+                   {
+                       _logger.LogError(ex, ""Error deserializing {Json}."", Encoding.UTF8.GetString(data));",,,
+54,py,"                           confirm = input(
+                               ""It appears the test user, %s, already exists. Type ""
+                               ""'yes' to delete it, or 'no' to cancel: ""
+                               % parameters[""user""]
+                           )
+                       if autoclobber or confirm == ""yes"":
+                           try:
+                               if verbosity >= 1:
+>>                                 self.log(""Destroying old test user..."")
+                               self._destroy_test_user(cursor, parameters, verbosity)
+                               if verbosity >= 1:
+                                   self.log(""Creating test user..."")
+                               self._create_test_user(
+                                   cursor, parameters, verbosity, keepdb
+                               )
+                           except Exception as e:
+                               self.log(""Got an error recreating the test user: %s"" % e)",,,
+55,go,"   	}
+   	if len(storageConfig.Transport.TrustedCAFile) > 0 {
+   		if caCert, err := os.ReadFile(storageConfig.Transport.TrustedCAFile); err != nil {
+   			klog.Errorf(""failed to read ca file while getting backends: %s"", err)
+   		} else {
+   			caPool := x509.NewCertPool()
+   			caPool.AppendCertsFromPEM(caCert)
+   			tlsConfig.RootCAs = caPool
+>> 			tlsConfig.InsecureSkipVerify = false
+   		}
+   	}
+   
+   	backends := []Backend{}
+   	for server := range servers {
+   		backends = append(backends, Backend{
+   			Server: server,
+   			// We can't share TLSConfig across different backends to avoid races.",,,
+56,java,"            */
+           final StringBuilder passwd = new StringBuilder(prefix + saltString + ""$"");
+           finalb = messageDigestMd5.digest();
+           /*
+            * and now, just to make sure things don't run too fast On a 60 Mhz Pentium this takes 34 milliseconds, so you would need 30 seconds to build a 1000
+            * entry dictionary...
+            */
+           for (int i = 0; i < ROUNDS; i++) {
+>>             altMessageDigestMd5 = DigestUtils.getMd5Digest();
+               if ((i & 1) != 0) {
+                   altMessageDigestMd5.update(keyBytes);
+               } else {
+                   altMessageDigestMd5.update(finalb, 0, BLOCKSIZE);
+               }
+               if (i % 3 != 0) {
+                   altMessageDigestMd5.update(saltBytes);
+               }",,,
+57,cs,"           /// <summary>
+           /// Gets the Md5.
+           /// </summary>
+           /// <param name=""str"">The string.</param>
+           /// <returns><see cref=""Guid"" />.</returns>
+           public static Guid GetMD5(this string str)
+           {
+   #pragma warning disable CA5351
+>>             return new Guid(MD5.HashData(Encoding.Unicode.GetBytes(str)));
+   #pragma warning restore CA5351
+           }
+       }
+   }",,,
+58,py,"           # tests will not work)
+           # TODO: leverage already-parsed/math'd obj to avoid duplicate cpu
+           # cycles? seemingly requires most of our key subclasses to be rewritten
+           # to be cryptography-object-forward. this is still likely faster than
+           # the old SSHClient code that just tried instantiating every class!
+           # TODO: could at least move these class 'hints' into the PKey
+           # subclasses as class-attrs + use PKey.key_classes().
+           key_class = None
+>>         if isinstance(loaded, asymmetric.rsa.RSAPrivateKey):
+               key_class = RSAKey
+           elif isinstance(loaded, asymmetric.ed25519.Ed25519PrivateKey):
+               key_class = Ed25519Key
+           elif isinstance(loaded, asymmetric.ec.EllipticCurvePrivateKey):
+               key_class = ECDSAKey
+           else:
+               raise UnknownKeyType(key_bytes=data, key_type=loaded.__class__)
+           with key_path.open() as fd:",,,
+59,py,"               has_crypto
+               and isinstance(hash_alg, type)
+               and issubclass(hash_alg, hashes.HashAlgorithm)
+           ):
+               digest = hashes.Hash(hash_alg(), backend=default_backend())
+               digest.update(bytestr)
+               return bytes(digest.finalize())
+           else:
+>>             return bytes(hash_alg(bytestr).digest())
+   
+       def check_crypto_key_type(self, key: object) -> None:
+           """"""Check that the key belongs to the right cryptographic family.
+   
+           Note that this method only works when ``cryptography`` is installed.
+   
+           :param key: Potentially a cryptography key. Any object is accepted;
+               deciding whether it is a key this algorithm supports is the whole",,,
+60,java,"       public X509Certificate generateV1SelfSignedCertificate(KeyPair caKeyPair, String subject, BigInteger serialNumber, Date validityEndDate, boolean rsaPss) {
+           try {
+               X500Name subjectDN = new X500NameBuilder(BCStyle.INSTANCE).addRDN(BCStyle.CN, subject).build();
+               Date validityStartDate = new Date(System.currentTimeMillis() - 100000);
+               SubjectPublicKeyInfo subPubKeyInfo = SubjectPublicKeyInfo.getInstance(caKeyPair.getPublic().getEncoded());
+   
+               X509v1CertificateBuilder builder = new X509v1CertificateBuilder(subjectDN, serialNumber, validityStartDate,
+                       validityEndDate, subjectDN, subPubKeyInfo);
+>>             X509CertificateHolder holder = builder.build(createSigner(caKeyPair.getPrivate(), rsaPss));
+   
+               return new JcaX509CertificateConverter().getCertificate(holder);
+           } catch (Exception e) {
+               throw new RuntimeException(""Error creating X509v1Certificate."", e);
+           }
+       }
+   
+       /**",,,
+61,cs,"       public async Task<ActionResult<ListingsProviderInfo>> AddListingProvider(
+           [FromQuery] string? pw,
+           [FromBody] ListingsProviderInfo listingsProviderInfo,
+           [FromQuery] bool validateListings = false,
+           [FromQuery] bool validateLogin = false)
+       {
+           if (!string.IsNullOrEmpty(pw))
+           {
+>>             listingsProviderInfo.Password = Convert.ToHexStringLower(SHA1.HashData(Encoding.UTF8.GetBytes(pw)));
+           }
+   
+           return await _listingsManager.SaveListingProvider(listingsProviderInfo, validateLogin, validateListings).ConfigureAwait(false);
+       }
+   
+       /// <summary>
+       /// Delete listing provider.
+       /// </summary>",,,
+62,go,"   func pqcHints(notPQ []notPostQuantum) []string {
+   	var hints []string
+   	for _, algorithm := range []string{""ECC"", ""RSA"", ""ECC or RSA"", """"} {
+   		var total int
+   		var list []string
+   		for _, r := range notPQ {
+   			if r.algorithm == algorithm {
+   				total += r.count
+>> 				list = append(list, ""    ""+r.desc)
+   			}
+   		}
+   		if total == 0 {
+   			continue
+   		}
+   		subject, relies := ""the following recipient is"", ""relies""
+   		if total > 1 {
+   			subject, relies = ""the following recipients are"", ""rely""",,,
+63,py,"               Added the ``secret_key`` parameter.
+           """"""
+           if secret_key is None:
+               secret_key = self.secret_keys[-1]
+           else:
+               secret_key = want_bytes(secret_key)
+   
+           if self.key_derivation == ""concat"":
+>>             return t.cast(bytes, self.digest_method(self.salt + secret_key).digest())
+           elif self.key_derivation == ""django-concat"":
+               return t.cast(
+                   bytes, self.digest_method(self.salt + b""signer"" + secret_key).digest()
+               )
+           elif self.key_derivation == ""hmac"":
+               mac = hmac.new(secret_key, digestmod=self.digest_method)
+               mac.update(self.salt)
+               return mac.digest()",,,
+64,ts,"   	return render(AddExternalStorageDialog, {
+   		props: { storage: { ...storage, ...overrides } },
+   		global: { plugins: [pinia] },
+   	})
+   }
+   
+   const WARNING = /available to every account/
+   
+>> describe('AddExternalStorageDialog.vue', () => {
+   	beforeEach(() => {
+   		cleanup()
+   		vi.spyOn(axios, 'get').mockResolvedValue({ data: { groups: {}, users: {} } })
+   		vi.spyOn(axios, 'post').mockResolvedValue({ data: { users: {} } })
+   	})
+   
+   	// An empty applicable list is not a restriction to nobody: the storage is
+   	// mounted for everyone, so the dialog has to say so before it is saved.",,,
+65,cs,"           catch (IOException e)
+           {
+               _logger.LogDebug(""Skipping subtitle at index {Index} for {Path}: {Exception}"", streamIndex, path, e.Message);
+   
+               return null;
+           }
+   
+           var ticksParam = string.Empty;
+>>         ReadOnlySpan<char> filename = new Guid(MD5.HashData(Encoding.Unicode.GetBytes(path + ""_"" + streamIndex.ToString(CultureInfo.InvariantCulture) + ""_"" + da
+   
+           return Path.Join(SubtitleCachePath, filename[..1], filename);
+       }
+   
+       private static string GetSubtitleExtension(string codec)
+       {
+           if (codec.ToLower(CultureInfo.InvariantCulture).Equals(""ass"", StringComparison.OrdinalIgnoreCase)
+               || codec.ToLower(CultureInfo.InvariantCulture).Equals(""ssa"", StringComparison.OrdinalIgnoreCase))",,,
+66,java,"       public DSAPublicKey convertToPublicKey() throws ProcessingException {
+   
+           try {
+               BigInteger BigY = new BigInteger(1, massage(Base64.getMimeDecoder().decode(new String(y))));
+               BigInteger BigP = new BigInteger(1, massage(Base64.getMimeDecoder().decode(new String(p))));
+               BigInteger BigQ = new BigInteger(1, massage(Base64.getMimeDecoder().decode(new String(q))));
+               BigInteger BigG = new BigInteger(1, massage(Base64.getMimeDecoder().decode(new String(g))));
+   
+>>             KeyFactory dsaKeyFactory = KeyFactory.getInstance(""dsa"");
+               DSAPublicKeySpec kspec = new DSAPublicKeySpec(BigY, BigP, BigQ, BigG);
+               return (DSAPublicKey) dsaKeyFactory.generatePublic(kspec);
+           } catch (Exception e) {
+               throw new ProcessingException(e);
+           }
+       }
+   
+       /**",,,
+67,ts,"     registerHistoryEntitlements(strapi);
+   
+     const [{ feature: name, limits }] = register.mock.calls[0];
+     expect(name).toBe('cms-content-history');
+     expect(limits[0]).toMatchObject({ key: 'retentionDays', unit: 'days' });
+     return limits[0].get(feature);
+   };
+   
+>> describe('content history entitlements', () => {
+     // The card shows the retention the delete job uses, which caps an unconfigured instance at
+     // 90 days even when the license allows far more.
+     it('reports 90 days for a license ceiling the instance has not opted into', () => {
+       expect(resolveWith({ name: 'cms-content-history', options: { retentionDays: 99999 } })).toBe(
+         90
+       );
+     });
+   ",,,
+68,py,"           m.add_string(self._sigencode(r, s))
+           return m
+   
+       def verify_ssh_sig(self, data, msg):
+           if msg.get_text() != self.ecdsa_curve.key_format_identifier:
+               return False
+           sig = msg.get_binary()
+           sigR, sigS = self._sigdecode(sig)
+>>         signature = encode_dss_signature(sigR, sigS)
+   
+           try:
+               self.verifying_key.verify(
+                   signature, data, ec.ECDSA(self.ecdsa_curve.hash_object())
+               )
+           except InvalidSignature:
+               return False
+           else:",,,
+69,go,"   		tls.TLS_RSA_WITH_RC4_128_SHA,
+   		tls.TLS_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_256_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA,
+>> 		tls.TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,
+   	}
+   	conn, err := connectWithTls(ctx, config)
+   	if err != nil {
+   		return err
+   	}
+   	defer conn.Close()",,,
+70,php,"       ): string {
+           if (empty(static::$supported_algs[$alg])) {
+               throw new DomainException('Algorithm not supported');
+           }
+           list($function, $algorithm) = static::$supported_algs[$alg];
+           switch ($function) {
+               case 'hash_hmac':
+                   if (!\is_string($key)) {
+>>                     throw new InvalidArgumentException('key must be a string when using hmac');
+                   }
+                   self::validateHmacKeyLength($key, $algorithm);
+                   return \hash_hmac($algorithm, $msg, $key, true);
+               case 'openssl':
+                   if ($alg === 'PS256') {
+                       return self::signPS256($key, $msg);
+                   }
+                   $signature = '';",,,
+71,php,"               $key = $pem;
+           }
+   
+           $publicKeyLoader = $phpseclib . '\\Crypt\\PublicKeyLoader';
+           $rsaClass = $phpseclib . '\\Crypt\\RSA';
+   
+           $rsa = $publicKeyLoader::load($key);
+   
+>>         return $rsa->withPadding($rsaClass::SIGNATURE_PSS)
+               ->withHash('sha256')
+               ->sign($message);
+       }
+   
+       /**
+        * Validates a PS256 algorithm signature.
+        *
+        * @param string|OpenSSLAsymmetricKey|OpenSSLCertificate $key",,,
+72,go,"   // Recipient returns the public X25519Recipient value corresponding to i.
+   func (i *X25519Identity) Recipient() *X25519Recipient {
+   	r := &X25519Recipient{}
+   	r.theirPublicKey = i.ourPublicKey
+   	return r
+   }
+   
+   // String returns the Bech32 private key encoding of i.
+>> func (i *X25519Identity) String() string {
+   	s, _ := bech32.Encode(""AGE-SECRET-KEY-"", i.secretKey)
+   	return strings.ToUpper(s)
+   }",,,
+73,py,"       SerializationError,
+       SignedSerializer,
+   )
+   
+   
+   class JSONDeserializer(MetadataDeserializer):
+       """"""Provides JSON to Metadata deserialize method.""""""
+   
+>>     def deserialize(self, raw_data: bytes) -> Metadata:
+           """"""Deserialize utf-8 encoded JSON bytes into Metadata object.""""""
+           try:
+               json_dict = json.loads(raw_data.decode(""utf-8""))
+               metadata_obj = Metadata.from_dict(json_dict)
+   
+           except Exception as e:
+               raise DeserializationError(""Failed to deserialize JSON"") from e
+   ",,,
+74,rb,"         # unchanged to keep what a descendant defined itself.
+         def update(klass, name)
+           owner_method = :""__class_attr_#{name}_owner""
+           klass.public_send(:""#{name}="", yield(klass.public_send(name), klass))
+   
+           klass.descendants.each do |descendant|
+             next unless descendant.send(owner_method).equal?(descendant)
+   
+>>           descendant.public_send(:""#{name}="", yield(descendant.public_send(name), descendant))
+           end
+         end
+   
+         def redefine_method(owner, name, private: false, &block)
+           owner.silence_redefinition_of_method(name)
+           owner.define_method(name, &block)
+           owner.send(:private, name) if private
+         end",,,
+75,go,"   		}
+   		ciphersIntSlice = append(ciphersIntSlice, intValue)
+   	}
+   	return ciphersIntSlice, nil
+   }
+   
+   var versions = map[string]uint16{
+   	""VersionTLS10"": tls.VersionTLS10,
+>> 	""VersionTLS11"": tls.VersionTLS11,
+   	""VersionTLS12"": tls.VersionTLS12,
+   	""VersionTLS13"": tls.VersionTLS13,
+   }
+   
+   // TLSPossibleVersions returns all acceptable values for TLS Version.
+   func TLSPossibleVersions() []string {
+   	versionsKeys := sets.NewString()
+   	for key := range versions {",,,
+76,py,"           return b""""
+   
+   
+   def _lazy_sha1(string: bytes = b"""") -> t.Any:
+       """"""Don't access ``hashlib.sha1`` until runtime. FIPS builds may not include
+       SHA-1, in which case the import and use as a default would fail before the
+       developer can configure something else.
+       """"""
+>>     return hashlib.sha1(string)
+   
+   
+   class HMACAlgorithm(SigningAlgorithm):
+       """"""Provides signature generation using HMACs.""""""
+   
+       #: The digest method to use with the MAC algorithm. This defaults to
+       #: SHA1, but can be changed to any other function in the hashlib
+       #: module.",,,
+77,go,"   
+   	if _, ok := ed25519Key.Public().(ed25519.PublicKey); !ok {
+   		return nil, ErrInvalidKey
+   	}
+   
+   	// Sign the string and return the result. ed25519 performs a two-pass hash
+   	// as part of its algorithm. Therefore, we need to pass a non-prehashed
+   	// message into the Sign function, as indicated by crypto.Hash(0)
+>> 	sig, err := ed25519Key.Sign(rand.Reader, []byte(signingString), crypto.Hash(0))
+   	if err != nil {
+   		return nil, err
+   	}
+   
+   	return sig, nil
+   }",,,
+78,go,"   	if pkey, ok = parsedKey.(*ecdsa.PrivateKey); !ok {
+   		return nil, ErrNotECPrivateKey
+   	}
+   
+   	return pkey, nil
+   }
+   
+   // ParseECPublicKeyFromPEM parses a PEM encoded PKCS1 or PKCS8 public key
+>> func ParseECPublicKeyFromPEM(key []byte) (*ecdsa.PublicKey, error) {
+   	var err error
+   
+   	// Parse PEM block
+   	var block *pem.Block
+   	if block, _ = pem.Decode(key); block == nil {
+   		return nil, ErrKeyMustBePEMEncoded
+   	}
+   ",,,
+79,py,"   
+       _mac_info = {
+           ""hmac-sha1"": {""class"": sha1, ""size"": 20},
+           ""hmac-sha1-96"": {""class"": sha1, ""size"": 12},
+           ""hmac-sha2-256"": {""class"": sha256, ""size"": 32},
+           ""hmac-sha2-256-etm@openssh.com"": {""class"": sha256, ""size"": 32},
+           ""hmac-sha2-512"": {""class"": sha512, ""size"": 64},
+           ""hmac-sha2-512-etm@openssh.com"": {""class"": sha512, ""size"": 64},
+>>         ""hmac-md5"": {""class"": md5, ""size"": 16},
+           ""hmac-md5-96"": {""class"": md5, ""size"": 12},
+       }
+   
+       _key_info = {
+           # TODO: do some downstream uses of this need to be able to 'see'
+           # ssh-rsa in not-using-SHA1 contexts?
+           # TODO: NO!!! good.
+           # TODO: it's used in:",,,
+80,py,"                   origin.name for origin in skip if origin.template_name == template_name
+               ]
+               if matching:
+                   skip_prefix = self.generate_hash(matching)
+   
+           return ""-"".join(s for s in (str(template_name), skip_prefix) if s)
+   
+       def generate_hash(self, values):
+>>         return hashlib.sha1(""|"".join(values).encode()).hexdigest()
+   
+       def reset(self):
+           ""Empty the template cache.""
+           self.get_template_cache.clear()",,,
+81,py,"       if algorithm is None:
+           warnings.warn(
+               ""The default argument for algorithm in salted_hmac() will change ""
+               ""from 'sha1' to 'sha256' in Django 2028. Pass an explicit ""
+               ""algorithm to silence this warning."",
+               category=RemovedInDjango2028Warning,
+               skip_file_prefixes=django_file_prefixes(),
+           )
+>>         algorithm = ""sha1""
+       if secret is None:
+           secret = settings.SECRET_KEY
+   
+       key_salt = force_bytes(key_salt)
+       secret = force_bytes(secret)
+       try:
+           hasher = getattr(hashlib, algorithm)
+       except AttributeError as e:",,,
+82,h,"    * (and possibly new) container.
+    */
+   static inline container_t *container_add_range(container_t *c, uint8_t type,
+                                                  uint32_t min, uint32_t max,
+                                                  uint8_t *result_type) {
+       // NB: when selecting new container type, we perform only inexpensive checks
+       switch (type) {
+           case BITSET_CONTAINER_TYPE: {
+>>             bitset_container_t *bitset = CAST_bitset(c);
+   
+               int32_t union_cardinality = 0;
+               union_cardinality += bitset->cardinality;
+               union_cardinality += max - min + 1;
+               union_cardinality -=
+                   bitset_lenrange_cardinality(bitset->words, min, max - min);
+   
+               if (union_cardinality == INT32_C(0x10000)) {",,,
+83,java,"    * Constants useful to the JBoss Identity Federation project
+    *
+    * @author Anil.Saldhana@redhat.com
+    * @since Feb 23, 2009
+    */
+   public interface PicketLinkFederationConstants {
+   
+       String DSA_SIGNATURE_ALGORITHM = ""SHA1withDSA"";
+>>     String RSA_SIGNATURE_ALGORITHM = ""SHA1withRSA"";
+   }",,,
+84,ts,"     'RSA-OAEP-256': rsaes(256),
+     'RSA-OAEP-384': rsaes(384),
+     'RSA-OAEP-512': rsaes(512),
+     'ECDH-ES': ecdh('direct-key-agreement'),
+     'ECDH-ES+A128KW': ecdh('key-agreement-with-key-wrapping'),
+     'ECDH-ES+A192KW': ecdh('key-agreement-with-key-wrapping'),
+     'ECDH-ES+A256KW': ecdh('key-agreement-with-key-wrapping'),
+     A128KW: aeskw(128),
+>>   A192KW: aeskw(192),
+     A256KW: aeskw(256),
+     A128GCMKW: aeskw(128, true),
+     A192GCMKW: aeskw(192, true),
+     A256GCMKW: aeskw(256, true),
+     'PBES2-HS256+A128KW': pbes2(),
+     'PBES2-HS384+A192KW': pbes2(),
+     'PBES2-HS512+A256KW': pbes2(),
+   })",,,
+85,rb,"       end
+   
+       def self.compare(klass, hashed_password, password)
+         return false if hashed_password.blank?
+         bcrypt   = ::BCrypt::Password.new(hashed_password)
+         if klass.pepper.present?
+           password = ""#{password}#{klass.pepper}""
+         end
+>>       password = ::BCrypt::Engine.hash_secret(password, bcrypt.salt)
+         Devise.secure_compare(password, hashed_password)
+       end
+     end
+   end",,,
+86,py,"           else:
+               self._thread_local.nonce_count = 1
+           ncvalue = f""{self._thread_local.nonce_count:08x}""
+           s = str(self._thread_local.nonce_count).encode(""utf-8"")
+           s += nonce.encode(""utf-8"")
+           s += time.ctime().encode(""utf-8"")
+           s += os.urandom(8)
+   
+>>         cnonce = hashlib.sha1(s, usedforsecurity=False).hexdigest()[:16]
+           if _algorithm == ""MD5-SESS"":
+               HA1 = hash_utf8(f""{HA1}:{nonce}:{cnonce}"")  # type: ignore[reportConstantRedefinition]  # RFC 2617 terminology
+   
+           if not qop:
+               respdig = KD(HA1, f""{nonce}:{HA2}"")
+           elif qop == ""auth"" or ""auth"" in qop.split("",""):
+               noncebit = f""{nonce}:{ncvalue}:{cnonce}:auth:{HA2}""
+               respdig = KD(HA1, noncebit)",,,
+87,go,"   
+   // Constructor is a function that returns a new value
+   // that can destruct itself when it is no longer needed.
+   type Constructor func() (Destructor, error)
+   
+   // Destructor is a value that can clean itself up when
+   // it is deallocated.
+   type Destructor interface {
+>> 	Destruct() error
+   }
+   
+   type usagePoolVal struct {
+   	refs  atomic.Int32
+   	value any
+   	err   error
+   	sync.RWMutex
+   }",,,
+88,c,"   {
+     md5_update(ctx, input_len, input);
+     return CURLE_OK;
+   }
+   
+   static CURLcode my_md5_final(uint8_t *digest, void *ctx)
+   {
+   #if NETTLE_VERSION_MAJOR >= 4
+>>   md5_digest(ctx, digest);
+   #else
+     md5_digest(ctx, CURL_MD5_DIGEST_LEN, digest);
+   #endif
+     return CURLE_OK;
+   }
+   
+   #elif defined(USE_MBEDTLS_MD5)
+   #include <psa/crypto.h>",,,
+89,rb,"   require 'bcrypt'
+   
+   module Devise
+     module Encryptor
+       def self.digest(klass, password)
+         if klass.pepper.present?
+           password = ""#{password}#{klass.pepper}""
+         end
+>>       ::BCrypt::Password.create(password, cost: klass.stretches).to_s
+       end
+   
+       def self.compare(klass, hashed_password, password)
+         return false if hashed_password.blank?
+         bcrypt   = ::BCrypt::Password.new(hashed_password)
+         if klass.pepper.present?
+           password = ""#{password}#{klass.pepper}""
+         end",,,
+90,py,"       if not CRYPTO:  # pragma: no cover
+           raise exceptions.UnsupportedLibraryError(NO_CRYPTO_MSG)
+   
+       y = int(pubkey_info[""keyval""][""public""][""y""], 16)
+       g = int(pubkey_info[""keyval""][""public""][""g""], 16)
+       p = int(pubkey_info[""keyval""][""public""][""p""], 16)
+       q = int(pubkey_info[""keyval""][""public""][""q""], 16)
+       parameter_numbers = dsa.DSAParameterNumbers(p, q, g)
+>>     pubkey = dsa.DSAPublicNumbers(y, parameter_numbers).public_key(
+           backends.default_backend()
+       )
+   
+       return pubkey
+   
+   
+   def get_pubkey_params(data):
+       """"""",,,
+91,cc,"     size_t user_length_;
+     void (*user_destroy_)(void*, size_t);
+   };
+   
+   /// grpc_slice_from_moved_(string|buffer) ref count .
+   class MovedStringSliceRefCount : public grpc_slice_refcount {
+    public:
+     explicit MovedStringSliceRefCount(UniquePtr<char>&& str)
+>>       : grpc_slice_refcount(Destroy), str_(std::move(str)) {}
+   
+    private:
+     static void Destroy(grpc_slice_refcount* arg) {
+       delete static_cast<MovedStringSliceRefCount*>(arg);
+     }
+   
+     UniquePtr<char> str_;
+   };",,,
+92,py,"                   metadata_obj.to_dict(),
+                   indent=indent,
+                   separators=separators,
+                   sort_keys=True,
+               ).encode(""utf-8"")
+   
+               if self.validate:
+                   try:
+>>                     new_md_obj = JSONDeserializer().deserialize(json_bytes)
+                       if metadata_obj != new_md_obj:
+                           raise ValueError(
+                               ""Metadata changes if you serialize and deserialize.""
+                           )
+                   except Exception as e:
+                       raise ValueError(""Metadata cannot be validated!"") from e
+   
+           except Exception as e:",,,
+93,py,"       # Ancient versions of Django created plain MD5 passwords and accepted
+       # MD5 passwords with an empty salt.
+       if (len(encoded) == 32 and ""$"" not in encoded) or (
+           len(encoded) == 37 and encoded.startswith(""md5$$"")
+       ):
+           algorithm = ""unsalted_md5""
+       # Ancient versions of Django accepted SHA1 passwords with an empty salt.
+       elif len(encoded) == 46 and encoded.startswith(""sha1$$""):
+>>         algorithm = ""unsalted_sha1""
+       else:
+           algorithm = encoded.split(""$"", 1)[0]
+       return get_hasher(algorithm)
+   
+   
+   def mask_hash(hash, show=6, char=""*""):
+       """"""
+       Return the given hash, with only the first ``show`` number shown. The",,,
+94,php,"    * @param string $title      The requested site title.
+    * @param string $user       The user's requested login name.
+    * @param string $user_email The user's email address.
+    * @param array  $meta       Optional. Signup meta data. By default, contains the requested privacy setting and lang_id.
+    */
+   function wpmu_signup_blog( $domain, $path, $title, $user, $user_email, $meta = array() ) {
+   	global $wpdb;
+   
+>> 	$key = substr( md5( time() . wp_rand() . $domain ), 0, 16 );
+   
+   	/**
+   	 * Filters the metadata for a site signup.
+   	 *
+   	 * The metadata will be serialized prior to storing it in the database.
+   	 *
+   	 * @since 4.8.0
+   	 *",,,
+95,java,"        * @param algorithm The name of the algorithm requested. See
+        *                  <a href=""https://docs.oracle.com/javase/8/docs/technotes/guides/security/crypto/CryptoSpec.html#AppA""> Appendix A in the Java
+        *                  Cryptography Architecture Reference Guide</a> for information about standard algorithm names.
+        * @return A digest instance.
+        * @see MessageDigest#getInstance(String)
+        * @throws NoSuchAlgorithmException Thrown if no Provider supports a MessageDigestSpi implementation for the specified algorithm.
+        */
+       private static MessageDigest getMessageDigest(final String algorithm) throws NoSuchAlgorithmException {
+>>         return MessageDigest.getInstance(algorithm);
+       }
+   
+       /**
+        * Gets an SHA-1 digest.
+        *
+        * @return An SHA-1 digest instance.
+        * @throws IllegalArgumentException Thrown if a {@link NoSuchAlgorithmException} is caught, which should never happen because SHA-1 is a built-in algorithm.
+        * @see MessageDigestAlgorithms#SHA_1",,,
+96,rb,"                 next link.klass.arel_table if index.zero?
+   
+                 tracker.aliased_table_for(link.klass.arel_table) { link.alias_candidate(@reflection.name) }
+               end
+   
+               # What ties each link to the one after it, out to the owners', which
+               # the last link is tied to only where there is a table of them.
+               matches = []
+>>             chain.first.association_route_for_join(chain[1].klass).each_match do |origin, destination|
+                 matches << tables.first[destination].eq(tables[1][origin])
+               end
+   
+               ties = [matches]
+               scopes = [nil]
+               chain.each_with_index.drop(1).each do |link, index|
+                 foreign_table = tables[index + 1] || owners_table || model.arel_table
+                 foreign_klass = chain[index + 1]&.klass || model",,,
+97,ts,"   				root: '/files/test',
+   			})
+   
+   			expect(deleted.sort).toBeTypeOf('function')
+   			expect(deleted.sort!(nodeA, nodeB)).toBeGreaterThan(0)
+   			expect(deleted.sort!(nodeB, nodeA)).toBeLessThan(0)
+   		})
+   
+>> 		describe('rendering', () => {
+   			afterAll(() => {
+   				vi.useRealTimers()
+   			})
+   
+   			beforeEach(() => {
+   				vi.useFakeTimers({ now: 1741684582000 })
+   			})
+   ",,,
+98,php,"   			$doNotCopyStorageMTime = true;
+   		}
+   
+   		$params = [];
+   		$extensionParams = [];
+   		foreach ($data as $name => $value) {
+   			if (isset(self::CACHE_FIELDS[$name])) {
+   				if ($name === 'path') {
+>> 					$params['path_hash'] = md5($value);
+   				} elseif ($name === 'mimetype') {
+   					$params['mimepart'] = $this->mimetypeLoader->getId(substr($value, 0, strpos($value, '/')));
+   					$value = $this->mimetypeLoader->getId($value);
+   				} elseif ($name === 'storage_mtime') {
+   					if (!$doNotCopyStorageMTime && !isset($data['mtime'])) {
+   						$params['mtime'] = $value;
+   					}
+   				} elseif ($name === 'encrypted') {",,,
+99,go,"   	""tls1.3"": tls.VersionTLS13,
+   }
+   
+   // unsupportedProtocols is a map of unsupported protocols.
+   // Used for logging only, not enforcement.
+   var unsupportedProtocols = map[string]uint16{
+   	//nolint:staticcheck
+   	""ssl3.0"": tls.VersionSSL30,
+>> 	""tls1.0"": tls.VersionTLS10,
+   	""tls1.1"": tls.VersionTLS11,
+   }
+   
+   // publicKeyAlgorithms is the map of supported public key algorithms.
+   var publicKeyAlgorithms = map[string]x509.PublicKeyAlgorithm{
+   	""rsa"":   x509.RSA,
+   	""dsa"":   x509.DSA,
+   	""ecdsa"": x509.ECDSA,",,,
+100,py,"               candidate[i : i + len(target)].lower(), target.lower()
+           )
+           if min_distance is None or distance < min_distance:
+               min_distance = distance
+       return min_distance
+   
+   
+   def _get_hash(secret):
+>>     hasher = hashlib.sha1()
+       hasher.update(secret)
+       return base64.b64encode(hasher.digest()).decode(""ascii"")
+   
+   
+   class ResourceLimitExceededError(Exception):
+       """"""Signifies the request has exceeded configured limits.""""""
+   
+   ",,,
+101,cs,"                               // int totalEpisodesInSeason = int.Parse(numbers[1], CultureInfo.InvariantCulture);
+   
+                               // Skip the numbers, concatenate the rest, trim and set as new description
+                               description = string.Join(' ', subtitleParts, 1, subtitleParts.Length - 1).Trim();
+                           }
+                           else if (subtitle.Contains('.', StringComparison.Ordinal))
+                           {
+                               var subtitleParts = subtitle.Split('.');
+>>                             description = string.Join('.', subtitleParts, 1, subtitleParts.Length - 1).Trim();
+                           }
+                           else
+                           {
+                               description = subtitle.Trim();
+                           }
+                       }
+                       catch (Exception ex)
+                       {",,,
+102,ts,"       secret: true,
+       subtle: { name: 'AES-GCM' },
+       usages: none,
+       ops: ['encrypt', 'decrypt'],
+     },
+     'RSA-OAEP': rsaes(1),
+     'RSA-OAEP-256': rsaes(256),
+     'RSA-OAEP-384': rsaes(384),
+>>   'RSA-OAEP-512': rsaes(512),
+     'ECDH-ES': ecdh('direct-key-agreement'),
+     'ECDH-ES+A128KW': ecdh('key-agreement-with-key-wrapping'),
+     'ECDH-ES+A192KW': ecdh('key-agreement-with-key-wrapping'),
+     'ECDH-ES+A256KW': ecdh('key-agreement-with-key-wrapping'),
+     A128KW: aeskw(128),
+     A192KW: aeskw(192),
+     A256KW: aeskw(256),
+     A128GCMKW: aeskw(128, true),",,,
+103,c,"     curl_ssl_version_max = (long)conn_config->version_max;
+   
+     /* convert curl max SSL version option to OpenSSL constant */
+     switch(curl_ssl_version_max) {
+     case CURL_SSLVERSION_MAX_TLSv1_0:
+       ossl_ssl_version_max = TLS1_VERSION;
+       break;
+     case CURL_SSLVERSION_MAX_TLSv1_1:
+>>     ossl_ssl_version_max = TLS1_1_VERSION;
+       break;
+     case CURL_SSLVERSION_MAX_TLSv1_2:
+       ossl_ssl_version_max = TLS1_2_VERSION;
+       break;
+     case CURL_SSLVERSION_MAX_TLSv1_3:
+       ossl_ssl_version_max = TLS1_3_VERSION;
+       break;
+     case CURL_SSLVERSION_MAX_NONE:  /* none selected */",,,
+104,go,"   			modifiedCluster.CertificateAuthorityData, _ = os.ReadFile(caPath)
+   			modifiedCluster.InsecureSkipTLSVerify = false
+   			modifiedCluster.CertificateAuthority = """"
+   		} else {
+   			caPath, _ = filepath.Abs(caPath)
+   			modifiedCluster.CertificateAuthority = caPath
+   			// Specifying a certificate authority file clears certificate authority data and insecure mode
+   			if caPath != """" {
+>> 				modifiedCluster.InsecureSkipTLSVerify = false
+   				modifiedCluster.CertificateAuthorityData = nil
+   			}
+   		}
+   	}
+   
+   	if o.proxyURL.Provided() {
+   		modifiedCluster.ProxyURL = o.proxyURL.Value()
+   	}",,,
+105,json,"   {
+     ""name"": ""jsonwebtoken"",
+     ""version"": ""9.0.3"",
+>>   ""description"": ""JSON Web Token implementation (symmetric and asymmetric)"",
+     ""main"": ""index.js"",
+     ""nyc"": {
+       ""check-coverage"": true,
+       ""lines"": 95,
+       ""statements"": 95,
+       ""functions"": 100,
+       ""branches"": 95,
+       ""exclude"": [",,,
+106,go,"   		enc.AddString(k, v)
+   	}
+   	return nil
+   }
+   
+   // Map of supported protocols to Apache ssl_mod format
+   // Note that these are slightly different from SupportedProtocols in caddytls/config.go
+   var tlsProtocolStrings = map[uint16]string{
+>> 	tls.VersionTLS10: ""TLSv1"",
+   	tls.VersionTLS11: ""TLSv1.1"",
+   	tls.VersionTLS12: ""TLSv1.2"",
+   	tls.VersionTLS13: ""TLSv1.3"",
+   }
+   
+   var headerNameReplacer = strings.NewReplacer(""-"", ""_"")
+   
+   // Interface guards",,,
+107,php,"               $source .= Strings::packSSH2('s', $private);
+               switch ($version) {
+                   case 3:
+                       $hash = new Hash('sha256');
+                       $hash->setKey('');
+                       break;
+                   case 2:
+                       $hash = new Hash('sha1');
+>>                     $hash->setKey(sha1('putty-private-key-file-mac-key', true));
+               }
+           } else {
+               $private .= random_bytes(16 - (strlen($private) & 15));
+               $source .= Strings::packSSH2('s', $private);
+               $crypto = new AES('cbc');
+   
+               switch ($version) {
+                   case 3:",,,
+108,py,"   
+       def get_name(self):
+           return self.name
+   
+       def get_bits(self):
+           return self.size
+   
+       def can_sign(self):
+>>         return isinstance(self.key, rsa.RSAPrivateKey)
+   
+       def sign_ssh_data(self, data, algorithm=None):
+           # Default to strongest implemented algorithm when unspecified. (We used
+           # to have an 'obvious' default prior to the SHA2 era, but that's no
+           # longer the case, but here it's better to guess and default to
+           # best-possible, than to just blow up.
+           if algorithm is None:
+               algorithm = ""rsa-sha2-512""",,,
+109,cs,"   
+           private async Task<string> GetTokenInternal(
+               string username,
+               string password,
+               CancellationToken cancellationToken)
+           {
+               using var options = new HttpRequestMessage(HttpMethod.Post, ApiUrl + ""/token"");
+   #pragma warning disable CA5350 // SchedulesDirect is always SHA1.
+>>             var hashedPasswordBytes = SHA1.HashData(Encoding.ASCII.GetBytes(password));
+   #pragma warning restore CA5350
+               string hashedPassword = Convert.ToHexStringLower(hashedPasswordBytes);
+               options.Content = new StringContent(""{\""username\"":\"""" + username + ""\"",\""password\"":\"""" + hashedPassword + ""\""}"", Encoding.UTF8, MediaTypeNames.App
+   
+               var root = await Request<TokenDto>(options, false, null, cancellationToken).ConfigureAwait(false);
+               if (string.Equals(root?.Message, ""OK"", StringComparison.Ordinal))
+               {
+                   _logger.LogInformation(""Authenticated with Schedules Direct. Token expires at {TokenTimestamp}"", root.TokenTimestamp);",,,
+110,java,"   
+           String algorithmID = getAlgorithmID(header.getAlgorithm(), header.getEncryptionAlgorithm());
+           byte[] derivedKey = deriveKey(sharedPublicKey, encryptionKey, keyDataLength, algorithmID,
+                   base64UrlDecode(header.getAgreementPartyUInfo()), base64UrlDecode(header.getAgreementPartyVInfo()));
+   
+           if (Algorithm.ECDH_ES.equals(header.getAlgorithm())) {
+               return derivedKey;
+           } else {
+>>             Wrapper encrypter = new AESWrapEngine();
+               encrypter.init(false, new KeyParameter(derivedKey));
+               return encrypter.unwrap(encodedCek, 0, encodedCek.length);
+           }
+       }
+   
+       @Override
+       public byte[] encodeCek(JWEEncryptionProvider encryptionProvider, JWEKeyStorage keyStorage, Key encryptionKey,
+               JWEHeaderBuilder headerBuilder) throws Exception {",,,
+111,go,"   	config.CipherSuites = []uint16{
+   		tls.TLS_RSA_WITH_RC4_128_SHA,
+   		tls.TLS_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_RSA_WITH_AES_256_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_ECDHE_ECDSA_WITH_AES_256_CBC_SHA,
+>> 		tls.TLS_ECDHE_RSA_WITH_RC4_128_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_3DES_EDE_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA,
+   		tls.TLS_ECDHE_RSA_WITH_AES_256_CBC_SHA,
+   	}
+   	conn, err := connectWithTls(ctx, config)
+   	if err != nil {
+   		return err
+   	}",,,
+112,rb,"   
+           raise_verify_error!(""The given key is a #{verification_key.class}. It has to be an OpenSSL::PKey::EC instance"") unless verification_key.is_a?(::OpenSSL:
+   
+           curve_definition = curve_by_name(verification_key.group.curve_name)
+           key_algorithm = curve_definition[:algorithm]
+           raise IncorrectAlgorithm, ""payload algorithm is #{alg} but #{key_algorithm} verification key was provided"" if alg != key_algorithm
+           return false unless signature.bytesize == 2 * coordinate_size(verification_key)
+   
+>>         verification_key.dsa_verify_asn1(OpenSSL::Digest.new(digest).digest(data), raw_to_asn1(signature, verification_key))
+         rescue OpenSSL::PKey::PKeyError
+           raise JWT::VerificationError, 'Signature verification raised'
+         end
+   
+         NAMED_CURVES = {
+           'prime256v1' => {
+             algorithm: 'ES256',
+             digest: 'sha256'",,,
+113,c,"       input_len -= ilen;
+       bytes += ilen;
+     } while(input_len);
+     return CURLE_OK;
+   }
+   
+   static CURLcode my_md5_final(uint8_t *digest, void *ctx)
+   {
+>>   CC_MD5_Final(digest, ctx);  /* always returns 1 */
+     return CURLE_OK;
+   }
+   
+   #elif defined(USE_WIN32_MD5)
+   #include <bcrypt.h>
+   
+   struct md5_ctx {
+     BCRYPT_ALG_HANDLE hAlg;",,,
+114,py,"       """"""
+       The Salted MD5 password hashing algorithm (not recommended)
+       """"""
+   
+       algorithm = ""md5""
+   
+       def encode(self, password, salt):
+           self._check_encode_args(password, salt)
+>>         hash = hashlib.md5(force_bytes(salt) + force_bytes(password)).hexdigest()
+           return ""%s$%s$%s"" % (self.algorithm, force_str(salt), hash)
+   
+       def decode(self, encoded):
+           algorithm, salt, hash = encoded.split(""$"", 2)
+           assert algorithm == self.algorithm
+           return {
+               ""algorithm"": algorithm,
+               ""hash"": hash,",,,
+115,rb,"           t = ::Base64.decode64(value).split("":"").first.to_i
+           nonce(secret_key, t) == value && (t - Time.now.to_i).abs <= seconds_to_timeout
+         end
+   
+         # Opaque based on digest of secret key
+         #
+         #: (String) -> String
+         def opaque(secret_key)
+>>         OpenSSL::Digest::MD5.hexdigest(secret_key)
+         end
+       end
+   
+       # # HTTP Token authentication
+       #
+       # ### Simple Token example
+       #
+       #     class PostsController < ApplicationController",,,
+116,py,"   
+   from udpa.annotations import migrate_pb2 as udpa_dot_annotations_dot_migrate__pb2
+   from udpa.annotations import status_pb2 as udpa_dot_annotations_dot_status__pb2
+   
+   
+   DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n<envoy/config/transport_socket/raw_buffer/v2/raw_buffer.proto\x12+envoy.config.transport_socket.ra
+   
+   _globals = globals()
+>> _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
+   _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'envoy.config.transport_socket.raw_buffer.v2.raw_buffer_pb2', _globals)
+   if not _descriptor._USE_C_DESCRIPTORS:
+     _globals['DESCRIPTOR']._loaded_options = None
+     _globals['DESCRIPTOR']._serialized_options = b'\n9io.envoyproxy.envoy.config.transport_socket.raw_buffer.v2B\016RawBufferProtoP\001Z_github.com/envoyproxy/go-
+     _globals['_RAWBUFFER']._serialized_start=172
+     _globals['_RAWBUFFER']._serialized_end=183
+   # @@protoc_insertion_point(module_scope)",,,
+117,go,"   	if err := b.permitPool.Acquire(ctx); err != nil {
+   		return err
+   	}
+   	defer b.permitPool.Release()
+   
+   	// Insert
+   	w := b.client.Bucket(b.bucket).Object(entry.Key).NewWriter(ctx)
+   	w.ChunkSize = b.chunkSize
+>> 	md5Array := md5.Sum(entry.Value)
+   	w.MD5 = md5Array[:]
+   	defer func() {
+   		closeErr := w.Close()
+   		if closeErr != nil {
+   			retErr = multierror.Append(retErr, fmt.Errorf(""error closing connection: %w"", closeErr))
+   		}
+   	}()
+   ",,,
+118,yml,"       if: github.event.label.name == 'actions/autoclose-qa'
+       runs-on: ubuntu-latest
+       steps:
+         - env:
+             ISSUE_URL: ${{ github.event.issue.html_url }}
+             GH_TOKEN: ${{ github.token }}
+           run: |
+             gh issue close $ISSUE_URL \
+>>             --comment ""As described in the template, we won't be able to answer questions on this issue tracker. Please use [Stack Overflow](https://stackoverfl
+               --reason completed
+             gh issue lock $ISSUE_URL --reason off_topic
+     close_feature_request:
+       permissions:
+         issues: write
+       if: github.event.label.name == 'actions/autoclose-feat'
+       runs-on: ubuntu-latest
+       steps:",,,
+119,py,"       if delta <= 0:
+           return text[:length]
+       return (fill_text * length)[:delta] + text
+   
+   
+   def _sqlite_md5(text):
+       if text is None:
+           return None
+>>     return md5(text.encode()).hexdigest()
+   
+   
+   def _sqlite_mod(x, y):
+       if x is None or y is None:
+           return None
+       return fmod(x, y)
+   
+   ",,,
+120,c,"     int res;
+     switch(version) {
+     default:
+     case TLS1_VERSION:
+       res = wolfSSL_CTX_SetMinVersion(ctx, WOLFSSL_TLSV1);
+       if(res == WOLFSSL_SUCCESS)
+         return res;
+       FALLTHROUGH();
+>>   case TLS1_1_VERSION:
+       res = wolfSSL_CTX_SetMinVersion(ctx, WOLFSSL_TLSV1_1);
+       if(res == WOLFSSL_SUCCESS)
+         return res;
+       FALLTHROUGH();
+     case TLS1_2_VERSION:
+       res = wolfSSL_CTX_SetMinVersion(ctx, WOLFSSL_TLSV1_2);
+   #ifdef WOLFSSL_TLS13
+       if(res == WOLFSSL_SUCCESS)",,,
+121,java,"        */
+       protected AbstractDeserializer() {
+       }
+   
+       /**
+        * {@inheritDoc}
+        */
+       @Override
+>>     public final T deserialize(byte[] bytes) throws DeserializationException {
+           bytes = bytes == null ? EMPTY_BYTES : bytes; // null safe
+           InputStream in = new ByteArrayInputStream(bytes);
+           Reader reader = new InputStreamReader(in, StandardCharsets.UTF_8);
+           return deserialize(reader);
+       }
+   
+       /**
+        * {@inheritDoc}",,,
+122,cs,"           /// <exception cref=""ArgumentOutOfRangeException"" />
+           /// <exception cref=""FormatException"" />
+           /// <exception cref=""SignatureVerificationException"" />
+           /// <exception cref=""TokenNotYetValidException"" />
+           /// <exception cref=""TokenExpiredException"" />
+           public object DecodeToObject(Type type, JwtParts jwt, bool verify)
+           {
+               var payload = Decode(jwt, verify);
+>>             return _jsonSerializer.Deserialize(type, payload);
+           }
+   
+           /// <inheritdoc />
+           /// <exception cref=""ArgumentException"" />
+           /// <exception cref=""ArgumentNullException"" />
+           /// <exception cref=""ArgumentOutOfRangeException"" />
+           /// <exception cref=""FormatException"" />
+           /// <exception cref=""SignatureVerificationException"" />",,,
+123,ts,"         } as any;
+   
+         await displayWarningIfUsersDontHaveRole();
+   
+         expect(warn).toHaveBeenCalledWith(""Some users (2) don't have any role."");
+       });
+     });
+   
+>>   describe('resetPasswordByEmail', () => {
+       test('Throws on missing user', async () => {
+         const email = 'email@email.fr';
+         const password = 'invalidpass';
+   
+         const findOne = vi.fn(() => {
+           return null;
+         });
+   ",,,
+124,js,"   'use strict';
+   
+   /**
+    * Module dependencies.
+    */
+   
+   const express = require('../..');
+>> const hash = require('pbkdf2-password')();
+   const path = require('node:path');
+   const session = require('express-session');
+   
+   const app = module.exports = express();
+   
+   // config
+   
+   app.set('view engine', 'ejs');",,,
+125,py,"           django_version=django_version,
+           pgp_key_url=pgp_key_url,
+           checksum_file_name=os.path.basename(checksum_file_path),
+           wheel_name=wheel_name,
+           tarball_name=tarball_name,
+           commit_hash=commit_hash,
+       )
+       for checksum_name, checksum_algo in (
+>>         (""md5"", hashlib.md5),
+           (""sha1"", hashlib.sha1),
+           (""sha256"", hashlib.sha256),
+       ):
+           kwargs[f""{checksum_name}_tarball""] = do_checksum(
+               checksum_algo, tarball_name, dist_path
+           )
+           kwargs[f""{checksum_name}_wheel""] = do_checksum(
+               checksum_algo, wheel_name, dist_path",,,
+126,py,"   
+           if (
+               has_crypto
+               and isinstance(hash_alg, type)
+               and issubclass(hash_alg, hashes.HashAlgorithm)
+           ):
+               digest = hashes.Hash(hash_alg(), backend=default_backend())
+               digest.update(bytestr)
+>>             return bytes(digest.finalize())
+           else:
+               return bytes(hash_alg(bytestr).digest())
+   
+       def check_crypto_key_type(self, key: object) -> None:
+           """"""Check that the key belongs to the right cryptographic family.
+   
+           Note that this method only works when ``cryptography`` is installed.
+   ",,,
+127,php,"   		$permissions = match ($access) {
+   			DavSharingBackend::ACCESS_READ => Constants::PERMISSION_READ,
+   			DavSharingBackend::ACCESS_READ_WRITE => Constants::PERMISSION_READ | Constants::PERMISSION_CREATE | Constants::PERMISSION_UPDATE | Constants::PERMISSION_DELE
+   		};
+   
+   		// The calendar uri is the local name of the calendar. As such it must not contain slashes.
+   		// Just use the hashed url for simplicity here.
+   		// Example: calendars/foo-bar-user/<calendar-uri>
+>> 		$calendarUri = hash('md5', $calendarUrl);
+   
+   		$sharedWithPrincipal = 'principals/users/' . $share->getShareWith();
+   
+   		$calendar = $this->federatedCalendarMapper->findByUri($sharedWithPrincipal, $calendarUri);
+   		$isNew = $calendar === null;
+   
+   		if ($calendar === null) {
+   			$calendar = new FederatedCalendarEntity();",,,
+128,ts,"   
+   export type Strategies = {
+     'aes-128-ecb': (key: string) => Cipheriv | Decipheriv;
+     aes128: (key: string) => Cipheriv | Decipheriv;
+     aes192: (key: string) => Cipheriv | Decipheriv;
+     aes256: (key: string) => Cipheriv | Decipheriv;
+   };
+   
+>> export type Algorithm = 'aes-128-ecb' | 'aes128' | 'aes192' | 'aes256';",,,
+129,php,"           }
+   
+           parent::initialize_static_variables();
+       }
+   
+       /**
+        * bcrypt
+        */
+>>     private static function bcrypt_hash(#[\SensitiveParameter] string $sha2pass, string $sha2salt): string
+       {
+           $p = self::$parray;
+           $sbox = self::$sbox;
+   
+           $cdata = array_values(unpack('N*', 'OxychromaticBlowfishSwatDynamite'));
+           $sha2pass = array_values(unpack('N*', $sha2pass));
+           $sha2salt = array_values(unpack('N*', $sha2salt));
+   ",,,
+130,php,"           if (!is_string($outputFile)) {
+               throw new TypeError('Argument 2 must be a string, ' . gettype($outputFile) . ' given.');
+           }
+           if (!is_string($nonce)) {
+               throw new TypeError('Argument 3 must be a string, ' . gettype($nonce) . ' given.');
+           }
+   
+           /* Input validation: */
+>>         if (!is_string($keyPair)) {
+               throw new TypeError('Argument 4 must be a string, ' . gettype($keyPair) . ' given.');
+           }
+           if (self::strlen($nonce) !== ParagonIE_Sodium_Compat::CRYPTO_BOX_NONCEBYTES) {
+               throw new TypeError('Argument 3 must be CRYPTO_BOX_NONCEBYTES bytes');
+           }
+           if (self::strlen($keyPair) !== ParagonIE_Sodium_Compat::CRYPTO_BOX_KEYPAIRBYTES) {
+               throw new TypeError('Argument 4 must be CRYPTO_BOX_KEYPAIRBYTES bytes');
+           }",,,
+131,go,"   // cryptographically random source, e.g. crypto/rand. Additional information
+   // about this, and why we intentionally are not supporting string as a key can
+   // be found on our usage guide
+   // https://golang-jwt.github.io/jwt/usage/signing_methods/#signing-methods-and-key-types.
+   func (m *SigningMethodHMAC) Verify(signingString string, sig []byte, key any) error {
+   	// Verify the key is the right type
+   	keyBytes, ok := key.([]byte)
+   	if !ok {
+>> 		return newError(""HMAC verify expects []byte"", ErrInvalidKeyType)
+   	}
+   
+   	// Can we use the specified hashing method?
+   	if !m.Hash.Available() {
+   		return ErrHashUnavailable
+   	}
+   
+   	// This signing method is symmetric, so we validate the signature",,,
+132,js,"   		}
+   		this.listenTo( this.model, 'change:title', this._syncTitle );
+   		this.listenTo( this.model, 'change:caption', this._syncCaption );
+   		this.listenTo( this.model, 'change:artist', this._syncArtist );
+   		this.listenTo( this.model, 'change:album', this._syncAlbum );
+   
+   		// Update the selection.
+   		this.listenTo( this.model, 'add', this.select );
+>> 		this.listenTo( this.model, 'remove', this.deselect );
+   		if ( selection ) {
+   			selection.on( 'reset', this.updateSelect, this );
+   			// Update the model's details view.
+   			this.listenTo( this.model, 'selection:single selection:unsingle', this.details );
+   			this.details( this.model, this.controller.state().get('selection') );
+   		}
+   
+   		this.listenTo( this.controller.states, 'attachment:compat:waiting attachment:compat:ready', this.updateSave );",,,
+133,py,"   
+       return val.to_bytes(byte_length, ""big"", signed=False)
+   
+   
+   def der_to_raw_signature(der_sig: bytes, curve: ""EllipticCurve"") -> bytes:
+       num_bits = curve.key_size
+       num_bytes = (num_bits + 7) // 8
+   
+>>     r, s = decode_dss_signature(der_sig)
+   
+       return number_to_bytes(r, num_bytes) + number_to_bytes(s, num_bytes)
+   
+   
+   def raw_to_der_signature(raw_sig: bytes, curve: ""EllipticCurve"") -> bytes:
+       num_bits = curve.key_size
+       num_bytes = (num_bits + 7) // 8
+   ",,,
+134,java,"   public class BaseSAML2BindingBuilder<T extends BaseSAML2BindingBuilder> {
+       protected static final Logger logger = Logger.getLogger(BaseSAML2BindingBuilder.class);
+   
+       protected String signingKeyName;
+       protected KeyPair signingKeyPair;
+       protected X509Certificate signingCertificate;
+       protected boolean sign;
+       protected boolean signAssertions;
+>>     protected SignatureAlgorithm signatureAlgorithm = SignatureAlgorithm.RSA_SHA1;
+       protected String relayState;
+       protected int encryptionKeySize = 256;
+       protected PublicKey encryptionPublicKey;
+       protected String encryptionAlgorithm = XMLCipher.AES_256_GCM;
+       protected boolean encrypt;
+       protected String canonicalizationMethodType = CanonicalizationMethod.EXCLUSIVE;
+       protected String keyEncryptionAlgorithm;
+       protected String keyEncryptionDigestMethod;",,,
+135,java,"               final Pattern p = Pattern.compile(""^"" + Pattern.quote(prefix) + ""([\\.\\/a-zA-Z0-9]{1,8}).*"");
+               final Matcher m = p.matcher(salt);
+               if (!m.find()) {
+                   throw new IllegalArgumentException(""Invalid salt value: "" + salt);
+               }
+               saltString = m.group(1);
+           }
+           final byte[] saltBytes = saltString.getBytes(StandardCharsets.UTF_8);
+>>         final MessageDigest messageDigestMd5 = DigestUtils.getMd5Digest();
+           /*
+            The password first, since that is what is most unknown
+            */
+           messageDigestMd5.update(keyBytes);
+           /*
+            * Then our magic string
+            */
+           messageDigestMd5.update(prefix.getBytes(StandardCharsets.UTF_8));",,,
+136,c,"       input_len -= ilen;
+       bytes += ilen;
+     } while(input_len);
+     return CURLE_OK;
+   }
+   
+   static CURLcode my_md5_final(uint8_t *digest, void *ctx)
+   {
+>>   if(wc_Md5Final(ctx, digest))
+       return CURLE_BAD_FUNCTION_ARGUMENT;
+     return CURLE_OK;
+   }
+   
+   #elif defined(USE_GNUTLS_MD5)
+   #include <nettle/md5.h>
+   #include <nettle/version.h>
+   ",,,
+137,rb,"   
+         def key_digest
+           sequence = OpenSSL::ASN1::Sequence([OpenSSL::ASN1::Integer.new(public_key.n),
+                                               OpenSSL::ASN1::Integer.new(public_key.e)])
+           OpenSSL::Digest::SHA256.hexdigest(sequence.to_der)
+         end
+   
+         def []=(key, value)
+>>         raise ArgumentError, 'cannot overwrite cryptographic key attributes' if RSA_KEY_ELEMENTS.include?(key.to_sym)
+   
+           super
+         end
+   
+         private
+   
+         def rsa_key
+           @rsa_key ||= self.class.create_rsa_key(jwk_attributes(*RSA_ASN1_SEQUENCE))",,,
+138,h,"   #define SSL_set_connect_state           SSL_SET_CONNECT_STATE
+   #define SSL_set_fd                      SSL_SET_FD
+   #define SSL_set_session                 SSL_SET_SESSION
+   #define SSL_shutdown                    SSL_SHUTDOWN
+   #define SSL_version                     SSL_VERSION
+   #define SSL_write                       SSL_WRITE
+   #define SSLeay                          SSLEAY
+   #define SSLv23_client_method            SSLV23_CLIENT_METHOD
+>> #define SSLv3_client_method             SSLV3_CLIENT_METHOD
+   #define TLSv1_client_method             TLSV1_CLIENT_METHOD
+   #define UI_create_method                UI_CREATE_METHOD
+   #define UI_destroy_method               UI_DESTROY_METHOD
+   #define UI_get0_user_data               UI_GET0_USER_DATA
+   #define UI_get_input_flags              UI_GET_INPUT_FLAGS
+   #define UI_get_string_type              UI_GET_STRING_TYPE
+   #define UI_create_method                UI_CREATE_METHOD
+   #define UI_destroy_method               UI_DESTROY_METHOD",,,
+139,js,"       const a = parseInt(req.params.a, 10);
+       const b = parseInt(req.params.b, 10);
+       const format = req.params.format;
+       obj.range(req, res, a, b, format);
+     });
+     this.get(path + '/:id', obj.show);
+     this.delete(path + '/:id', function (req, res) {
+       const id = parseInt(req.params.id, 10);
+>>     obj.destroy(req, res, id);
+     });
+   };
+   
+   // Fake records
+   
+   const users = [
+     { name: 'tj' },
+     { name: 'ciaran' },",,,
+140,go,"   	}
+   	return nil
+   }
+   
+   // Map of supported protocols to Apache ssl_mod format
+   // Note that these are slightly different from SupportedProtocols in caddytls/config.go
+   var tlsProtocolStrings = map[uint16]string{
+   	tls.VersionTLS10: ""TLSv1"",
+>> 	tls.VersionTLS11: ""TLSv1.1"",
+   	tls.VersionTLS12: ""TLSv1.2"",
+   	tls.VersionTLS13: ""TLSv1.3"",
+   }
+   
+   var headerNameReplacer = strings.NewReplacer(""-"", ""_"")
+   
+   // Interface guards
+   var (",,,
+141,py,"   
+           Raises:
+               ValueError: No compatible key for ``hsm_keyid`` found on HSM.
+   
+           Returns:
+               Signature.
+           """"""
+   
+>>         hasher = hashlib.new(name=f""sha{self.public_key.scheme[-3:]}"")
+           hasher.update(payload)
+   
+           pin = self.pin_handler(self.SECRETS_HANDLER_MSG)
+           token = self._find_token(self.token_label)
+   
+           with token.open(user_pin=pin) as session:
+               key = self._find_signing_key(session, self.hsm_keyid)
+               signature = key.sign(hasher.digest(), mechanism=pkcs11.Mechanism.ECDSA)",,,
+142,ts,"         await crypto.subtle.decrypt(
+           {
+             additionalData: aad as Uint8Array<ArrayBuffer>,
+             iv: iv as Uint8Array<ArrayBuffer>,
+             name: 'AES-GCM',
+             tagLength: 128,
+           },
+           encKey,
+>>         concat(ciphertext, tag) as Uint8Array<ArrayBuffer>,
+         ),
+       )
+     } catch {
+       // Keep content and CEK recovery failures indistinguishable (RFC 7516, Section 11.4).
+       throw new JWEDecryptionFailed()
+     }
+   }",,,
+143,h,"       c1 = container_unwrap_shared(c1, &type1);
+       c2 = container_unwrap_shared(c2, &type2);
+       container_t *result = NULL;
+       switch (PAIR_CONTAINER_TYPES(type1, type2)) {
+           case CONTAINER_PAIR(BITSET, BITSET):
+               result = bitset_container_create();
+               bitset_container_or_nocard(const_CAST_bitset(c1),
+                                          const_CAST_bitset(c2),
+>>                                        CAST_bitset(result));  // is lazy
+               *result_type = BITSET_CONTAINER_TYPE;
+               return result;
+   
+           case CONTAINER_PAIR(ARRAY, ARRAY):
+               *result_type =
+                   array_array_container_lazy_union(const_CAST_array(c1),
+                                                    const_CAST_array(c2), &result)
+                       ? BITSET_CONTAINER_TYPE",,,
+144,c,"     case SSL3_VERSION:
+       verstr = ""SSLv3"";
+       break;
+   #endif
+     case TLS1_VERSION:
+       verstr = ""TLSv1.0"";
+       break;
+   #ifdef TLS1_1_VERSION
+>>   case TLS1_1_VERSION:
+       verstr = ""TLSv1.1"";
+       break;
+   #endif
+   #ifdef TLS1_2_VERSION
+     case TLS1_2_VERSION:
+       verstr = ""TLSv1.2"";
+       break;
+   #endif",,,
+145,cs,"   
+           protected override RSA GetPublicKey(X509Certificate2 cert) =>
+   #if NETSTANDARD || NETCOREAPP || NET462
+               cert.GetRSAPublicKey();
+   #else
+               (RSA)cert.PublicKey.Key;
+   #endif
+   
+>>         protected override RSA GetPrivateKey(X509Certificate2 cert) =>
+   #if NETSTANDARD || NETCOREAPP || NET462
+               cert.GetRSAPrivateKey();
+   #else
+               (RSA)cert.PrivateKey;
+   #endif
+   
+           protected override byte[] SignData(byte[] bytesToSign) =>
+   #if NET35 || NET40",,,
+146,java,"           messageDigestMd5.update(prefix.getBytes(StandardCharsets.UTF_8));
+           /*
+            * Then the raw salt
+            */
+           messageDigestMd5.update(saltBytes);
+           /*
+            * Then just as many characters of the MD5(pw,salt,pw)
+            */
+>>         MessageDigest altMessageDigestMd5 = DigestUtils.getMd5Digest();
+           altMessageDigestMd5.update(keyBytes);
+           altMessageDigestMd5.update(saltBytes);
+           altMessageDigestMd5.update(keyBytes);
+           byte[] finalb = altMessageDigestMd5.digest();
+           int ii = keyLen;
+           while (ii > 0) {
+               messageDigestMd5.update(finalb, 0, Math.min(ii, 16));
+               ii -= 16;",,,
+147,c,"     /* it cannot be default here */
+     DEBUGASSERT(curl_ssl_version_min != CURL_SSLVERSION_DEFAULT);
+     switch(curl_ssl_version_min) {
+     case CURL_SSLVERSION_TLSv1: /* TLS 1.x */
+     case CURL_SSLVERSION_TLSv1_0:
+       ossl_ssl_version_min = TLS1_VERSION;
+       break;
+     case CURL_SSLVERSION_TLSv1_1:
+>>     ossl_ssl_version_min = TLS1_1_VERSION;
+       break;
+     case CURL_SSLVERSION_TLSv1_2:
+       ossl_ssl_version_min = TLS1_2_VERSION;
+       break;
+     case CURL_SSLVERSION_TLSv1_3:
+       ossl_ssl_version_min = TLS1_3_VERSION;
+       break;
+     }",,,
+148,java,"               if (!f.getName().endsWith("".asc"")) {
+                   generateChecksums(dest);
+               }
+           }
+       }
+   
+       private static void generateChecksums(Path file) throws IOException {
+           try {
+>>             MessageDigest md5 = MessageDigest.getInstance(""MD5"");
+               MessageDigest sha1 = MessageDigest.getInstance(""SHA-1"");
+   
+               try (InputStream is = Files.newInputStream(file)) {
+                   byte[] buf = new byte[8192];
+                   for (int n; (n = is.read(buf)) != -1; ) {
+                       md5.update(buf, 0, n);
+                       sha1.update(buf, 0, n);
+                   }",,,
+149,php,"   		'show_updated'   => 0,
+   		'include'        => '',
+   		'exclude'        => '',
+   		'search'         => '',
+   	);
+   
+   	$parsed_args = wp_parse_args( $args, $defaults );
+   
+>> 	$key   = md5( serialize( $parsed_args ) );
+   	$cache = wp_cache_get( 'get_bookmarks', 'bookmark' );
+   
+   	if ( 'rand' !== $parsed_args['orderby'] && $cache ) {
+   		if ( is_array( $cache ) && isset( $cache[ $key ] ) ) {
+   			$bookmarks = $cache[ $key ];
+   			/**
+   			 * Filters the returned list of bookmarks.
+   			 *",,,
+150,py,"       get_hasher() to return hasher. Raise ValueError if
+       algorithm cannot be identified, or if hasher is not loaded.
+       """"""
+       # Ancient versions of Django created plain MD5 passwords and accepted
+       # MD5 passwords with an empty salt.
+       if (len(encoded) == 32 and ""$"" not in encoded) or (
+           len(encoded) == 37 and encoded.startswith(""md5$$"")
+       ):
+>>         algorithm = ""unsalted_md5""
+       # Ancient versions of Django accepted SHA1 passwords with an empty salt.
+       elif len(encoded) == 46 and encoded.startswith(""sha1$$""):
+           algorithm = ""unsalted_sha1""
+       else:
+           algorithm = encoded.split(""$"", 1)[0]
+       return get_hasher(algorithm)
+   
+   ",,,
+151,php,"                   $cipher = new RC2('cbc');
+                   $cipher->setKeyLength(128);
+                   break;
+               case '40BitRC2':
+                   $cipher = new RC2('cbc');
+                   $cipher->setKeyLength(40);
+                   break;
+               case '128BitRC4':
+>>                 $cipher = new RC4();
+                   $cipher->setKeyLength(128);
+                   break;
+               case '40BitRC4':
+                   $cipher = new RC4();
+                   $cipher->setKeyLength(40);
+                   break;
+               default:
+                   throw new UnsupportedAlgorithmException(""$origAlgo is not a supported algorithm"");",,,
+152,js,"   // eslint-disable-next-line es/no-object-getownpropertydescriptor -- safe
+   var $getOwnPropertyDescriptor = Object.getOwnPropertyDescriptor;
+   var ENUMERABLE = 'enumerable';
+   var CONFIGURABLE = 'configurable';
+   var WRITABLE = 'writable';
+   
+   // `Object.defineProperty` method
+   // https://tc39.es/ecma262/#sec-object.defineproperty
+>> exports.f = DESCRIPTORS ? V8_PROTOTYPE_DEFINE_BUG ? function defineProperty(O, P, Attributes) {
+     anObject(O);
+     P = toPropertyKey(P);
+     anObject(Attributes);
+     if (typeof O === 'function' && P === 'prototype' && 'value' in Attributes && WRITABLE in Attributes && !Attributes[WRITABLE]) {
+       var current = $getOwnPropertyDescriptor(O, P);
+       if (current && current[WRITABLE]) {
+         O[P] = Attributes.value;
+         Attributes = {",,,
+153,cs,"               if (string.Equals(hash.Id, ""PBKDF2"", StringComparison.Ordinal))
+               {
+                   var iterations = GetIterationsParameter(hash);
+                   return hash.Hash.SequenceEqual(
+                       Rfc2898DeriveBytes.Pbkdf2(
+                           password,
+                           hash.Salt,
+                           iterations,
+>>                         HashAlgorithmName.SHA1,
+                           32));
+               }
+   
+               if (string.Equals(hash.Id, ""PBKDF2-SHA512"", StringComparison.Ordinal))
+               {
+                   var iterations = GetIterationsParameter(hash);
+                   return hash.Hash.SequenceEqual(
+                       Rfc2898DeriveBytes.Pbkdf2(",,,
+154,ts,"   }
+   
+   function isCloudDestinationType(type: DestinationType): type is CloudDestinationType {
+     return CLOUD_DESTINATION_TYPES.includes(type as CloudDestinationType);
+   }
+   
+   export default class DestinationDetailsPage extends Component<Args> {
+     private getCredentialType(destination: Destination): string | undefined {
+>>     if (!isCloudDestinationType(destination.type)) {
+         return undefined;
+       }
+   
+       const isWIF = !!destination.connection_details?.identity_token_audience;
+   
+       if (isWIF) {
+         return 'WIF';
+       }",,,
+155,py,"           # if no password was passed in,
+           # raise an exception pointing out that we need one
+           if password is None:
+               raise PasswordRequiredException(""Private key file is encrypted"")
+           cipher = self._CIPHER_TABLE[encryption_type][""cipher""]
+           keysize = self._CIPHER_TABLE[encryption_type][""keysize""]
+           mode = self._CIPHER_TABLE[encryption_type][""mode""]
+           salt = unhexlify(b(saltstr))
+>>         key = util.generate_key_bytes(md5, salt, password, keysize)
+           decryptor = Cipher(
+               cipher(key), mode(salt), backend=default_backend()
+           ).decryptor()
+           decrypted_data = decryptor.update(data) + decryptor.finalize()
+           unpadder = padding.PKCS7(cipher.block_size).unpadder()
+           try:
+               return unpadder.update(decrypted_data) + unpadder.finalize()
+           except ValueError:",,,
+156,go,"   	oidSignatureECDSAWithSHA512 = asn1.ObjectIdentifier{1, 2, 840, 10045, 4, 3, 4}
+   	oidSignatureEd25519         = asn1.ObjectIdentifier{1, 3, 101, 112}
+   	oidSignatureMLDSA44         = asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 17}
+   	oidSignatureMLDSA65         = asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 18}
+   	oidSignatureMLDSA87         = asn1.ObjectIdentifier{2, 16, 840, 1, 101, 3, 4, 3, 19}
+   )
+   
+   var hashOIDs = map[crypto.Hash]asn1.ObjectIdentifier{
+>> 	crypto.SHA1:   asn1.ObjectIdentifier([]int{1, 3, 14, 3, 2, 26}),
+   	crypto.SHA256: asn1.ObjectIdentifier([]int{2, 16, 840, 1, 101, 3, 4, 2, 1}),
+   	crypto.SHA384: asn1.ObjectIdentifier([]int{2, 16, 840, 1, 101, 3, 4, 2, 2}),
+   	crypto.SHA512: asn1.ObjectIdentifier([]int{2, 16, 840, 1, 101, 3, 4, 2, 3}),
+   }
+   
+   // TODO(rlb): This is also from crypto/x509, so same comment as AGL's below
+   var signatureAlgorithmDetails = []struct {
+   	algo       x509.SignatureAlgorithm",,,
+157,java,"                   return mac.doFinal();
+               }
+           });
+       }
+   
+       protected boolean doVerify(VerifySecureDigestRequest<SecretKey> request) {
+           byte[] providedSignature = request.getDigest();
+           Assert.notEmpty(providedSignature, ""Request signature byte array cannot be null or empty."");
+>>         byte[] computedSignature = digest(request);
+           return MessageDigest.isEqual(providedSignature, computedSignature);
+       }
+   }",,,
+158,js,"   const ASYMMETRIC_KEY_DETAILS_SUPPORTED = require('./asymmetricKeyDetailsSupported');
+>> const RSA_PSS_KEY_DETAILS_SUPPORTED = require('./rsaPssKeyDetailsSupported');
+   
+   const allowedAlgorithmsForKeys = {
+     'ec': ['ES256', 'ES384', 'ES512'],
+     'rsa': ['RS256', 'PS256', 'RS384', 'PS384', 'RS512', 'PS512'],
+     'rsa-pss': ['PS256', 'PS384', 'PS512']
+   };
+   
+   const allowedCurves = {",,,
+159,rb,"               confirmable = new
+               confirmable.errors.add(:confirmation_token, :blank)
+               return confirmable
+             end
+   
+             confirmable = find_first_by_auth_conditions(confirmation_token: confirmation_token)
+   
+             unless confirmable
+>>             confirmation_digest = Devise.token_generator.digest(self, :confirmation_token, confirmation_token)
+               confirmable = find_or_initialize_with_error_by(:confirmation_token, confirmation_digest)
+             end
+   
+             # TODO: replace above lines with
+             # confirmable = find_or_initialize_with_error_by(:confirmation_token, confirmation_token)
+             # after enough time has passed that Devise clients do not use digested tokens
+   
+             confirmable.confirm if confirmable.persisted?",,,
+160,ts,"   import { createPinia, setActivePinia } from 'pinia'
+   import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
+   import { getContents } from './Search.ts'
+   
+   const searchNodes = vi.hoisted(() => vi.fn())
+   vi.mock('./WebDavSearch.ts', () => ({ searchNodes }))
+   vi.mock('@nextcloud/auth')
+   
+>> describe('Search service', () => {
+   	const fakeFolder = new Folder({
+   		owner: 'owner',
+   		source: 'https://cloud.example.com/remote.php/dav/files/owner/folder',
+   		root: '/files/owner',
+   	})
+   
+   	beforeAll(() => {
+   		window.OCP ??= {}",,,
+161,php,"   			 *                              'active', 'inactive', 'recently_activated', 'upgrade',
+   			 *                              'mustuse', 'dropins', and 'search'.
+   			 */
+   			$actions = apply_filters( ""plugin_action_links_{$plugin_file}"", $actions, $plugin_file, $plugin_data, $context );
+   
+   		}
+   
+   		$class       = $is_active ? 'active' : 'inactive';
+>> 		$checkbox_id = 'checkbox_' . md5( $plugin_file );
+   		$disabled    = '';
+   
+   		if ( $has_dependents || $has_unmet_dependencies ) {
+   			$disabled = 'disabled';
+   		}
+   
+   		if (
+   			$restrict_network_active ||",,,
+162,py,"                           q=from_base64url_uint(obj[""q""]),
+                           dmp1=from_base64url_uint(obj[""dp""]),
+                           dmq1=from_base64url_uint(obj[""dq""]),
+                           iqmp=from_base64url_uint(obj[""qi""]),
+                           public_numbers=public_numbers,
+                       )
+                   else:
+                       d = from_base64url_uint(obj[""d""])
+>>                     p, q = rsa_recover_prime_factors(
+                           public_numbers.n, d, public_numbers.e
+                       )
+   
+                       numbers = RSAPrivateNumbers(
+                           d=d,
+                           p=p,
+                           q=q,
+                           dmp1=rsa_crt_dmp1(d, p),",,,
+163,java,"   		}
+   		byte[] hash = combineHashAndSalt(sha.digest(), salt);
+   		String prefix = getPrefix(salt);
+   		return prefix + Utf8.decode(Base64.getEncoder().encode(hash));
+   	}
+   
+   	private MessageDigest getSha(CharSequence rawPassword) {
+   		try {
+>> 			MessageDigest sha = MessageDigest.getInstance(""SHA"");
+   			sha.update(Utf8.encode(rawPassword));
+   			return sha;
+   		}
+   		catch (java.security.NoSuchAlgorithmException ex) {
+   			throw new IllegalStateException(""No SHA implementation available!"");
+   		}
+   	}
+   ",,,
+164,ts,"         keyLengthBits = +alg.slice(1, 4)
+         algorithm = { name: 'AES-GCM', length: keyLengthBits }
+         keyUsages = ['encrypt', 'decrypt']
+         break
+       default:
+         unsupportedAlg(algArgument)
+     }
+   
+>>   return crypto.subtle.generateKey(algorithm, extractable ?? false, keyUsages)
+   }",,,
+165,php,"   				__( 'The %s parameter must not be empty.' ),
+   				'$data'
+   			),
+   			'6.8.0'
+   		);
+   	}
+   
+   	$serialized = wp_json_encode( $data );
+>> 	$hash       = substr( md5( $serialized ), 0, 8 );
+   
+   	return $prefix . $hash;
+   }
+   
+   /**
+    * Gets last changed date for the specified cache group.
+    *
+    * @since 4.7.0",,,
+166,go,"   }
+   
+   // unsupportedProtocols is a map of unsupported protocols.
+   // Used for logging only, not enforcement.
+   var unsupportedProtocols = map[string]uint16{
+   	//nolint:staticcheck
+   	""ssl3.0"": tls.VersionSSL30,
+   	""tls1.0"": tls.VersionTLS10,
+>> 	""tls1.1"": tls.VersionTLS11,
+   }
+   
+   // publicKeyAlgorithms is the map of supported public key algorithms.
+   var publicKeyAlgorithms = map[string]x509.PublicKeyAlgorithm{
+   	""rsa"":   x509.RSA,
+   	""dsa"":   x509.DSA,
+   	""ecdsa"": x509.ECDSA,
+   }",,,
+167,java,"           return false;
+       }
+   
+       @Override
+       public String toString() {
+           return ID;
+       }
+   
+>>     public KeyPairBuilder keyPair() {
+           return new DefaultKeyPairBuilder(this.JCA_NAME);
+       }
+   
+       /**
+        * Returns {@code true} if the specified key is known to represent a point on the curve, {@code false} otherwise.
+        *
+        * @param key the key to test
+        * @return {@code true} if the specified key is known to represent a point on the curve, {@code false} otherwise.",,,
+168,rb,"         self.queue_name           = job_data[""queue_name""]
+         self.priority             = job_data[""priority""]
+         self.serialized_arguments = job_data[""arguments""]
+         self.executions           = job_data[""executions""]
+         self.exception_executions = job_data[""exception_executions""].dup
+         self.locale               = job_data[""locale""] || I18n.locale.to_s
+         self.timezone             = job_data[""timezone""] || Time.zone&.name
+         self.enqueued_at          = deserialize_time(job_data[""enqueued_at""]) if job_data[""enqueued_at""]
+>>       self.scheduled_at         = deserialize_time(job_data[""scheduled_at""]) if job_data[""scheduled_at""]
+       end
+   
+       # Configures the job with the given options.
+       def set(options = {}) # :nodoc:
+         if options[:wait]
+           wait = options[:wait].is_a?(ActiveSupport::Duration) ? options[:wait] : options[:wait].seconds
+           self.scheduled_at = wait.from_now
+         end",,,
+169,java,"   		private void berEncode(byte type, byte[] src, ByteArrayOutputStream dest) {
+   			int length = src.length;
+   			dest.write(type);
+   			if (length < 128) {
+   				dest.write(length);
+   			}
+   			else if ((length & 0x0000_00FF) == length) {
+   				dest.write((byte) 0x81);
+>> 				dest.write((byte) (length & 0xFF));
+   			}
+   			else if ((length & 0x0000_FFFF) == length) {
+   				dest.write((byte) 0x82);
+   				dest.write((byte) ((length >> 8) & 0xFF));
+   				dest.write((byte) (length & 0xFF));
+   			}
+   			else if ((length & 0x00FF_FFFF) == length) {
+   				dest.write((byte) 0x83);",,,
+170,py,"           :return: the hashed hostname as a `str`
+           """"""
+           if salt is None:
+               salt = os.urandom(sha1().digest_size)
+           else:
+               if salt.startswith(""|1|""):
+                   salt = salt.split(""|"")[2]
+               salt = decodebytes(b(salt))
+>>         assert len(salt) == sha1().digest_size
+           hmac = HMAC(salt, b(hostname), sha1).digest()
+           hostkey = ""|1|{}|{}"".format(u(encodebytes(salt)), u(encodebytes(hmac)))
+           return hostkey.replace(""\n"", """")
+   
+   
+   class InvalidHostKey(Exception):
+       def __init__(self, line, exc):
+           self.line = line",,,
+171,ts,"     const keyLengthBits = enc.cekBits >> 1
+     const encKey = await crypto.subtle.importKey(
+       'raw',
+       cek.subarray(keyLengthBits >> 3) as Uint8Array<ArrayBuffer>,
+       'AES-CBC',
+       false,
+       [usage],
+     )
+>>   const macKey = await crypto.subtle.importKey(
+       'raw',
+       cek.subarray(0, keyLengthBits >> 3) as Uint8Array<ArrayBuffer>,
+       {
+         hash: `SHA-${keyLengthBits << 1}`,
+         name: 'HMAC',
+       },
+       false,
+       ['sign'],",,,
+172,h,"       {   int const nbRounds = XXH_SECRET_DEFAULT_SIZE / sizeof(__m512i);
+           __m512i const seed_pos = _mm512_set1_epi64((xxh_i64)seed64);
+           __m512i const seed     = _mm512_mask_sub_epi64(seed_pos, 0xAA, _mm512_set1_epi8(0), seed_pos);
+   
+           const __m512i* const src  = (const __m512i*) ((const void*) XXH3_kSecret);
+                 __m512i* const dest = (      __m512i*) customSecret;
+           int i;
+           XXH_ASSERT(((size_t)src & 63) == 0); /* control alignment */
+>>         XXH_ASSERT(((size_t)dest & 63) == 0);
+           for (i=0; i < nbRounds; ++i) {
+               dest[i] = _mm512_add_epi64(_mm512_load_si512(src + i), seed);
+       }   }
+   }
+   
+   #endif
+   
+   #if (XXH_VECTOR == XXH_AVX2) \",,,
+173,js,"   
+   const PUB_KEY_ALGS = ['RS256', 'RS384', 'RS512'];
+   const EC_KEY_ALGS = ['ES256', 'ES384', 'ES512'];
+   const RSA_KEY_ALGS = ['RS256', 'RS384', 'RS512'];
+   const HS_ALGS = ['HS256', 'HS384', 'HS512'];
+   
+   if (PS_SUPPORTED) {
+     PUB_KEY_ALGS.splice(PUB_KEY_ALGS.length, 0, 'PS256', 'PS384', 'PS512');
+>>   RSA_KEY_ALGS.splice(RSA_KEY_ALGS.length, 0, 'PS256', 'PS384', 'PS512');
+   }
+   
+   module.exports = function (jwtString, secretOrPublicKey, options, callback) {
+     if ((typeof options === 'function') && !callback) {
+       callback = options;
+       options = {};
+     }
+   ",,,
+174,java,"        *
+        * @param key           The key for the keyed digest (must not be null).
+        * @param valueToDigest The value (data) which should to digest (maybe empty or null).
+        * @return HmacSHA256 MAC for the given key and value.
+        * @throws IllegalArgumentException Thrown if a {@link NoSuchAlgorithmException} is caught or key is null or key is invalid.
+        * @deprecated (1.11) Use {@code new HmacUtils(HmacAlgorithms.HMAC_SHA_256, byte[]).hmac(byte[])}.
+        */
+       @Deprecated
+>>     public static byte[] hmacSha256(final byte[] key, final byte[] valueToDigest) {
+           return new HmacUtils(HmacAlgorithms.HMAC_SHA_256, key).hmac(valueToDigest);
+       }
+   
+       /**
+        * Returns a HmacSHA256 Message Authentication Code (MAC) for the given key and value.
+        *
+        * @param key           The key for the keyed digest (must not be null).
+        * @param valueToDigest The value (data) which should to digest. The InputStream must not be null and will not be closed.",,,
+175,java,"    */
+   @Deprecated
+   public class Pbkdf2PasswordHashProviderFactory extends AbstractPbkdf2PasswordHashProviderFactory implements PasswordHashProviderFactory {
+   
+       private static final Logger LOG = Logger.getLogger(Pbkdf2PasswordHashProviderFactory.class);
+   
+       public static final String ID = ""pbkdf2"";
+   
+>>     public static final String PBKDF2_ALGORITHM = ""PBKDF2WithHmacSHA1"";
+   
+       /**
+        * Hash iterations for PBKDF2-HMAC-SHA1 according to the <a href=""https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html#pbkdf2"">P
+        */
+       public static final int DEFAULT_ITERATIONS = 1_300_000;
+   
+       private static boolean usageWarningPrinted;
+   ",,,
+176,go,"   			limitRangeList = nil
+   		} else {
+   			return """", err
+   		}
+   	}
+   	return describeNamespace(ns, resourceQuotaList, limitRangeList)
+   }
+   
+>> func describeNamespace(namespace *corev1.Namespace, resourceQuotaList *corev1.ResourceQuotaList, limitRangeList *corev1.LimitRangeList) (string, error) {
+   	return tabbedString(func(out io.Writer) error {
+   		w := NewPrefixWriter(out)
+   		w.Write(LEVEL_0, ""Name:\t%s\n"", namespace.Name)
+   		printLabelsMultiline(w, ""Labels"", namespace.Labels)
+   		printAnnotationsMultiline(w, ""Annotations"", namespace.Annotations)
+   		w.Write(LEVEL_0, ""Status:\t%s\n"", string(namespace.Status.Phase))
+   
+   		if len(namespace.Status.Conditions) > 0 {",,,
+177,py,"       ""xds-protos"",
+   ]
+   
+   Artifact = collections.namedtuple(""Artifact"", (""filename"", ""checksum""))
+   
+   
+   def _get_md5_checksum(filename):
+       """"""Calculate the md5sum for a file.""""""
+>>     hash_md5 = hashlib.md5()
+       with open(filename, ""rb"") as f:
+           for chunk in iter(lambda: f.read(4096), b""""):
+               hash_md5.update(chunk)
+           return hash_md5.hexdigest()
+   
+   
+   def _get_local_artifacts():
+       """"""Get a set of artifacts representing all files in the cwd.""""""",,,
+178,cs,"   
+                   buffer.Position = 0;
+                   Stream stream = buffer;
+   
+                   // CA5351: Do Not Use Broken Cryptographic Algorithms
+   #pragma warning disable CA5351
+                   cancellationToken.ThrowIfCancellationRequested();
+   
+>>                 var hash = Convert.ToHexString(await MD5.HashDataAsync(stream, cancellationToken).ConfigureAwait(false));
+                   if (!string.Equals(package.Checksum, hash, StringComparison.OrdinalIgnoreCase))
+                   {
+                       _logger.LogError(
+                           ""The checksums didn't match while installing {Package}, expected: {Expected}, got: {Received}"",
+                           package.Name,
+                           package.Checksum,
+                           hash);
+                       throw new InvalidDataException(""The checksum of the received data doesn't match."");",,,
+179,php,"   			return;
+   		}
+   
+   		$translation_types = array_unique( wp_list_pluck( $hook_extra['translations'], 'type' ) );
+   
+   		foreach ( $translation_types as $type ) {
+   			switch ( $type ) {
+   				case 'plugin':
+>> 					wp_cache_delete( md5( WP_LANG_DIR . '/plugins/' ), 'translation_files' );
+   					break;
+   				case 'theme':
+   					wp_cache_delete( md5( WP_LANG_DIR . '/themes/' ), 'translation_files' );
+   					break;
+   				default:
+   					wp_cache_delete( md5( WP_LANG_DIR . '/' ), 'translation_files' );
+   					break;
+   			}",,,
+180,go,"   func (d *JobDescriber) Describe(namespace, name string, describerSettings DescriberSettings) (string, error) {
+   	job, err := d.BatchV1().Jobs(namespace).Get(context.TODO(), name, metav1.GetOptions{})
+   	if err != nil {
+   		return """", err
+   	}
+   
+   	var events *corev1.EventList
+   	if describerSettings.ShowEvents {
+>> 		events, _ = searchEvents(d.CoreV1(), job, describerSettings.ChunkSize)
+   	}
+   
+   	return describeJob(job, events)
+   }
+   
+   func describeJob(job *batchv1.Job, events *corev1.EventList) (string, error) {
+   	return tabbedString(func(out io.Writer) error {
+   		w := NewPrefixWriter(out)",,,
+181,php,"   		$this->cachedObjects = [];
+   		$query = $this->db->getQueryBuilder();
+   		$query->insert('schedulingobjects')
+   			->values([
+   				'principaluri' => $query->createNamedParameter($principalUri),
+   				'calendardata' => $query->createNamedParameter($objectData, IQueryBuilder::PARAM_LOB),
+   				'uri' => $query->createNamedParameter($objectUri),
+   				'lastmodified' => $query->createNamedParameter(time()),
+>> 				'etag' => $query->createNamedParameter(md5($objectData)),
+   				'size' => $query->createNamedParameter(strlen($objectData))
+   			])
+   			->executeStatement();
+   	}
+   
+   	/**
+   	 * Adds a change record to the calendarchanges table.
+   	 *",,,
+182,py,"       if text is None:
+           return None
+       return sha1(text.encode()).hexdigest()
+   
+   
+   def _sqlite_sha224(text):
+       if text is None:
+           return None
+>>     return sha224(text.encode()).hexdigest()
+   
+   
+   def _sqlite_sha256(text):
+       if text is None:
+           return None
+       return sha256(text.encode()).hexdigest()
+   
+   ",,,
+183,go,"   
+   func (i *Ed25519Identity) Recipient() *Ed25519Recipient {
+   	return &Ed25519Recipient{
+   		sshKey:         i.sshKey,
+   		theirPublicKey: i.ourPublicKey,
+   	}
+   }
+   
+>> func (i *Ed25519Identity) Unwrap(stanzas []*age.Stanza) ([]byte, error) {
+   	return multiUnwrap(i.unwrap, stanzas)
+   }
+   
+   func (i *Ed25519Identity) unwrap(block *age.Stanza) ([]byte, error) {
+   	if block.Type != ""ssh-ed25519"" {
+   		return nil, age.ErrIncorrectIdentity
+   	}
+   	if len(block.Args) != 2 {",,,
+184,go,"   	if IsUnixNetwork(network) {
+   		return nil
+   	}
+   	return conn.Control(func(descriptor uintptr) {
+   		if err := unix.SetsockoptInt(int(descriptor), unix.SOL_SOCKET, unixSOREUSEPORT, 1); err != nil {
+   			Log().Error(""setting SO_REUSEPORT"",
+   				zap.String(""network"", network),
+   				zap.String(""address"", address),
+>> 				zap.Uintptr(""descriptor"", descriptor),
+   				zap.Error(err))
+   		}
+   	})
+   }
+   
+   type unixListener struct {
+   	*net.UnixListener
+   	mapKey string",,,
+185,py,"       def __init__(self, digest_method: t.Any = None):
+           if digest_method is None:
+               digest_method = self.default_digest_method
+   
+           self.digest_method: t.Any = digest_method
+   
+       def get_signature(self, key: bytes, value: bytes) -> bytes:
+           mac = hmac.new(key, msg=value, digestmod=self.digest_method)
+>>         return mac.digest()
+   
+   
+   def _make_keys_list(
+       secret_key: str | bytes | cabc.Iterable[str] | cabc.Iterable[bytes],
+   ) -> list[bytes]:
+       if isinstance(secret_key, (str, bytes)):
+           return [want_bytes(secret_key)]
+   ",,,
+186,ts,"       const schema = buildDataSchema(mockStrapi, makeDpModel(attrs), attrs);
+       const jsonSchema = z.toJSONSchema(schema) as {
+         required?: string[];
+         properties?: Record<string, { description?: string }>;
+       };
+       // title is no longer advertised as required to the agent
+       expect(jsonSchema.required ?? []).not.toContain('title');
+       // required-hint text is emitted for the required attribute
+>>     expect(jsonSchema.properties?.title?.description).toContain('before publishing');
+     });
+   
+     it('non-D&P create: required scalar still listed in JSON Schema required array (guard)', () => {
+       const attrs = { title: { type: 'string', required: true } } as TestAttrs;
+       const schema = buildDataSchema(mockStrapi, makeModel(attrs), attrs);
+       const jsonSchema = z.toJSONSchema(schema) as { required?: string[] };
+       expect(jsonSchema.required ?? []).toContain('title');
+     });",,,
+187,js,"             } else {
+               if (message === null || message === undefined) {
+                 throw new Error(ERROR);
+               } else if (message.constructor === ArrayBuffer) {
+                 message = new Uint8Array(message);
+               }
+             }
+             if (Array.isArray(message) || ArrayBuffer.isView(message) || message.constructor === Buffer) {
+>>             return crypto.createHash(algorithm).update(new Buffer(message)).digest(""hex"");
+             } else {
+               return method(message);
+             }
+           };
+           return nodeMethod;
+         };
+         var createHmacOutputMethod = function(outputType, is224) {
+           return function(key, message) {",,,
+188,php,"   				'schedule_event_false',
+   				__( 'A plugin disallowed this event.' )
+   			);
+   		}
+   
+   		return false;
+   	}
+   
+>> 	$key = md5( serialize( $event->args ) );
+   
+   	$crons = _get_cron_array();
+   
+   	$crons[ $event->timestamp ][ $event->hook ][ $key ] = array(
+   		'schedule' => $event->schedule,
+   		'args'     => $event->args,
+   		'interval' => $event->interval,
+   	);",,,
+189,cs,"           }
+   
+           // Get a 64-bit hash for a directory string. We treat it as if it were
+           // unique, since there are not so many distinct proto paths in a project.
+           // We take the first 64 bit of the string SHA1.
+           // Internal for tests access only.
+           internal static string HashString64Hex(string str)
+           {
+>>             using (var sha1 = System.Security.Cryptography.SHA1.Create())
+               {
+                   byte[] hash = sha1.ComputeHash(Encoding.UTF8.GetBytes(str));
+                   var hashstr = new StringBuilder(16);
+                   for (int i = 0; i < 8; i++)
+                   {
+                       hashstr.Append(hash[i].ToString(""x2""));
+                   }
+                   return hashstr.ToString();",,,
+190,php,"   
+   	// Cleanup the post type argument. Remove duplicates and sort for consistent ordering.
+   	$post_type = array_unique( (array) $post_type );
+   	sort( $post_type );
+   
+   	$userlist    = implode( ',', $users );
+   	$where       = get_posts_by_author_sql( $post_type, true, null, $public_only );
+   	$query       = ""SELECT post_author, COUNT(*) FROM $wpdb->posts $where AND post_author IN ($userlist) GROUP BY post_author"";
+>> 	$cache_key   = 'count_many_users_posts:' . md5( $query );
+   	$cache_salts = array( wp_cache_get_last_changed( 'posts' ), wp_cache_get_last_changed( 'users' ) );
+   	$count       = wp_cache_get_salted( $cache_key, 'post-queries', $cache_salts );
+   
+   	if ( false === $count ) {
+   		$result = $wpdb->get_results( $query, ARRAY_N );
+   
+   		$count = array_fill_keys( $users, 0 );
+   		foreach ( $result as $row ) {",,,
+191,py,"       Message,
+       int64,
+   )
+   from paramiko.sftp_attr import SFTPAttributes
+   from paramiko.sftp_si import SFTPServerInterface
+   from paramiko.util import b
+   
+   # TODO: nuke or update w/ newer algs, see below
+>> _hash_class = {""sha1"": sha1, ""md5"": md5}
+   
+   
+   class SFTPServer(BaseSFTP, SubsystemHandler):
+       """"""
+       Server-side SFTP subsystem support.  Since this is a `.SubsystemHandler`,
+       it can be (and is meant to be) set as the handler for ``""sftp""`` requests.
+       Use `.Transport.set_subsystem_handler` to activate this class.
+       """"""",,,
+192,go,"   			modifiedCluster.CertificateAuthority = """"
+   			modifiedCluster.CertificateAuthorityData = nil
+   		}
+   	}
+   	if o.certificateAuthority.Provided() {
+   		caPath := o.certificateAuthority.Value()
+   		if o.embedCAData.Value() {
+   			modifiedCluster.CertificateAuthorityData, _ = os.ReadFile(caPath)
+>> 			modifiedCluster.InsecureSkipTLSVerify = false
+   			modifiedCluster.CertificateAuthority = """"
+   		} else {
+   			caPath, _ = filepath.Abs(caPath)
+   			modifiedCluster.CertificateAuthority = caPath
+   			// Specifying a certificate authority file clears certificate authority data and insecure mode
+   			if caPath != """" {
+   				modifiedCluster.InsecureSkipTLSVerify = false
+   				modifiedCluster.CertificateAuthorityData = nil",,,
+193,py,"   from udpa.annotations import versioning_pb2 as udpa_dot_annotations_dot_versioning__pb2
+   from validate import validate_pb2 as validate_dot_validate__pb2
+   
+   
+   DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n?envoy/extensions/load_balancing_policies/subset/v3/subset.proto\x12\x32\x65nvoy.extensions.load_b
+   
+   _globals = globals()
+   _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
+>> _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'envoy.extensions.load_balancing_policies.subset.v3.subset_pb2', _globals)
+   if not _descriptor._USE_C_DESCRIPTORS:
+     _globals['DESCRIPTOR']._loaded_options = None
+     _globals['DESCRIPTOR']._serialized_options = b'\n@io.envoyproxy.envoy.extensions.load_balancing_policies.subset.v3B\013SubsetProtoP\001Zbgithub.com/envoyproxy
+     _globals['_SUBSET_LBSUBSETSELECTOR'].fields_by_name['fallback_policy']._loaded_options = None
+     _globals['_SUBSET_LBSUBSETSELECTOR'].fields_by_name['fallback_policy']._serialized_options = b'\372B\005\202\001\002\020\001'
+     _globals['_SUBSET'].fields_by_name['fallback_policy']._loaded_options = None
+     _globals['_SUBSET'].fields_by_name['fallback_policy']._serialized_options = b'\372B\005\202\001\002\020\001'
+     _globals['_SUBSET'].fields_by_name['metadata_fallback_policy']._loaded_options = None",,,
+194,py,"           (KEY_TYPE_MLDSA, MLDSA_44_1): SSlibKey,
+           (KEY_TYPE_MLDSA, MLDSA_65_1): SSlibKey,
+           (KEY_TYPE_MLDSA, MLDSA_87_1): SSlibKey,
+           (KEY_TYPE_RSA, RSASSA_PSS_SHA256): SSlibKey,
+           (KEY_TYPE_RSA, RSASSA_PSS_SHA384): SSlibKey,
+           (KEY_TYPE_RSA, RSASSA_PSS_SHA512): SSlibKey,
+           (KEY_TYPE_RSA, RSA_PKCS1V15_SHA256): SSlibKey,
+           (KEY_TYPE_RSA, RSA_PKCS1V15_SHA384): SSlibKey,
+>>         (KEY_TYPE_RSA, RSA_PKCS1V15_SHA512): SSlibKey,
+           (KEY_TYPE_RSA, ""pgp+rsa-pkcsv1.5""): GPGKey,
+           (""dsa"", ""pgp+dsa-fips-180-2""): GPGKey,
+           (""eddsa"", ""pgp+eddsa-ed25519""): GPGKey,
+       }
+   )
+   
+   # Keys with currently unstable metadata formats, not supported by default:
+   #       (""sigstore-oidc"", ""Fulcio""): SigstoreKey,",,,
+195,h,"   long long aeCreateTimeEvent(aeEventLoop *eventLoop, long long milliseconds,
+           aeTimeProc *proc, void *clientData,
+           aeEventFinalizerProc *finalizerProc);
+   int aeDeleteTimeEvent(aeEventLoop *eventLoop, long long id);
+   int aeProcessEvents(aeEventLoop *eventLoop, int flags);
+   int aeWait(int fd, int mask, long long milliseconds);
+   void aeMain(aeEventLoop *eventLoop);
+   char *aeGetApiName(void);
+>> void aeSetBeforeSleepProc(aeEventLoop *eventLoop, aeBeforeSleepProc *beforesleep);
+   void aeSetAfterSleepProc(aeEventLoop *eventLoop, aeBeforeSleepProc *aftersleep);
+   int aeGetSetSize(aeEventLoop *eventLoop);
+   int aeResizeSetSize(aeEventLoop *eventLoop, int setsize);
+   void aeSetDontWait(aeEventLoop *eventLoop, int noWait);
+   
+   #endif",,,
+196,go,"   		}
+   		if readErr != nil {
+   			return fmt.Errorf(""preparing formatted file %s: reading destination: %v"", result.Path, readErr)
+   		}
+   		if closeErr != nil {
+   			return fmt.Errorf(""preparing formatted file %s: %v"", result.Path, closeErr)
+   		}
+   		if pathInfo.Mode()&os.ModeSymlink != 0 || !pathInfo.Mode().IsRegular() || !os.SameFile(info, pathInfo) {
+>> 			return fmt.Errorf(""refusing to overwrite %s: destination is not the regular file that was opened"", result.Path)
+   		}
+   		if !bytes.Equal(caddyfile.FormatWithOptions(original, caddyfile.FormatOptions{}), result.Content) {
+   			return fmt.Errorf(""refusing to overwrite %s: file changed after it was formatted"", result.Path)
+   		}
+   		files = append(files, formattedFileOverwrite{path: path, content: result.Content, original: original, info: info})
+   	}
+   
+   	for i, file := range files {",,,
+197,ts,"   import type { Logger } from '../../cli/utils/logger';
+   import { getPackageManager } from './managers';
+   
+   const CACHE_PATH = path.join('node_modules', '.strapi', 'deps-check.hash');
+   
+   const hashPackageJson = async (cwd: string): Promise<string | null> => {
+     try {
+       const content = await fs.readFile(path.join(cwd, 'package.json'), 'utf8');
+>>     return crypto.createHash('sha1').update(content).digest('hex');
+     } catch {
+       return null;
+     }
+   };
+   
+   const readCachedHash = (cwd: string): Promise<string | null> =>
+     fs.readFile(path.join(cwd, CACHE_PATH), 'utf8').catch(() => null);
+   ",,,
+198,h,"       a_prefix##destroy_recurse(rbtree, rbtn_right_get(a_type, a_field,	\
+         node), cb, arg);							\
+       rbtn_right_set(a_type, a_field, (node), NULL);			\
+       if (cb) {								\
+   	cb(node, arg);							\
+       }									\
+   }									\
+   a_attr void								\
+>> a_prefix##destroy(a_rbt_type *rbtree, void (*cb)(a_type *, void *),	\
+     void *arg) {								\
+       a_prefix##destroy_recurse(rbtree, rbtree->rbt_root, cb, arg);	\
+       rbtree->rbt_root = NULL;						\
+   }									\
+   /* BEGIN SUMMARIZED-ONLY IMPLEMENTATION */				\
+   rb_summarized_only_##a_is_summarized(					\
+   static inline a_prefix##path_entry_t *					\
+   a_prefix##wind(a_rbt_type *rbtree,					\",,,
+199,go,"   	// descr1 and descr2 values play no role in the logic but appear
+   	// in log messages.  This method always returns quickly (without
+   	// waiting for the request to be dequeued).  If this method
+   	// returns a nil Request value then caller should reject the
+   	// request and the returned bool indicates whether the QueueSet
+   	// was idle at the moment of the return.  Otherwise idle==false
+   	// and the client must call the Finish method of the Request
+   	// exactly once.
+>> 	StartRequest(ctx context.Context, width *request.WorkEstimate, hashValue uint64, flowDistinguisher, fsName string, descr1, descr2 interface{}, queueNoteFn Queu
+   
+   	// Dump saves and returns the instant internal state of the queue-set.
+   	// Note that dumping process will stop the queue-set from proceeding
+   	// any requests.
+   	// For debugging only.
+   	Dump(includeRequestDetails bool) debug.QueueSetDump
+   }
+   ",,,
+200,ts,"       hash: `SHA-${alg.slice(8, 11)}`,
+       iterations: p2c,
+       name: 'PBKDF2',
+       salt,
+     }
+   
+     const cryptoKey = await rawKey(key, jweAlgorithm(alg).subtle, 'deriveBits')
+   
+>>   return new Uint8Array(await crypto.subtle.deriveBits(subtleAlg, cryptoKey, keyLengthBits))
+   }
+   
+   // RFC 7518, Section 4.6.2: Concat KDF inputs for ECDH-ES.
+   
+   function lengthAndInput(input: Uint8Array) {
+     return concat(uint32be(input.length), input)
+   }
+   ",,,

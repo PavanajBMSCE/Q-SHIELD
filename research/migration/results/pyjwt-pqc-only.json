@@ -1,0 +1,156 @@
+{
+ "name": "pyjwt-pqc-only",
+ "mode": "pqc-only",
+ "source": {
+  "url": "https://github.com/jpadilla/pyjwt",
+  "commit": "7d5ef55e42ce42221f58dc49943e92ccad1fa66a",
+  "tag": "2.15.1",
+  "source_files": 56,
+  "product_files": 24,
+  "product_lines": 3922
+ },
+ "recipes": [
+  {
+   "id": "jose-mldsa",
+   "title": "ML-DSA signatures for JSON Web Tokens",
+   "operation": "signature",
+   "replaces": "RS256 / ES256 / EdDSA token signatures",
+   "introduces": "ML-DSA-44, ML-DSA-65, ML-DSA-87",
+   "standards": [
+    "FIPS 204",
+    "RFC 9964"
+   ],
+   "wire_change": "Tokens carry alg=ML-DSA-*; an ML-DSA-65 signature is 3309 bytes, so tokens grow by about 4.4 kB after base64url.",
+   "compatibility": "Verifiers must be upgraded before issuers switch. Existing algorithms continue to work.",
+   "residual": "Applications must select the new algorithm and rotate keys; key confusion is prevented by strict key-type checks. Large tokens can exceed HTTP header limits.",
+   "required_tests": [
+    "project test suite",
+    "tokens verified by an independent JOSE implementation, both directions",
+    "tampered token, wrong key, wrong parameter set and alg confusion are rejected",
+    "application login, refresh and access flows",
+    "a peer that offers only classical algorithms is refused"
+   ],
+   "dependency": "cryptography built with ML-DSA support (OpenSSL 3.5 or later)",
+   "language": "python",
+   "can_retire_classical": true,
+   "mode": "pqc-only",
+   "status": "PATCH_GENERATED",
+   "reason": null,
+   "files": [
+    "jwt/algorithms.py",
+    "jwt/api_jwk.py",
+    "jwt/mldsa.py",
+    "jwt/utils.py"
+   ],
+   "operations": [
+    {
+     "file": "jwt/algorithms.py",
+     "function": "get_default_algorithms",
+     "change": "registered ML-DSA-44, ML-DSA-65, ML-DSA-87"
+    },
+    {
+     "file": "jwt/api_jwk.py",
+     "class": "PyJWK",
+     "change": "accepts AKP keys, taking the algorithm from the key"
+    }
+   ],
+   "classical_fallback": "None: the replaced classical algorithms are removed.",
+   "removed": [
+    {
+     "file": "jwt/algorithms.py",
+     "change": "removed ECAlgorithm, OKPAlgorithm, RSAAlgorithm, RSAPSSAlgorithm"
+    },
+    {
+     "file": "jwt/api_jwk.py",
+     "change": "RSA, EC and OKP keys are rejected as unsupported"
+    },
+    {
+     "file": "jwt/utils.py",
+     "change": "removed der_to_raw_signature, raw_to_der_signature"
+    }
+   ]
+  }
+ ],
+ "patch_sha256": "09c9f24fbedf96f2b1adb5984deecf1bf3efd1c2affb514c63e011cdbb068a12",
+ "patch_lines_added": 135,
+ "patch_lines_removed": 756,
+ "scan_before": {
+  "readiness_score": 23.8,
+  "exposure_index": 32.0,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 30,
+   "quantum_signature": 16,
+   "legacy_review": 0
+  },
+  "risk_level": "CRITICAL"
+ },
+ "scan_after": {
+  "readiness_score": 100.0,
+  "exposure_index": 0.0,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 0,
+   "legacy_review": 0
+  },
+  "risk_level": "LOW"
+ },
+ "scan_after_hybrids_counted_as_classical": {
+  "readiness_score": 100.0,
+  "exposure_index": 0.0,
+  "exposure_counts": {
+   "disallowed_today": 0,
+   "exposed_secret": 0,
+   "quantum_key_establishment": 0,
+   "quantum_signature": 0,
+   "legacy_review": 0
+  },
+  "risk_level": "LOW"
+ },
+ "whole_repository_with_tests_and_examples": {
+  "before": {
+   "readiness_score": 12.0,
+   "exposure_index": 73.0,
+   "exposure_counts": {
+    "disallowed_today": 9,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 60,
+    "quantum_signature": 32,
+    "legacy_review": 0
+   },
+   "risk_level": "CRITICAL"
+  },
+  "after": {
+   "readiness_score": 19.6,
+   "exposure_index": 41.0,
+   "exposure_counts": {
+    "disallowed_today": 9,
+    "exposed_secret": 0,
+    "quantum_key_establishment": 30,
+    "quantum_signature": 16,
+    "legacy_review": 0
+   },
+   "risk_level": "CRITICAL"
+  }
+ },
+ "remaining": [],
+ "pqc_api_sites_before": [],
+ "pqc_api_sites_after": [],
+ "remediation_verdicts": {
+  "verdicts": {
+   "RESOLVED": 0,
+   "MIGRATED_PQC": 0,
+   "PERSISTS": 0,
+   "REPLACED_WEAK": 0,
+   "SUPPRESSED": 0,
+   "UNVERIFIABLE": 0,
+   "REMOVED_REVIEW": 46
+  },
+  "actionable_before": 46,
+  "still_present": 0,
+  "needs_review": 46
+ }
+}

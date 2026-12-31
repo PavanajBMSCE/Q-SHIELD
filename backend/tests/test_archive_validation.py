@@ -1,6 +1,7 @@
 import io
 import stat
 import struct
+import time
 import zipfile
 
 import pytest
@@ -187,8 +188,28 @@ def test_entry_count_limit_is_enforced(monkeypatch):
 def test_compressed_upload_limit_is_enforced(monkeypatch):
     monkeypatch.setattr(av, "MAX_ARCHIVE_BYTES", 10)
     raw = make_zip([("main.py", "print('hello')")])
-    with pytest.raises(av.ArchiveValidationError, match="25 MiB"):
+    with pytest.raises(av.ArchiveValidationError, match="compressed upload limit"):
         av.open_validated_zip(raw)
+
+
+@pytest.mark.parametrize("names", [("a/b.py", "a"), ("a", "a/b.py"), ("a/b/c.py", "a/b")])
+def test_file_that_is_also_a_directory_is_rejected_in_any_order(names):
+    with pytest.raises(av.ArchiveValidationError, match="conflicts with"):
+        av.open_validated_zip(make_zip([(n, "x = 1\n") for n in names]))
+
+
+def test_validation_time_grows_linearly_with_entries():
+    raw = make_zip([(f"pkg{i % 50}/mod{i}.py", f"x = {i}\n") for i in range(4000)])
+    started = time.perf_counter()
+    with av.open_validated_zip(raw) as archive:
+        assert len(archive.infolist()) == 4000
+    assert time.perf_counter() - started < 2.0        # the former pairwise check took far longer
+
+
+def test_limits_are_read_from_the_environment(monkeypatch):
+    monkeypatch.setenv("QSHIELD_MAX_ARCHIVE_ENTRIES", "7"); assert av._limit("QSHIELD_MAX_ARCHIVE_ENTRIES", 5000) == 7
+    for bad in ("", "0", "-3", "many"):
+        monkeypatch.setenv("QSHIELD_MAX_ARCHIVE_ENTRIES", bad); assert av._limit("QSHIELD_MAX_ARCHIVE_ENTRIES", 5000) == 5000
 
 
 def test_all_upload_workflows_share_duplicate_path_rejection():

@@ -1,0 +1,345 @@
+{
+ "panel": [
+  {
+   "rater": "CodeQL (security-severity)",
+   "commit": "6ac21f7c2c54f5b6a5202c13180d6503446c1a01",
+   "scale": [
+    0,
+    10
+   ],
+   "ratings": {
+    "exposed_secret": [
+     9.8,
+     "*/hardcoded-credentials (go, java, js, py, rb)"
+    ],
+    "disallowed_today": [
+     7.5,
+     "*/weak-cryptographic-algorithm, */insufficient-key-size, py/insecure-protocol, swift/ecb-encryption"
+    ]
+   },
+   "relative": {
+    "exposed_secret": 0.98,
+    "disallowed_today": 0.75
+   }
+  },
+  {
+   "rater": "SonarSource analyzers",
+   "commit": "sonar-java 05a3371e876f9905da051897546759b7d6b9854c",
+   "scale": [
+    "INFO",
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "BLOCKER"
+   ],
+   "ratings": {
+    "exposed_secret": [
+     "BLOCKER",
+     "S6418, S6437 (S2068, a broader name-based rule, is MEDIUM)"
+    ],
+    "disallowed_today": [
+     "HIGH",
+     "S4790, S5547, S4426, S4423"
+    ],
+    "legacy_review": [
+     "HIGH",
+     "S5542 (rejects CBC and PKCS#1 v1.5 together with ECB)"
+    ]
+   },
+   "relative": {
+    "exposed_secret": 1.0,
+    "disallowed_today": 0.75,
+    "legacy_review": 0.75
+   }
+  },
+  {
+   "rater": "Sonar Cryptography plugin (PQCA)",
+   "commit": "fe1530d116f6a129a9cf6704fc582f03ae8314d7",
+   "scale": [
+    "INFO",
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "BLOCKER"
+   ],
+   "ratings": {
+    "quantum_signature": [
+     "LOW",
+     "ReviewNistP256"
+    ],
+    "quantum_key_establishment": [
+     "LOW",
+     "ReviewNistP256 (the rule does not separate the two uses)"
+    ]
+   },
+   "relative": {
+    "quantum_signature": 0.25,
+    "quantum_key_establishment": 0.25
+   }
+  },
+  {
+   "rater": "gosec",
+   "commit": "c86fdfeb2a5213665d482b0debe0b44d586a8903",
+   "scale": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+   ],
+   "ratings": {
+    "exposed_secret": [
+     "HIGH",
+     "G101"
+    ],
+    "disallowed_today": [
+     "MEDIUM",
+     "G401, G403, G405, G406, G501-G507 (G402, TLS version, is HIGH)"
+    ],
+    "quantum_key_establishment": [
+     "LOW",
+     "G402, CurvePreferences disables post-quantum key exchange"
+    ]
+   },
+   "relative": {
+    "exposed_secret": 1.0,
+    "disallowed_today": 0.5,
+    "quantum_key_establishment": 0.0
+   }
+  },
+  {
+   "rater": "Bandit",
+   "commit": "ed5626eb6027579df2567aefb35c5f78df13ee45",
+   "scale": [
+    "LOW",
+    "MEDIUM",
+    "HIGH"
+   ],
+   "ratings": {
+    "exposed_secret": [
+     "LOW",
+     "B105 (name-based rule)"
+    ],
+    "disallowed_today": [
+     "HIGH",
+     "B304, B324, B502, B505"
+    ]
+   },
+   "relative": {
+    "exposed_secret": 0.0,
+    "disallowed_today": 1.0
+   }
+  },
+  {
+   "rater": "KICS",
+   "commit": "535abc54eb2aa5e09b2800e0a008b10e2bf2296b",
+   "scale": [
+    "INFO",
+    "LOW",
+    "MEDIUM",
+    "HIGH",
+    "CRITICAL"
+   ],
+   "ratings": {
+    "exposed_secret": [
+     "HIGH",
+     "Passwords And Secrets"
+    ],
+    "disallowed_today": [
+     "MEDIUM",
+     "TLS version and cipher queries (ELB Using Weak Ciphers is HIGH)"
+    ]
+   },
+   "relative": {
+    "exposed_secret": 0.75,
+    "disallowed_today": 0.5
+   }
+  }
+ ],
+ "pairs": {
+  "disallowed_today vs exposed_secret": {
+   "rater separates, weights equal": [
+    "CodeQL (security-severity)",
+    "SonarSource analyzers",
+    "gosec",
+    "Bandit",
+    "KICS"
+   ]
+  },
+  "disallowed_today vs legacy_review": {
+   "rater equal, weights separate": [
+    "SonarSource analyzers"
+   ]
+  },
+  "exposed_secret vs legacy_review": {
+   "same order": [
+    "SonarSource analyzers"
+   ]
+  },
+  "quantum_key_establishment vs quantum_signature": {
+   "rater equal, weights separate": [
+    "Sonar Cryptography plugin (PQCA)"
+   ]
+  },
+  "disallowed_today vs quantum_key_establishment": {
+   "same order": [
+    "gosec"
+   ]
+  },
+  "exposed_secret vs quantum_key_establishment": {
+   "same order": [
+    "gosec"
+   ]
+  }
+ },
+ "cvss_v3": {
+  "exposed_secret": {
+   "advisories": 66,
+   "median": 8.8,
+   "mean": 8.2,
+   "quartiles": [
+    7.1,
+    8.8,
+    9.8
+   ]
+  },
+  "disallowed_today": {
+   "advisories": 193,
+   "median": 6.8,
+   "mean": 6.53,
+   "quartiles": [
+    5.3,
+    6.8,
+    7.5
+   ]
+  },
+  "probability_secret_rated_higher": 0.751
+ },
+ "alternative_weights": {
+  "Q-SHIELD": {
+   "disallowed_today": 1.0,
+   "exposed_secret": 1.0,
+   "quantum_key_establishment": 0.8,
+   "quantum_signature": 0.5,
+   "legacy_review": 0.2
+  },
+  "disallowed algorithms at the CodeQL ratio (7.5/9.8)": {
+   "disallowed_today": 0.77,
+   "exposed_secret": 1.0,
+   "quantum_key_establishment": 0.8,
+   "quantum_signature": 0.5,
+   "legacy_review": 0.2
+  },
+  "quantum classes at the published LOW ratings": {
+   "disallowed_today": 1.0,
+   "exposed_secret": 1.0,
+   "quantum_key_establishment": 0.25,
+   "quantum_signature": 0.25,
+   "legacy_review": 0.2
+  },
+  "both": {
+   "disallowed_today": 0.77,
+   "exposed_secret": 1.0,
+   "quantum_key_establishment": 0.25,
+   "quantum_signature": 0.25,
+   "legacy_review": 0.2
+  }
+ },
+ "migrated_projects_before_after": {
+  "jose-js": {
+   "Q-SHIELD": [
+    74.1,
+    100.0
+   ],
+   "disallowed algorithms at the CodeQL ratio (7.5/9.8)": [
+    74.1,
+    100.0
+   ],
+   "quantum classes at the published LOW ratings": [
+    85.1,
+    100.0
+   ],
+   "both": [
+    85.1,
+    100.0
+   ]
+  },
+  "jwt-cpp": {
+   "Q-SHIELD": [
+    64.9,
+    100.0
+   ],
+   "disallowed algorithms at the CodeQL ratio (7.5/9.8)": [
+    64.9,
+    100.0
+   ],
+   "quantum classes at the published LOW ratings": [
+    81.6,
+    100.0
+   ],
+   "both": [
+    81.6,
+    100.0
+   ]
+  },
+  "libjwt": {
+   "Q-SHIELD": [
+    25.8,
+    87.7
+   ],
+   "disallowed algorithms at the CodeQL ratio (7.5/9.8)": [
+    25.9,
+    87.7
+   ],
+   "quantum classes at the published LOW ratings": [
+    45.1,
+    87.7
+   ],
+   "both": [
+    45.6,
+    87.7
+   ]
+  },
+  "paramiko": {
+   "Q-SHIELD": [
+    21.9,
+    70.4
+   ],
+   "disallowed algorithms at the CodeQL ratio (7.5/9.8)": [
+    23.5,
+    75.3
+   ],
+   "quantum classes at the published LOW ratings": [
+    32.3,
+    70.4
+   ],
+   "both": [
+    35.7,
+    75.3
+   ]
+  },
+  "pyjwt": {
+   "Q-SHIELD": [
+    23.8,
+    100.0
+   ],
+   "disallowed algorithms at the CodeQL ratio (7.5/9.8)": [
+    23.8,
+    100.0
+   ],
+   "quantum classes at the published LOW ratings": [
+    46.5,
+    100.0
+   ],
+   "both": [
+    46.5,
+    100.0
+   ]
+  }
+ },
+ "repositories": 32,
+ "kendall_tau_of_repository_ranking": {
+  "Q-SHIELD": 1.0,
+  "disallowed algorithms at the CodeQL ratio (7.5/9.8)": 0.972,
+  "quantum classes at the published LOW ratings": 0.901,
+  "both": 0.931
+ }
+}
