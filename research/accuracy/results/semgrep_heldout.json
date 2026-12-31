@@ -882,19 +882,19 @@
      "line": 14,
      "algorithm": "ecb-cipher",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-ecb-cipher-yaml.ecb-cipher"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-ecb-cipher-yaml.ecb-cipher"
     },
     {
      "line": 14,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 16,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     }
    ]
   },
@@ -906,13 +906,13 @@
      "line": 13,
      "algorithm": "use-of-blowfish",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-blowfish-yaml.use-of-blowfish"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-blowfish-yaml.use-of-blowfish"
     },
     {
      "line": 15,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     }
    ]
   },
@@ -924,13 +924,13 @@
      "line": 14,
      "algorithm": "use-of-rc4",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc4-yaml.use-of-rc4"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc4-yaml.use-of-rc4"
     },
     {
      "line": 16,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     }
    ]
   },
@@ -942,13 +942,13 @@
      "line": 14,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 16,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     }
    ]
   },
@@ -960,7 +960,7 @@
      "line": 15,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     }
    ]
   },
@@ -1002,7 +1002,7 @@
      "line": 14,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     }
    ]
   },
@@ -1074,7 +1074,7 @@
      "line": 9,
      "algorithm": "use-of-sha1",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-sha1-yaml.use-of-sha1"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-sha1-yaml.use-of-sha1"
     }
    ]
   },
@@ -1086,7 +1086,7 @@
      "line": 9,
      "algorithm": "use-of-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-md5-yaml.use-of-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-md5-yaml.use-of-md5"
     }
    ]
   },
@@ -1153,19 +1153,19 @@
      "line": 13,
      "algorithm": "ecb-cipher",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-ecb-cipher-yaml.ecb-cipher"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-ecb-cipher-yaml.ecb-cipher"
     },
     {
      "line": 13,
      "algorithm": "use-of-aes-ecb",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-aes-ecb-yaml.use-of-aes-ecb"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-aes-ecb-yaml.use-of-aes-ecb"
     },
     {
      "line": 15,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     }
    ]
   },
@@ -1197,25 +1197,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1227,25 +1227,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1257,25 +1257,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1287,25 +1287,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1317,25 +1317,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1347,25 +1347,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1377,25 +1377,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1407,25 +1407,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1437,25 +1437,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1467,25 +1467,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1497,25 +1497,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1527,25 +1527,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1557,25 +1557,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1587,25 +1587,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1617,25 +1617,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1647,25 +1647,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1677,25 +1677,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1707,25 +1707,25 @@
      "line": 19,
      "algorithm": "des-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-des-is-deprecated-yaml.des-is-deprecated"
     },
     {
      "line": 43,
      "algorithm": "use-of-rc2",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-use-of-rc2-yaml.use-of-rc2"
     },
     {
      "line": 47,
      "algorithm": "cbc-padding-oracle",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-cbc-padding-oracle-yaml.cbc-padding-oracle"
     },
     {
      "line": 54,
      "algorithm": "desede-is-deprecated",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-java-lang-security-audit-crypto-desede-is-deprecated-yaml.desede-is-deprecated"
     }
    ]
   },
@@ -1872,19 +1872,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -1896,19 +1896,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -1920,19 +1920,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -1944,19 +1944,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -1968,19 +1968,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -1992,19 +1992,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2016,19 +2016,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2040,19 +2040,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2064,19 +2064,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2088,19 +2088,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2112,19 +2112,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2136,19 +2136,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2160,19 +2160,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2184,19 +2184,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2208,19 +2208,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2232,19 +2232,19 @@
      "line": 81,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 84,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     },
     {
      "line": 86,
      "algorithm": "weak-hashes-md5",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-ruby-lang-security-weak-hashes-md5-yaml.weak-hashes-md5"
     }
    ]
   },
@@ -2256,7 +2256,7 @@
      "line": 12,
      "algorithm": "use-of-weak-rsa-key",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-go-lang-security-audit-crypto-use_of_weak_rsa_key-yaml.use-of-weak-rsa-key"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-go-lang-security-audit-crypto-use_of_weak_rsa_key-yaml.use-of-weak-rsa-key"
     }
    ]
   },
@@ -2268,7 +2268,7 @@
      "line": 14,
      "algorithm": "use-of-weak-rsa-key",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-go-lang-security-audit-crypto-use_of_weak_rsa_key-yaml.use-of-weak-rsa-key"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-go-lang-security-audit-crypto-use_of_weak_rsa_key-yaml.use-of-weak-rsa-key"
     }
    ]
   },
@@ -2930,25 +2930,25 @@
      "line": 1,
      "algorithm": "azure-appservice-client-certificate",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
     },
     {
      "line": 14,
      "algorithm": "azure-appservice-client-certificate",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
     },
     {
      "line": 26,
      "algorithm": "azure-appservice-client-certificate",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
     },
     {
      "line": 33,
      "algorithm": "azure-appservice-client-certificate",
      "weak": true,
-     "why": "tmp.claude-0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
+     "why": "tmp.--0.s.783010792077.scratchpad.t3.semgrep-rules-terraform-azure-security-appservice-azure-appservice-client-certificate-yaml.azure-appservice-client-certificate"
     }
    ]
   },

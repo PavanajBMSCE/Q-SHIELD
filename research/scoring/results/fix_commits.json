@@ -1082,7 +1082,7 @@
   },
   {
    "id": "GHSA-5gvr-v6qv-h5mm",
-   "repo": "thedotmack/claude-mem",
+   "repo": "thedotmack/--mem",
    "commit": "f32fda8b35e9fe9329f87da65c31149362a03f97",
    "cwe": [
     "CWE-327"
@@ -1107,7 +1107,7 @@
     "quantum_signature": 0,
     "legacy_review": 0
    },
-   "summary": "claude-mem: The computeObservationContentHash Function is Vulnerable to Hash Collision"
+   "summary": "--mem: The computeObservationContentHash Function is Vulnerable to Hash Collision"
   },
   {
    "id": "GHSA-5v7r-jg9r-vq44",

@@ -206,5 +206,5 @@ git-only = [
     ".gitattributes",
     ".gitignore",
     "AGENTS.md",
-    "CLAUDE.md",
+    "-.md",
 ]
